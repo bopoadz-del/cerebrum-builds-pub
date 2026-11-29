@@ -1,0 +1,4 @@
+{"ts": "2026-11-29T09:35:35Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/subcontractor_profiles_and_service_menu 200", "request_id": "d8aebf7a-7c39-44e4-a497-ca3a32a5dba4"}
+{"ts": "2026-11-29T09:35:35Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/subcontractor_profiles_and_service_menu \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-29T09:35:35Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/subcontractor_profiles_and_service_menu/b452e3f663194769905b87603dd31353 200", "request_id": "57d852da-2511-4b9a-bffe-ffc35b1b38f9"}
+{"ts": "2026-11-29T09:35:35Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/subcontractor_profiles_and_service_menu/b452e3f663194769905b87603dd31353 \"HTTP/1.1 200 OK\"", "request_id": ""}

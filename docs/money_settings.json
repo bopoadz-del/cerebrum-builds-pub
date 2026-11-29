@@ -1,0 +1,8 @@
+{
+  "schema": "product_money_settings.v1",
+  "currency": "AUD",
+  "rates": {
+    "platform_commission": 0.30
+  },
+  "notes": "The brief states a 30% platform commission and leaves GST treatment unset. Override any rate with PLATFORM_RATE_<NAME>; set PLATFORM_TAX_RATE for GST."
+}

@@ -1,0 +1,169 @@
+{
+  "capabilities": [
+    {
+      "block_ids": [
+        "vendor_catalog"
+      ],
+      "capability_id": "subcontractor_profiles_and_service_menu",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "dispatch_matching"
+      ],
+      "capability_id": "suburb_coverage_and_availability",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "task_listing",
+        "transaction_state_machine"
+      ],
+      "capability_id": "booking_search_and_lifecycle",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "escrow_payments_and_commission_split",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "compliance_certification_and_audit",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "disputes_cases_and_customer_blocking",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "capability_id": "notifications_and_integrations",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "admin_dashboard_and_roles",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "audit",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "audit_chain"
+      ],
+      "capability_id": "audit_chain",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "capability_id": "code",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "config"
+      ],
+      "capability_id": "config",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "dashboard"
+      ],
+      "capability_id": "dashboard",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "capability_id": "email",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "google_drive"
+      ],
+      "capability_id": "google_drive",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "insurance"
+      ],
+      "capability_id": "insurance",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "payment_escrow"
+      ],
+      "capability_id": "payment_escrow",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "review"
+      ],
+      "capability_id": "review",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "search"
+      ],
+      "capability_id": "search",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "version"
+      ],
+      "capability_id": "version",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "local_drive"
+      ],
+      "capability_id": "local_drive",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "webhook"
+      ],
+      "capability_id": "webhook",
+      "strategy": "REUSE"
+    }
+  ],
+  "connectors": [
+    "card_escrow_acquiring_and_contractor_payouts_e_g_stripe_placeholder_until_a_merchant_account_is_supplied",
+    "sms_gateway_e_g_twilio_placeholder_not_live",
+    "google_calendar_sync_placeholder_not_live",
+    "google_drive_document_storage_placeholder_not_live",
+    "stripe_card_payments_escrow_acquiring_and_contractor_payouts",
+    "google_calendar_sync",
+    "sms_gateway_e_g_twilio"
+  ],
+  "layers": [],
+  "product_id": "product",
+  "schema_version": "1.0.0",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "product"
+}

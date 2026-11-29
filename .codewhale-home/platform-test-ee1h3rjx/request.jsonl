@@ -1,0 +1,2 @@
+{"ts": "2026-11-29T09:58:46Z", "level": "INFO", "logger": "alembic.runtime.migration", "msg": "Context impl SQLiteImpl.", "request_id": ""}
+{"ts": "2026-11-29T09:58:46Z", "level": "INFO", "logger": "alembic.runtime.migration", "msg": "Will assume non-transactional DDL.", "request_id": ""}

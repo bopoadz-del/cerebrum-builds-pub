@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.escrow_payments_and_commission_split"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "escrow_payments_and_commission_split"
+      },
+      {
+        "type": "capability",
+        "value": "escrow_payments_and_commission_split"
+      }
+    ]
+  },
+  "agent_id": "product.hat.escrow_payments_and_commission_split",
+  "allowed_actions": [
+    "product.escrow_payments_and_commission_split"
+  ],
+  "block_ids": [],
+  "discipline": "escrow_payments_and_commission_split",
+  "display_name": "Delivery Service Platform Escrow Payments And Commission Split Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'escrow_payments_and_commission_split' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "escrow_payments_and_commission_split"
+  ]
+}

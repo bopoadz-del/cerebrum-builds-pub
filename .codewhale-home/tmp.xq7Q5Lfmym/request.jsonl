@@ -1,0 +1,3 @@
+{"ts": "2026-11-29T09:45:03Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/search 422", "request_id": "e46272b1-27a6-4719-9aa5-e6889212db10"}
+{"ts": "2026-11-29T09:45:03Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/search \"HTTP/1.1 422 Unprocessable Entity\"", "request_id": ""}
+{"ts": "2026-11-29T09:45:03Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/search \"HTTP/1.1 500 Internal Server Error\"", "request_id": ""}

@@ -1,0 +1,1075 @@
+{
+  "agents": [
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "auto",
+        "put_off_by": [
+          "disable:product.base"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "unknown"
+          }
+        ]
+      },
+      "agent_id": "product.base",
+      "allowed_actions": [
+        "product.subcontractor_profiles_and_service_menu",
+        "product.suburb_coverage_and_availability",
+        "product.booking_search_and_lifecycle",
+        "product.escrow_payments_and_commission_split",
+        "product.compliance_certification_and_audit",
+        "product.disputes_cases_and_customer_blocking",
+        "product.notifications_and_integrations",
+        "product.admin_dashboard_and_roles",
+        "product.audit",
+        "product.audit_chain",
+        "product.code",
+        "product.config",
+        "product.dashboard",
+        "product.email",
+        "product.google_drive",
+        "product.insurance",
+        "product.payment_escrow",
+        "product.review",
+        "product.search",
+        "product.version",
+        "product.local_drive",
+        "product.webhook"
+      ],
+      "context_sources": [
+        {
+          "description": "Tenant/project documents via hybrid retrieval",
+          "kind": "project_documents",
+          "source_id": "project_docs"
+        }
+      ],
+      "discipline": "base",
+      "display_name": "Delivery Service Platform Base Agent",
+      "extends": null,
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "base",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "summary": "Shared product cortex adapted from RetailClient hat patterns: trusted context, ActionRegistry awareness, honesty policies. Discipline hats specialize this base \u2014 they never replace it.",
+      "tags": [
+        "base",
+        "factory-generated",
+        "product"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.subcontractor_profiles_and_service_menu"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "subcontractor_profiles_and_service_menu"
+          },
+          {
+            "type": "capability",
+            "value": "subcontractor_profiles_and_service_menu"
+          }
+        ]
+      },
+      "agent_id": "product.hat.subcontractor_profiles_and_service_menu",
+      "allowed_actions": [
+        "product.subcontractor_profiles_and_service_menu"
+      ],
+      "block_ids": [
+        "vendor_catalog"
+      ],
+      "discipline": "subcontractor_profiles_and_service_menu",
+      "display_name": "Delivery Service Platform Subcontractor Profiles And Service Menu Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'subcontractor_profiles_and_service_menu' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "subcontractor_profiles_and_service_menu"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.suburb_coverage_and_availability"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "suburb_coverage_and_availability"
+          },
+          {
+            "type": "capability",
+            "value": "suburb_coverage_and_availability"
+          }
+        ]
+      },
+      "agent_id": "product.hat.suburb_coverage_and_availability",
+      "allowed_actions": [
+        "product.suburb_coverage_and_availability"
+      ],
+      "block_ids": [
+        "dispatch_matching"
+      ],
+      "discipline": "suburb_coverage_and_availability",
+      "display_name": "Delivery Service Platform Suburb Coverage And Availability Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'suburb_coverage_and_availability' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "suburb_coverage_and_availability"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.booking_search_and_lifecycle"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "booking_search_and_lifecycle"
+          },
+          {
+            "type": "capability",
+            "value": "booking_search_and_lifecycle"
+          }
+        ]
+      },
+      "agent_id": "product.hat.booking_search_and_lifecycle",
+      "allowed_actions": [
+        "product.booking_search_and_lifecycle"
+      ],
+      "block_ids": [
+        "task_listing",
+        "transaction_state_machine"
+      ],
+      "discipline": "booking_search_and_lifecycle",
+      "display_name": "Delivery Service Platform Booking Search And Lifecycle Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'booking_search_and_lifecycle' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "booking_search_and_lifecycle"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.escrow_payments_and_commission_split"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "escrow_payments_and_commission_split"
+          },
+          {
+            "type": "capability",
+            "value": "escrow_payments_and_commission_split"
+          }
+        ]
+      },
+      "agent_id": "product.hat.escrow_payments_and_commission_split",
+      "allowed_actions": [
+        "product.escrow_payments_and_commission_split"
+      ],
+      "block_ids": [],
+      "discipline": "escrow_payments_and_commission_split",
+      "display_name": "Delivery Service Platform Escrow Payments And Commission Split Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'escrow_payments_and_commission_split' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "escrow_payments_and_commission_split"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.compliance_certification_and_audit"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "compliance_certification_and_audit"
+          },
+          {
+            "type": "capability",
+            "value": "compliance_certification_and_audit"
+          }
+        ]
+      },
+      "agent_id": "product.hat.compliance_certification_and_audit",
+      "allowed_actions": [
+        "product.compliance_certification_and_audit"
+      ],
+      "block_ids": [],
+      "discipline": "compliance_certification_and_audit",
+      "display_name": "Delivery Service Platform Compliance Certification And Audit Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'compliance_certification_and_audit' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "compliance_certification_and_audit"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.disputes_cases_and_customer_blocking"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "disputes_cases_and_customer_blocking"
+          },
+          {
+            "type": "capability",
+            "value": "disputes_cases_and_customer_blocking"
+          }
+        ]
+      },
+      "agent_id": "product.hat.disputes_cases_and_customer_blocking",
+      "allowed_actions": [
+        "product.disputes_cases_and_customer_blocking"
+      ],
+      "block_ids": [],
+      "discipline": "disputes_cases_and_customer_blocking",
+      "display_name": "Delivery Service Platform Disputes Cases And Customer Blocking Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'disputes_cases_and_customer_blocking' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "disputes_cases_and_customer_blocking"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.notifications_and_integrations"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "notifications_and_integrations"
+          },
+          {
+            "type": "capability",
+            "value": "notifications_and_integrations"
+          }
+        ]
+      },
+      "agent_id": "product.hat.notifications_and_integrations",
+      "allowed_actions": [
+        "product.notifications_and_integrations"
+      ],
+      "block_ids": [
+        "notification"
+      ],
+      "discipline": "notifications_and_integrations",
+      "display_name": "Delivery Service Platform Notifications And Integrations Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'notifications_and_integrations' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "notifications_and_integrations"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.admin_dashboard_and_roles"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "admin_dashboard_and_roles"
+          },
+          {
+            "type": "capability",
+            "value": "admin_dashboard_and_roles"
+          }
+        ]
+      },
+      "agent_id": "product.hat.admin_dashboard_and_roles",
+      "allowed_actions": [
+        "product.admin_dashboard_and_roles"
+      ],
+      "block_ids": [],
+      "discipline": "admin_dashboard_and_roles",
+      "display_name": "Delivery Service Platform Admin Dashboard And Roles Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'admin_dashboard_and_roles' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "admin_dashboard_and_roles"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.audit"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "audit"
+          },
+          {
+            "type": "capability",
+            "value": "audit"
+          }
+        ]
+      },
+      "agent_id": "product.hat.audit",
+      "allowed_actions": [
+        "product.audit"
+      ],
+      "block_ids": [
+        "audit"
+      ],
+      "discipline": "audit",
+      "display_name": "Delivery Service Platform Audit Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'audit' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "audit"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.audit_chain"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "audit_chain"
+          },
+          {
+            "type": "capability",
+            "value": "audit_chain"
+          }
+        ]
+      },
+      "agent_id": "product.hat.audit_chain",
+      "allowed_actions": [
+        "product.audit_chain"
+      ],
+      "block_ids": [
+        "audit_chain"
+      ],
+      "discipline": "audit_chain",
+      "display_name": "Delivery Service Platform Audit Chain Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'audit_chain' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "audit_chain"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.code"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "code"
+          },
+          {
+            "type": "capability",
+            "value": "code"
+          }
+        ]
+      },
+      "agent_id": "product.hat.code",
+      "allowed_actions": [
+        "product.code"
+      ],
+      "block_ids": [
+        "code"
+      ],
+      "discipline": "code",
+      "display_name": "Delivery Service Platform Code Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'code' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "code"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.config"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "config"
+          },
+          {
+            "type": "capability",
+            "value": "config"
+          }
+        ]
+      },
+      "agent_id": "product.hat.config",
+      "allowed_actions": [
+        "product.config"
+      ],
+      "block_ids": [
+        "config"
+      ],
+      "discipline": "config",
+      "display_name": "Delivery Service Platform Config Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'config' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "config"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.dashboard"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "dashboard"
+          },
+          {
+            "type": "capability",
+            "value": "dashboard"
+          }
+        ]
+      },
+      "agent_id": "product.hat.dashboard",
+      "allowed_actions": [
+        "product.dashboard"
+      ],
+      "block_ids": [
+        "dashboard"
+      ],
+      "discipline": "dashboard",
+      "display_name": "Delivery Service Platform Dashboard Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'dashboard' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "dashboard"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.email"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "email"
+          },
+          {
+            "type": "capability",
+            "value": "email"
+          }
+        ]
+      },
+      "agent_id": "product.hat.email",
+      "allowed_actions": [
+        "product.email"
+      ],
+      "block_ids": [
+        "email"
+      ],
+      "discipline": "email",
+      "display_name": "Delivery Service Platform Email Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'email' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "email"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.google_drive"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "google_drive"
+          },
+          {
+            "type": "capability",
+            "value": "google_drive"
+          }
+        ]
+      },
+      "agent_id": "product.hat.google_drive",
+      "allowed_actions": [
+        "product.google_drive"
+      ],
+      "block_ids": [
+        "google_drive"
+      ],
+      "discipline": "google_drive",
+      "display_name": "Delivery Service Platform Google Drive Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'google_drive' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "google_drive"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.insurance"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "insurance"
+          },
+          {
+            "type": "capability",
+            "value": "insurance"
+          }
+        ]
+      },
+      "agent_id": "product.hat.insurance",
+      "allowed_actions": [
+        "product.insurance"
+      ],
+      "block_ids": [
+        "insurance"
+      ],
+      "discipline": "insurance",
+      "display_name": "Delivery Service Platform Insurance Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'insurance' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "insurance"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.payment_escrow"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "payment_escrow"
+          },
+          {
+            "type": "capability",
+            "value": "payment_escrow"
+          }
+        ]
+      },
+      "agent_id": "product.hat.payment_escrow",
+      "allowed_actions": [
+        "product.payment_escrow"
+      ],
+      "block_ids": [
+        "payment_escrow"
+      ],
+      "discipline": "payment_escrow",
+      "display_name": "Delivery Service Platform Payment Escrow Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'payment_escrow' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "payment_escrow"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.review"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "review"
+          },
+          {
+            "type": "capability",
+            "value": "review"
+          }
+        ]
+      },
+      "agent_id": "product.hat.review",
+      "allowed_actions": [
+        "product.review"
+      ],
+      "block_ids": [
+        "review"
+      ],
+      "discipline": "review",
+      "display_name": "Delivery Service Platform Review Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'review' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "review"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.search"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "search"
+          },
+          {
+            "type": "capability",
+            "value": "search"
+          }
+        ]
+      },
+      "agent_id": "product.hat.search",
+      "allowed_actions": [
+        "product.search"
+      ],
+      "block_ids": [
+        "search"
+      ],
+      "discipline": "search",
+      "display_name": "Delivery Service Platform Search Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'search' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "search"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.version"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "version"
+          },
+          {
+            "type": "capability",
+            "value": "version"
+          }
+        ]
+      },
+      "agent_id": "product.hat.version",
+      "allowed_actions": [
+        "product.version"
+      ],
+      "block_ids": [
+        "version"
+      ],
+      "discipline": "version",
+      "display_name": "Delivery Service Platform Version Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'version' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "version"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.local_drive"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "local_drive"
+          },
+          {
+            "type": "capability",
+            "value": "local_drive"
+          }
+        ]
+      },
+      "agent_id": "product.hat.local_drive",
+      "allowed_actions": [
+        "product.local_drive"
+      ],
+      "block_ids": [
+        "local_drive"
+      ],
+      "discipline": "local_drive",
+      "display_name": "Delivery Service Platform Local Drive Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'local_drive' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "local_drive"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.webhook"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "webhook"
+          },
+          {
+            "type": "capability",
+            "value": "webhook"
+          }
+        ]
+      },
+      "agent_id": "product.hat.webhook",
+      "allowed_actions": [
+        "product.webhook"
+      ],
+      "block_ids": [
+        "webhook"
+      ],
+      "discipline": "webhook",
+      "display_name": "Delivery Service Platform Webhook Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'webhook' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "webhook"
+      ]
+    }
+  ],
+  "schema_version": "1.0.0"
+}

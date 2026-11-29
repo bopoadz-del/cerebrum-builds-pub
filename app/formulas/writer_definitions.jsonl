@@ -1,0 +1,8 @@
+{"id": "commission_split", "label": "improvised, no Store coverage", "source": "improvised, no Store coverage"}
+{"id": "price_line", "label": "improvised, no Store coverage", "source": "improvised, no Store coverage"}
+{"id": "money_round", "label": "improvised, no Store coverage", "source": "improvised, no Store coverage"}
+{"id": "tax_amount", "label": "Tax on a net amount", "source": "cerebrum_product_kernel universal:tax_amount_v1"}
+{"id": "net_from_gross", "label": "Net amount inside a tax-inclusive price", "source": "cerebrum_product_kernel universal:net_from_gross_v1"}
+{"id": "gross_from_net", "label": "Tax-inclusive total from a net amount", "source": "cerebrum_product_kernel universal:gross_from_net_v1"}
+{"id": "proration", "label": "Pro-rated amount", "source": "cerebrum_product_kernel universal:proration_v1"}
+{"id": "contribution_margin_ratio", "label": "Contribution margin ratio", "source": "cerebrum_product_kernel universal:contribution_margin_ratio_v1"}

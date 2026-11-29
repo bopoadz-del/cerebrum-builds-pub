@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.subcontractor_profiles_and_service_menu"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "subcontractor_profiles_and_service_menu"
+      },
+      {
+        "type": "capability",
+        "value": "subcontractor_profiles_and_service_menu"
+      }
+    ]
+  },
+  "agent_id": "product.hat.subcontractor_profiles_and_service_menu",
+  "allowed_actions": [
+    "product.subcontractor_profiles_and_service_menu"
+  ],
+  "block_ids": [
+    "vendor_catalog"
+  ],
+  "discipline": "subcontractor_profiles_and_service_menu",
+  "display_name": "Delivery Service Platform Subcontractor Profiles And Service Menu Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'subcontractor_profiles_and_service_menu' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "subcontractor_profiles_and_service_menu"
+  ]
+}

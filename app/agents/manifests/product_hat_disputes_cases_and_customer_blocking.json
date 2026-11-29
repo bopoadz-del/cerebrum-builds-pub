@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.disputes_cases_and_customer_blocking"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "disputes_cases_and_customer_blocking"
+      },
+      {
+        "type": "capability",
+        "value": "disputes_cases_and_customer_blocking"
+      }
+    ]
+  },
+  "agent_id": "product.hat.disputes_cases_and_customer_blocking",
+  "allowed_actions": [
+    "product.disputes_cases_and_customer_blocking"
+  ],
+  "block_ids": [],
+  "discipline": "disputes_cases_and_customer_blocking",
+  "display_name": "Delivery Service Platform Disputes Cases And Customer Blocking Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'disputes_cases_and_customer_blocking' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "disputes_cases_and_customer_blocking"
+  ]
+}

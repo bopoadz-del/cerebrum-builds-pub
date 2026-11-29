@@ -1,0 +1,276 @@
+{
+  "blocks_commit": "e5e34c7b8aaaf1e7c717fdd668679922d4f1ee50",
+  "blueprint_id": "product:product_blueprint.v1",
+  "factory": "CerebrumDev.ai",
+  "factory_commit": "38c7202b1820d1f270d92da07a7395cc7970c394",
+  "generated_at": "blueprint:c28ae8cb35b13fbbbe524da6f46b1626215c29beb37b891d0de4138ea5da2e7c",
+  "inputs_hash": "c28ae8cb35b13fbbbe524da6f46b1626215c29beb37b891d0de4138ea5da2e7c",
+  "kernel_version": "1.0.0",
+  "plan": {
+    "budget_class": "small",
+    "capabilities": [
+      {
+        "block_ids": [
+          "vendor_catalog"
+        ],
+        "capability_id": "subcontractor_profiles_and_service_menu",
+        "notes": "dual-registered",
+        "requirements": [
+          "Any service type (open catalogue \u2014 not restricted to one trade).",
+          "Each contractor has a profile page and a service menu (service name, description, duration, price in AUD, requirements).",
+          "build a profile, publish a menu of services",
+          "All money in AUD."
+        ],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "dispatch_matching"
+        ],
+        "capability_id": "suburb_coverage_and_availability",
+        "notes": "dual-registered",
+        "requirements": [
+          "The contractors has to choose active suburb locations they want to work in, soecially in gold coast and brisbane queensland australia",
+          "contractor picks suburbs from a Gold Coast / Brisbane (Queensland) suburb list they are willing to work in; customers only see contractors whose active suburbs cover the booking location",
+          "contractor sets recurring working days/hours, blocks time off, and sees upcoming jobs; customer books an open slot",
+          "where they can manage their schedules availability and then customer can book them based on locations and availability"
+        ],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "task_listing",
+          "transaction_state_machine"
+        ],
+        "capability_id": "booking_search_and_lifecycle",
+        "notes": "dual-registered",
+        "requirements": [
+          "Customer searches by suburb/location and date, sees available contractors and their service menu, books a slot, pays into escrow inside the app.",
+          "Customer: book through the UI by location/suburb and availability",
+          "the clints book via UI ,prototype"
+        ],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "escrow_payments_and_commission_split",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "30% platform commission, 70% to the contractor; escrow ledger records hold, release, refund and split per booking.",
+          "Escrow is released when the CUSTOMER confirms satisfaction after the job is completed.",
+          "the prototype builds a simulated escrow ledger (holds, releases, refunds, 30/70 split recorded, no real money moves) behind a payment interface, with real card acquiring and contractor payouts marked as a placeholder to be wired when an account is provided",
+          "Whether the 30% commission is GST-inclusive was not stated \u2014 record an AUD tax field on the ledger and leave the treatment configurable rather than assuming.",
+          "payment escrow via the app , 30 %",
+          "All money in AUD."
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "compliance_certification_and_audit",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "Contractors upload certificates, police checks, public liability insurance, child clearance, and trade licences as required by each job/service type.",
+          "AI reviews each uploaded document and recommends approve / reject / needs-more-info with a reason; the OWNER is the only one who can grant certification \u2014 approve, reject, or request re-upload. Every decision is logged (who, when, document version) in an audit trail.",
+          "Each service type carries a requirement checklist; a contractor missing a required, in-date document for that job is flagged/blocked from taking that booking, with the gap shown.",
+          "Expiry tracking on documents with alerts before lapse.",
+          "check whatever each job require , a certificate a police check insurances , child clearamce",
+          "The app certifies them via AI , the owner is the granter"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "disputes_cases_and_customer_blocking",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "If the customer does not release escrow and has no valid reason, the customer is blocked (blocking applied by the platform after review, not silently), with the reason and evidence shown to the customer.",
+          "Contractor can open a case with a written description plus photos and attachments (files/evidence); the case is routed to a platform officer.",
+          "AI assists the officer: summarises the case, orders the attached photo/file evidence, checks the booking timeline and document/requirement state, and recommends an outcome; the platform officer makes the final decision \u2014 release funds to the contractor, refund the customer, or partial split \u2014 and the decision is written to the audit chain.",
+          "we block tbe customer if he does not release for valid reason ,the contravror opens a case with valid photos and any attachments and the platfom officer decides assisted with AI"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [
+          "notification"
+        ],
+        "capability_id": "notifications_and_integrations",
+        "notes": "dual-registered",
+        "requirements": [
+          "SMS and email on booking confirmation, job acceptance, reminders before the job, completion request, escrow release, dispute opened/decided, document expiry.",
+          "Google Calendar sync for contractor availability/jobs; Google Drive for storing contracts, compliance documents and case attachments.",
+          "sms email google calenter and google drive"
+        ],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "admin_dashboard_and_roles",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "Dashboard of bookings, escrow balances in AUD, pending certifications with AI recommendations, open cases awaiting officer decision, blocked customers, expiring documents.",
+          "Roles/permissions separating owner-granter, platform officer and contractor.",
+          "Admin"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [
+          "audit"
+        ],
+        "capability_id": "audit",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "audit_chain"
+        ],
+        "capability_id": "audit_chain",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "code"
+        ],
+        "capability_id": "code",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "config"
+        ],
+        "capability_id": "config",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "dashboard"
+        ],
+        "capability_id": "dashboard",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "email"
+        ],
+        "capability_id": "email",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "google_drive"
+        ],
+        "capability_id": "google_drive",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "insurance"
+        ],
+        "capability_id": "insurance",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "payment_escrow"
+        ],
+        "capability_id": "payment_escrow",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "review"
+        ],
+        "capability_id": "review",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "search"
+        ],
+        "capability_id": "search",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "version"
+        ],
+        "capability_id": "version",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "local_drive"
+        ],
+        "capability_id": "local_drive",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "webhook"
+        ],
+        "capability_id": "webhook",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      }
+    ],
+    "dual_registered_blocks": [
+      "audit",
+      "audit_chain",
+      "code",
+      "config",
+      "dashboard",
+      "dispatch_matching",
+      "email",
+      "google_drive",
+      "insurance",
+      "local_drive",
+      "notification",
+      "payment_escrow",
+      "review",
+      "search",
+      "task_listing",
+      "transaction_state_machine",
+      "vendor_catalog",
+      "version",
+      "webhook"
+    ],
+    "fail_closed": true,
+    "inventory_domain_gaps": [],
+    "no_store_block_share": 0.18181818181818182,
+    "product_id": "product",
+    "unsupported": [],
+    "vertical_scoped_out": []
+  },
+  "product_id": "product",
+  "schema": "factory_provenance.v1",
+  "writer_receipt": "sha256:3e6bd95424b763befa7d593db41562511258216d80652efdd2963f39228ca7f2"
+}

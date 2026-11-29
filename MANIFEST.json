@@ -1,0 +1,63 @@
+{
+  "acceptance": {
+    "passed": 0,
+    "total": 23
+  },
+  "advisory_checks": [],
+  "build_level": {
+    "build_level": "prototype",
+    "stop_gate": "CODE"
+  },
+  "build_state": "failed",
+  "certified": false,
+  "failed": {
+    "check": "codewhale_worker_failed",
+    "finding": "worker_timed_out: headless job exceeded its 1800s wall (dispatched with 1800.0s)",
+    "gate": "WRITER"
+  },
+  "failed_label": "FAILED(WRITER, codewhale_worker_failed, worker_timed_out: headless job exceeded its 1800s wall (dispatched with 1800.0s))",
+  "failure_narrative": {
+    "attempts": 0,
+    "cites": [
+      "e8",
+      "e50",
+      "e177",
+      "e253",
+      "e292"
+    ],
+    "mode": "off",
+    "refusals": [],
+    "source": "ledger",
+    "text": "What was tried: the run passed COLLECTOR and CLONER. It ran 2 rework rounds (WRITER/ui_end_to_end, WRITER/writer_contract). Where it stopped: WRITER. Why: WRITER failed: codewhale_worker_failed: worker_timed_out: headless job exceeded its 1800s wall (dispatched with 1800.0s)"
+  },
+  "next_continue": "Continuing runs this step again with a new time allowance; steps that already passed are not repeated, and the coder carries on from its saved files where it can.",
+  "platform_id": "plt_36a1881f4d4e4280",
+  "product_id": "product",
+  "schema": "export_manifest.v1",
+  "stopped": {
+    "outcome": "FAILED_ROLE_ERROR",
+    "state": "FAILED",
+    "step": "WRITER",
+    "stop": {
+      "check_plain": null,
+      "elapsed_s": 10451,
+      "fix_rounds": 2,
+      "kind": "time_ran_out",
+      "plain": "This step ran out of time before it finished.",
+      "restarted": false,
+      "step": "WRITER",
+      "step_index": 3,
+      "steps_done": 2,
+      "steps_total": 5,
+      "technical": {
+        "code": "timeout",
+        "message": "codewhale_worker_failed: worker_timed_out: headless job exceeded its 1800s wall (dispatched with 1800.0s)",
+        "reason_chain": [
+          "codewhale_worker_failed",
+          "worker_timed_out"
+        ],
+        "reference": "1e475c3ddd"
+      }
+    }
+  }
+}
