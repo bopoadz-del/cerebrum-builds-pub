@@ -1,0 +1,342 @@
+{
+  "build_level": "prototype",
+  "canonical_output": null,
+  "capabilities": [
+    {
+      "block_ids": [
+        "vendor_catalog"
+      ],
+      "connectors": [],
+      "description": "Contractor profile pages plus an open service catalogue: each contractor publishes services with name, description, duration, AUD price and the requirements the job carries, with no restriction to a single trade.",
+      "id": "subcontractor_profiles_and_service_menu",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Any service type (open catalogue \u2014 not restricted to one trade).",
+        "Each contractor has a profile page and a service menu (service name, description, duration, price in AUD, requirements).",
+        "build a profile, publish a menu of services",
+        "All money in AUD."
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "dispatch_matching"
+      ],
+      "connectors": [],
+      "description": "Contractors select the Queensland suburbs they will work in from a Gold Coast / Brisbane suburb list and set recurring working days and hours, block time off and see upcoming jobs; customer-facing matching only surfaces contractors whose active suburbs and availability cover the booking location and",
+      "id": "suburb_coverage_and_availability",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "The contractors has to choose active suburb locations they want to work in, soecially in gold coast and brisbane queensland australia",
+        "contractor picks suburbs from a Gold Coast / Brisbane (Queensland) suburb list they are willing to work in; customers only see contractors whose active suburbs cover the booking location",
+        "contractor sets recurring working days/hours, blocks time off, and sees upcoming jobs; customer books an open slot",
+        "where they can manage their schedules availability and then customer can book them based on locations and availability"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "task_listing",
+        "transaction_state_machine"
+      ],
+      "connectors": [],
+      "description": "Customer searches by suburb/location and date, sees eligible contractors and their menus, books an open slot, and the booking moves through a fail-closed lifecycle (requested, accepted, scheduled, completed, released).",
+      "id": "booking_search_and_lifecycle",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Customer searches by suburb/location and date, sees available contractors and their service menu, books a slot, pays into escrow inside the app.",
+        "Customer: book through the UI by location/suburb and availability",
+        "the clints book via UI ,prototype"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [
+        "card_escrow_acquiring_and_contractor_payouts_e_g_stripe_placeholder_until_a_merchant_account_is_supplied"
+      ],
+      "description": "Simulated escrow ledger behind a payment interface: hold on booking, release on customer satisfaction confirmation, refund and partial release, with the 30/70 commission split recorded per booking in AUD and a configurable GST treatment field.",
+      "id": "escrow_payments_and_commission_split",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "30% platform commission, 70% to the contractor; escrow ledger records hold, release, refund and split per booking.",
+        "Escrow is released when the CUSTOMER confirms satisfaction after the job is completed.",
+        "the prototype builds a simulated escrow ledger (holds, releases, refunds, 30/70 split recorded, no real money moves) behind a payment interface, with real card acquiring and contractor payouts marked as a placeholder to be wired when an account is provided",
+        "Whether the 30% commission is GST-inclusive was not stated \u2014 record an AUD tax field on the ledger and leave the treatment configurable rather than assuming.",
+        "payment escrow via the app , 30 %",
+        "All money in AUD."
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Contractors upload certificates, police checks, public liability insurance, child clearance and trade licences; AI reads each document and recommends approve/reject/needs-more-info with a reason; only the owner-granter can decide, every decision (who, when, document version) is chained into an audit",
+      "id": "compliance_certification_and_audit",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Contractors upload certificates, police checks, public liability insurance, child clearance, and trade licences as required by each job/service type.",
+        "AI reviews each uploaded document and recommends approve / reject / needs-more-info with a reason; the OWNER is the only one who can grant certification \u2014 approve, reject, or request re-upload. Every decision is logged (who, when, document version) in an audit trail.",
+        "Each service type carries a requirement checklist; a contractor missing a required, in-date document for that job is flagged/blocked from taking that booking, with the gap shown.",
+        "Expiry tracking on documents with alerts before lapse.",
+        "check whatever each job require , a certificate a police check insurances , child clearamce",
+        "The app certifies them via AI , the owner is the granter"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Contractor opens a case with a written description plus photos and attachments; it is routed to a platform officer, AI summarises the case, orders the evidence, checks the booking timeline and document state and recommends an outcome, and the officer's final decision (release to contractor, refund c",
+      "id": "disputes_cases_and_customer_blocking",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "If the customer does not release escrow and has no valid reason, the customer is blocked (blocking applied by the platform after review, not silently), with the reason and evidence shown to the customer.",
+        "Contractor can open a case with a written description plus photos and attachments (files/evidence); the case is routed to a platform officer.",
+        "AI assists the officer: summarises the case, orders the attached photo/file evidence, checks the booking timeline and document/requirement state, and recommends an outcome; the platform officer makes the final decision \u2014 release funds to the contractor, refund the customer, or partial split \u2014 and the decision is written to the audit chain.",
+        "we block tbe customer if he does not release for valid reason ,the contravror opens a case with valid photos and any attachments and the platfom officer decides assisted with AI"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "connectors": [
+        "sms_gateway_e_g_twilio_placeholder_not_live",
+        "google_calendar_sync_placeholder_not_live",
+        "google_drive_document_storage_placeholder_not_live"
+      ],
+      "description": "Email and SMS notifications on booking confirmation, job acceptance, pre-job reminders, completion request, escrow release, dispute opened/decided and document expiry, plus Google Calendar sync of contractor availability/jobs and Google Drive storage of contracts, compliance documents and case attac",
+      "id": "notifications_and_integrations",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "SMS and email on booking confirmation, job acceptance, reminders before the job, completion request, escrow release, dispute opened/decided, document expiry.",
+        "Google Calendar sync for contractor availability/jobs; Google Drive for storing contracts, compliance documents and case attachments.",
+        "sms email google calenter and google drive"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Owner/platform-officer dashboard of bookings, AUD escrow balances, pending certifications with AI recommendations, open cases awaiting officer decision, blocked customers and expiring documents, with roles/permissions separating owner-granter, platform officer and contractor.",
+      "id": "admin_dashboard_and_roles",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Dashboard of bookings, escrow balances in AUD, pending certifications with AI recommendations, open cases awaiting officer decision, blocked customers, expiring documents.",
+        "Roles/permissions separating owner-granter, platform officer and contractor.",
+        "Admin"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "connectors": [],
+      "description": "Audit capability (reused from the block store)",
+      "id": "audit",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "audit_chain"
+      ],
+      "connectors": [],
+      "description": "Audit Chain capability (reused from the block store)",
+      "id": "audit_chain",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "connectors": [],
+      "description": "Code capability (reused from the block store)",
+      "id": "code",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "config"
+      ],
+      "connectors": [],
+      "description": "Config capability (reused from the block store)",
+      "id": "config",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "dashboard"
+      ],
+      "connectors": [],
+      "description": "Dashboard capability (reused from the block store)",
+      "id": "dashboard",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "connectors": [],
+      "description": "Email capability (reused from the block store)",
+      "id": "email",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "google_drive"
+      ],
+      "connectors": [],
+      "description": "Google Drive capability (reused from the block store)",
+      "id": "google_drive",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "insurance"
+      ],
+      "connectors": [],
+      "description": "Insurance capability (reused from the block store)",
+      "id": "insurance",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "payment_escrow"
+      ],
+      "connectors": [],
+      "description": "Payment Escrow capability (reused from the block store)",
+      "id": "payment_escrow",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "review"
+      ],
+      "connectors": [],
+      "description": "Review capability (reused from the block store)",
+      "id": "review",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "search"
+      ],
+      "connectors": [],
+      "description": "Search capability (reused from the block store)",
+      "id": "search",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "version"
+      ],
+      "connectors": [],
+      "description": "Version capability (reused from the block store)",
+      "id": "version",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "local_drive"
+      ],
+      "connectors": [],
+      "description": "Local Drive capability (reused from the block store)",
+      "id": "local_drive",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "webhook"
+      ],
+      "connectors": [],
+      "description": "Webhook capability (reused from the block store)",
+      "id": "webhook",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    }
+  ],
+  "connectors": [
+    "card_escrow_acquiring_and_contractor_payouts_e_g_stripe_placeholder_until_a_merchant_account_is_supplied",
+    "sms_gateway_e_g_twilio_placeholder_not_live",
+    "google_calendar_sync_placeholder_not_live",
+    "google_drive_document_storage_placeholder_not_live",
+    "stripe_card_payments_escrow_acquiring_and_contractor_payouts",
+    "google_calendar_sync",
+    "sms_gateway_e_g_twilio"
+  ],
+  "delivery_format": "zip",
+  "drafting_mode": "architect_llm",
+  "drafting_note": "inventory: 'product' is not on the declared-ready list (construction, finance, finance_ops, hotel_management, insurance, retail); the Store kit for this vertical is unverified \u2014 domain depth not guaranteed",
+  "edge_profile": "standard",
+  "factory_scenario": "CREATE_PRODUCT",
+  "golden_suggestion": null,
+  "human_authority": true,
+  "locale": {
+    "country": "AU",
+    "currency": "AUD"
+  },
+  "n_required": 22,
+  "product_id": "product",
+  "product_name": "Delivery Service Platform",
+  "schema_version": "product_blueprint.v1",
+  "serves_verticals": [],
+  "summary": "A Queensland (Gold Coast and Brisbane) delivery/service marketplace where subcontractors of any trade build a profile, publish a priced service menu in AUD, pick the suburbs they will work in, and set recurring availability and time off. Customers search by suburb and date, see only contractors whose active suburbs and open slots cover the booking, book in-app and pay into escrow; 30% is platform commission and 70% goes to the contractor, released only when the customer confirms satisfaction. Co",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "product"
+}
