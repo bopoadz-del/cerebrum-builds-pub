@@ -1,0 +1,286 @@
+{
+  "blocks_commit": "e5e34c7b8aaaf1e7c717fdd668679922d4f1ee50",
+  "blueprint_id": "construction:product_blueprint.v1",
+  "factory": "CerebrumDev.ai",
+  "factory_commit": "a718b4e03ba9eedea37a04c93c382eb4bfa77a4c",
+  "generated_at": "blueprint:549c17ecf5e5429c4f5998b58f39d531ebb7c9690bf638b437d0c92aaa6f36aa",
+  "inputs_hash": "549c17ecf5e5429c4f5998b58f39d531ebb7c9690bf638b437d0c92aaa6f36aa",
+  "kernel_version": "1.0.0",
+  "plan": {
+    "budget_class": "small",
+    "capabilities": [
+      {
+        "block_ids": [
+          "estate_registry"
+        ],
+        "capability_id": "fleet_asset_register",
+        "notes": "dual-registered",
+        "requirements": [
+          "85 machines, tracked individually by asset ID, not just by type",
+          "Each machine needs its own record: asset/registration number, make/model, year, size class, purchase cost, current status (available / on hire / in workshop / off-hire / sold), meter or hour reading, service interval, registration and insurance expiry, attachments, and location",
+          "Fleet asset register as above, with per-machine status history and searchable filtering by type and size class"
+        ],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "customer_site_records",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "Customer and site records: hiring companies, contact people, ABN, site addresses (Sydney metro focus), delivery access notes"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "hire_agreements_booking",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "Hire agreements / bookings: pick the machine, customer, hire start and end dates, dry-hire daily/weekly rate per machine class, bonded or unbonded, delivery and pickup charges, extensions, early returns",
+          "Availability check that prevents double-booking a machine over the same dates"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "rate_card_quoting",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "Rate card and quoting: per-class rates (3t, 5t, 8t, 10t excavators, sweepers, bobcats, forklifts, plate compactors, rollers, generators), minimum hire periods, wet vs dry hire, plus GST-exclusive/GST-inclusive display",
+          "Currency AUD, Australian GST at 10% applied to hire invoices and quoted rates"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "hire_invoicing_and_receivables",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "Invoicing and money: generate hire invoices from completed or in-progress hires with line items, delivery charges, damage charges, and 10% Australian GST shown separately",
+          "record payments, track outstanding balances and overdue accounts, produce a statement per customer",
+          "All monetary calculations in AUD"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "delivery_pickup_scheduling",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "Delivery and pickup scheduling: a calendar/day view of what is going out and coming back, assigned truck/driver or subcontractor, and a printable run sheet for the day"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [
+          "estate_maintenance"
+        ],
+        "capability_id": "maintenance_servicing",
+        "notes": "dual-registered",
+        "requirements": [
+          "Maintenance and servicing: log services, repairs and breakdowns per machine by hour or date, upcoming service-due alerts, workshop downtime that automatically blocks the machine from being booked, and cost per machine"
+        ],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "capture"
+        ],
+        "capability_id": "condition_damage_reporting",
+        "notes": "dual-registered",
+        "requirements": [
+          "Condition and damage reporting: pre-hire and post-hire inspection checklist per machine with photos attached, damage noted and linked to the hire and the customer, feeding damage charges into the invoice"
+        ],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "audit"
+        ],
+        "capability_id": "audit",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "auth"
+        ],
+        "capability_id": "auth",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "construction"
+        ],
+        "capability_id": "construction",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "dashboard"
+        ],
+        "capability_id": "dashboard",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "email"
+        ],
+        "capability_id": "email",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "google_drive"
+        ],
+        "capability_id": "google_drive",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "insurance"
+        ],
+        "capability_id": "insurance",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "search"
+        ],
+        "capability_id": "search",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "voice"
+        ],
+        "capability_id": "voice",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      }
+    ],
+    "dual_registered_blocks": [
+      "audit",
+      "auth",
+      "capture",
+      "construction",
+      "dashboard",
+      "email",
+      "estate_maintenance",
+      "estate_registry",
+      "google_drive",
+      "insurance",
+      "search",
+      "voice"
+    ],
+    "fail_closed": true,
+    "inventory_domain_gaps": [
+      {
+        "blocks": [
+          "estate_registry"
+        ],
+        "capability_id": "fleet_asset_register",
+        "note": "resolved to generic blocks only \u2014 none from the construction kit domain set"
+      },
+      {
+        "blocks": [
+          "estate_maintenance"
+        ],
+        "capability_id": "maintenance_servicing",
+        "note": "resolved to generic blocks only \u2014 none from the construction kit domain set"
+      },
+      {
+        "blocks": [
+          "capture"
+        ],
+        "capability_id": "condition_damage_reporting",
+        "note": "resolved to generic blocks only \u2014 none from the construction kit domain set"
+      },
+      {
+        "blocks": [
+          "audit"
+        ],
+        "capability_id": "audit",
+        "note": "resolved to generic blocks only \u2014 none from the construction kit domain set"
+      },
+      {
+        "blocks": [
+          "auth"
+        ],
+        "capability_id": "auth",
+        "note": "resolved to generic blocks only \u2014 none from the construction kit domain set"
+      },
+      {
+        "blocks": [
+          "construction"
+        ],
+        "capability_id": "construction",
+        "note": "resolved to generic blocks only \u2014 none from the construction kit domain set"
+      },
+      {
+        "blocks": [
+          "dashboard"
+        ],
+        "capability_id": "dashboard",
+        "note": "resolved to generic blocks only \u2014 none from the construction kit domain set"
+      },
+      {
+        "blocks": [
+          "email"
+        ],
+        "capability_id": "email",
+        "note": "resolved to generic blocks only \u2014 none from the construction kit domain set"
+      },
+      {
+        "blocks": [
+          "google_drive"
+        ],
+        "capability_id": "google_drive",
+        "note": "resolved to generic blocks only \u2014 none from the construction kit domain set"
+      },
+      {
+        "blocks": [
+          "insurance"
+        ],
+        "capability_id": "insurance",
+        "note": "resolved to generic blocks only \u2014 none from the construction kit domain set"
+      },
+      {
+        "blocks": [
+          "search"
+        ],
+        "capability_id": "search",
+        "note": "resolved to generic blocks only \u2014 none from the construction kit domain set"
+      },
+      {
+        "blocks": [
+          "voice"
+        ],
+        "capability_id": "voice",
+        "note": "resolved to generic blocks only \u2014 none from the construction kit domain set"
+      }
+    ],
+    "no_store_block_share": 0.29411764705882354,
+    "product_id": "construction",
+    "unsupported": [],
+    "vertical_scoped_out": []
+  },
+  "product_id": "construction",
+  "schema": "factory_provenance.v1"
+}

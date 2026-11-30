@@ -1,0 +1,218 @@
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "platform.request", "msg": "GET /health 200", "request_id": "baca36fe-bcb6-4a27-817e-903f778cf30e"}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/health \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/jobs 200", "request_id": "26566a04-0cf2-4332-a13f-257ccf2e41e5"}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/jobs \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/catalog 200", "request_id": "43675f6f-904d-4091-b2d9-9cf0a35024cc"}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/catalog \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/inventory 200", "request_id": "e5be612c-c3a9-4e24-bc2e-dd8679ca2717"}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/inventory \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/capabilities 200", "request_id": "1ac410c3-8c74-4867-9931-0d38df0a7eaf"}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/capabilities \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/gates 200", "request_id": "561f9dba-7ce7-4263-87aa-fc62482d2ef9"}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/gates \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/provenance 200", "request_id": "143e06e0-d5e2-4700-ac1b-7d322dcb3c07"}
+{"ts": "2026-11-30T08:08:40Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/provenance \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/fleet_asset_register 200", "request_id": "290b6410-0b02-426e-a2f9-822e1654060e"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/fleet_asset_register \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/fleet_asset_register 200", "request_id": "56a0e0ff-4597-40f8-82bf-ce2dc3f439f9"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/fleet_asset_register \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/customer_site_records 200", "request_id": "ae51e82f-1ba0-4713-ab28-a4723d99702f"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/customer_site_records \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/customer_site_records 200", "request_id": "f07cf52d-2e00-48f4-941c-26f7db897060"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/customer_site_records \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/hire_agreements_booking 200", "request_id": "2404ef7e-d8a0-4238-8a04-3ee1ea9ba20e"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/hire_agreements_booking \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/hire_agreements_booking 200", "request_id": "bf6a6eb7-5fde-4afb-9f23-84d0eb251be3"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/hire_agreements_booking \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/rate_card_quoting 200", "request_id": "817fa5c6-cb7c-4404-83aa-271933108eca"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/rate_card_quoting \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/rate_card_quoting 200", "request_id": "e065fc93-25a4-46f2-857c-51129462f633"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/rate_card_quoting \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/hire_invoicing_and_receivables 200", "request_id": "c19ec4e0-46e4-4946-ace4-817a9b020cd5"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/hire_invoicing_and_receivables \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/hire_invoicing_and_receivables 200", "request_id": "56902aec-34b5-4256-86fc-3597e26236a1"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/hire_invoicing_and_receivables \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/delivery_pickup_scheduling 200", "request_id": "ded41151-c00a-48a8-81ad-4a6530faab13"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/delivery_pickup_scheduling \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/delivery_pickup_scheduling 200", "request_id": "aefbb707-34e6-49e6-970c-1a3380697fb2"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/delivery_pickup_scheduling \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/maintenance_servicing 200", "request_id": "6d3778ef-e7a4-4414-87dd-a86d7a989290"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/maintenance_servicing \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/maintenance_servicing 200", "request_id": "9de3d3c3-b0ac-458f-957f-d5f3421ee2fa"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/maintenance_servicing \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/condition_damage_reporting 200", "request_id": "06d6ee89-b41e-4195-815e-27ffcc286ee2"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/condition_damage_reporting \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/condition_damage_reporting 200", "request_id": "2604daa2-69e1-4b01-a92f-a605fc5d84a3"}
+{"ts": "2026-11-30T08:08:41Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/condition_damage_reporting \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/audit 200", "request_id": "e6dcd2f3-143e-43f5-be7f-36473e3dc2b4"}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/audit \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/audit 200", "request_id": "b0ffc024-921d-4d04-a2a3-60a55327e130"}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/audit \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/auth 200", "request_id": "762e0f36-e9bd-4d8f-b98e-3d5b45836a3b"}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/auth \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/auth 200", "request_id": "472596ea-1ae9-4865-914c-1407d61cb9c5"}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/auth \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/construction 200", "request_id": "3f3a2aab-c8f5-4c45-9b02-555c33fd95d8"}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/construction \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/construction 200", "request_id": "dd2ee9e4-366e-4659-8dc0-ef4aa7edb8d9"}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/construction \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/dashboard 200", "request_id": "80744537-a401-42a7-b3a0-c00a61f2eeee"}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/dashboard \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/dashboard 200", "request_id": "e5503e44-b868-4ec1-b3f9-1d7052b76cd8"}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/dashboard \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/email 200", "request_id": "848868f7-1a4c-4a5b-aad7-cb697dc249ad"}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/email \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/email 200", "request_id": "5e87b2d0-1dd7-4f2c-bf16-759b034fb1c5"}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/email \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/google_drive 200", "request_id": "5a999e38-f43a-4040-be4a-b3f3754e5a63"}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/google_drive \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/google_drive 200", "request_id": "e714c293-d006-4b77-94db-9c3121d45f92"}
+{"ts": "2026-11-30T08:08:42Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/google_drive \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/insurance 200", "request_id": "8b7ddb3b-fd64-4016-9dd5-bd014358e4e8"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/insurance \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/insurance 200", "request_id": "2ad5ef22-e9ef-44f7-b07c-f9f0c45d5716"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/insurance \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/search 200", "request_id": "7f060f85-3da7-4cfd-8472-2966ecda8cd2"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/search \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/search 200", "request_id": "38249d37-269d-4038-a58d-c13ad06d2284"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/search \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/voice 200", "request_id": "a67102a6-da6d-41e7-94fa-6fba8343a3c1"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/voice \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/voice 200", "request_id": "cfcee7d1-b760-4f05-a113-08d39398820f"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/voice \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/fleet_asset_register 200", "request_id": "69688fde-4d56-4661-bfa8-31cd8821569d"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/fleet_asset_register \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/fleet_asset_register 200", "request_id": "c4c4e966-8163-4291-81ef-9d0cc6b7b466"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/fleet_asset_register \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/fleet_asset_register/1 200", "request_id": "d4fd1a03-bd02-474d-b6a0-0f577db7c9fb"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/fleet_asset_register/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/fleet_asset_register/999999 404", "request_id": "b8a2a2f4-65e0-4148-84ee-dc6f35928625"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/fleet_asset_register/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/customer_site_records 200", "request_id": "0baaec50-7738-4944-a251-9fcb797725f5"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/customer_site_records \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/customer_site_records 200", "request_id": "558407e0-bac8-480f-a529-8cf5f3990dcb"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/customer_site_records \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/customer_site_records/1 200", "request_id": "4ecf0911-93ad-47c6-b91f-9558c9010596"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/customer_site_records/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/customer_site_records/999999 404", "request_id": "f9ff2b33-3a8c-4e00-a812-3319b2db831a"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/customer_site_records/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/hire_agreements_booking 200", "request_id": "214d89e2-1bf5-4435-9322-b536ba65014d"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/hire_agreements_booking \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/hire_agreements_booking 200", "request_id": "f42d419b-e02e-45ab-995b-6899053e9f5a"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/hire_agreements_booking \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/hire_agreements_booking/1 200", "request_id": "e4ac859e-a3f5-4ed8-943f-1ed28d3cde53"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/hire_agreements_booking/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/hire_agreements_booking/999999 404", "request_id": "5b613e2e-c108-453b-af83-78f111b2586b"}
+{"ts": "2026-11-30T08:08:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/hire_agreements_booking/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/rate_card_quoting 200", "request_id": "e45b7c16-1297-4bf0-9717-0bd7ee86713e"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/rate_card_quoting \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/rate_card_quoting 200", "request_id": "1ef5da76-e74d-4254-b4b8-6b2a3822ddea"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/rate_card_quoting \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/rate_card_quoting/1 200", "request_id": "dd7b5214-09c3-48dd-ae80-8f19d85672ce"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/rate_card_quoting/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/rate_card_quoting/999999 404", "request_id": "404e17d1-ba1f-47e1-9392-f9408f5113a3"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/rate_card_quoting/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/hire_invoicing_and_receivables 200", "request_id": "9fc74310-7643-4f5a-bcfc-e5de7a8df063"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/hire_invoicing_and_receivables \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/hire_invoicing_and_receivables 200", "request_id": "d3cfa9be-3b43-4c2b-9e13-f20854f4d5cc"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/hire_invoicing_and_receivables \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/hire_invoicing_and_receivables/1 200", "request_id": "e8ae9ea1-15f3-4d06-b3f9-86861742e1f2"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/hire_invoicing_and_receivables/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/hire_invoicing_and_receivables/999999 404", "request_id": "603919a2-91fd-4c50-a459-9bf22c04f313"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/hire_invoicing_and_receivables/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/delivery_pickup_scheduling 200", "request_id": "efdbf778-b007-4dcb-8a25-ce212001f440"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/delivery_pickup_scheduling \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/delivery_pickup_scheduling 200", "request_id": "bf9da124-0e29-4149-9002-bf7eeccbe52a"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/delivery_pickup_scheduling \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/delivery_pickup_scheduling/1 200", "request_id": "ad632d77-d319-4e75-9cd2-96fb59b8c5c6"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/delivery_pickup_scheduling/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/delivery_pickup_scheduling/999999 404", "request_id": "7ef9144d-fbf7-4954-838d-9000d760aebb"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/delivery_pickup_scheduling/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/maintenance_servicing 200", "request_id": "5b7c8e45-e6b4-4b77-8300-af0291660124"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/maintenance_servicing \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/maintenance_servicing 200", "request_id": "c47f4f82-f40f-478c-8ce6-dd43e1814c45"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/maintenance_servicing \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/maintenance_servicing/1 200", "request_id": "f3b7515d-90da-439e-b072-06d8f74339ed"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/maintenance_servicing/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/maintenance_servicing/999999 404", "request_id": "bbd24784-631a-4804-9d0f-36408469d38e"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/maintenance_servicing/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/condition_damage_reporting 200", "request_id": "09ca1572-1131-4a67-9f5c-e4bc6b5ca500"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/condition_damage_reporting \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/condition_damage_reporting 200", "request_id": "ffb52d2a-4fe8-4ece-8e0c-851ad7f9c565"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/condition_damage_reporting \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/condition_damage_reporting/1 200", "request_id": "37f8a441-f86f-4209-a0b6-307aff48cb82"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/condition_damage_reporting/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/condition_damage_reporting/999999 404", "request_id": "8fb95e52-4ac1-4410-bc91-d54ca39b4ccc"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/condition_damage_reporting/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/audit 200", "request_id": "93d6deb7-c593-4e6a-a730-6e5144cd53fb"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/audit \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/audit 200", "request_id": "11ba7afa-6639-43de-a4b6-9b7cc4fed18c"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/audit \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/audit/1 200", "request_id": "15eaec5b-6f9d-42fb-8386-10cd0aa448f3"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/audit/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/audit/999999 404", "request_id": "7129f12e-0249-4d32-9758-10a063af3277"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/audit/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/auth 200", "request_id": "b0c532ff-7fdb-4b88-9a96-942965019c95"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/auth \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/auth 200", "request_id": "0d303d41-b3ed-4f6c-81d1-7e0b7edc6ea3"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/auth \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/auth/1 200", "request_id": "4b2fffda-7591-4bf8-becb-e81f87ece3f5"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/auth/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/auth/999999 404", "request_id": "de662ef5-14a5-4722-a9ea-4ac17711337b"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/auth/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/construction 200", "request_id": "31669172-d2e5-413e-b823-8cd972fd2dae"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/construction \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/construction 200", "request_id": "e71047c1-8f5f-400f-8bba-5c21fdd63169"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/construction \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/construction/1 200", "request_id": "0f4ffc8b-37d1-4d96-a751-5d7a39506ce0"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/construction/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/construction/999999 404", "request_id": "c6e7b9f0-5bfe-4392-843c-f540b37b0889"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/construction/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/dashboard 200", "request_id": "6784648e-3218-4cbf-8fdd-fa28b02a2dbc"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/dashboard \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/dashboard 200", "request_id": "361e72bf-ef5d-4bf8-b7b1-48f39b413938"}
+{"ts": "2026-11-30T08:08:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/dashboard \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/dashboard/1 200", "request_id": "40fda0e6-5b56-466e-a83b-3ba149237080"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/dashboard/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/dashboard/999999 404", "request_id": "271095c3-123a-4d3c-8a0e-f74b02730f19"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/dashboard/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/email 200", "request_id": "402cc0d6-0bfb-4f3d-9c93-5ee3c9ee996e"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/email \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/email 200", "request_id": "9cac234c-5996-47e2-8c7b-b62da9b60d35"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/email \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/email/1 200", "request_id": "ebfe5f33-a44c-4986-9887-fb6920e7f9e4"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/email/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/email/999999 404", "request_id": "1f8bf52b-6021-4fd1-b6e8-36448cb69f6f"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/email/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/google_drive 200", "request_id": "97d9f770-2465-47df-ad6a-f0881ba3eed2"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/google_drive \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/google_drive 200", "request_id": "3b7dfb60-ef89-4677-84b5-383da2e5fef1"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/google_drive \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/google_drive/1 200", "request_id": "2f8a5ab7-6a52-40a3-bb3d-95ecf51ae2c8"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/google_drive/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/google_drive/999999 404", "request_id": "c3cbf8db-fe68-48a6-9338-2b20e41d3d13"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/google_drive/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/insurance 200", "request_id": "355fdc48-3c09-4819-a6ff-40f9f12b64d5"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/insurance \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/insurance 200", "request_id": "fafe2d8b-9a40-4f97-80e9-ff8a12ee4b7d"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/insurance \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/insurance/1 200", "request_id": "cdbb3476-d099-48ca-8016-7abfe1f60f6f"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/insurance/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/insurance/999999 404", "request_id": "aac2c594-b3df-4e87-b76c-fb41e8a871d3"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/insurance/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/search 200", "request_id": "d323291e-3f07-43d7-add6-8275730720b7"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/search \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/search 200", "request_id": "2ba47969-ec15-4117-88c8-48415ac9774d"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/search \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/search/1 200", "request_id": "b656bb5e-a8d3-4132-a895-7d16b96f8ce8"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/search/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/search/999999 404", "request_id": "cd2c1683-b780-493a-ae2b-67d7c440afd5"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/search/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/voice 200", "request_id": "31301b1e-02f6-48eb-bc77-13b71caaff2f"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/voice \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/voice 200", "request_id": "5358c77b-4cdd-45c4-98e3-a0a3e01952e9"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/voice \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/voice/1 200", "request_id": "54eacbcc-d4c0-4c78-a2ff-6068b80222b4"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/voice/1 \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/voice/999999 404", "request_id": "8791d74c-7eaa-482e-bdde-f84933903c78"}
+{"ts": "2026-11-30T08:08:45Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/voice/999999 \"HTTP/1.1 404 Not Found\"", "request_id": ""}

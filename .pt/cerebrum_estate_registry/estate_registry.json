@@ -1,0 +1,53 @@
+{
+  "records": {
+    "asset-00ac702778": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-00ac702778",
+      "registered_at": "2026-11-30T08:27:45.191752+00:00"
+    },
+    "asset-7d6f156156-e02410ebca": {
+      "data": {
+        "machine_type": null,
+        "reference": "asset-7d6f156156"
+      },
+      "id": "asset-7d6f156156-e02410ebca",
+      "registered_at": "2026-11-30T08:27:40.958950+00:00"
+    },
+    "asset-7ee39abcd9": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-7ee39abcd9",
+      "registered_at": "2026-11-30T08:27:45.092374+00:00"
+    },
+    "fleet_asset_register-b1cbaee4dc-ca4e5573db": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "fleet_asset_register-6ba8f8da76"
+      },
+      "id": "fleet_asset_register-b1cbaee4dc-ca4e5573db",
+      "registered_at": "2026-11-30T08:27:38.120186+00:00"
+    },
+    "sample-4f596c2726": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-4f596c2726",
+      "registered_at": "2026-11-30T08:27:41.163603+00:00"
+    },
+    "sample-fdafd2615b": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-fdafd2615b",
+      "registered_at": "2026-11-30T08:27:42.870495+00:00"
+    }
+  },
+  "schema": "cerebrum.estate_registry.v1"
+}

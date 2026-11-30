@@ -1,0 +1,2507 @@
+{
+  "records": {
+    "asset-0f0108edc6": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-0f0108edc6",
+      "registered_at": "2026-11-30T08:27:27.907499+00:00"
+    },
+    "asset-1194bc4419-9a14f8429a": {
+      "data": {
+        "machine_type": null,
+        "reference": "asset-1194bc4419"
+      },
+      "id": "asset-1194bc4419-9a14f8429a",
+      "registered_at": "2026-11-30T08:06:57.357271+00:00"
+    },
+    "asset-1410fc7588": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-1410fc7588",
+      "registered_at": "2026-11-30T08:28:07.959179+00:00"
+    },
+    "asset-1d180d5258-ad1865efc7": {
+      "data": {
+        "machine_type": null,
+        "reference": "asset-1d180d5258"
+      },
+      "id": "asset-1d180d5258-ad1865efc7",
+      "registered_at": "2026-11-30T08:27:23.590711+00:00"
+    },
+    "asset-1f3f6c0e0a": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-1f3f6c0e0a",
+      "registered_at": "2026-11-30T08:07:36.578203+00:00"
+    },
+    "asset-1f7c0c91c4-5e46347b24": {
+      "data": {
+        "machine_type": null,
+        "reference": "asset-1f7c0c91c4"
+      },
+      "id": "asset-1f7c0c91c4-5e46347b24",
+      "registered_at": "2026-11-30T08:28:03.969057+00:00"
+    },
+    "asset-2914c74cf8-1d2e9525e3": {
+      "data": {
+        "machine_type": null,
+        "reference": "asset-2914c74cf8"
+      },
+      "id": "asset-2914c74cf8-1d2e9525e3",
+      "registered_at": "2026-11-30T08:08:48.986124+00:00"
+    },
+    "asset-349145bda7": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-349145bda7",
+      "registered_at": "2026-11-30T08:29:01.436826+00:00"
+    },
+    "asset-4bac2acc61": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-4bac2acc61",
+      "registered_at": "2026-11-30T08:27:27.804228+00:00"
+    },
+    "asset-4f253de5e5-b79a7d9180": {
+      "data": {
+        "machine_type": null,
+        "reference": "asset-4f253de5e5"
+      },
+      "id": "asset-4f253de5e5-b79a7d9180",
+      "registered_at": "2026-11-30T08:28:57.417511+00:00"
+    },
+    "asset-4fa4aa6c3d": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-4fa4aa6c3d",
+      "registered_at": "2026-11-30T08:08:45.936134+00:00"
+    },
+    "asset-5325637b7e": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-5325637b7e",
+      "registered_at": "2026-11-30T07:54:27.404044+00:00"
+    },
+    "asset-54b819eb58": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-54b819eb58",
+      "registered_at": "2026-11-30T07:52:52.165741+00:00"
+    },
+    "asset-557b944fde-7dfd823656": {
+      "data": {
+        "machine_type": null,
+        "reference": "asset-557b944fde"
+      },
+      "id": "asset-557b944fde-7dfd823656",
+      "registered_at": "2026-11-30T08:07:14.363144+00:00"
+    },
+    "asset-5841cfd653": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-5841cfd653",
+      "registered_at": "2026-11-30T07:52:33.963502+00:00"
+    },
+    "asset-5e3dbe410f": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-5e3dbe410f",
+      "registered_at": "2026-11-30T08:07:36.681598+00:00"
+    },
+    "asset-71a21cfdf0-6600bc33f0": {
+      "data": {
+        "machine_type": null,
+        "reference": "asset-71a21cfdf0"
+      },
+      "id": "asset-71a21cfdf0-6600bc33f0",
+      "registered_at": "2026-11-30T08:07:32.334619+00:00"
+    },
+    "asset-733d439ea3": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-733d439ea3",
+      "registered_at": "2026-11-30T07:54:27.951100+00:00"
+    },
+    "asset-7aa35526f9": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-7aa35526f9",
+      "registered_at": "2026-11-30T08:29:01.530594+00:00"
+    },
+    "asset-8eba326a1b": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-8eba326a1b",
+      "registered_at": "2026-11-30T07:52:33.832580+00:00"
+    },
+    "asset-900580ee09": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-900580ee09",
+      "registered_at": "2026-11-30T07:52:57.819584+00:00"
+    },
+    "asset-91f03f48dd": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-91f03f48dd",
+      "registered_at": "2026-11-30T07:52:39.356918+00:00"
+    },
+    "asset-94a5263944": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-94a5263944",
+      "registered_at": "2026-11-30T07:53:04.206713+00:00"
+    },
+    "asset-9b87c40bc4": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-9b87c40bc4",
+      "registered_at": "2026-11-30T08:08:46.037668+00:00"
+    },
+    "asset-c06d2e6ed7": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-c06d2e6ed7",
+      "registered_at": "2026-11-30T08:28:08.044339+00:00"
+    },
+    "asset-c8161fa41c": {
+      "data": {
+        "machine_type": null,
+        "reference": null
+      },
+      "id": "asset-c8161fa41c",
+      "registered_at": "2026-11-30T07:52:46.121745+00:00"
+    },
+    "asset-ee0bc32893-152ee7ba13": {
+      "data": {
+        "machine_type": null,
+        "reference": "asset-ee0bc32893"
+      },
+      "id": "asset-ee0bc32893-152ee7ba13",
+      "registered_at": "2026-11-30T08:06:37.040295+00:00"
+    },
+    "fleet_asset_register-317f8347d3-603bd4929c": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "fleet_asset_register-7b01a53d1b"
+      },
+      "id": "fleet_asset_register-317f8347d3-603bd4929c",
+      "registered_at": "2026-11-30T08:08:46.254899+00:00"
+    },
+    "fleet_asset_register-3f34f54534-de42f8c5c9": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "fleet_asset_register-c3f7f2e402"
+      },
+      "id": "fleet_asset_register-3f34f54534-de42f8c5c9",
+      "registered_at": "2026-11-30T08:06:33.652962+00:00"
+    },
+    "fleet_asset_register-44f2227ad6-45b9a2bcef": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "fleet_asset_register-332ab33fd3"
+      },
+      "id": "fleet_asset_register-44f2227ad6-45b9a2bcef",
+      "registered_at": "2026-11-30T08:27:20.761497+00:00"
+    },
+    "fleet_asset_register-4af53a888a-90a0f0afa0": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "fleet_asset_register-5570a4aaba"
+      },
+      "id": "fleet_asset_register-4af53a888a-90a0f0afa0",
+      "registered_at": "2026-11-30T08:07:29.499922+00:00"
+    },
+    "fleet_asset_register-9a36644b07-ed4be0a52d": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "fleet_asset_register-baf4f68e98"
+      },
+      "id": "fleet_asset_register-9a36644b07-ed4be0a52d",
+      "registered_at": "2026-11-30T08:07:11.551600+00:00"
+    },
+    "fleet_asset_register-de9efab389-d1b67cf4ba": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "fleet_asset_register-4e9a189349"
+      },
+      "id": "fleet_asset_register-de9efab389-d1b67cf4ba",
+      "registered_at": "2026-11-30T08:28:54.645028+00:00"
+    },
+    "fleet_asset_register-f4eb78dfe0-a220188ab2": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "fleet_asset_register-1e695b4860"
+      },
+      "id": "fleet_asset_register-f4eb78dfe0-a220188ab2",
+      "registered_at": "2026-11-30T08:28:01.264613+00:00"
+    },
+    "fleet_asset_register-f50171cd26-f181d678b1": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "fleet_asset_register-71e371befe"
+      },
+      "id": "fleet_asset_register-f50171cd26-f181d678b1",
+      "registered_at": "2026-11-30T08:06:54.392765+00:00"
+    },
+    "r1": {
+      "data": {
+        "reference": "sample"
+      },
+      "id": "r1",
+      "registered_at": "2026-11-30T07:48:04.604001+00:00"
+    },
+    "sample-017b22f03c": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-017b22f03c",
+      "registered_at": "2026-11-30T08:00:34.466368+00:00"
+    },
+    "sample-01b4a9b19d": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-01b4a9b19d",
+      "registered_at": "2026-11-30T08:16:27.259715+00:00"
+    },
+    "sample-0564c63f94": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-0564c63f94",
+      "registered_at": "2026-11-30T08:29:15.387118+00:00"
+    },
+    "sample-0677759c2c": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-0677759c2c",
+      "registered_at": "2026-11-30T07:56:27.558697+00:00"
+    },
+    "sample-0a6e100164": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-0a6e100164",
+      "registered_at": "2026-11-30T08:29:15.124619+00:00"
+    },
+    "sample-0af155a8f9": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-0af155a8f9",
+      "registered_at": "2026-11-30T07:56:27.780009+00:00"
+    },
+    "sample-0af4659654": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-0af4659654",
+      "registered_at": "2026-11-30T08:00:33.089085+00:00"
+    },
+    "sample-0c29192bcb": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-0c29192bcb",
+      "registered_at": "2026-11-30T08:29:14.962333+00:00"
+    },
+    "sample-0c6b0edebd": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-0c6b0edebd",
+      "registered_at": "2026-11-30T07:56:27.910677+00:00"
+    },
+    "sample-0da7874af9": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-0da7874af9",
+      "registered_at": "2026-11-30T07:56:27.697577+00:00"
+    },
+    "sample-0f3f29870a": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-0f3f29870a",
+      "registered_at": "2026-11-30T08:16:27.284018+00:00"
+    },
+    "sample-0fe852970f": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-0fe852970f",
+      "registered_at": "2026-11-30T07:58:28.413840+00:00"
+    },
+    "sample-10af902018": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-10af902018",
+      "registered_at": "2026-11-30T08:16:26.668276+00:00"
+    },
+    "sample-1148b01a99": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-1148b01a99",
+      "registered_at": "2026-11-30T07:58:27.823469+00:00"
+    },
+    "sample-127b492bcd": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-127b492bcd",
+      "registered_at": "2026-11-30T07:58:28.478781+00:00"
+    },
+    "sample-1661e86ab9": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-1661e86ab9",
+      "registered_at": "2026-11-30T07:58:27.777764+00:00"
+    },
+    "sample-16c2e8adb2": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-16c2e8adb2",
+      "registered_at": "2026-11-30T08:00:34.635906+00:00"
+    },
+    "sample-19d80e368e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-19d80e368e",
+      "registered_at": "2026-11-30T07:58:27.467641+00:00"
+    },
+    "sample-1a0c40b30f": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-1a0c40b30f",
+      "registered_at": "2026-11-30T08:08:56.660963+00:00"
+    },
+    "sample-1a3a925ae4": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-1a3a925ae4",
+      "registered_at": "2026-11-30T08:29:16.052544+00:00"
+    },
+    "sample-1a8525f1f9": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-1a8525f1f9",
+      "registered_at": "2026-11-30T08:00:34.412154+00:00"
+    },
+    "sample-1ba942c8f1": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-1ba942c8f1",
+      "registered_at": "2026-11-30T07:58:28.372970+00:00"
+    },
+    "sample-1bc65b0ca3": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-1bc65b0ca3",
+      "registered_at": "2026-11-30T08:00:34.064733+00:00"
+    },
+    "sample-1be346abae": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-1be346abae",
+      "registered_at": "2026-11-30T07:52:26.565815+00:00"
+    },
+    "sample-1ca8c8507c": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-1ca8c8507c",
+      "registered_at": "2026-11-30T08:29:15.048252+00:00"
+    },
+    "sample-1d72889927": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-1d72889927",
+      "registered_at": "2026-11-30T08:08:56.872304+00:00"
+    },
+    "sample-20b1aa4995": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-20b1aa4995",
+      "registered_at": "2026-11-30T08:00:34.040275+00:00"
+    },
+    "sample-20fe8d65f8": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-20fe8d65f8",
+      "registered_at": "2026-11-30T07:56:27.718277+00:00"
+    },
+    "sample-2160b61540": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-2160b61540",
+      "registered_at": "2026-11-30T08:29:14.878803+00:00"
+    },
+    "sample-22b7e10f37": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-22b7e10f37",
+      "registered_at": "2026-11-30T08:08:56.973955+00:00"
+    },
+    "sample-24356d1dff": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-24356d1dff",
+      "registered_at": "2026-11-30T08:16:27.121285+00:00"
+    },
+    "sample-24eb4034b4": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-24eb4034b4",
+      "registered_at": "2026-11-30T08:08:57.124418+00:00"
+    },
+    "sample-25383b8e42": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-25383b8e42",
+      "registered_at": "2026-11-30T08:29:15.242064+00:00"
+    },
+    "sample-26429fd0ca": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-26429fd0ca",
+      "registered_at": "2026-11-30T07:56:27.975038+00:00"
+    },
+    "sample-27b86d11fe": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-27b86d11fe",
+      "registered_at": "2026-11-30T07:58:28.055160+00:00"
+    },
+    "sample-28bc47c17d": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-28bc47c17d",
+      "registered_at": "2026-11-30T07:56:27.677584+00:00"
+    },
+    "sample-28d3e38d81": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-28d3e38d81",
+      "registered_at": "2026-11-30T08:00:34.770304+00:00"
+    },
+    "sample-28f708db61": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-28f708db61",
+      "registered_at": "2026-11-30T08:00:33.790741+00:00"
+    },
+    "sample-2967e028f5": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-2967e028f5",
+      "registered_at": "2026-11-30T08:08:56.395636+00:00"
+    },
+    "sample-2a3975c500": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "sample"
+      },
+      "id": "sample-2a3975c500",
+      "registered_at": "2026-11-30T07:52:14.295094+00:00"
+    },
+    "sample-2b1bf27453": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-2b1bf27453",
+      "registered_at": "2026-11-30T08:16:27.000493+00:00"
+    },
+    "sample-2ba0212031": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-2ba0212031",
+      "registered_at": "2026-11-30T07:56:27.201517+00:00"
+    },
+    "sample-2c0ed3d9a0": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-2c0ed3d9a0",
+      "registered_at": "2026-11-30T07:58:28.034191+00:00"
+    },
+    "sample-2e5451036d": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-2e5451036d",
+      "registered_at": "2026-11-30T08:28:57.626463+00:00"
+    },
+    "sample-2e8d3da0cf": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-2e8d3da0cf",
+      "registered_at": "2026-11-30T08:08:56.062722+00:00"
+    },
+    "sample-2ed34b12d9": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-2ed34b12d9",
+      "registered_at": "2026-11-30T07:58:28.564746+00:00"
+    },
+    "sample-2ef2bf1d52": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-2ef2bf1d52",
+      "registered_at": "2026-11-30T08:16:27.150449+00:00"
+    },
+    "sample-2fa5cd2b84": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-2fa5cd2b84",
+      "registered_at": "2026-11-30T07:58:28.434788+00:00"
+    },
+    "sample-30f883f5a8": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-30f883f5a8",
+      "registered_at": "2026-11-30T08:00:34.912789+00:00"
+    },
+    "sample-310c539b9a": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-310c539b9a",
+      "registered_at": "2026-11-30T07:56:27.180357+00:00"
+    },
+    "sample-319563b98b": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-319563b98b",
+      "registered_at": "2026-11-30T08:16:26.495347+00:00"
+    },
+    "sample-329338cebd": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-329338cebd",
+      "registered_at": "2026-11-30T08:16:26.286203+00:00"
+    },
+    "sample-33f7e335a7": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-33f7e335a7",
+      "registered_at": "2026-11-30T08:08:56.948876+00:00"
+    },
+    "sample-3652a04cd3": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3652a04cd3",
+      "registered_at": "2026-11-30T07:58:28.205321+00:00"
+    },
+    "sample-3716faeacb": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3716faeacb",
+      "registered_at": "2026-11-30T07:56:27.477838+00:00"
+    },
+    "sample-3753c6f532": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3753c6f532",
+      "registered_at": "2026-11-30T07:58:27.889005+00:00"
+    },
+    "sample-3776b422fc": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3776b422fc",
+      "registered_at": "2026-11-30T08:00:34.798080+00:00"
+    },
+    "sample-378d67628b": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-378d67628b",
+      "registered_at": "2026-11-30T08:29:15.852134+00:00"
+    },
+    "sample-37a77d2358": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-37a77d2358",
+      "registered_at": "2026-11-30T08:27:25.532034+00:00"
+    },
+    "sample-38a5c95631": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-38a5c95631",
+      "registered_at": "2026-11-30T07:56:27.357691+00:00"
+    },
+    "sample-397fcde7ec": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-397fcde7ec",
+      "registered_at": "2026-11-30T07:58:28.456022+00:00"
+    },
+    "sample-3a654497b8": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3a654497b8",
+      "registered_at": "2026-11-30T08:16:27.096981+00:00"
+    },
+    "sample-3a80022044": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3a80022044",
+      "registered_at": "2026-11-30T08:08:57.049061+00:00"
+    },
+    "sample-3be8a49094": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3be8a49094",
+      "registered_at": "2026-11-30T07:56:27.157675+00:00"
+    },
+    "sample-3c4fb43e30": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3c4fb43e30",
+      "registered_at": "2026-11-30T08:08:56.923378+00:00"
+    },
+    "sample-3c7d4749b5": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3c7d4749b5",
+      "registered_at": "2026-11-30T07:53:48.221977+00:00"
+    },
+    "sample-3ca52711c5": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3ca52711c5",
+      "registered_at": "2026-11-30T07:56:27.220484+00:00"
+    },
+    "sample-3d190e985d": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3d190e985d",
+      "registered_at": "2026-11-30T08:00:34.095198+00:00"
+    },
+    "sample-3d401503ed": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3d401503ed",
+      "registered_at": "2026-11-30T08:29:15.411526+00:00"
+    },
+    "sample-3e93a58ec1": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3e93a58ec1",
+      "registered_at": "2026-11-30T08:16:26.591527+00:00"
+    },
+    "sample-3f0099d45e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-3f0099d45e",
+      "registered_at": "2026-11-30T08:08:55.740116+00:00"
+    },
+    "sample-403a6d8b99": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-403a6d8b99",
+      "registered_at": "2026-11-30T07:56:27.130863+00:00"
+    },
+    "sample-408aa66b4c": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-408aa66b4c",
+      "registered_at": "2026-11-30T08:16:27.206676+00:00"
+    },
+    "sample-410e66296e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-410e66296e",
+      "registered_at": "2026-11-30T08:29:15.073316+00:00"
+    },
+    "sample-41818cb0a7": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-41818cb0a7",
+      "registered_at": "2026-11-30T07:58:28.311245+00:00"
+    },
+    "sample-4256f61bf8": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-4256f61bf8",
+      "registered_at": "2026-11-30T08:00:34.587474+00:00"
+    },
+    "sample-45e107d690": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-45e107d690",
+      "registered_at": "2026-11-30T08:00:33.865902+00:00"
+    },
+    "sample-46dc1d78cf": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-46dc1d78cf",
+      "registered_at": "2026-11-30T07:58:28.013707+00:00"
+    },
+    "sample-48c46917d3": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-48c46917d3",
+      "registered_at": "2026-11-30T07:56:27.866165+00:00"
+    },
+    "sample-4960fb3f4a": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-4960fb3f4a",
+      "registered_at": "2026-11-30T08:08:56.897256+00:00"
+    },
+    "sample-4a51e925c4": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-4a51e925c4",
+      "registered_at": "2026-11-30T08:16:26.567575+00:00"
+    },
+    "sample-4a9fbad7eb": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-4a9fbad7eb",
+      "registered_at": "2026-11-30T07:56:27.800369+00:00"
+    },
+    "sample-4b173244af": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-4b173244af",
+      "registered_at": "2026-11-30T07:58:28.500290+00:00"
+    },
+    "sample-4b86ffd1b5": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-4b86ffd1b5",
+      "registered_at": "2026-11-30T08:00:34.942690+00:00"
+    },
+    "sample-4bd3054f86": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-4bd3054f86",
+      "registered_at": "2026-11-30T07:56:27.738284+00:00"
+    },
+    "sample-4c7f741505": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-4c7f741505",
+      "registered_at": "2026-11-30T07:58:27.911504+00:00"
+    },
+    "sample-4cb51736d5": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-4cb51736d5",
+      "registered_at": "2026-11-30T08:29:15.876391+00:00"
+    },
+    "sample-4d08cc0a44": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-4d08cc0a44",
+      "registered_at": "2026-11-30T08:08:57.252159+00:00"
+    },
+    "sample-51408600c1": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-51408600c1",
+      "registered_at": "2026-11-30T08:08:56.143774+00:00"
+    },
+    "sample-51ef1f477f": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-51ef1f477f",
+      "registered_at": "2026-11-30T08:07:34.307888+00:00"
+    },
+    "sample-5206b7bf71": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-5206b7bf71",
+      "registered_at": "2026-11-30T07:58:27.585377+00:00"
+    },
+    "sample-52734168c3": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-52734168c3",
+      "registered_at": "2026-11-30T08:08:43.603524+00:00"
+    },
+    "sample-52e1e2a4a6": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-52e1e2a4a6",
+      "registered_at": "2026-11-30T08:29:14.567855+00:00"
+    },
+    "sample-5379e67ff4": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-5379e67ff4",
+      "registered_at": "2026-11-30T07:56:01.698811+00:00"
+    },
+    "sample-53c225754e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-53c225754e",
+      "registered_at": "2026-11-30T08:08:56.230941+00:00"
+    },
+    "sample-53f17cb3f6": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-53f17cb3f6",
+      "registered_at": "2026-11-30T08:08:57.024387+00:00"
+    },
+    "sample-56424c9db8": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-56424c9db8",
+      "registered_at": "2026-11-30T08:00:34.611485+00:00"
+    },
+    "sample-565353a65c": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-565353a65c",
+      "registered_at": "2026-11-30T08:29:15.315128+00:00"
+    },
+    "sample-57fb0765ff": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-57fb0765ff",
+      "registered_at": "2026-11-30T08:00:34.832530+00:00"
+    },
+    "sample-589798c53c": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-589798c53c",
+      "registered_at": "2026-11-30T08:29:15.485420+00:00"
+    },
+    "sample-589c7cb4e4": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-589c7cb4e4",
+      "registered_at": "2026-11-30T08:08:56.791648+00:00"
+    },
+    "sample-58a856c66a": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-58a856c66a",
+      "registered_at": "2026-11-30T07:58:28.269457+00:00"
+    },
+    "sample-58b24d33fe": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-58b24d33fe",
+      "registered_at": "2026-11-30T08:00:34.299433+00:00"
+    },
+    "sample-58ca08f972": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-58ca08f972",
+      "registered_at": "2026-11-30T08:29:15.756984+00:00"
+    },
+    "sample-58fc9237b9": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-58fc9237b9",
+      "registered_at": "2026-11-30T08:29:15.805161+00:00"
+    },
+    "sample-5b04d85cce": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-5b04d85cce",
+      "registered_at": "2026-11-30T07:56:01.745083+00:00"
+    },
+    "sample-5bb84e1985": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-5bb84e1985",
+      "registered_at": "2026-11-30T07:58:27.703322+00:00"
+    },
+    "sample-5d3caa03aa": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-5d3caa03aa",
+      "registered_at": "2026-11-30T08:16:26.976898+00:00"
+    },
+    "sample-5d5294fbd1": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-5d5294fbd1",
+      "registered_at": "2026-11-30T08:00:34.686976+00:00"
+    },
+    "sample-5d58f1a55e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-5d58f1a55e",
+      "registered_at": "2026-11-30T08:16:26.929804+00:00"
+    },
+    "sample-5d5bc5c156": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-5d5bc5c156",
+      "registered_at": "2026-11-30T08:29:15.685168+00:00"
+    },
+    "sample-61b1031530": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-61b1031530",
+      "registered_at": "2026-11-30T08:08:56.175478+00:00"
+    },
+    "sample-622e618e77": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-622e618e77",
+      "registered_at": "2026-11-30T07:56:27.577995+00:00"
+    },
+    "sample-6281c03f59": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-6281c03f59",
+      "registered_at": "2026-11-30T08:16:26.364515+00:00"
+    },
+    "sample-6319a9d278": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-6319a9d278",
+      "registered_at": "2026-11-30T07:56:27.538866+00:00"
+    },
+    "sample-63d95b1f74": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-63d95b1f74",
+      "registered_at": "2026-11-30T08:08:56.580052+00:00"
+    },
+    "sample-66d0507647": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-66d0507647",
+      "registered_at": "2026-11-30T07:58:28.160435+00:00"
+    },
+    "sample-68f31da0d7": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-68f31da0d7",
+      "registered_at": "2026-11-30T08:00:34.865014+00:00"
+    },
+    "sample-6b69ecba63": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "sample"
+      },
+      "id": "sample-6b69ecba63",
+      "registered_at": "2026-11-30T07:51:57.973601+00:00"
+    },
+    "sample-6cd314fc1e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-6cd314fc1e",
+      "registered_at": "2026-11-30T08:08:56.259932+00:00"
+    },
+    "sample-6cf8280919": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-6cf8280919",
+      "registered_at": "2026-11-30T08:29:15.290975+00:00"
+    },
+    "sample-6ef1e3f2ea": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-6ef1e3f2ea",
+      "registered_at": "2026-11-30T07:58:28.585458+00:00"
+    },
+    "sample-6f4ed1015f": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-6f4ed1015f",
+      "registered_at": "2026-11-30T08:29:14.997848+00:00"
+    },
+    "sample-6fa87da476": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-6fa87da476",
+      "registered_at": "2026-11-30T08:29:15.605907+00:00"
+    },
+    "sample-707c30064d": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-707c30064d",
+      "registered_at": "2026-11-30T08:08:56.451395+00:00"
+    },
+    "sample-70b2a4de9e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-70b2a4de9e",
+      "registered_at": "2026-11-30T08:16:25.975183+00:00"
+    },
+    "sample-758cf65eb3": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-758cf65eb3",
+      "registered_at": "2026-11-30T08:29:15.972875+00:00"
+    },
+    "sample-76c68fceb4": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-76c68fceb4",
+      "registered_at": "2026-11-30T07:58:28.352420+00:00"
+    },
+    "sample-77e94d3c79": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-77e94d3c79",
+      "registered_at": "2026-11-30T08:16:26.860130+00:00"
+    },
+    "sample-780898a0db": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-780898a0db",
+      "registered_at": "2026-11-30T08:16:26.741941+00:00"
+    },
+    "sample-79050b06f3": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-79050b06f3",
+      "registered_at": "2026-11-30T07:56:01.463142+00:00"
+    },
+    "sample-795cb6ba90": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-795cb6ba90",
+      "registered_at": "2026-11-30T08:00:34.269275+00:00"
+    },
+    "sample-7a8008a2c3": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-7a8008a2c3",
+      "registered_at": "2026-11-30T08:08:56.425151+00:00"
+    },
+    "sample-7ab2a5fe4e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-7ab2a5fe4e",
+      "registered_at": "2026-11-30T07:56:27.053364+00:00"
+    },
+    "sample-7ba0e6492c": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-7ba0e6492c",
+      "registered_at": "2026-11-30T08:16:27.023731+00:00"
+    },
+    "sample-7bbd8e30a5": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-7bbd8e30a5",
+      "registered_at": "2026-11-30T07:56:27.933818+00:00"
+    },
+    "sample-7d057e5d8e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-7d057e5d8e",
+      "registered_at": "2026-11-30T08:08:57.149086+00:00"
+    },
+    "sample-7d5206bfe5": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-7d5206bfe5",
+      "registered_at": "2026-11-30T08:08:56.555009+00:00"
+    },
+    "sample-7d9163bf65": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-7d9163bf65",
+      "registered_at": "2026-11-30T08:00:34.661224+00:00"
+    },
+    "sample-7df32a87a9": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-7df32a87a9",
+      "registered_at": "2026-11-30T07:56:27.616661+00:00"
+    },
+    "sample-7eb0ef9e50": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-7eb0ef9e50",
+      "registered_at": "2026-11-30T08:00:34.742018+00:00"
+    },
+    "sample-7f3fe5b3a6": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-7f3fe5b3a6",
+      "registered_at": "2026-11-30T08:00:34.331221+00:00"
+    },
+    "sample-7f9a96f18e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-7f9a96f18e",
+      "registered_at": "2026-11-30T08:29:15.935532+00:00"
+    },
+    "sample-809af7b489": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-809af7b489",
+      "registered_at": "2026-11-30T08:08:56.715384+00:00"
+    },
+    "sample-83b36e305d": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-83b36e305d",
+      "registered_at": "2026-11-30T08:29:15.216625+00:00"
+    },
+    "sample-85826cd9c7": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-85826cd9c7",
+      "registered_at": "2026-11-30T08:00:34.121026+00:00"
+    },
+    "sample-87aa1186e6": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-87aa1186e6",
+      "registered_at": "2026-11-30T08:29:15.732957+00:00"
+    },
+    "sample-88629ecb0b": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-88629ecb0b",
+      "registered_at": "2026-11-30T07:58:27.754755+00:00"
+    },
+    "sample-8a07806640": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-8a07806640",
+      "registered_at": "2026-11-30T07:58:28.180963+00:00"
+    },
+    "sample-8a595446cf": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-8a595446cf",
+      "registered_at": "2026-11-30T08:29:15.781308+00:00"
+    },
+    "sample-8cb41654bf": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-8cb41654bf",
+      "registered_at": "2026-11-30T07:56:27.336418+00:00"
+    },
+    "sample-8d863f6cda": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-8d863f6cda",
+      "registered_at": "2026-11-30T08:00:34.529378+00:00"
+    },
+    "sample-8ecb95d8c3": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-8ecb95d8c3",
+      "registered_at": "2026-11-30T07:58:27.973466+00:00"
+    },
+    "sample-907a5673ce": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-907a5673ce",
+      "registered_at": "2026-11-30T08:08:56.369399+00:00"
+    },
+    "sample-917b9b0843": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-917b9b0843",
+      "registered_at": "2026-11-30T08:08:56.999111+00:00"
+    },
+    "sample-9314825d45": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-9314825d45",
+      "registered_at": "2026-11-30T08:07:32.541215+00:00"
+    },
+    "sample-937dad4030": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-937dad4030",
+      "registered_at": "2026-11-30T07:56:01.861882+00:00"
+    },
+    "sample-9444a0f328": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-9444a0f328",
+      "registered_at": "2026-11-30T08:29:15.508725+00:00"
+    },
+    "sample-94a67647e7": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-94a67647e7",
+      "registered_at": "2026-11-30T08:29:16.012255+00:00"
+    },
+    "sample-94cd7655af": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-94cd7655af",
+      "registered_at": "2026-11-30T08:16:26.789846+00:00"
+    },
+    "sample-94ec5535a9": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-94ec5535a9",
+      "registered_at": "2026-11-30T07:56:27.456629+00:00"
+    },
+    "sample-9532a03609": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-9532a03609",
+      "registered_at": "2026-11-30T08:16:26.519297+00:00"
+    },
+    "sample-955772673a": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-955772673a",
+      "registered_at": "2026-11-30T07:56:27.636722+00:00"
+    },
+    "sample-974d3cf0c8": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-974d3cf0c8",
+      "registered_at": "2026-11-30T07:56:27.437146+00:00"
+    },
+    "sample-97c43beb47": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-97c43beb47",
+      "registered_at": "2026-11-30T08:29:15.531989+00:00"
+    },
+    "sample-97c4489eba": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-97c4489eba",
+      "registered_at": "2026-11-30T08:16:26.813067+00:00"
+    },
+    "sample-980e9fb11b": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-980e9fb11b",
+      "registered_at": "2026-11-30T08:16:26.953113+00:00"
+    },
+    "sample-997f0bd360": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-997f0bd360",
+      "registered_at": "2026-11-30T08:08:57.174058+00:00"
+    },
+    "sample-9ae37f4eda": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-9ae37f4eda",
+      "registered_at": "2026-11-30T07:56:27.954528+00:00"
+    },
+    "sample-9bec3ddf48": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-9bec3ddf48",
+      "registered_at": "2026-11-30T08:16:26.906276+00:00"
+    },
+    "sample-9c46c32a9e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-9c46c32a9e",
+      "registered_at": "2026-11-30T07:58:28.139397+00:00"
+    },
+    "sample-9c94a61908": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-9c94a61908",
+      "registered_at": "2026-11-30T08:00:34.975138+00:00"
+    },
+    "sample-9ebef13c0f": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-9ebef13c0f",
+      "registered_at": "2026-11-30T08:08:56.477165+00:00"
+    },
+    "sample-9ef836c7db": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-9ef836c7db",
+      "registered_at": "2026-11-30T08:00:34.014158+00:00"
+    },
+    "sample-9f2e87b75e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-9f2e87b75e",
+      "registered_at": "2026-11-30T08:16:26.765917+00:00"
+    },
+    "sample-9f90e7584f": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-9f90e7584f",
+      "registered_at": "2026-11-30T08:29:15.708968+00:00"
+    },
+    "sample-a0d7f46e9b": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a0d7f46e9b",
+      "registered_at": "2026-11-30T07:54:02.197712+00:00"
+    },
+    "sample-a137222297": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a137222297",
+      "registered_at": "2026-11-30T07:58:28.521975+00:00"
+    },
+    "sample-a1533ebb98": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a1533ebb98",
+      "registered_at": "2026-11-30T08:16:26.644376+00:00"
+    },
+    "sample-a24313c581": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a24313c581",
+      "registered_at": "2026-11-30T07:58:28.117699+00:00"
+    },
+    "sample-a26cc79325": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a26cc79325",
+      "registered_at": "2026-11-30T08:08:56.608291+00:00"
+    },
+    "sample-a36790ba29": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a36790ba29",
+      "registered_at": "2026-11-30T08:29:15.555993+00:00"
+    },
+    "sample-a44e56e695": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a44e56e695",
+      "registered_at": "2026-11-30T08:16:26.543263+00:00"
+    },
+    "sample-a4829196a0": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a4829196a0",
+      "registered_at": "2026-11-30T08:16:27.311114+00:00"
+    },
+    "sample-a5493c756a": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a5493c756a",
+      "registered_at": "2026-11-30T07:56:28.015167+00:00"
+    },
+    "sample-a580148707": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a580148707",
+      "registered_at": "2026-11-30T08:08:56.634454+00:00"
+    },
+    "sample-a5cb6dfbd9": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a5cb6dfbd9",
+      "registered_at": "2026-11-30T08:08:56.529993+00:00"
+    },
+    "sample-a607a19675": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a607a19675",
+      "registered_at": "2026-11-30T07:58:27.802767+00:00"
+    },
+    "sample-a660945b7f": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a660945b7f",
+      "registered_at": "2026-11-30T08:08:57.099323+00:00"
+    },
+    "sample-a78f0f5b6b": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a78f0f5b6b",
+      "registered_at": "2026-11-30T08:16:27.048045+00:00"
+    },
+    "sample-a8bb586f5d": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-a8bb586f5d",
+      "registered_at": "2026-11-30T08:00:33.493997+00:00"
+    },
+    "sample-ac7cab850c": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ac7cab850c",
+      "registered_at": "2026-11-30T07:58:28.331719+00:00"
+    },
+    "sample-ad2e2321d9": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ad2e2321d9",
+      "registered_at": "2026-11-30T07:58:27.993681+00:00"
+    },
+    "sample-ad2e4da0d2": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ad2e4da0d2",
+      "registered_at": "2026-11-30T07:52:29.647131+00:00"
+    },
+    "sample-ad5f3228f5": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ad5f3228f5",
+      "registered_at": "2026-11-30T07:56:27.820823+00:00"
+    },
+    "sample-ae0fe0bd50": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ae0fe0bd50",
+      "registered_at": "2026-11-30T08:29:15.435839+00:00"
+    },
+    "sample-ae49f0be2f": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ae49f0be2f",
+      "registered_at": "2026-11-30T08:00:34.891265+00:00"
+    },
+    "sample-af69f5723a": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-af69f5723a",
+      "registered_at": "2026-11-30T08:16:26.231611+00:00"
+    },
+    "sample-b0b119cf0c": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-b0b119cf0c",
+      "registered_at": "2026-11-30T08:16:26.883628+00:00"
+    },
+    "sample-b0e7b2fa0e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-b0e7b2fa0e",
+      "registered_at": "2026-11-30T08:29:15.828630+00:00"
+    },
+    "sample-b2022c3971": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-b2022c3971",
+      "registered_at": "2026-11-30T08:08:56.843629+00:00"
+    },
+    "sample-b41f66e1e2": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-b41f66e1e2",
+      "registered_at": "2026-11-30T08:08:56.816892+00:00"
+    },
+    "sample-b4a163701f": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-b4a163701f",
+      "registered_at": "2026-11-30T07:58:28.290508+00:00"
+    },
+    "sample-b4a3b57bf2": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-b4a3b57bf2",
+      "registered_at": "2026-11-30T08:28:05.839126+00:00"
+    },
+    "sample-b6d80620de": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-b6d80620de",
+      "registered_at": "2026-11-30T08:08:56.202627+00:00"
+    },
+    "sample-bbc1dc9ce1": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-bbc1dc9ce1",
+      "registered_at": "2026-11-30T08:16:26.717316+00:00"
+    },
+    "sample-bc8b926eda": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-bc8b926eda",
+      "registered_at": "2026-11-30T08:29:15.022770+00:00"
+    },
+    "sample-bcd9d085a6": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-bcd9d085a6",
+      "registered_at": "2026-11-30T08:29:15.338678+00:00"
+    },
+    "sample-bcf07c8919": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-bcf07c8919",
+      "registered_at": "2026-11-30T07:58:28.225691+00:00"
+    },
+    "sample-bd2ceb43ee": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-bd2ceb43ee",
+      "registered_at": "2026-11-30T07:58:28.393251+00:00"
+    },
+    "sample-bdf9c23816": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-bdf9c23816",
+      "registered_at": "2026-11-30T08:08:56.740734+00:00"
+    },
+    "sample-be7733199a": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-be7733199a",
+      "registered_at": "2026-11-30T08:16:26.096720+00:00"
+    },
+    "sample-bf5a5b321a": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-bf5a5b321a",
+      "registered_at": "2026-11-30T07:56:27.240321+00:00"
+    },
+    "sample-bfddffc0f3": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-bfddffc0f3",
+      "registered_at": "2026-11-30T08:08:40.999879+00:00"
+    },
+    "sample-c0d3e94a31": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-c0d3e94a31",
+      "registered_at": "2026-11-30T07:58:28.097646+00:00"
+    },
+    "sample-c1e98773c0": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-c1e98773c0",
+      "registered_at": "2026-11-30T08:29:15.461970+00:00"
+    },
+    "sample-c4f3e74ae4": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-c4f3e74ae4",
+      "registered_at": "2026-11-30T08:29:15.900529+00:00"
+    },
+    "sample-c552fde176": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-c552fde176",
+      "registered_at": "2026-11-30T07:56:27.597633+00:00"
+    },
+    "sample-c7c2762dde": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-c7c2762dde",
+      "registered_at": "2026-11-30T08:08:56.687517+00:00"
+    },
+    "sample-c7d02dae56": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-c7d02dae56",
+      "registered_at": "2026-11-30T08:00:34.153883+00:00"
+    },
+    "sample-c8a77b36f7": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-c8a77b36f7",
+      "registered_at": "2026-11-30T07:58:27.933088+00:00"
+    },
+    "sample-c96111664a": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-c96111664a",
+      "registered_at": "2026-11-30T08:00:34.240627+00:00"
+    },
+    "sample-c996284df4": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-c996284df4",
+      "registered_at": "2026-11-30T08:29:15.579842+00:00"
+    },
+    "sample-caa11bff33": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-caa11bff33",
+      "registered_at": "2026-11-30T07:56:27.656975+00:00"
+    },
+    "sample-cdd2b36e7e": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-cdd2b36e7e",
+      "registered_at": "2026-11-30T08:00:34.385119+00:00"
+    },
+    "sample-cec8100ab3": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-cec8100ab3",
+      "registered_at": "2026-11-30T08:08:56.505223+00:00"
+    },
+    "sample-cf0170d5d6": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-cf0170d5d6",
+      "registered_at": "2026-11-30T08:16:26.261576+00:00"
+    },
+    "sample-d3a54c084b": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-d3a54c084b",
+      "registered_at": "2026-11-30T08:16:27.178039+00:00"
+    },
+    "sample-d5527145be": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-d5527145be",
+      "registered_at": "2026-11-30T08:16:26.336420+00:00"
+    },
+    "sample-d5c006e540": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-d5c006e540",
+      "registered_at": "2026-11-30T08:08:56.765926+00:00"
+    },
+    "sample-d61a6d9444": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-d61a6d9444",
+      "registered_at": "2026-11-30T08:29:15.633122+00:00"
+    },
+    "sample-d8474a8b77": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-d8474a8b77",
+      "registered_at": "2026-11-30T08:29:15.100648+00:00"
+    },
+    "sample-dbaf9d1cd4": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-dbaf9d1cd4",
+      "registered_at": "2026-11-30T07:58:28.076193+00:00"
+    },
+    "sample-dd99e491e5": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-dd99e491e5",
+      "registered_at": "2026-11-30T08:00:33.986361+00:00"
+    },
+    "sample-df0505fe99": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-df0505fe99",
+      "registered_at": "2026-11-30T07:56:27.417031+00:00"
+    },
+    "sample-df31a50edd": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-df31a50edd",
+      "registered_at": "2026-11-30T08:28:04.177295+00:00"
+    },
+    "sample-df8af12707": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-df8af12707",
+      "registered_at": "2026-11-30T08:16:26.618046+00:00"
+    },
+    "sample-e15af39409": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-e15af39409",
+      "registered_at": "2026-11-30T07:58:27.953354+00:00"
+    },
+    "sample-e19c8b32f8": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-e19c8b32f8",
+      "registered_at": "2026-11-30T08:29:15.660932+00:00"
+    },
+    "sample-e23fba809c": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-e23fba809c",
+      "registered_at": "2026-11-30T08:08:57.074108+00:00"
+    },
+    "sample-e2f3ef7998": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-e2f3ef7998",
+      "registered_at": "2026-11-30T07:56:27.377685+00:00"
+    },
+    "sample-e42d330013": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-e42d330013",
+      "registered_at": "2026-11-30T08:29:15.362309+00:00"
+    },
+    "sample-e439aa90ea": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-e439aa90ea",
+      "registered_at": "2026-11-30T07:54:39.849548+00:00"
+    },
+    "sample-e454f212c4": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-e454f212c4",
+      "registered_at": "2026-11-30T07:56:27.497552+00:00"
+    },
+    "sample-e46d037a83": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-e46d037a83",
+      "registered_at": "2026-11-30T07:56:27.995168+00:00"
+    },
+    "sample-e4e7c2b5cf": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-e4e7c2b5cf",
+      "registered_at": "2026-11-30T08:00:34.557312+00:00"
+    },
+    "sample-e5f85f73fb": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-e5f85f73fb",
+      "registered_at": "2026-11-30T07:56:27.397365+00:00"
+    },
+    "sample-e8d4834371": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-e8d4834371",
+      "registered_at": "2026-11-30T07:58:28.246581+00:00"
+    },
+    "sample-e9e2f5a150": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-e9e2f5a150",
+      "registered_at": "2026-11-30T08:16:26.836617+00:00"
+    },
+    "sample-eb6592fb00": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-eb6592fb00",
+      "registered_at": "2026-11-30T08:16:26.692294+00:00"
+    },
+    "sample-ebe7463bd9": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ebe7463bd9",
+      "registered_at": "2026-11-30T08:08:57.198634+00:00"
+    },
+    "sample-ebea1b0651": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ebea1b0651",
+      "registered_at": "2026-11-30T07:56:27.759647+00:00"
+    },
+    "sample-ec2106ebf7": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ec2106ebf7",
+      "registered_at": "2026-11-30T08:00:33.815637+00:00"
+    },
+    "sample-ec9f7551f9": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ec9f7551f9",
+      "registered_at": "2026-11-30T08:00:34.209711+00:00"
+    },
+    "sample-ed550bf368": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ed550bf368",
+      "registered_at": "2026-11-30T07:56:27.518381+00:00"
+    },
+    "sample-ee39aef485": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "sample"
+      },
+      "id": "sample-ee39aef485",
+      "registered_at": "2026-11-30T08:28:45.970838+00:00"
+    },
+    "sample-ee6eea2d2f": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ee6eea2d2f",
+      "registered_at": "2026-11-30T08:16:27.234410+00:00"
+    },
+    "sample-ef9b2f609a": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ef9b2f609a",
+      "registered_at": "2026-11-30T08:16:27.072234+00:00"
+    },
+    "sample-f072805f5b": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-f072805f5b",
+      "registered_at": "2026-11-30T07:58:28.542728+00:00"
+    },
+    "sample-f0b6a575ba": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-f0b6a575ba",
+      "registered_at": "2026-11-30T08:08:57.226855+00:00"
+    },
+    "sample-f0b940ca7b": {
+      "data": {
+        "machine_type": "excavator",
+        "reference": "sample"
+      },
+      "id": "sample-f0b940ca7b",
+      "registered_at": "2026-11-30T08:07:20.537881+00:00"
+    },
+    "sample-f1cba9ea1f": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-f1cba9ea1f",
+      "registered_at": "2026-11-30T08:16:26.311407+00:00"
+    },
+    "sample-f222bf822a": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-f222bf822a",
+      "registered_at": "2026-11-30T08:00:33.842996+00:00"
+    },
+    "sample-f261abc997": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-f261abc997",
+      "registered_at": "2026-11-30T08:00:34.496739+00:00"
+    },
+    "sample-f662c3eb7b": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-f662c3eb7b",
+      "registered_at": "2026-11-30T08:00:34.437930+00:00"
+    },
+    "sample-f72b2b79cb": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-f72b2b79cb",
+      "registered_at": "2026-11-30T07:58:27.729052+00:00"
+    },
+    "sample-f7944a115b": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-f7944a115b",
+      "registered_at": "2026-11-30T08:27:23.797469+00:00"
+    },
+    "sample-f83d4785d0": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-f83d4785d0",
+      "registered_at": "2026-11-30T07:56:26.711530+00:00"
+    },
+    "sample-f91c68fe20": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-f91c68fe20",
+      "registered_at": "2026-11-30T08:29:15.266603+00:00"
+    },
+    "sample-f93f13e07f": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-f93f13e07f",
+      "registered_at": "2026-11-30T08:00:34.714143+00:00"
+    },
+    "sample-fa13925718": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-fa13925718",
+      "registered_at": "2026-11-30T07:56:27.890306+00:00"
+    },
+    "sample-fa7450dc84": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-fa7450dc84",
+      "registered_at": "2026-11-30T07:56:27.842510+00:00"
+    },
+    "sample-fabb034ff4": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-fabb034ff4",
+      "registered_at": "2026-11-30T08:00:34.357909+00:00"
+    },
+    "sample-fb867ac496": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-fb867ac496",
+      "registered_at": "2026-11-30T08:00:34.179034+00:00"
+    },
+    "sample-fdaa7c9e98": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-fdaa7c9e98",
+      "registered_at": "2026-11-30T08:28:59.310741+00:00"
+    },
+    "sample-ffc7399d97": {
+      "data": {
+        "machine_type": null,
+        "reference": "sample"
+      },
+      "id": "sample-ffc7399d97",
+      "registered_at": "2026-11-30T07:56:01.617691+00:00"
+    },
+    "x1": {
+      "data": {
+        "reference": "sample"
+      },
+      "id": "x1",
+      "registered_at": "2026-11-30T07:47:58.271917+00:00"
+    }
+  },
+  "schema": "cerebrum.estate_registry.v1"
+}

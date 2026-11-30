@@ -1,0 +1,61 @@
+{
+  "acceptance": {
+    "passed": 0,
+    "total": 23
+  },
+  "advisory_checks": [],
+  "build_level": {
+    "build_level": "production",
+    "stop_gate": "STORE"
+  },
+  "build_state": "failed",
+  "certified": false,
+  "failed": {
+    "check": "codewhale_worker_failed",
+    "finding": "worker_stalled: headless job stalled 2 times; the last pass was idle for 480s with no new step, file or stdout line (8 files on disk, 0 steps reported)",
+    "gate": "WRITER"
+  },
+  "failed_label": "FAILED(WRITER, codewhale_worker_failed, worker_stalled: headless job stalled 2 times; the last pass was idle for 480s with no new step, file or stdout line (8 files on disk, 0 steps reported))",
+  "failure_narrative": {
+    "attempts": 0,
+    "cites": [
+      "e8",
+      "e36",
+      "e109"
+    ],
+    "mode": "off",
+    "refusals": [],
+    "source": "ledger",
+    "text": "What was tried: the run passed COLLECTOR and CLONER. Where it stopped: WRITER. Why: WRITER failed: codewhale_worker_failed: worker_stalled: headless job stalled 2 times; the last pass was idle for 480s with no new step, file or stdout line (8 files on disk, 0 steps reported)"
+  },
+  "next_continue": "Continuing runs this step again with a new time allowance; steps that already passed are not repeated, and the coder carries on from its saved files where it can.",
+  "platform_id": "plt_717f20fac89e4bbf",
+  "product_id": "construction",
+  "schema": "export_manifest.v1",
+  "stopped": {
+    "outcome": "FAILED_ROLE_ERROR",
+    "state": "FAILED",
+    "step": "WRITER",
+    "stop": {
+      "check_plain": null,
+      "elapsed_s": 3100,
+      "fix_rounds": 0,
+      "kind": "time_ran_out",
+      "plain": "This step ran out of time before it finished.",
+      "restarted": false,
+      "step": "WRITER",
+      "step_index": 3,
+      "steps_done": 2,
+      "steps_total": 5,
+      "technical": {
+        "code": "timeout",
+        "message": "codewhale_worker_failed: worker_stalled: headless job stalled 2 times; the last pass was idle for 480s with no new step, file or stdout line (8 files on disk, 0 steps reported)",
+        "reason_chain": [
+          "codewhale_worker_failed",
+          "worker_stalled"
+        ],
+        "reference": "63ea244e4f"
+      }
+    }
+  }
+}
