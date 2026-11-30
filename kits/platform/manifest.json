@@ -1,0 +1,42 @@
+{
+  "blocks": [
+    "audit",
+    "auth",
+    "capture",
+    "construction",
+    "dashboard",
+    "email",
+    "google_drive",
+    "insurance",
+    "search",
+    "voice"
+  ],
+  "id": "platform",
+  "name": "Platform",
+  "product_blocks": [
+    "audit",
+    "auth",
+    "capture",
+    "construction",
+    "dashboard",
+    "email",
+    "google_drive",
+    "insurance",
+    "search",
+    "voice"
+  ],
+  "source": "synthesized-from-factory-shelf",
+  "vendored_blocks": {
+    "audit": "vendor/blocks/audit",
+    "auth": "vendor/blocks/auth",
+    "capture": "vendor/blocks/capture",
+    "construction": "vendor/blocks/construction",
+    "dashboard": "vendor/blocks/dashboard",
+    "email": "vendor/blocks/email",
+    "google_drive": "vendor/blocks/google_drive",
+    "insurance": "vendor/blocks/insurance",
+    "search": "vendor/blocks/search",
+    "voice": "vendor/blocks/voice"
+  },
+  "version": "1.0.0"
+}
