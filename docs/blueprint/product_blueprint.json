@@ -1,0 +1,248 @@
+{
+  "build_level": "production",
+  "canonical_output": null,
+  "capabilities": [
+    {
+      "block_ids": [
+        "estate_registry"
+      ],
+      "connectors": [],
+      "description": "Registers all 85 machines individually by asset/registration number with make/model, year, size class, purchase cost, current status (available / on hire / in workshop / off-hire / sold), meter or hour reading, service interval, registration and insurance expiry, attachments and location \u2014 with per-",
+      "id": "fleet_asset_register",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "85 machines, tracked individually by asset ID, not just by type",
+        "Each machine needs its own record: asset/registration number, make/model, year, size class, purchase cost, current status (available / on hire / in workshop / off-hire / sold), meter or hour reading, service interval, registration and insurance expiry, attachments, and location",
+        "Fleet asset register as above, with per-machine status history and searchable filtering by type and size class"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Holds hiring companies, contact people, ABN, Sydney-metro site addresses and delivery access notes, linked from hires and invoices.",
+      "id": "customer_site_records",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Customer and site records: hiring companies, contact people, ABN, site addresses (Sydney metro focus), delivery access notes"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Creates hire agreements by picking machine, customer, hire start and end dates, dry-hire daily/weekly rate per machine class, bonded or unbonded, delivery and pickup charges; handles extensions and early returns; and runs an availability check that refuses a machine double-booked over overlapping da",
+      "id": "hire_agreements_booking",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Hire agreements / bookings: pick the machine, customer, hire start and end dates, dry-hire daily/weekly rate per machine class, bonded or unbonded, delivery and pickup charges, extensions, early returns",
+        "Availability check that prevents double-booking a machine over the same dates"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Maintains per-class rates for 3t/5t/8t/10t excavators, sweepers, bobcats, forklifts, plate compactors, rollers and generators with minimum hire periods, wet vs dry hire, and GST-exclusive / GST-inclusive display in AUD.",
+      "id": "rate_card_quoting",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Rate card and quoting: per-class rates (3t, 5t, 8t, 10t excavators, sweepers, bobcats, forklifts, plate compactors, rollers, generators), minimum hire periods, wet vs dry hire, plus GST-exclusive/GST-inclusive display",
+        "Currency AUD, Australian GST at 10% applied to hire invoices and quoted rates"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Generates hire invoices from completed or in-progress hires with line items, delivery charges and damage charges, shows 10% Australian GST separately, records payments, tracks outstanding balances and overdue accounts, and produces a per-customer statement \u2014 all in AUD.",
+      "id": "hire_invoicing_and_receivables",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Invoicing and money: generate hire invoices from completed or in-progress hires with line items, delivery charges, damage charges, and 10% Australian GST shown separately",
+        "record payments, track outstanding balances and overdue accounts, produce a statement per customer",
+        "All monetary calculations in AUD"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Shows a calendar/day view of machines going out and coming back, records the assigned truck/driver or subcontractor, and prints a run sheet for the day.",
+      "id": "delivery_pickup_scheduling",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Delivery and pickup scheduling: a calendar/day view of what is going out and coming back, assigned truck/driver or subcontractor, and a printable run sheet for the day"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "estate_maintenance"
+      ],
+      "connectors": [],
+      "description": "Logs services, repairs and breakdowns per machine by hour or date, raises upcoming service-due alerts, marks workshop downtime that automatically blocks the machine from being booked, and reports cost per machine.",
+      "id": "maintenance_servicing",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Maintenance and servicing: log services, repairs and breakdowns per machine by hour or date, upcoming service-due alerts, workshop downtime that automatically blocks the machine from being booked, and cost per machine"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "capture"
+      ],
+      "connectors": [],
+      "description": "Runs pre-hire and post-hire inspection checklists per machine with photos attached, records damage against the hire and the customer, and passes the damage charge through to the invoice.",
+      "id": "condition_damage_reporting",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Condition and damage reporting: pre-hire and post-hire inspection checklist per machine with photos attached, damage noted and linked to the hire and the customer, feeding damage charges into the invoice"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "connectors": [],
+      "description": "Audit capability (reused from the block store)",
+      "id": "audit",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "connectors": [],
+      "description": "Auth capability (reused from the block store)",
+      "id": "auth",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction"
+      ],
+      "connectors": [],
+      "description": "Construction capability (reused from the block store)",
+      "id": "construction",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "dashboard"
+      ],
+      "connectors": [],
+      "description": "Dashboard capability (reused from the block store)",
+      "id": "dashboard",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "connectors": [],
+      "description": "Email capability (reused from the block store)",
+      "id": "email",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "google_drive"
+      ],
+      "connectors": [],
+      "description": "Google Drive capability (reused from the block store)",
+      "id": "google_drive",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "insurance"
+      ],
+      "connectors": [],
+      "description": "Insurance capability (reused from the block store)",
+      "id": "insurance",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "search"
+      ],
+      "connectors": [],
+      "description": "Search capability (reused from the block store)",
+      "id": "search",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "voice"
+      ],
+      "connectors": [],
+      "description": "Voice capability (reused from the block store)",
+      "id": "voice",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    }
+  ],
+  "connectors": [
+    "gmail"
+  ],
+  "delivery_format": "zip",
+  "drafting_mode": "architect_llm",
+  "drafting_note": "inventory: 'product' is not on the declared-ready list (construction, finance, finance_ops, hotel_management, insurance, retail); the Store kit for this vertical is unverified \u2014 domain depth not guaranteed",
+  "edge_profile": "standard",
+  "factory_scenario": "CREATE_PRODUCT",
+  "golden_suggestion": null,
+  "human_authority": true,
+  "locale": {
+    "country": "AU",
+    "currency": "AUD"
+  },
+  "n_required": 17,
+  "product_id": "construction",
+  "product_name": "Construction Machine Hire Fleet Operations Platform",
+  "schema_version": "product_blueprint.v1",
+  "serves_verticals": [],
+  "summary": "A single-manager, production-grade operations platform for a Sydney plant hire business running 85 individually tracked machines. It keeps a per-machine asset register with status history, customer and site records, availability-checked hire agreements, a per-class rate card with AUD quoting and 10% GST, GST-separated hire invoicing with payments and customer statements, delivery and pickup run sheets, hour/date-based servicing with workshop downtime that blocks bookings, pre- and post-hire cond",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "construction"
+}
