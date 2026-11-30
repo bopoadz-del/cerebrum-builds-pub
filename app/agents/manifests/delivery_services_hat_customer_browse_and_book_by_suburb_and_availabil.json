@@ -1,0 +1,48 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:delivery_services.hat.customer_browse_and_book_by_suburb_and_availabil"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "customer_browse_and_book_by_suburb_and_availabil"
+      },
+      {
+        "type": "capability",
+        "value": "customer_browse_and_book_by_suburb_and_availabil"
+      }
+    ]
+  },
+  "agent_id": "delivery_services.hat.customer_browse_and_book_by_suburb_and_availabil",
+  "allowed_actions": [
+    "delivery_services.customer_browse_and_book_by_suburb_and_availabil"
+  ],
+  "block_ids": [
+    "task_listing",
+    "dispatch_matching",
+    "transaction_state_machine"
+  ],
+  "discipline": "customer_browse_and_book_by_suburb_and_availabil",
+  "display_name": "Delivery Service Platform Customer Browse And Book By Suburb And Availabil Hat",
+  "extends": "delivery_services.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'customer_browse_and_book_by_suburb_and_availabil' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "delivery_services",
+    "customer_browse_and_book_by_suburb_and_availabil"
+  ]
+}

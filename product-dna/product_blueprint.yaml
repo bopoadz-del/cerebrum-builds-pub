@@ -1,0 +1,254 @@
+schema_version: product_blueprint.v1
+product_id: delivery-services
+product_name: Delivery Service Platform
+vertical: delivery_services
+summary: A delivery-service subcontractor marketplace for the Gold Coast and Brisbane,
+  Queensland, Australia, where subcontractors self-serve a profile, a service menu,
+  the suburbs they choose to be active in, and their own availability, and customers
+  browse and book them by suburb + availability through the customer UI. Money is
+  held in an AUD escrow ledger with a 30% platform split and contractor payout released
+  only on customer sign-off; because no live payment provider was confirmed, card
+  acquiring/e
+capabilities:
+- id: contractor_profiles_service_menu_and_suburbs
+  description: 'Subcontractor self-service profiles: each contractor maintains their
+    own profile, a service menu of what they deliver, and the set of Gold Coast /
+    Brisbane suburbs they choose to be active in. Acts as the registry the booking
+    path searches against.'
+  block_ids:
+  - vendor_catalog
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements:
+  - subcontractor self-service profiles with a service menu, the Gold Coast / Brisbane
+    suburbs each contractor chooses to be active in
+  - The contractors has to choose active suburb locations they want to work in, soecially
+    in gold coast and brisbane queensland australia
+  - 50 subcontractors at launch
+- id: contractor_availability_and_schedule
+  description: Each contractor manages their own availability and schedule — working
+    windows, days off, and capacity — which the booking path reads before offering
+    them for a suburb. No available block supplies availability/schedule management
+    for this vertical, so this is built new.
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - they can manage their schedules availability
+  - their own availability/schedule management
+- id: customer_browse_and_book_by_suburb_and_availabil
+  description: The customer UI lets a customer browse contractors by suburb and availability
+    and book one, with the booking held in a fail-closed lifecycle and the job-to-contractor
+    match scored by skill, distance, load and reputation. The booking-confirmation
+    mode — instant self-serve versus admin/dispatcher appr
+  block_ids:
+  - task_listing
+  - dispatch_matching
+  - transaction_state_machine
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements:
+  - customer can book them based on locations and availability
+  - browse and book a contractor by suburb + availability through the customer UI
+  - Booking-confirmation mode — instant self-serve vs admin/dispatcher approval per
+    job — was never stated by the owner; draft must not assume it silently, surface
+    it as the remaining open decision.
+- id: aud_escrow_and_payout_split
+  description: An AUD escrow ledger holds the customer's payment, quotes a 30% platform
+    split, and releases the contractor payout only on customer sign-off. Card acquiring/escrow
+    and contractor payouts are a clearly marked simulated-ledger placeholder — never
+    presented as working — until a Stripe-type merchant acc
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors:
+  - stripe_card_payments_escrow_acquiring_and_contractor_payouts
+  requirements:
+  - escrow ledger holding the customer's payment; 30% platform split; contractor payout
+    released only on customer sign-off
+  - No live payment provider was confirmed, so card acquiring/escrow and contractor
+    payouts ship as clearly marked placeholders (simulated ledger) until a Stripe-type
+    merchant account is supplied — never presented as working.
+  - country AU, currency AUD
+- id: contractor_onboarding_and_document_certification
+  description: Contractors submit their insurance certificate, ABN, driver licence,
+    police check, vehicle registration and attachments; the app reads and structures
+    them with AI, hashes them for integrity, and then waits behind a fail-closed governance
+    gate where the owner — as the granter — approves or rejects th
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - AI-assisted document certification — insurance certificate, ABN, driver licence,
+    police check, vehicle registration and attachments — with the owner as the granter/approver
+    of certifications (no unattended auto-approve)
+  - The app certifies them via AI , the owner is the granter
+- id: customer_non_release_blocking
+  description: 'A release-validity gate sits on the sign-off step: if the customer
+    refuses to release funds without a valid reason, the required checklist fails
+    and the customer is blocked by rule, with the blocking decision recorded in the
+    audit trail.'
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - customer blocking when the customer refuses to release funds without a valid reason
+    (blocking rules enforced)
+  - we block tbe customer if he does not release for valid reason
+- id: dispute_cases_with_evidence_and_officer_decision
+  description: A contractor opens a case with valid photos and attachments; the evidence
+    is captured and structured, and the platform officer decides the case with AI
+    assistance that answers only from the stored case material and returns its sources
+    and confidence. The number of admin/officer accounts was not stat
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - contractor can open a case with valid photos and attachments; a platform officer
+    decides the case with AI assistance
+  - the contravror opens a case with valid photos and any attachments and the platfom
+    officer decides assisted with AI
+  - Number of admin/officer accounts not stated by the owner — do not assume it.
+- id: calendar_sync_and_sms_notifications
+  description: Booking, certification and case events fan out as notifications, with
+    Google Calendar sync and SMS delivery shipping as clearly marked placeholders
+    because no attachable connector exists here.
+  block_ids:
+  - notification
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors:
+  - google_calendar_sync
+  - sms_gateway_twilio
+  requirements:
+  - Google Calendar sync and SMS notifications have no attachable connector and ship
+    as marked placeholders
+  - Google Calendar sync and SMS have no attachable connector here
+- id: audit
+  description: Audit capability (reused from the block store)
+  block_ids:
+  - audit
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: code
+  description: Code capability (reused from the block store)
+  block_ids:
+  - code
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: construction
+  description: Construction capability (reused from the block store)
+  block_ids:
+  - construction
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: google_drive
+  description: Google Drive capability (reused from the block store)
+  block_ids:
+  - google_drive
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: insurance
+  description: Insurance capability (reused from the block store)
+  block_ids:
+  - insurance
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: local_drive
+  description: Local Drive capability (reused from the block store)
+  block_ids:
+  - local_drive
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: storage
+  description: Storage capability (reused from the block store)
+  block_ids:
+  - storage
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: web
+  description: Web capability (reused from the block store)
+  block_ids:
+  - web
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: webhook
+  description: Webhook capability (reused from the block store)
+  block_ids:
+  - webhook
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: email
+  description: Email capability (reused from the block store)
+  block_ids:
+  - email
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+ui_modules:
+- command_center
+- operational_chat
+- resident_engineer
+connectors:
+- stripe_card_payments_escrow_acquiring_and_contractor_payouts
+- google_calendar_sync
+- sms_gateway_twilio
+- stripe_card_payments_escrow_and_contractor_payouts
+edge_profile: standard
+serves_verticals: []
+canonical_output: null
+build_level: prototype
+human_authority: true
+factory_scenario: CREATE_PRODUCT
+drafting_mode: architect_llm
+drafting_note: 'inventory: ''delivery_services'' is not on the declared-ready list
+  (construction, finance, finance_ops, hotel_management, insurance, retail); the Store
+  kit for this vertical is unverified — domain depth not guaranteed'
+golden_suggestion: null
+delivery_format: zip
+locale:
+  country: AU
+  currency: AUD

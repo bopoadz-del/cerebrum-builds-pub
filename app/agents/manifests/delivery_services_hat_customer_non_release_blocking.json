@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:delivery_services.hat.customer_non_release_blocking"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "customer_non_release_blocking"
+      },
+      {
+        "type": "capability",
+        "value": "customer_non_release_blocking"
+      }
+    ]
+  },
+  "agent_id": "delivery_services.hat.customer_non_release_blocking",
+  "allowed_actions": [
+    "delivery_services.customer_non_release_blocking"
+  ],
+  "block_ids": [],
+  "discipline": "customer_non_release_blocking",
+  "display_name": "Delivery Service Platform Customer Non Release Blocking Hat",
+  "extends": "delivery_services.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'customer_non_release_blocking' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "delivery_services",
+    "customer_non_release_blocking"
+  ]
+}

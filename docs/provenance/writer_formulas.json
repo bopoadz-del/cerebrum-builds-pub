@@ -1,0 +1,21 @@
+{
+  "schema": "writer_formulas.v1",
+  "product_id": "delivery-services",
+  "formulas": [
+    {
+      "id": "menu_item_count",
+      "label": "count of the contractor profile's service-menu entries",
+      "source": "improvised, no Store coverage"
+    },
+    {
+      "id": "active_suburb_count",
+      "label": "count of the suburbs the contractor chose to be active in",
+      "source": "improvised, no Store coverage"
+    },
+    {
+      "id": "schedule_window_hours",
+      "label": "hours between a declared availability window's start and end",
+      "source": "improvised, no Store coverage"
+    }
+  ]
+}

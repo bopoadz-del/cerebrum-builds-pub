@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:delivery_services.hat.insurance"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "insurance"
+      },
+      {
+        "type": "capability",
+        "value": "insurance"
+      }
+    ]
+  },
+  "agent_id": "delivery_services.hat.insurance",
+  "allowed_actions": [
+    "delivery_services.insurance"
+  ],
+  "block_ids": [
+    "insurance"
+  ],
+  "discipline": "insurance",
+  "display_name": "Delivery Service Platform Insurance Hat",
+  "extends": "delivery_services.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'insurance' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "delivery_services",
+    "insurance"
+  ]
+}

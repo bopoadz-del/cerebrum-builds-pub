@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:delivery_services.hat.contractor_profiles_service_menu_and_suburbs"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "contractor_profiles_service_menu_and_suburbs"
+      },
+      {
+        "type": "capability",
+        "value": "contractor_profiles_service_menu_and_suburbs"
+      }
+    ]
+  },
+  "agent_id": "delivery_services.hat.contractor_profiles_service_menu_and_suburbs",
+  "allowed_actions": [
+    "delivery_services.contractor_profiles_service_menu_and_suburbs"
+  ],
+  "block_ids": [
+    "vendor_catalog"
+  ],
+  "discipline": "contractor_profiles_service_menu_and_suburbs",
+  "display_name": "Delivery Service Platform Contractor Profiles Service Menu And Suburbs Hat",
+  "extends": "delivery_services.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'contractor_profiles_service_menu_and_suburbs' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "delivery_services",
+    "contractor_profiles_service_menu_and_suburbs"
+  ]
+}

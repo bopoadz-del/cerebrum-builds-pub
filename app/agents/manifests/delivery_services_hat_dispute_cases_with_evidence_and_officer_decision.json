@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:delivery_services.hat.dispute_cases_with_evidence_and_officer_decision"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "dispute_cases_with_evidence_and_officer_decision"
+      },
+      {
+        "type": "capability",
+        "value": "dispute_cases_with_evidence_and_officer_decision"
+      }
+    ]
+  },
+  "agent_id": "delivery_services.hat.dispute_cases_with_evidence_and_officer_decision",
+  "allowed_actions": [
+    "delivery_services.dispute_cases_with_evidence_and_officer_decision"
+  ],
+  "block_ids": [],
+  "discipline": "dispute_cases_with_evidence_and_officer_decision",
+  "display_name": "Delivery Service Platform Dispute Cases With Evidence And Officer Decision Hat",
+  "extends": "delivery_services.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'dispute_cases_with_evidence_and_officer_decision' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "delivery_services",
+    "dispute_cases_with_evidence_and_officer_decision"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "capabilities": [
+    {
+      "block_ids": [
+        "vendor_catalog"
+      ],
+      "capability_id": "contractor_profiles_service_menu_and_suburbs",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "contractor_availability_and_schedule",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "task_listing",
+        "dispatch_matching",
+        "transaction_state_machine"
+      ],
+      "capability_id": "customer_browse_and_book_by_suburb_and_availabil",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "aud_escrow_and_payout_split",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "contractor_onboarding_and_document_certification",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "customer_non_release_blocking",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "dispute_cases_with_evidence_and_officer_decision",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "capability_id": "calendar_sync_and_sms_notifications",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "audit",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "capability_id": "code",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction"
+      ],
+      "capability_id": "construction",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "google_drive"
+      ],
+      "capability_id": "google_drive",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "insurance"
+      ],
+      "capability_id": "insurance",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "local_drive"
+      ],
+      "capability_id": "local_drive",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "storage"
+      ],
+      "capability_id": "storage",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "web"
+      ],
+      "capability_id": "web",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "webhook"
+      ],
+      "capability_id": "webhook",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "capability_id": "email",
+      "strategy": "REUSE"
+    }
+  ],
+  "connectors": [
+    "stripe_card_payments_escrow_acquiring_and_contractor_payouts",
+    "google_calendar_sync",
+    "sms_gateway_twilio",
+    "stripe_card_payments_escrow_and_contractor_payouts"
+  ],
+  "layers": [],
+  "product_id": "delivery-services",
+  "schema_version": "1.0.0",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "delivery_services"
+}

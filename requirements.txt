@@ -1,0 +1,20 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+psycopg[binary]
+pydantic
+httpx
+# --- BEGIN factory block: stamped by the Factory, edits here are replaced ---
+# Packages this tree needs and did not declare: vendored block
+# imports, and framework features FastAPI does not declare.
+starlette==1.7.0
+python-multipart>=0.0.9
+aiofiles  # module: aiofiles in storage.py
+aiohttp  # action: aiohttp in email.py, webhook.py
+aiosmtplib  # action: aiosmtplib in notification.py
+beautifulsoup4  # module: bs4 in web.py
+boto3  # action: boto3 in email.py
+botocore  # action: botocore in email.py
+cryptography  # action: cryptography in google_drive.py
+# --- END factory block ---

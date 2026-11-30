@@ -1,0 +1,61 @@
+{
+  "acceptance": {
+    "passed": 0,
+    "total": 23
+  },
+  "advisory_checks": [],
+  "build_level": {
+    "build_level": "prototype",
+    "stop_gate": "CODE"
+  },
+  "build_state": "failed",
+  "certified": false,
+  "failed": {
+    "check": "ui_end_to_end",
+    "finding": "app/formulas.py ships and no capability the UI drives uses it: the formula layer is not reachable from the product",
+    "gate": "WRITER"
+  },
+  "failed_label": "FAILED(WRITER, ui_end_to_end, app/formulas.py ships and no capability the UI drives uses it: the formula layer is not reachable from the product)",
+  "failure_narrative": {
+    "attempts": 0,
+    "cites": [
+      "e8",
+      "e42",
+      "e101",
+      "e123"
+    ],
+    "mode": "off",
+    "refusals": [],
+    "source": "ledger",
+    "text": "What was tried: the run passed COLLECTOR and CLONER. It ran 1 rework round (WRITER/ui_end_to_end). Where it stopped: WRITER (ui_end_to_end). Why: app/formulas.py ships and no capability the UI drives uses it: the formula layer is not reachable from the product"
+  },
+  "next_continue": "Continuing runs this step again with what the check found, using the fix rounds this build has left.",
+  "platform_id": "plt_95ee94cf9a684f3a",
+  "product_id": "delivery-services",
+  "schema": "export_manifest.v1",
+  "stopped": {
+    "outcome": "FAILED_GATE",
+    "state": "FAILED",
+    "step": "WRITER",
+    "stop": {
+      "check_plain": null,
+      "elapsed_s": 1998,
+      "fix_rounds": 1,
+      "kind": "check_failed",
+      "plain": "A quality check did not pass.",
+      "restarted": false,
+      "step": "WRITER",
+      "step_index": 3,
+      "steps_done": 2,
+      "steps_total": 5,
+      "technical": {
+        "code": "ui_not_wired_end_to_end",
+        "message": "app/formulas.py ships and no capability the UI drives uses it: the formula layer is not reachable from the product",
+        "reason_chain": [
+          "ui_not_wired_end_to_end"
+        ],
+        "reference": "18c34f778e"
+      }
+    }
+  }
+}

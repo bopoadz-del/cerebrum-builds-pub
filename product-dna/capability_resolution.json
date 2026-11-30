@@ -1,0 +1,206 @@
+{
+  "capabilities": [
+    {
+      "block_ids": [
+        "vendor_catalog"
+      ],
+      "capability_id": "contractor_profiles_service_menu_and_suburbs",
+      "notes": "dual-registered",
+      "requirements": [
+        "subcontractor self-service profiles with a service menu, the Gold Coast / Brisbane suburbs each contractor chooses to be active in",
+        "The contractors has to choose active suburb locations they want to work in, soecially in gold coast and brisbane queensland australia",
+        "50 subcontractors at launch"
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "contractor_availability_and_schedule",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "they can manage their schedules availability",
+        "their own availability/schedule management"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "task_listing",
+        "dispatch_matching",
+        "transaction_state_machine"
+      ],
+      "capability_id": "customer_browse_and_book_by_suburb_and_availabil",
+      "notes": "dual-registered",
+      "requirements": [
+        "customer can book them based on locations and availability",
+        "browse and book a contractor by suburb + availability through the customer UI",
+        "Booking-confirmation mode \u2014 instant self-serve vs admin/dispatcher approval per job \u2014 was never stated by the owner; draft must not assume it silently, surface it as the remaining open decision."
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "aud_escrow_and_payout_split",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "escrow ledger holding the customer's payment; 30% platform split; contractor payout released only on customer sign-off",
+        "No live payment provider was confirmed, so card acquiring/escrow and contractor payouts ship as clearly marked placeholders (simulated ledger) until a Stripe-type merchant account is supplied \u2014 never presented as working.",
+        "country AU, currency AUD"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "contractor_onboarding_and_document_certification",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "AI-assisted document certification \u2014 insurance certificate, ABN, driver licence, police check, vehicle registration and attachments \u2014 with the owner as the granter/approver of certifications (no unattended auto-approve)",
+        "The app certifies them via AI , the owner is the granter"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "customer_non_release_blocking",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "customer blocking when the customer refuses to release funds without a valid reason (blocking rules enforced)",
+        "we block tbe customer if he does not release for valid reason"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "dispute_cases_with_evidence_and_officer_decision",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "contractor can open a case with valid photos and attachments; a platform officer decides the case with AI assistance",
+        "the contravror opens a case with valid photos and any attachments and the platfom officer decides assisted with AI",
+        "Number of admin/officer accounts not stated by the owner \u2014 do not assume it."
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "capability_id": "calendar_sync_and_sms_notifications",
+      "notes": "dual-registered",
+      "requirements": [
+        "Google Calendar sync and SMS notifications have no attachable connector and ship as marked placeholders",
+        "Google Calendar sync and SMS have no attachable connector here"
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "audit",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "capability_id": "code",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction"
+      ],
+      "capability_id": "construction",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "google_drive"
+      ],
+      "capability_id": "google_drive",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "insurance"
+      ],
+      "capability_id": "insurance",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "local_drive"
+      ],
+      "capability_id": "local_drive",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "storage"
+      ],
+      "capability_id": "storage",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "web"
+      ],
+      "capability_id": "web",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "webhook"
+      ],
+      "capability_id": "webhook",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "capability_id": "email",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    }
+  ],
+  "dual_registered_blocks": [
+    "audit",
+    "code",
+    "construction",
+    "dispatch_matching",
+    "email",
+    "google_drive",
+    "insurance",
+    "local_drive",
+    "notification",
+    "storage",
+    "task_listing",
+    "transaction_state_machine",
+    "vendor_catalog",
+    "web",
+    "webhook"
+  ],
+  "notes": [],
+  "schema_version": "1.0.0",
+  "unsupported": []
+}
