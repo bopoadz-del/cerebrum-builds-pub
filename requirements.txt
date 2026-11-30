@@ -4,3 +4,18 @@ sqlalchemy==2.1.6
 alembic==1.20.0
 pydantic==2.14.1
 python-dateutil>=2.8
+# --- BEGIN factory block: stamped by the Factory, edits here are replaced ---
+# Packages this tree needs and did not declare: vendored block
+# imports, and framework features FastAPI does not declare.
+starlette==1.7.0
+psycopg[binary]==3.3.6
+python-multipart>=0.0.9
+SpeechRecognition  # action: speech_recognition in voice.py
+aiohttp  # action: aiohttp in email.py
+boto3  # action: boto3 in email.py
+botocore  # action: botocore in email.py
+cryptography  # action: cryptography in google_drive.py
+ddgs  # action: ddgs in search.py
+gTTS  # action: gtts in voice.py
+httpx  # module: httpx in google_drive.py, search.py
+# --- END factory block ---

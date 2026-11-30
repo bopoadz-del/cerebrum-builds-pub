@@ -1,5 +1,5 @@
 {
-  "capability_id": "",
+  "capability_id": "audit",
   "http_ok_true_is": "F1",
   "kernel": "cerebrum_product_kernel.contract.runtime.execute_action",
   "llm_route_authorship": "forbidden; _coder_route_body stays None",
