@@ -282,16 +282,7 @@ async def _handle_process(_context: ActionContext, arguments: Dict[str, Any]) ->
             error_message="queue item is not pending",
             output={"item": item},
         )
-    from app.kernel_bridge import UnknownCapability, spec_for
-
-    try:
-        bound_spec = spec_for(claimed["capability_id"])
-    except UnknownCapability as exc:
-        return ActionOutcome(
-            status=ActionStatus.VALIDATION_ERROR,
-            error_code="unknown_capability",
-            error_message=str(exc),
-        )
+    from app.kernel_bridge import spec_for
 
     payload = claimed.get("payload") if isinstance(claimed.get("payload"), dict) else {}
     # Phase 2 §0.2: the queue item carries its own tenant (stored at
@@ -310,11 +301,11 @@ async def _handle_process(_context: ActionContext, arguments: Dict[str, Any]) ->
         tenant_id=tenant_id,
         organisation_id=tenant_id,
         project_id=tenant_id,
-        permissions=[WRITE_PERMISSION, READ_PERMISSION, PROCESS_PERMISSION],
+        permissions=[PROCESS_PERMISSION],
         allowed_domains=["product"],
     )
     result = await execute_action(
-        bound_spec,
+        spec_for(claimed["capability_id"]),
         process_context,
         payload,
     )
