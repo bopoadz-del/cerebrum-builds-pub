@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:education.hat.track_schema_kernel"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "track_schema_kernel"
+      },
+      {
+        "type": "capability",
+        "value": "track_schema_kernel"
+      }
+    ]
+  },
+  "agent_id": "education.hat.track_schema_kernel",
+  "allowed_actions": [
+    "education.track_schema_kernel"
+  ],
+  "block_ids": [],
+  "discipline": "track_schema_kernel",
+  "display_name": "Executive Programs Track Schema Kernel Hat",
+  "extends": "education.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'track_schema_kernel' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "education",
+    "track_schema_kernel"
+  ]
+}

@@ -255,7 +255,7 @@ def test_every_capability_route_answers():
     """Code-phase: each capability POST answers HTTP 200 JSON.
     Store ok: False is allowed here — acceptance is the pilot test."""
     failures = []
-    payload = {}
+    payload = {'title': 'sample', 'track_id': 'sample', 'track_yaml': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/track_schema_kernel", payload, AUTH, 'track_schema_kernel')
     if resp.status_code not in (200,):
         failures.append('track_schema_kernel: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -281,7 +281,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('track_schema_kernel list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'track_id': 'sample', 'start_date': 'sample', 'length_weeks': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/program_calendar", payload, AUTH, 'program_calendar')
     if resp.status_code not in (200,):
         failures.append('program_calendar: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -307,7 +307,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('program_calendar list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'track_id': 'sample', 'memo_scores': 'sample', 'defense_results': 'sample', 'capstone_status': 'ACCEPT', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/rubric_grading", payload, AUTH, 'rubric_grading')
     if resp.status_code not in (200,):
         failures.append('rubric_grading: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -333,7 +333,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('rubric_grading list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'track_id': 'sample', 'week': 'sample', 'session_kind': 'framework', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/session_modes_and_prompts", payload, AUTH, 'session_modes_and_prompts')
     if resp.status_code not in (200,):
         failures.append('session_modes_and_prompts: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -359,7 +359,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('session_modes_and_prompts list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'pack_id': 'sample', 'output_path': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/domain_packs_and_reference_build", payload, AUTH, 'domain_packs_and_reference_build')
     if resp.status_code not in (200,):
         failures.append('domain_packs_and_reference_build: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -385,7 +385,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('domain_packs_and_reference_build list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'tool_name': 'sample', 'storage_key': 'sample', 'html': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/single_file_tool_skill_generator_lint", payload, AUTH, 'single_file_tool_skill_generator_lint')
     if resp.status_code not in (200,):
         failures.append('single_file_tool_skill_generator_lint: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -411,7 +411,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('single_file_tool_skill_generator_lint list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'track_id': 'sample', 'operation': 'export', 'enrolment_state': 'sample', 'backup_text': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/export_backup_restore", payload, AUTH, 'export_backup_restore')
     if resp.status_code not in (200,):
         failures.append('export_backup_restore: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -437,7 +437,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('export_backup_restore list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'block_id': 'sample', 'code': 'sample', 'version': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/store_block_and_quality_gates", payload, AUTH, 'store_block_and_quality_gates')
     if resp.status_code not in (200,):
         failures.append('store_block_and_quality_gates: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -463,7 +463,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('store_block_and_quality_gates list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'message': 'sample', 'resource_type': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/audit", payload, AUTH, 'audit')
     if resp.status_code not in (200,):
         failures.append('audit: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -489,7 +489,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('audit list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'token': 'sample', 'role': 'sample', 'permission': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/auth", payload, AUTH, 'auth')
     if resp.status_code not in (200,):
         failures.append('auth: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -515,7 +515,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('auth list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'code': 'sample', 'language': 'python', 'operation': 'analyze', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/code", payload, AUTH, 'code')
     if resp.status_code not in (200,):
         failures.append('code: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -541,7 +541,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('code list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'text': 'sample', 'document_type': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/education_v2", payload, AUTH, 'education_v2')
     if resp.status_code not in (200,):
         failures.append('education_v2: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -567,7 +567,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('education_v2 list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'file_path': 'sample', 'operation': 'metadata', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/image", payload, AUTH, 'image')
     if resp.status_code not in (200,):
         failures.append('image: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -593,7 +593,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('image list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'file_path': 'sample', 'languages': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/ocr", payload, AUTH, 'ocr')
     if resp.status_code not in (200,):
         failures.append('ocr: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -619,7 +619,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('ocr list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'file_path': 'sample', 'operation': 'extract_text', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/pdf", payload, AUTH, 'pdf')
     if resp.status_code not in (200,):
         failures.append('pdf: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -645,7 +645,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('pdf list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'operation': 'load_track', 'track_id': 'sample', 'track_yaml': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/program_engine", payload, AUTH, 'program_engine')
     if resp.status_code not in (200,):
         failures.append('program_engine: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -671,7 +671,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('program_engine list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'action': 'sample', 'deliverable': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/skills", payload, AUTH, 'skills')
     if resp.status_code not in (200,):
         failures.append('skills: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -697,7 +697,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('skills list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'filename': 'sample', 'content': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/storage", payload, AUTH, 'storage')
     if resp.status_code not in (200,):
         failures.append('storage: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -723,7 +723,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('storage list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'block_id': 'sample', 'version': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/version", payload, AUTH, 'version')
     if resp.status_code not in (200,):
         failures.append('version: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -749,7 +749,7 @@ def test_every_capability_route_answers():
             if listed.status_code not in (200,):
                 failures.append('version list: HTTP ' + str(listed.status_code))
 
-    payload = {}
+    payload = {'title': 'sample', 'url': 'sample', 'operation': 'fetch', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/web", payload, AUTH, 'web')
     if resp.status_code not in (200,):
         failures.append('web: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -783,7 +783,7 @@ def test_every_capability_route_accepts_payload():
     """Pilot: spec payload is accepted (ok is not False) and persisted.
     Not the factory code-phase gate."""
     failures = []
-    payload = {}
+    payload = {'title': 'sample', 'track_id': 'sample', 'track_yaml': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/track_schema_kernel", payload, AUTH, 'track_schema_kernel')
     if resp.status_code not in (200,):
         failures.append('track_schema_kernel: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -809,7 +809,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('track_schema_kernel missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'track_id': 'sample', 'start_date': 'sample', 'length_weeks': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/program_calendar", payload, AUTH, 'program_calendar')
     if resp.status_code not in (200,):
         failures.append('program_calendar: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -835,7 +835,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('program_calendar missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'track_id': 'sample', 'memo_scores': 'sample', 'defense_results': 'sample', 'capstone_status': 'ACCEPT', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/rubric_grading", payload, AUTH, 'rubric_grading')
     if resp.status_code not in (200,):
         failures.append('rubric_grading: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -861,7 +861,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('rubric_grading missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'track_id': 'sample', 'week': 'sample', 'session_kind': 'framework', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/session_modes_and_prompts", payload, AUTH, 'session_modes_and_prompts')
     if resp.status_code not in (200,):
         failures.append('session_modes_and_prompts: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -887,7 +887,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('session_modes_and_prompts missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'pack_id': 'sample', 'output_path': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/domain_packs_and_reference_build", payload, AUTH, 'domain_packs_and_reference_build')
     if resp.status_code not in (200,):
         failures.append('domain_packs_and_reference_build: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -913,7 +913,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('domain_packs_and_reference_build missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'tool_name': 'sample', 'storage_key': 'sample', 'html': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/single_file_tool_skill_generator_lint", payload, AUTH, 'single_file_tool_skill_generator_lint')
     if resp.status_code not in (200,):
         failures.append('single_file_tool_skill_generator_lint: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -939,7 +939,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('single_file_tool_skill_generator_lint missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'track_id': 'sample', 'operation': 'export', 'enrolment_state': 'sample', 'backup_text': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/export_backup_restore", payload, AUTH, 'export_backup_restore')
     if resp.status_code not in (200,):
         failures.append('export_backup_restore: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -965,7 +965,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('export_backup_restore missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'block_id': 'sample', 'code': 'sample', 'version': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/store_block_and_quality_gates", payload, AUTH, 'store_block_and_quality_gates')
     if resp.status_code not in (200,):
         failures.append('store_block_and_quality_gates: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -991,7 +991,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('store_block_and_quality_gates missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'message': 'sample', 'resource_type': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/audit", payload, AUTH, 'audit')
     if resp.status_code not in (200,):
         failures.append('audit: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -1017,7 +1017,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('audit missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'token': 'sample', 'role': 'sample', 'permission': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/auth", payload, AUTH, 'auth')
     if resp.status_code not in (200,):
         failures.append('auth: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -1043,7 +1043,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('auth missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'code': 'sample', 'language': 'python', 'operation': 'analyze', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/code", payload, AUTH, 'code')
     if resp.status_code not in (200,):
         failures.append('code: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -1069,7 +1069,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('code missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'text': 'sample', 'document_type': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/education_v2", payload, AUTH, 'education_v2')
     if resp.status_code not in (200,):
         failures.append('education_v2: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -1095,7 +1095,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('education_v2 missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'file_path': 'sample', 'operation': 'metadata', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/image", payload, AUTH, 'image')
     if resp.status_code not in (200,):
         failures.append('image: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -1121,7 +1121,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('image missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'file_path': 'sample', 'languages': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/ocr", payload, AUTH, 'ocr')
     if resp.status_code not in (200,):
         failures.append('ocr: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -1147,7 +1147,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('ocr missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'file_path': 'sample', 'operation': 'extract_text', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/pdf", payload, AUTH, 'pdf')
     if resp.status_code not in (200,):
         failures.append('pdf: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -1173,7 +1173,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('pdf missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'operation': 'load_track', 'track_id': 'sample', 'track_yaml': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/program_engine", payload, AUTH, 'program_engine')
     if resp.status_code not in (200,):
         failures.append('program_engine: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -1199,7 +1199,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('program_engine missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'action': 'sample', 'deliverable': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/skills", payload, AUTH, 'skills')
     if resp.status_code not in (200,):
         failures.append('skills: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -1225,7 +1225,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('skills missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'filename': 'sample', 'content': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/storage", payload, AUTH, 'storage')
     if resp.status_code not in (200,):
         failures.append('storage: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -1251,7 +1251,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('storage missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'block_id': 'sample', 'version': 'sample', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/version", payload, AUTH, 'version')
     if resp.status_code not in (200,):
         failures.append('version: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))
@@ -1277,7 +1277,7 @@ def test_every_capability_route_accepts_payload():
                 if missing.status_code != 404:
                     failures.append('version missing id: HTTP ' + str(missing.status_code) + ' (expected 404)')
 
-    payload = {}
+    payload = {'title': 'sample', 'url': 'sample', 'operation': 'fetch', 'status': 'draft'}
     resp, _corr = _post_accepting("/v1/web", payload, AUTH, 'web')
     if resp.status_code not in (200,):
         failures.append('web: HTTP ' + str(resp.status_code) + ': ' + resp.text[:200] + (' [tester already tried the values the route named: ' + '; '.join(_corr) + ']' if _corr else ''))

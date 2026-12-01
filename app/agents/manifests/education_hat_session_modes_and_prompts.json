@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:education.hat.session_modes_and_prompts"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "session_modes_and_prompts"
+      },
+      {
+        "type": "capability",
+        "value": "session_modes_and_prompts"
+      }
+    ]
+  },
+  "agent_id": "education.hat.session_modes_and_prompts",
+  "allowed_actions": [
+    "education.session_modes_and_prompts"
+  ],
+  "block_ids": [],
+  "discipline": "session_modes_and_prompts",
+  "display_name": "Executive Programs Session Modes And Prompts Hat",
+  "extends": "education.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'session_modes_and_prompts' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "education",
+    "session_modes_and_prompts"
+  ]
+}

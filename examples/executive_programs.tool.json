@@ -1,0 +1,22 @@
+{
+  "name": "Executive Programs",
+  "storage_key": "executive-programs.v1",
+  "fonts": ["Fraunces", "400", "600"],
+  "tokens": {
+    "light": {"bg": "#fbfaf7", "fg": "#1b1b18", "line": "#d9d5ca", "accent": "#315b3a"},
+    "dark": {"bg": "#12130f", "fg": "#f2f0e8", "line": "#33352c", "accent": "#8fc79a"}
+  },
+  "features": ["copy", "dictation", "export", "restore", "two_tap_clear"],
+  "tabs": [
+    {
+      "id": "tracks",
+      "label": "Tracks",
+      "view": "<section class=\"stack\"><h2 id=\"tracks-title\">Program tracks</h2><p class=\"lede\" data-bind=\"tracks.summary\"></p><div class=\"wrap\"><table><thead><tr><th scope=\"col\">Track</th><th scope=\"col\">Weeks</th></tr></thead><tbody id=\"track-rows\"></tbody></table></div></section>"
+    },
+    {
+      "id": "week",
+      "label": "This week",
+      "view": "<section class=\"stack\"><h2 id=\"week-title\">This week</h2><label for=\"week-note\">Notes</label><textarea id=\"week-note\" data-field=\"week.note\" rows=\"6\"></textarea><div class=\"row\"><button id=\"copy-week\" type=\"button\">Copy as Markdown</button></div></section>"
+    }
+  ]
+}

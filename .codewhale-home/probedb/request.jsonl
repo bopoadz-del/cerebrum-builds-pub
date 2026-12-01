@@ -1,0 +1,2 @@
+{"ts": "2026-12-01T15:53:43Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/capabilities 200", "request_id": "87c3e693-2771-4af9-9e99-5e0c278ab884"}
+{"ts": "2026-12-01T15:53:43Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/capabilities \"HTTP/1.1 200 OK\"", "request_id": ""}

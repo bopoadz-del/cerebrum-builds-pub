@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:education.hat.storage"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "storage"
+      },
+      {
+        "type": "capability",
+        "value": "storage"
+      }
+    ]
+  },
+  "agent_id": "education.hat.storage",
+  "allowed_actions": [
+    "education.storage"
+  ],
+  "block_ids": [
+    "storage"
+  ],
+  "discipline": "storage",
+  "display_name": "Executive Programs Storage Hat",
+  "extends": "education.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'storage' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "education",
+    "storage"
+  ]
+}

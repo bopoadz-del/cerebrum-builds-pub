@@ -235,5 +235,6 @@
     "vertical_scoped_out": []
   },
   "product_id": "education",
-  "schema": "factory_provenance.v1"
+  "schema": "factory_provenance.v1",
+  "writer_receipt": "sha256:8021da05891124a33b83d579747bc9763df606d0bb603e502407e0816965cadd"
 }

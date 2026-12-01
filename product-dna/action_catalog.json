@@ -1,0 +1,131 @@
+{
+  "actions": [
+    {
+      "block_ids": [],
+      "capability_id": "track_schema_kernel",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "program_calendar",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "rubric_grading",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "session_modes_and_prompts",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "domain_packs_and_reference_build",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "single_file_tool_skill_generator_lint",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "export_backup_restore",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "validation"
+      ],
+      "capability_id": "store_block_and_quality_gates",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "audit",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "capability_id": "auth",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "capability_id": "code",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "education_v2"
+      ],
+      "capability_id": "education_v2",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "image"
+      ],
+      "capability_id": "image",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "ocr"
+      ],
+      "capability_id": "ocr",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "pdf"
+      ],
+      "capability_id": "pdf",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "program_engine"
+      ],
+      "capability_id": "program_engine",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "skills"
+      ],
+      "capability_id": "skills",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "storage"
+      ],
+      "capability_id": "storage",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "version"
+      ],
+      "capability_id": "version",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "web"
+      ],
+      "capability_id": "web",
+      "strategy": "REUSE"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

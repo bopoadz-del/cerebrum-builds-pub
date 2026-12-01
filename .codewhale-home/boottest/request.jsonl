@@ -1,0 +1,4 @@
+{"ts": "2026-12-01T15:55:44Z", "level": "INFO", "logger": "platform.request", "msg": "POST /v1/track_schema_kernel 200", "request_id": "2f461a81-8855-4003-84e4-68fc6266f21e"}
+{"ts": "2026-12-01T15:55:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: POST http://testserver/v1/track_schema_kernel \"HTTP/1.1 200 OK\"", "request_id": ""}
+{"ts": "2026-12-01T15:55:44Z", "level": "INFO", "logger": "platform.request", "msg": "GET /v1/track_schema_kernel 200", "request_id": "f2692e13-97a9-4128-9bc5-947945941f63"}
+{"ts": "2026-12-01T15:55:44Z", "level": "INFO", "logger": "httpx", "msg": "HTTP Request: GET http://testserver/v1/track_schema_kernel \"HTTP/1.1 200 OK\"", "request_id": ""}

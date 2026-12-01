@@ -1,0 +1,974 @@
+{
+  "agents": [
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "auto",
+        "put_off_by": [
+          "disable:education.base"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "unknown"
+          }
+        ]
+      },
+      "agent_id": "education.base",
+      "allowed_actions": [
+        "education.track_schema_kernel",
+        "education.program_calendar",
+        "education.rubric_grading",
+        "education.session_modes_and_prompts",
+        "education.domain_packs_and_reference_build",
+        "education.single_file_tool_skill_generator_lint",
+        "education.export_backup_restore",
+        "education.store_block_and_quality_gates",
+        "education.audit",
+        "education.auth",
+        "education.code",
+        "education.education_v2",
+        "education.image",
+        "education.ocr",
+        "education.pdf",
+        "education.program_engine",
+        "education.skills",
+        "education.storage",
+        "education.version",
+        "education.web"
+      ],
+      "context_sources": [
+        {
+          "description": "Tenant/project documents via hybrid retrieval",
+          "kind": "project_documents",
+          "source_id": "project_docs"
+        }
+      ],
+      "discipline": "base",
+      "display_name": "Executive Programs Base Agent",
+      "extends": null,
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "base",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "summary": "Shared product cortex adapted from RetailClient hat patterns: trusted context, ActionRegistry awareness, honesty policies. Discipline hats specialize this base \u2014 they never replace it.",
+      "tags": [
+        "base",
+        "factory-generated",
+        "education"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.track_schema_kernel"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "track_schema_kernel"
+          },
+          {
+            "type": "capability",
+            "value": "track_schema_kernel"
+          }
+        ]
+      },
+      "agent_id": "education.hat.track_schema_kernel",
+      "allowed_actions": [
+        "education.track_schema_kernel"
+      ],
+      "block_ids": [],
+      "discipline": "track_schema_kernel",
+      "display_name": "Executive Programs Track Schema Kernel Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'track_schema_kernel' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "track_schema_kernel"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.program_calendar"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "program_calendar"
+          },
+          {
+            "type": "capability",
+            "value": "program_calendar"
+          }
+        ]
+      },
+      "agent_id": "education.hat.program_calendar",
+      "allowed_actions": [
+        "education.program_calendar"
+      ],
+      "block_ids": [],
+      "discipline": "program_calendar",
+      "display_name": "Executive Programs Program Calendar Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'program_calendar' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "program_calendar"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.rubric_grading"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "rubric_grading"
+          },
+          {
+            "type": "capability",
+            "value": "rubric_grading"
+          }
+        ]
+      },
+      "agent_id": "education.hat.rubric_grading",
+      "allowed_actions": [
+        "education.rubric_grading"
+      ],
+      "block_ids": [],
+      "discipline": "rubric_grading",
+      "display_name": "Executive Programs Rubric Grading Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'rubric_grading' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "rubric_grading"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.session_modes_and_prompts"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "session_modes_and_prompts"
+          },
+          {
+            "type": "capability",
+            "value": "session_modes_and_prompts"
+          }
+        ]
+      },
+      "agent_id": "education.hat.session_modes_and_prompts",
+      "allowed_actions": [
+        "education.session_modes_and_prompts"
+      ],
+      "block_ids": [],
+      "discipline": "session_modes_and_prompts",
+      "display_name": "Executive Programs Session Modes And Prompts Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'session_modes_and_prompts' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "session_modes_and_prompts"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.domain_packs_and_reference_build"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "domain_packs_and_reference_build"
+          },
+          {
+            "type": "capability",
+            "value": "domain_packs_and_reference_build"
+          }
+        ]
+      },
+      "agent_id": "education.hat.domain_packs_and_reference_build",
+      "allowed_actions": [
+        "education.domain_packs_and_reference_build"
+      ],
+      "block_ids": [],
+      "discipline": "domain_packs_and_reference_build",
+      "display_name": "Executive Programs Domain Packs And Reference Build Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'domain_packs_and_reference_build' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "domain_packs_and_reference_build"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.single_file_tool_skill_generator_lint"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "single_file_tool_skill_generator_lint"
+          },
+          {
+            "type": "capability",
+            "value": "single_file_tool_skill_generator_lint"
+          }
+        ]
+      },
+      "agent_id": "education.hat.single_file_tool_skill_generator_lint",
+      "allowed_actions": [
+        "education.single_file_tool_skill_generator_lint"
+      ],
+      "block_ids": [],
+      "discipline": "single_file_tool_skill_generator_lint",
+      "display_name": "Executive Programs Single File Tool Skill Generator Lint Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'single_file_tool_skill_generator_lint' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "single_file_tool_skill_generator_lint"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.export_backup_restore"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "export_backup_restore"
+          },
+          {
+            "type": "capability",
+            "value": "export_backup_restore"
+          }
+        ]
+      },
+      "agent_id": "education.hat.export_backup_restore",
+      "allowed_actions": [
+        "education.export_backup_restore"
+      ],
+      "block_ids": [],
+      "discipline": "export_backup_restore",
+      "display_name": "Executive Programs Export Backup Restore Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'export_backup_restore' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "export_backup_restore"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.store_block_and_quality_gates"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "store_block_and_quality_gates"
+          },
+          {
+            "type": "capability",
+            "value": "store_block_and_quality_gates"
+          }
+        ]
+      },
+      "agent_id": "education.hat.store_block_and_quality_gates",
+      "allowed_actions": [
+        "education.store_block_and_quality_gates"
+      ],
+      "block_ids": [
+        "validation"
+      ],
+      "discipline": "store_block_and_quality_gates",
+      "display_name": "Executive Programs Store Block And Quality Gates Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'store_block_and_quality_gates' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "store_block_and_quality_gates"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.audit"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "audit"
+          },
+          {
+            "type": "capability",
+            "value": "audit"
+          }
+        ]
+      },
+      "agent_id": "education.hat.audit",
+      "allowed_actions": [
+        "education.audit"
+      ],
+      "block_ids": [
+        "audit"
+      ],
+      "discipline": "audit",
+      "display_name": "Executive Programs Audit Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'audit' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "audit"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.auth"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "auth"
+          },
+          {
+            "type": "capability",
+            "value": "auth"
+          }
+        ]
+      },
+      "agent_id": "education.hat.auth",
+      "allowed_actions": [
+        "education.auth"
+      ],
+      "block_ids": [
+        "auth"
+      ],
+      "discipline": "auth",
+      "display_name": "Executive Programs Auth Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'auth' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "auth"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.code"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "code"
+          },
+          {
+            "type": "capability",
+            "value": "code"
+          }
+        ]
+      },
+      "agent_id": "education.hat.code",
+      "allowed_actions": [
+        "education.code"
+      ],
+      "block_ids": [
+        "code"
+      ],
+      "discipline": "code",
+      "display_name": "Executive Programs Code Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'code' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "code"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.education_v2"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "education_v2"
+          },
+          {
+            "type": "capability",
+            "value": "education_v2"
+          }
+        ]
+      },
+      "agent_id": "education.hat.education_v2",
+      "allowed_actions": [
+        "education.education_v2"
+      ],
+      "block_ids": [
+        "education_v2"
+      ],
+      "discipline": "education_v2",
+      "display_name": "Executive Programs Education V2 Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'education_v2' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "education_v2"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.image"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "image"
+          },
+          {
+            "type": "capability",
+            "value": "image"
+          }
+        ]
+      },
+      "agent_id": "education.hat.image",
+      "allowed_actions": [
+        "education.image"
+      ],
+      "block_ids": [
+        "image"
+      ],
+      "discipline": "image",
+      "display_name": "Executive Programs Image Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'image' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "image"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.ocr"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "ocr"
+          },
+          {
+            "type": "capability",
+            "value": "ocr"
+          }
+        ]
+      },
+      "agent_id": "education.hat.ocr",
+      "allowed_actions": [
+        "education.ocr"
+      ],
+      "block_ids": [
+        "ocr"
+      ],
+      "discipline": "ocr",
+      "display_name": "Executive Programs Ocr Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'ocr' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "ocr"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.pdf"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "pdf"
+          },
+          {
+            "type": "capability",
+            "value": "pdf"
+          }
+        ]
+      },
+      "agent_id": "education.hat.pdf",
+      "allowed_actions": [
+        "education.pdf"
+      ],
+      "block_ids": [
+        "pdf"
+      ],
+      "discipline": "pdf",
+      "display_name": "Executive Programs Pdf Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'pdf' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "pdf"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.program_engine"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "program_engine"
+          },
+          {
+            "type": "capability",
+            "value": "program_engine"
+          }
+        ]
+      },
+      "agent_id": "education.hat.program_engine",
+      "allowed_actions": [
+        "education.program_engine"
+      ],
+      "block_ids": [
+        "program_engine"
+      ],
+      "discipline": "program_engine",
+      "display_name": "Executive Programs Program Engine Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'program_engine' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "program_engine"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.skills"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "skills"
+          },
+          {
+            "type": "capability",
+            "value": "skills"
+          }
+        ]
+      },
+      "agent_id": "education.hat.skills",
+      "allowed_actions": [
+        "education.skills"
+      ],
+      "block_ids": [
+        "skills"
+      ],
+      "discipline": "skills",
+      "display_name": "Executive Programs Skills Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'skills' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "skills"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.storage"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "storage"
+          },
+          {
+            "type": "capability",
+            "value": "storage"
+          }
+        ]
+      },
+      "agent_id": "education.hat.storage",
+      "allowed_actions": [
+        "education.storage"
+      ],
+      "block_ids": [
+        "storage"
+      ],
+      "discipline": "storage",
+      "display_name": "Executive Programs Storage Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'storage' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "storage"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.version"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "version"
+          },
+          {
+            "type": "capability",
+            "value": "version"
+          }
+        ]
+      },
+      "agent_id": "education.hat.version",
+      "allowed_actions": [
+        "education.version"
+      ],
+      "block_ids": [
+        "version"
+      ],
+      "discipline": "version",
+      "display_name": "Executive Programs Version Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'version' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "version"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:education.hat.web"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "web"
+          },
+          {
+            "type": "capability",
+            "value": "web"
+          }
+        ]
+      },
+      "agent_id": "education.hat.web",
+      "allowed_actions": [
+        "education.web"
+      ],
+      "block_ids": [
+        "web"
+      ],
+      "discipline": "web",
+      "display_name": "Executive Programs Web Hat",
+      "extends": "education.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'web' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "education",
+        "web"
+      ]
+    }
+  ],
+  "schema_version": "1.0.0"
+}

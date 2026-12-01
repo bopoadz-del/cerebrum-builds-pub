@@ -1,0 +1,13 @@
+{
+  "shelf": "factory",
+  "blocks": [
+    {
+      "id": "program_engine",
+      "version": "1.0.0",
+      "kit": "platform",
+      "description": "Structured program engine: tracks, calendar, rubric, faculty prompts",
+      "trust_tier": "platform",
+      "path": "vendor/blocks/program_engine"
+    }
+  ]
+}

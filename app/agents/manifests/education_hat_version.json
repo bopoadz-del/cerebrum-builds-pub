@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:education.hat.version"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "version"
+      },
+      {
+        "type": "capability",
+        "value": "version"
+      }
+    ]
+  },
+  "agent_id": "education.hat.version",
+  "allowed_actions": [
+    "education.version"
+  ],
+  "block_ids": [
+    "version"
+  ],
+  "discipline": "version",
+  "display_name": "Executive Programs Version Hat",
+  "extends": "education.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'version' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "education",
+    "version"
+  ]
+}

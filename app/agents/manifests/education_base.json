@@ -1,0 +1,63 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "auto",
+    "put_off_by": [
+      "disable:education.base"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "unknown"
+      }
+    ]
+  },
+  "agent_id": "education.base",
+  "allowed_actions": [
+    "education.track_schema_kernel",
+    "education.program_calendar",
+    "education.rubric_grading",
+    "education.session_modes_and_prompts",
+    "education.domain_packs_and_reference_build",
+    "education.single_file_tool_skill_generator_lint",
+    "education.export_backup_restore",
+    "education.store_block_and_quality_gates",
+    "education.audit",
+    "education.auth",
+    "education.code",
+    "education.education_v2",
+    "education.image",
+    "education.ocr",
+    "education.pdf",
+    "education.program_engine",
+    "education.skills",
+    "education.storage",
+    "education.version",
+    "education.web"
+  ],
+  "context_sources": [
+    {
+      "description": "Tenant/project documents via hybrid retrieval",
+      "kind": "project_documents",
+      "source_id": "project_docs"
+    }
+  ],
+  "discipline": "base",
+  "display_name": "Executive Programs Base Agent",
+  "extends": null,
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "base",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "summary": "Shared product cortex adapted from RetailClient hat patterns: trusted context, ActionRegistry awareness, honesty policies. Discipline hats specialize this base \u2014 they never replace it.",
+  "tags": [
+    "base",
+    "factory-generated",
+    "education"
+  ]
+}

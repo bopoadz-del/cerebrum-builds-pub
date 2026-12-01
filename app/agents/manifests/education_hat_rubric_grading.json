@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:education.hat.rubric_grading"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "rubric_grading"
+      },
+      {
+        "type": "capability",
+        "value": "rubric_grading"
+      }
+    ]
+  },
+  "agent_id": "education.hat.rubric_grading",
+  "allowed_actions": [
+    "education.rubric_grading"
+  ],
+  "block_ids": [],
+  "discipline": "rubric_grading",
+  "display_name": "Executive Programs Rubric Grading Hat",
+  "extends": "education.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'rubric_grading' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "education",
+    "rubric_grading"
+  ]
+}

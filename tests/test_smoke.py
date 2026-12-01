@@ -107,7 +107,7 @@ def test_every_capability_handle_returns_mapping():
     failures = []
     from app.actions import track_schema_kernel
     try:
-        out = track_schema_kernel.handle({})
+        out = track_schema_kernel.handle({'title': 'sample', 'track_id': 'sample', 'track_yaml': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -115,7 +115,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('track_schema_kernel')
     from app.actions import program_calendar
     try:
-        out = program_calendar.handle({})
+        out = program_calendar.handle({'title': 'sample', 'track_id': 'sample', 'start_date': 'sample', 'length_weeks': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -123,7 +123,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('program_calendar')
     from app.actions import rubric_grading
     try:
-        out = rubric_grading.handle({})
+        out = rubric_grading.handle({'title': 'sample', 'track_id': 'sample', 'memo_scores': 'sample', 'defense_results': 'sample', 'capstone_status': 'ACCEPT', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -131,7 +131,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('rubric_grading')
     from app.actions import session_modes_and_prompts
     try:
-        out = session_modes_and_prompts.handle({})
+        out = session_modes_and_prompts.handle({'title': 'sample', 'track_id': 'sample', 'week': 'sample', 'session_kind': 'framework', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -139,7 +139,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('session_modes_and_prompts')
     from app.actions import domain_packs_and_reference_build
     try:
-        out = domain_packs_and_reference_build.handle({})
+        out = domain_packs_and_reference_build.handle({'title': 'sample', 'pack_id': 'sample', 'output_path': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -147,7 +147,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('domain_packs_and_reference_build')
     from app.actions import single_file_tool_skill_generator_lint
     try:
-        out = single_file_tool_skill_generator_lint.handle({})
+        out = single_file_tool_skill_generator_lint.handle({'title': 'sample', 'tool_name': 'sample', 'storage_key': 'sample', 'html': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -155,7 +155,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('single_file_tool_skill_generator_lint')
     from app.actions import export_backup_restore
     try:
-        out = export_backup_restore.handle({})
+        out = export_backup_restore.handle({'title': 'sample', 'track_id': 'sample', 'operation': 'export', 'enrolment_state': 'sample', 'backup_text': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -163,7 +163,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('export_backup_restore')
     from app.actions import store_block_and_quality_gates
     try:
-        out = store_block_and_quality_gates.handle({})
+        out = store_block_and_quality_gates.handle({'title': 'sample', 'block_id': 'sample', 'code': 'sample', 'version': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -171,7 +171,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('store_block_and_quality_gates')
     from app.actions import audit
     try:
-        out = audit.handle({})
+        out = audit.handle({'title': 'sample', 'message': 'sample', 'resource_type': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -179,7 +179,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('audit')
     from app.actions import auth
     try:
-        out = auth.handle({})
+        out = auth.handle({'title': 'sample', 'token': 'sample', 'role': 'sample', 'permission': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -187,7 +187,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('auth')
     from app.actions import code
     try:
-        out = code.handle({})
+        out = code.handle({'title': 'sample', 'code': 'sample', 'language': 'python', 'operation': 'analyze', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -195,7 +195,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('code')
     from app.actions import education_v2
     try:
-        out = education_v2.handle({})
+        out = education_v2.handle({'title': 'sample', 'text': 'sample', 'document_type': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -203,7 +203,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('education_v2')
     from app.actions import image
     try:
-        out = image.handle({})
+        out = image.handle({'title': 'sample', 'file_path': 'sample', 'operation': 'metadata', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -211,7 +211,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('image')
     from app.actions import ocr
     try:
-        out = ocr.handle({})
+        out = ocr.handle({'title': 'sample', 'file_path': 'sample', 'languages': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -219,7 +219,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('ocr')
     from app.actions import pdf
     try:
-        out = pdf.handle({})
+        out = pdf.handle({'title': 'sample', 'file_path': 'sample', 'operation': 'extract_text', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -227,7 +227,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('pdf')
     from app.actions import program_engine
     try:
-        out = program_engine.handle({})
+        out = program_engine.handle({'title': 'sample', 'operation': 'load_track', 'track_id': 'sample', 'track_yaml': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -235,7 +235,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('program_engine')
     from app.actions import skills
     try:
-        out = skills.handle({})
+        out = skills.handle({'title': 'sample', 'action': 'sample', 'deliverable': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -243,7 +243,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('skills')
     from app.actions import storage
     try:
-        out = storage.handle({})
+        out = storage.handle({'title': 'sample', 'filename': 'sample', 'content': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -251,7 +251,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('storage')
     from app.actions import version
     try:
-        out = version.handle({})
+        out = version.handle({'title': 'sample', 'block_id': 'sample', 'version': 'sample', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -259,7 +259,7 @@ def test_every_capability_handle_returns_mapping():
         _record_capability_failure('version')
     from app.actions import web
     try:
-        out = web.handle({})
+        out = web.handle({'title': 'sample', 'url': 'sample', 'operation': 'fetch', 'status': 'draft'})
     except Exception as exc:
         out = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)}
     if not isinstance(out, dict):
@@ -277,7 +277,7 @@ def test_every_capability_executes_end_to_end():
     import json as _json
     failures = []
     from app.actions import track_schema_kernel
-    out = track_schema_kernel.handle({})
+    out = track_schema_kernel.handle({'title': 'sample', 'track_id': 'sample', 'track_yaml': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('track_schema_kernel returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('track_schema_kernel')
@@ -288,7 +288,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('track_schema_kernel reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('track_schema_kernel')
     from app.actions import program_calendar
-    out = program_calendar.handle({})
+    out = program_calendar.handle({'title': 'sample', 'track_id': 'sample', 'start_date': 'sample', 'length_weeks': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('program_calendar returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('program_calendar')
@@ -299,7 +299,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('program_calendar reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('program_calendar')
     from app.actions import rubric_grading
-    out = rubric_grading.handle({})
+    out = rubric_grading.handle({'title': 'sample', 'track_id': 'sample', 'memo_scores': 'sample', 'defense_results': 'sample', 'capstone_status': 'ACCEPT', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('rubric_grading returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('rubric_grading')
@@ -310,7 +310,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('rubric_grading reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('rubric_grading')
     from app.actions import session_modes_and_prompts
-    out = session_modes_and_prompts.handle({})
+    out = session_modes_and_prompts.handle({'title': 'sample', 'track_id': 'sample', 'week': 'sample', 'session_kind': 'framework', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('session_modes_and_prompts returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('session_modes_and_prompts')
@@ -321,7 +321,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('session_modes_and_prompts reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('session_modes_and_prompts')
     from app.actions import domain_packs_and_reference_build
-    out = domain_packs_and_reference_build.handle({})
+    out = domain_packs_and_reference_build.handle({'title': 'sample', 'pack_id': 'sample', 'output_path': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('domain_packs_and_reference_build returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('domain_packs_and_reference_build')
@@ -332,7 +332,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('domain_packs_and_reference_build reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('domain_packs_and_reference_build')
     from app.actions import single_file_tool_skill_generator_lint
-    out = single_file_tool_skill_generator_lint.handle({})
+    out = single_file_tool_skill_generator_lint.handle({'title': 'sample', 'tool_name': 'sample', 'storage_key': 'sample', 'html': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('single_file_tool_skill_generator_lint returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('single_file_tool_skill_generator_lint')
@@ -343,7 +343,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('single_file_tool_skill_generator_lint reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('single_file_tool_skill_generator_lint')
     from app.actions import export_backup_restore
-    out = export_backup_restore.handle({})
+    out = export_backup_restore.handle({'title': 'sample', 'track_id': 'sample', 'operation': 'export', 'enrolment_state': 'sample', 'backup_text': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('export_backup_restore returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('export_backup_restore')
@@ -354,7 +354,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('export_backup_restore reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('export_backup_restore')
     from app.actions import store_block_and_quality_gates
-    out = store_block_and_quality_gates.handle({})
+    out = store_block_and_quality_gates.handle({'title': 'sample', 'block_id': 'sample', 'code': 'sample', 'version': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('store_block_and_quality_gates returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('store_block_and_quality_gates')
@@ -365,7 +365,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('store_block_and_quality_gates reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('store_block_and_quality_gates')
     from app.actions import audit
-    out = audit.handle({})
+    out = audit.handle({'title': 'sample', 'message': 'sample', 'resource_type': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('audit returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('audit')
@@ -376,7 +376,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('audit reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('audit')
     from app.actions import auth
-    out = auth.handle({})
+    out = auth.handle({'title': 'sample', 'token': 'sample', 'role': 'sample', 'permission': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('auth returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('auth')
@@ -387,7 +387,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('auth reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('auth')
     from app.actions import code
-    out = code.handle({})
+    out = code.handle({'title': 'sample', 'code': 'sample', 'language': 'python', 'operation': 'analyze', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('code returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('code')
@@ -398,7 +398,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('code reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('code')
     from app.actions import education_v2
-    out = education_v2.handle({})
+    out = education_v2.handle({'title': 'sample', 'text': 'sample', 'document_type': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('education_v2 returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('education_v2')
@@ -409,7 +409,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('education_v2 reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('education_v2')
     from app.actions import image
-    out = image.handle({})
+    out = image.handle({'title': 'sample', 'file_path': 'sample', 'operation': 'metadata', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('image returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('image')
@@ -420,7 +420,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('image reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('image')
     from app.actions import ocr
-    out = ocr.handle({})
+    out = ocr.handle({'title': 'sample', 'file_path': 'sample', 'languages': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('ocr returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('ocr')
@@ -431,7 +431,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('ocr reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('ocr')
     from app.actions import pdf
-    out = pdf.handle({})
+    out = pdf.handle({'title': 'sample', 'file_path': 'sample', 'operation': 'extract_text', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('pdf returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('pdf')
@@ -442,7 +442,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('pdf reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('pdf')
     from app.actions import program_engine
-    out = program_engine.handle({})
+    out = program_engine.handle({'title': 'sample', 'operation': 'load_track', 'track_id': 'sample', 'track_yaml': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('program_engine returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('program_engine')
@@ -453,7 +453,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('program_engine reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('program_engine')
     from app.actions import skills
-    out = skills.handle({})
+    out = skills.handle({'title': 'sample', 'action': 'sample', 'deliverable': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('skills returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('skills')
@@ -464,7 +464,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('skills reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('skills')
     from app.actions import storage
-    out = storage.handle({})
+    out = storage.handle({'title': 'sample', 'filename': 'sample', 'content': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('storage returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('storage')
@@ -475,7 +475,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('storage reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('storage')
     from app.actions import version
-    out = version.handle({})
+    out = version.handle({'title': 'sample', 'block_id': 'sample', 'version': 'sample', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('version returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('version')
@@ -486,7 +486,7 @@ def test_every_capability_executes_end_to_end():
         failures.append('version reported ok around a failed block call: ' + _json.dumps(out, default=str)[:300])
         _record_capability_failure('version')
     from app.actions import web
-    out = web.handle({})
+    out = web.handle({'title': 'sample', 'url': 'sample', 'operation': 'fetch', 'status': 'draft'})
     if not isinstance(out, dict):
         failures.append('web returned a non-dict: ' + repr(out)[:120])
         _record_capability_failure('web')

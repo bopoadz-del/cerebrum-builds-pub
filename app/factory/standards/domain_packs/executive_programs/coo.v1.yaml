@@ -1,0 +1,330 @@
+schema_version: "track.v1"
+id: "coo"
+name: "The Chief Operating Officer Program"
+audience: "Sitting and incoming chief operating officers who own delivery across several sites, plants or depots."
+length_weeks: 16
+hours_per_week: 9
+
+rubric:
+  points_each: 20
+  bands:
+    A: 90
+    B: 80
+    C: 70
+    rewrite_below: 70
+  criteria:
+    - name: "Decision named, with owner and date"
+      full_marks: "The decision, the owner and the date appear in the first three sentences, and a reader could act on them without asking a question."
+    - name: "Numbers behind the recommendation"
+      full_marks: "Every load-bearing claim carries a number with its unit and its period, and the one assumption you would test first is named."
+    - name: "Alternatives priced and rejected"
+      full_marks: "At least two rejected options are costed with the same arithmetic as the recommendation, and each is rejected for a stated reason."
+    - name: "Risk and its early warning signal"
+      full_marks: "The deliverable names the risk that would stop the plan and the operating indicator that would show it first."
+    - name: "Executive register, no filler"
+      full_marks: "One page of decisions: no adjectives doing the work of evidence, no summary of the reading, nothing a supervisor could not act on."
+
+weights:
+  memos: 60
+  defenses: 20
+  capstone: 20
+
+terms:
+  - number: 1
+    name: "Diagnosing the operating system"
+    outcome: "Produce a defended diagnosis of the constraint in your own operation, not a list of symptoms."
+    defense_minutes: 45
+    weeks:
+      - number: 1
+        theme: "Where the constraint actually sits"
+        readings:
+          - title: "Reading the plant floor as a queue"
+            author: "Dana Oyelaran"
+            chapters: "chapters 2-4"
+          - title: "The five questions a new operator should ask"
+            author: "Marcus Delacroix"
+        case:
+          title: "The line that speeds up when it slows down"
+          decision_question: "Should the new operations director spend the capital budget on the bottleneck machine or on the scheduling desk that feeds it?"
+          public_sources:
+            - "Public filing: annual report, manufacturing note, fiscal 2021"
+            - "Public account: plant tour write-up, trade weekly, 2019"
+        deliverable:
+          title: "Constraint memo"
+          brief: "One page naming the constraint in your own operation, the evidence that it is the constraint rather than a symptom, and the decision you would take this quarter. Numbers, not adjectives."
+          pages: 2
+
+      - number: 2
+        theme: "Cycle time and the cost of waiting"
+        readings:
+          - title: "Variation is a policy, not a weather event"
+            author: "Henrik Aaltonen"
+            chapters: "chapters 1 and 5"
+        case:
+          title: "Four days of inventory, one day of trust"
+          decision_question: "Should the COO release a third of working capital before the customer promise has been renegotiated?"
+          public_sources:
+            - "Public filing: annual report, inventory footnote, fiscal 2022"
+            - "Public interview: supply chief, industry podcast, 2021"
+        deliverable:
+          title: "Waiting-cost worksheet"
+          brief: "Model the cost of one day of waiting at three points in your own flow, show the arithmetic, and name the assumption you would defend under challenge."
+          pages: 2
+
+      - number: 3
+        theme: "Quality as an operating choice"
+        readings:
+          - title: "The rework ledger nobody reads"
+            author: "Priya Raghunathan"
+          - title: "Costing a defect twice"
+            author: "Anneke Brouwer"
+        case:
+          title: "The recall that was cheaper to hide"
+          decision_question: "Do you disclose the defect rate before the regulator asks, knowing the quarter closes in nine days?"
+          public_sources:
+            - "Public filing: current report, product safety disclosure, 2020"
+            - "Public notice: regulator recall bulletin, 2020"
+        deliverable:
+          title: "Cost-of-quality ledger"
+          brief: "Rebuild last year's rework, scrap and warranty cost for one product line in your operation, and state which line item you would attack first and why."
+          pages: 3
+
+      - number: 4
+        theme: "The operating review that changes nothing"
+        readings:
+          - title: "Meetings that decide"
+            author: "Marcus Delacroix"
+            chapters: "chapters 3 and 6"
+        case:
+          title: "Eleven slides, no decision"
+          decision_question: "Should the monthly operating review be killed outright, or rebuilt around three decisions and a standing owner?"
+          public_sources:
+            - "Public account: board letter on operating cadence, 2018"
+            - "Public filing: annual report, governance section, 2021"
+        deliverable:
+          title: "Review redesign brief"
+          brief: "Redesign your own monthly review: the three decisions it must produce, the inputs each needs, the owner of each, and what you will stop sending."
+          pages: 2
+
+  - number: 2
+    name: "Designing flow"
+    outcome: "Redesign a delivery flow end to end and defend the service level it can actually hold."
+    defense_minutes: 45
+    weeks:
+      - number: 5
+        theme: "Service level as a promise, not a target"
+        readings:
+          - title: "Promising a date you can keep"
+            author: "Ines Kowalczyk"
+            chapters: "chapters 1-3"
+        case:
+          title: "The twenty-four hour promise"
+          decision_question: "Should the COO publish a next-day delivery promise while two of four depots still miss two-day delivery?"
+          public_sources:
+            - "Public filing: annual report, fulfilment commitments, fiscal 2022"
+            - "Public press: customer complaint coverage, 2021"
+        deliverable:
+          title: "Promise audit"
+          brief: "Measure your own on-time performance by segment, and state the promise you could publish next month without breaching it in the first week."
+          pages: 2
+
+      - number: 6
+        theme: "Capacity before capital"
+        readings:
+          - title: "Buying capacity you already own"
+            author: "Dana Oyelaran"
+          - title: "Overtime is a capital decision"
+            author: "Tomas Iglesias"
+        case:
+          title: "The second shift nobody scheduled"
+          decision_question: "Does the plant add a second shift or buy the machine that removes the changeover?"
+          public_sources:
+            - "Public filing: annual report, capital expenditure note, 2020"
+            - "Public account: labour agreement summary, 2019"
+        deliverable:
+          title: "Capacity options memo"
+          brief: "Three options to add twenty percent capacity, their true cost including overtime and quality fallout, and your recommendation with the number that decides it."
+          pages: 3
+
+      - number: 7
+        theme: "Scheduling under real constraints"
+        readings:
+          - title: "The schedule is a negotiation"
+            author: "Tomas Iglesias"
+            chapters: "chapters 4-5"
+        case:
+          title: "Two customers, one slot, one quarter"
+          decision_question: "Which customer loses the constrained slot when both contracts carry penalty clauses and one is your largest account?"
+          public_sources:
+            - "Public filing: annual report, customer concentration note, 2021"
+            - "Public account: contract dispute coverage, 2022"
+        deliverable:
+          title: "Allocation decision"
+          brief: "Take a live allocation conflict in your business to a written decision: the criteria, the trade-off accepted, who is told what and by when."
+          pages: 2
+
+      - number: 8
+        theme: "Supplier concentration and the single point of failure"
+        readings:
+          - title: "Counting your suppliers' suppliers"
+            author: "Anneke Brouwer"
+            chapters: "chapters 2 and 7"
+        case:
+          title: "One component, three countries, one tariff"
+          decision_question: "Do you dual-source at a twelve percent unit cost increase before the tariff review lands?"
+          public_sources:
+            - "Public filing: annual report, supply chain risk factor, 2022"
+            - "Public notice: tariff schedule amendment, 2019"
+        deliverable:
+          title: "Sourcing risk note"
+          brief: "Map the two components that could stop your operation, and price the dual-source option against the exposure it removes."
+          pages: 2
+
+  - number: 3
+    name: "Running the numbers and the people"
+    outcome: "Hold a defensible position on cost, capital and the people who deliver the work."
+    defense_minutes: 45
+    weeks:
+      - number: 9
+        theme: "Unit economics you can defend"
+        readings:
+          - title: "The margin that disappears at scale"
+            author: "Priya Raghunathan"
+          - title: "Contribution before conviction"
+            author: "Henrik Aaltonen"
+        case:
+          title: "Growth that lost money"
+          decision_question: "Do you close the fastest-growing region or reprice it, with the board meeting in three weeks?"
+          public_sources:
+            - "Public filing: annual report, segment results, fiscal 2021"
+            - "Public transcript: earnings call commentary on regional mix, 2021"
+        deliverable:
+          title: "Unit economics paper"
+          brief: "Rebuild contribution margin for your largest product family, and name the volume at which it stops earning its cost of capital."
+          pages: 3
+
+      - number: 10
+        theme: "Working capital and the cash cycle"
+        readings:
+          - title: "Cash is an operating decision"
+            author: "Henrik Aaltonen"
+            chapters: "chapters 6-8"
+        case:
+          title: "The discount that financed the customer"
+          decision_question: "Should you extend payment terms to win the contract that fills the plant for two years?"
+          public_sources:
+            - "Public filing: annual report, receivables note, 2022"
+            - "Public account: receivables ageing disclosure, 2022"
+        deliverable:
+          title: "Cash cycle memo"
+          brief: "Model the cash cycle impact of one commercial term you are negotiating now. Show days outstanding and cash released, not adjectives."
+          pages: 2
+
+      - number: 11
+        theme: "The frontline supervisor"
+        readings:
+          - title: "The first ninety days of a shift lead"
+            author: "Marcus Delacroix"
+          - title: "Why good operators leave"
+            author: "Ines Kowalczyk"
+        case:
+          title: "Attrition in the first year"
+          decision_question: "Do you raise pay, change the shift pattern, or change who supervises, with a fixed budget and one year to show a result?"
+          public_sources:
+            - "Public filing: annual report, human capital disclosure, 2022"
+            - "Public report: labour turnover survey, 2021"
+        deliverable:
+          title: "Retention plan"
+          brief: "Diagnose first-year attrition in your own operation, and commit to one intervention with a measurable target and a review date."
+          pages: 2
+
+      - number: 12
+        theme: "Safety, compliance and the licence to operate"
+        readings:
+          - title: "The incident you did not report"
+            author: "Anneke Brouwer"
+            chapters: "chapters 3-4"
+        case:
+          title: "The near miss and the audit"
+          decision_question: "Do you report the near miss that will trigger an audit two weeks before the capital request is heard?"
+          public_sources:
+            - "Public filing: annual report, safety performance section, 2021"
+            - "Public notice: regulator inspection findings, 2020"
+        deliverable:
+          title: "Safety decision brief"
+          brief: "Take one live safety trade-off in your operation and write the decision as you would defend it to a regulator and to the shift that raised it."
+          pages: 2
+
+  - number: 4
+    name: "Leading the transformation"
+    outcome: "Put a costed transformation in front of a board and survive the defense."
+    defense_minutes: 45
+    weeks:
+      - number: 13
+        theme: "The case for change in numbers"
+        readings:
+          - title: "Making the case in one page"
+            author: "Ines Kowalczyk"
+            chapters: "chapters 2 and 9"
+        case:
+          title: "The transformation that was announced twice"
+          decision_question: "Do you restart the programme under a new name or defend the one the organisation has already disowned?"
+          public_sources:
+            - "Public filing: current report, restructuring announcement, 2019"
+            - "Public account: staff meeting coverage, 2020"
+        deliverable:
+          title: "Transformation case"
+          brief: "One page making the financial case for your transformation: baseline, target, investment, payback, and the assumption you are least sure of."
+          pages: 1
+
+      - number: 14
+        theme: "Sequencing and the first hundred days"
+        readings:
+          - title: "Sequence beats speed"
+            author: "Tomas Iglesias"
+            chapters: "chapters 1-2"
+        case:
+          title: "Three plants, one year, no second chance"
+          decision_question: "Which plant goes first when the board funds two of the three and wants a proof point inside a year?"
+          public_sources:
+            - "Public filing: annual report, manufacturing footprint disclosure, 2022"
+            - "Public interview: programme director, trade press, 2021"
+        deliverable:
+          title: "Sequencing plan"
+          brief: "Sequence your first hundred days: what changes, in what order, with which owner, and which visible proof point tells you the sequence is working."
+          pages: 2
+
+      - number: 15
+        theme: "The board conversation"
+        readings:
+          - title: "Answering the question behind the question"
+            author: "Marcus Delacroix"
+            chapters: "chapters 5-6"
+        case:
+          title: "The board member who does not believe the number"
+          decision_question: "Do you defend the savings estimate or bring the board the range you actually believe?"
+          public_sources:
+            - "Public account: shareholder letter on the cost programme, 2020"
+            - "Public filing: proxy statement, incentive metrics, 2022"
+        deliverable:
+          title: "Board defence pack"
+          brief: "Draft the four slides you would take to a board on your programme, with the challenge you expect on each and your answer to it."
+          pages: 3
+
+      - number: 16
+        theme: "Handover and the operating legacy"
+        readings:
+          - title: "What survives your departure"
+            author: "Dana Oyelaran"
+          - title: "Standards as a form of respect"
+            author: "Priya Raghunathan"
+        case:
+          title: "The standard that left with the manager"
+          decision_question: "Do you codify the operating standard now, or let the next leader earn the right to reset it?"
+          public_sources:
+            - "Public filing: annual report, management changes, 2022"
+            - "Public account: succession coverage, 2021"
+        deliverable:
+          title: "Operating legacy memo"
+          brief: "State the three operating standards that must outlive you, how each is made durable, and the one you would deliberately let go."
+          pages: 2

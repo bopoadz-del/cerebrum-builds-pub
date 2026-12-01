@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:education.hat.skills"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "skills"
+      },
+      {
+        "type": "capability",
+        "value": "skills"
+      }
+    ]
+  },
+  "agent_id": "education.hat.skills",
+  "allowed_actions": [
+    "education.skills"
+  ],
+  "block_ids": [
+    "skills"
+  ],
+  "discipline": "skills",
+  "display_name": "Executive Programs Skills Hat",
+  "extends": "education.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'skills' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "education",
+    "skills"
+  ]
+}

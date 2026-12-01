@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Executive Programs</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="claude:features" content="copy dictation export restore two_tap_clear">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;family=400:wght@600&amp;display=swap">
+  <style>
+    /* token block first: every rule below is painted from these */
+    :root {
+      color-scheme: light;
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --ink: #1d1c1a;
+      --muted: #5c5852;
+      --line: #d9d5ca;
+      --bar: #ffffff;
+      --bar-ink: #1d1c1a;
+      --accent: #315b3a;
+      --accent-ink: #ffffff;
+      --focus: #0b5fff;
+      --danger: #a3231b;
+      --fg: #1b1b18;
+      --font-heading: "Fraunces", Georgia, "Iowan Old Style", serif;
+      --font-body: "400", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #12130f;
+        --surface: #1e1e18;
+        --ink: #f2efe7;
+        --muted: #b3ada1;
+        --line: #33352c;
+        --bar: #1e1e18;
+        --bar-ink: #f2efe7;
+        --accent: #8fc79a;
+        --accent-ink: #241a00;
+        --focus: #8ab4ff;
+        --danger: #ff8a7a;
+        --fg: #f2f0e8;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #12130f;
+      --surface: #1e1e18;
+      --ink: #f2efe7;
+      --muted: #b3ada1;
+      --line: #33352c;
+      --bar: #1e1e18;
+      --bar-ink: #f2efe7;
+      --accent: #8fc79a;
+      --accent-ink: #241a00;
+      --focus: #8ab4ff;
+      --danger: #ff8a7a;
+      --fg: #f2f0e8;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --ink: #1d1c1a;
+      --muted: #5c5852;
+      --line: #d9d5ca;
+      --bar: #ffffff;
+      --bar-ink: #1d1c1a;
+      --accent: #315b3a;
+      --accent-ink: #ffffff;
+      --focus: #0b5fff;
+      --danger: #a3231b;
+      --fg: #1b1b18;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--bar);
+      z-index: 50;
+      pointer-events: none;
+    }
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      padding-bottom: 6px;
+      background: var(--bar);
+      color: var(--bar-ink);
+      border-bottom: 1px solid var(--line);
+    }
+    .title {
+      margin: 8px 0 4px;
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 2px 0 4px;
+    }
+    .tabs > [role="tab"] {
+      flex: 0 0 auto;
+      min-width: 0;
+    }
+    [role="tab"] {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9375rem;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    [role="tab"][aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px max(16px, env(safe-area-inset-right, 0px))
+        max(24px, env(safe-area-inset-bottom, 0px))
+        max(16px, env(safe-area-inset-left, 0px));
+    }
+    .panel[hidden], [hidden] { display: none !important; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 0 0 14px;
+      min-width: 0;
+    }
+    .card-title {
+      margin: 0 0 8px;
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      min-width: 0;
+    }
+    .grid > *, .row > *, .stack > *, .panel, .field {
+      min-width: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .stack { display: grid; gap: 10px; }
+    p, li, h1, h2, h3, label, span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .lede { margin: 0 0 10px; color: var(--muted); }
+    button, input[type="file"] {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 12px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    button[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    button.danger { border-color: var(--danger); color: var(--danger); }
+    textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      resize: vertical;
+      min-width: 0;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 0 10px;
+    }
+    .wrap table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      font-size: 0.9375rem;
+    }
+    .wrap th, .wrap td {
+      border-bottom: 1px solid var(--line);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: max(16px, env(safe-area-inset-bottom, 0px));
+      max-width: min(100% - 32px, 420px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.9375rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: opacity 140ms ease-out;
+      pointer-events: none;
+      z-index: 60;
+    }
+    .toast[data-visible="true"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    @media (max-width: 400px) {
+      main { padding-left: max(16px, env(safe-area-inset-left, 0px)); }
+      .title { font-size: 1.125rem; }
+    }
+  </style>
+  </head>
+  <body>
+  <header class="bar" role="banner">
+        <h1 class="title" id="tool-title">Executive Programs</h1>
+        <div class="tabs" id="tablist" role="tablist" aria-label="Sections">
+          <button type="button" role="tab" class="tab" id="tab-tracks" data-tab="tracks" aria-controls="panel-tracks" aria-selected="true" tabindex="0">Tracks</button>
+          <button type="button" role="tab" class="tab" id="tab-week" data-tab="week" aria-controls="panel-week" aria-selected="false" tabindex="-1">This week</button>
+        </div>
+  </header>
+  <main id="main">
+        <section class="panel card" id="panel-tracks" role="tabpanel" aria-labelledby="tab-tracks" tabindex="0">
+<section class="stack"><h2 id="tracks-title">Program tracks</h2><p class="lede" data-bind="tracks.summary"></p><div class="wrap"><table><thead><tr><th scope="col">Track</th><th scope="col">Weeks</th></tr></thead><tbody id="track-rows"></tbody></table></div></section>
+        </section>
+        <section class="panel card" id="panel-week" role="tabpanel" aria-labelledby="tab-week" tabindex="0" hidden>
+<section class="stack"><h2 id="week-title">This week</h2><label for="week-note">Notes</label><textarea id="week-note" data-field="week.note" rows="6"></textarea><div class="row"><button id="copy-week" type="button">Copy as Markdown</button></div></section>
+        </section>
+        <section class="card" id="actions-card" aria-labelledby="actions-title">
+          <h2 class="card-title" id="actions-title">Actions</h2>
+          <div class="row" id="action-row">
+            <button type="button" id="btn-copy-md">Copy as Markdown</button>
+            <button type="button" id="btn-copy-json">Copy as JSON</button>
+            <button type="button" id="btn-theme" aria-pressed="false">Toggle theme</button>
+          </div>
+          <div class="row" id="export-zone" hidden>
+            <button type="button" id="btn-export-md">Download .md</button>
+            <button type="button" id="btn-export-json">Download .json</button>
+          </div>
+          <div class="row" id="clear-zone">
+            <button type="button" id="btn-clear" class="danger">Clear saved data</button>
+          </div>
+        </section>
+        <section class="card" id="restore-card" aria-labelledby="restore-title">
+          <h2 class="card-title" id="restore-title">Restore</h2>
+          <div class="stack">
+            <label for="restore-text">Paste saved JSON</label>
+            <textarea id="restore-text" rows="4" spellcheck="false"></textarea>
+            <div class="row">
+              <button type="button" id="btn-restore-paste">Restore from paste</button>
+            </div>
+            <label for="restore-file">Or choose a saved JSON file</label>
+            <input type="file" id="restore-file" accept=".json,application/json">
+          </div>
+        </section>
+        <section class="card" id="dictation-card" aria-labelledby="dictation-title">
+          <h2 class="card-title" id="dictation-title">Dictation</h2>
+          <div class="stack">
+            <label for="dictation-text">Spoken notes</label>
+            <textarea id="dictation-text" data-field="notes" rows="4"></textarea>
+            <div class="row">
+              <button type="button" id="btn-dictate" aria-pressed="false" hidden>Start dictation</button>
+            </div>
+          </div>
+        </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" data-visible="false"></div>
+  <script>
+  /* ===== SECTION: DATA ===== */
+  const DATA = {
+    "ceo.v1": {
+      "audience": "Sitting chief executives and divisional presidents moving to group leadership of a listed business.",
+      "hours_per_week": 9,
+      "id": "ceo",
+      "length_weeks": 16,
+      "name": "The Chief Executive Officer Program",
+      "rubric": {
+        "bands": {
+          "A": 90,
+          "B": 80,
+          "C": 70,
+          "rewrite_below": 70
+        },
+        "criteria": [
+          {
+            "full_marks": "The deliverable states whose mandate you are acting on and which stakeholders the decision serves or costs.",
+            "name": "Mandate and stakeholder named"
+          },
+          {
+            "full_marks": "One option is chosen and the foregone benefit is written down in the same paragraph, with no both-ways recommendation.",
+            "name": "Trade-off stated, not hedged"
+          },
+          {
+            "full_marks": "The chosen path carries a number in money or in senior people, with the period it is measured over.",
+            "name": "Capital or talent consequence costed"
+          },
+          {
+            "full_marks": "The strongest fact against the recommendation is quoted and answered, not omitted or softened.",
+            "name": "Disconfirming evidence addressed"
+          },
+          {
+            "full_marks": "A director could vote on the page as written; no appendix is needed to find the decision.",
+            "name": "Board-ready in one page"
+          }
+        ],
+        "points_each": 20
+      },
+      "schema_version": "track.v1",
+      "terms": [
+        {
+          "defense_minutes": 45,
+          "name": "The mandate",
+          "number": 1,
+          "outcome": "Define the mandate you actually hold, the one you need, and the first decision that proves the difference.",
+          "weeks": [
+            {
+              "case": {
+                "decision_question": "Do you accept the stated turnaround mandate or negotiate a growth mandate before you sign?",
+                "public_sources": [
+                  "Public filing: annual report, chair statement, fiscal 2021",
+                  "Public account: appointment coverage, financial press, 2020"
+                ],
+                "title": "The mandate that arrived with the offer letter"
+              },
+              "deliverable": {
+                "brief": "Write the mandate you believe you hold in one page: what you own, what you merely influence, and the first decision that will show which of the two you have.",
+                "pages": 2,
+                "title": "Mandate memo"
+              },
+              "number": 1,
+              "readings": [
+                {
+                  "author": "Rosalind Achterberg",
+                  "chapters": "chapters 1-3",
+                  "title": "The mandate you are given and the one you need"
+                },
+                {
+                  "author": "Julian Mbeki",
+                  "title": "Reading a chair before the first meeting"
+                }
+              ],
+              "theme": "What the board hired you to do"
+            },
+            {
+              "case": {
+                "decision_question": "Do you cut the plan to three priorities before the capital markets day, knowing two businesses will be told they are no longer core?",
+                "public_sources": [
+                  "Public filing: annual report, strategy review section, 2022",
+                  "Public transcript: capital markets day presentation, 2021"
+                ],
+                "title": "The strategy document with eleven priorities"
+              },
+              "deliverable": {
+                "brief": "Reduce your own strategy to the three choices that actually decide the next five years, and name what each choice forbids.",
+                "pages": 2,
+                "title": "Three-choices paper"
+              },
+              "number": 2,
+              "readings": [
+                {
+                  "author": "Rosalind Achterberg",
+                  "chapters": "chapters 4-6",
+                  "title": "Five choices that decide a decade"
+                }
+              ],
+              "theme": "Strategy as a set of choices, not a plan"
+            },
+            {
+              "case": {
+                "decision_question": "Do you make the unpopular plant decision in week six or spend a quarter building consent?",
+                "public_sources": [
+                  "Public filing: annual report, operational footprint note, 2020",
+                  "Public account: site closure coverage, regional press, 2019"
+                ],
+                "title": "Six weeks in, one plant still waits"
+              },
+              "deliverable": {
+                "brief": "Write your first hundred days as a decision calendar: what you decide, when, on what evidence, and what you deliberately leave alone.",
+                "pages": 2,
+                "title": "First-hundred-days plan"
+              },
+              "number": 3,
+              "readings": [
+                {
+                  "author": "Julian Mbeki",
+                  "chapters": "chapters 2-4",
+                  "title": "Listening tours that change nothing"
+                },
+                {
+                  "author": "Constance Oloo",
+                  "title": "The decision you make in week six"
+                }
+              ],
+              "theme": "The first hundred days, again"
+            },
+            {
+              "case": {
+                "decision_question": "How do you split a fixed pool of capital between a buyback the market expects and a plant the operation needs?",
+                "public_sources": [
+                  "Public filing: annual report, capital allocation policy, 2022",
+                  "Public transcript: earnings call commentary on shareholder returns, 2021"
+                ],
+                "title": "Buyback, dividend or the plant"
+              },
+              "deliverable": {
+                "brief": "State the rule you will actually apply to capital requests for the next three years, and show it deciding two live cases in your business.",
+                "pages": 3,
+                "title": "Capital allocation rule"
+              },
+              "number": 4,
+              "readings": [
+                {
+                  "author": "Constance Oloo",
+                  "chapters": "chapters 3 and 8",
+                  "title": "The balance sheet is the strategy"
+                }
+              ],
+              "theme": "Capital allocation as the real strategy"
+            }
+          ]
+        },
+        {
+          "defense_minutes": 45,
+          "name": "Growth and the portfolio",
+          "number": 2,
+          "outcome": "Take a portfolio position: what you will grow, what you will sell, and what you will stop funding.",
+          "weeks": [
+            {
+              "case": {
+                "decision_question": "Do you fund the growth line that consumes cash for another three years, or hold it at its current size?",
+                "public_sources": [
+                  "Public filing: annual report, segment disclosure, fiscal 2022",
+                  "Public account: analyst note on working capital, 2022"
+                ],
+                "title": "The fastest-growing line that eats cash"
+              },
+              "deliverable": {
+                "brief": "Decompose your last three years of growth into price, volume, mix and acquisition, then say which source you are actually betting on next year.",
+                "pages": 2,
+                "title": "Growth source memo"
+              },
+              "number": 5,
+              "readings": [
+                {
+                  "author": "Emeka Nwosu",
+                  "chapters": "chapters 1-4",
+                  "title": "Growth arithmetic for sceptics"
+                }
+              ],
+              "theme": "Where growth actually comes from"
+            },
+            {
+              "case": {
+                "decision_question": "Do you hold the earn-out and the founders, or take the savings and let them leave?",
+                "public_sources": [
+                  "Public filing: current report, acquisition completion, 2019",
+                  "Public filing: annual report, goodwill impairment note, 2022"
+                ],
+                "title": "The integration that lost the founders"
+              },
+              "deliverable": {
+                "brief": "Write the post-mortem of one acquisition you lived through: the thesis, what the diligence missed, and the clause you would now insist on.",
+                "pages": 3,
+                "title": "Post-mortem on an acquisition"
+              },
+              "number": 6,
+              "readings": [
+                {
+                  "author": "Emeka Nwosu",
+                  "chapters": "chapters 5-7",
+                  "title": "The synergy spreadsheet nobody revisits"
+                },
+                {
+                  "author": "Rosalind Achterberg",
+                  "title": "Buying a management team you cannot keep"
+                }
+              ],
+              "theme": "The acquisition you would not repeat"
+            },
+            {
+              "case": {
+                "decision_question": "Do you sell the division that carries the group multiple, with the proceeds uncertain and the board split?",
+                "public_sources": [
+                  "Public filing: annual report, portfolio review, 2021",
+                  "Public account: divestment speculation coverage, 2022"
+                ],
+                "title": "The division that flatters the multiple"
+              },
+              "deliverable": {
+                "brief": "Make the case for or against divesting one part of your business: the buyer, the price logic, the stranded cost, and the story you tell the people inside it.",
+                "pages": 3,
+                "title": "Divestment case"
+              },
+              "number": 7,
+              "readings": [
+                {
+                  "author": "Constance Oloo",
+                  "title": "Selling the business you built"
+                }
+              ],
+              "theme": "Divestment and the courage to shrink"
+            },
+            {
+              "case": {
+                "decision_question": "Do you hold the price rise through the loss of the account that made your reputation?",
+                "public_sources": [
+                  "Public filing: annual report, customer concentration note, 2022",
+                  "Public transcript: earnings call commentary on pricing, 2021"
+                ],
+                "title": "The price rise that lost the anchor account"
+              },
+              "deliverable": {
+                "brief": "Take a live price move in your business and defend it: the elasticity evidence, the account you are willing to lose, and the signal it sends to the rest.",
+                "pages": 2,
+                "title": "Pricing decision brief"
+              },
+              "number": 8,
+              "readings": [
+                {
+                  "author": "Emeka Nwosu",
+                  "chapters": "chapters 2 and 6",
+                  "title": "Pricing is a board decision"
+                }
+              ],
+              "theme": "Pricing power and the customer you can lose"
+            }
+          ]
+        },
+        {
+          "defense_minutes": 45,
+          "name": "The organisation as an instrument",
+          "number": 3,
+          "outcome": "Set the incentives, the top two layers and the culture that the strategy actually needs.",
+          "weeks": [
+            {
+              "case": {
+                "decision_question": "Do you change the incentive plan mid-year, accepting the pay cut it implies for your best performers?",
+                "public_sources": [
+                  "Public filing: proxy statement, incentive plan disclosure, 2022",
+                  "Public account: sales compensation coverage, trade press, 2021"
+                ],
+                "title": "The sales incentive that sold the wrong thing"
+              },
+              "deliverable": {
+                "brief": "Redesign one incentive plan in your business so it pays for what the strategy needs, and show who loses money under the new plan.",
+                "pages": 2,
+                "title": "Incentive redesign"
+              },
+              "number": 9,
+              "readings": [
+                {
+                  "author": "Constance Oloo",
+                  "chapters": "chapters 1-3",
+                  "title": "Paying for the behaviour you said you wanted"
+                },
+                {
+                  "author": "Julian Mbeki",
+                  "title": "The bonus that punished honesty"
+                }
+              ],
+              "theme": "Incentives are the real org chart"
+            },
+            {
+              "case": {
+                "decision_question": "Do you appoint the internal candidate now or run an external search and risk losing both?",
+                "public_sources": [
+                  "Public filing: annual report, management changes, 2021",
+                  "Public account: executive search coverage, financial press, 2022"
+                ],
+                "title": "Two candidates, one seat, one resignation"
+              },
+              "deliverable": {
+                "brief": "Assess your own top two layers against the strategy: who is in the wrong seat, who is ready, and what you will do this quarter about the gap.",
+                "pages": 3,
+                "title": "Top-team assessment"
+              },
+              "number": 10,
+              "readings": [
+                {
+                  "author": "Rosalind Achterberg",
+                  "chapters": "chapters 7-9",
+                  "title": "Succession is not a list"
+                }
+              ],
+              "theme": "Talent at the top two layers"
+            },
+            {
+              "case": {
+                "decision_question": "Do you take the headcount reduction in one move or stage it across two quarters to protect capability?",
+                "public_sources": [
+                  "Public filing: current report, restructuring plan, 2020",
+                  "Public account: employee reaction coverage, 2020"
+                ],
+                "title": "The cost cut that took the wrong people"
+              },
+              "deliverable": {
+                "brief": "Describe what your organisation does when the numbers turn, with evidence, and name the one behaviour you will change before the next downturn.",
+                "pages": 2,
+                "title": "Culture-under-pressure memo"
+              },
+              "number": 11,
+              "readings": [
+                {
+                  "author": "Julian Mbeki",
+                  "chapters": "chapters 4-6",
+                  "title": "What a bad quarter reveals"
+                },
+                {
+                  "author": "Emeka Nwosu",
+                  "title": "The cost programme and the people who stay"
+                }
+              ],
+              "theme": "Culture when the numbers turn"
+            },
+            {
+              "case": {
+                "decision_question": "Do you guide the market down two weeks early, or report the miss and explain it afterwards?",
+                "public_sources": [
+                  "Public transcript: earnings call, guidance commentary, 2021",
+                  "Public account: share price reaction coverage, 2021"
+                ],
+                "title": "The quarter you could have guided down"
+              },
+              "deliverable": {
+                "brief": "Write the three sentences you would use to describe your business to a long-only investor, and the metric you would put beside them.",
+                "pages": 2,
+                "title": "Investor narrative"
+              },
+              "number": 12,
+              "readings": [
+                {
+                  "author": "Constance Oloo",
+                  "chapters": "chapters 5-7",
+                  "title": "The guidance you should not give"
+                }
+              ],
+              "theme": "The investor conversation"
+            }
+          ]
+        },
+        {
+          "defense_minutes": 45,
+          "name": "The chief executive in public",
+          "number": 4,
+          "outcome": "Act as a public officer of the company: stakeholders, crisis, succession and your own exit.",
+          "weeks": [
+            {
+              "case": {
+                "decision_question": "Do you close the plant on the announced date, or extend for a year to let the town find a buyer?",
+                "public_sources": [
+                  "Public filing: annual report, community commitments, 2022",
+                  "Public account: local press coverage of the closure, 2021"
+                ],
+                "title": "The plant town and the closure notice"
+              },
+              "deliverable": {
+                "brief": "Take one decision in your business with a clear loser, and write how you will tell that stakeholder, when, and what you will offer.",
+                "pages": 2,
+                "title": "Stakeholder decision memo"
+              },
+              "number": 13,
+              "readings": [
+                {
+                  "author": "Rosalind Achterberg",
+                  "chapters": "chapters 10-11",
+                  "title": "The stakeholder map that changes decisions"
+                }
+              ],
+              "theme": "Stakeholders and the licence to operate"
+            },
+            {
+              "case": {
+                "decision_question": "Do you speak publicly within the first hour, before the cause is known, or wait for the facts and lose the narrative?",
+                "public_sources": [
+                  "Public notice: service outage statement, 2021",
+                  "Public account: news coverage of the outage, 2021"
+                ],
+                "title": "The outage that made the news"
+              },
+              "deliverable": {
+                "brief": "Write the first-hour protocol you would actually follow: who is called, what you say, what you refuse to say, and who owns the facts.",
+                "pages": 2,
+                "title": "Crisis protocol"
+              },
+              "number": 14,
+              "readings": [
+                {
+                  "author": "Julian Mbeki",
+                  "chapters": "chapters 1-4",
+                  "title": "The first hour of a crisis"
+                },
+                {
+                  "author": "Constance Oloo",
+                  "title": "Speaking before the facts are in"
+                }
+              ],
+              "theme": "Crisis in the first hour"
+            },
+            {
+              "case": {
+                "decision_question": "Do you back the internal successor the board doubts, or accept the external candidate and shorten your own influence?",
+                "public_sources": [
+                  "Public filing: proxy statement, succession disclosure, 2022",
+                  "Public account: leadership transition coverage, 2022"
+                ],
+                "title": "The successor the board did not choose"
+              },
+              "deliverable": {
+                "brief": "State your succession position: the criteria, the candidates, the timing, and the honest reason you might be wrong about the best one.",
+                "pages": 3,
+                "title": "Succession position"
+              },
+              "number": 15,
+              "readings": [
+                {
+                  "author": "Emeka Nwosu",
+                  "chapters": "chapters 8-10",
+                  "title": "Leaving well"
+                }
+              ],
+              "theme": "Succession and the long shadow"
+            },
+            {
+              "case": {
+                "decision_question": "Do you approve the ten-year investment on your final board paper, knowing the payback lands after you leave?",
+                "public_sources": [
+                  "Public filing: annual report, capital commitments, 2022",
+                  "Public transcript: final earnings call commentary, 2023"
+                ],
+                "title": "The last capital request"
+              },
+              "deliverable": {
+                "brief": "Write the memo you would want read at your own exit: the three decisions that mattered, the one you would repeat, and the one you would not.",
+                "pages": 2,
+                "title": "Tenure memo"
+              },
+              "number": 16,
+              "readings": [
+                {
+                  "author": "Rosalind Achterberg",
+                  "title": "What a tenure is measured by"
+                },
+                {
+                  "author": "Emeka Nwosu",
+                  "title": "The decision you would make again"
+                }
+              ],
+              "theme": "The legacy question"
+            }
+          ]
+        }
+      ],
+      "weights": {
+        "capstone": 20,
+        "defenses": 20,
+        "memos": 60
+      }
+    },
+    "coo.v1": {
+      "audience": "Sitting and incoming chief operating officers who own delivery across several sites, plants or depots.",
+      "hours_per_week": 9,
+      "id": "coo",
+      "length_weeks": 16,
+      "name": "The Chief Operating Officer Program",
+      "rubric": {
+        "bands": {
+          "A": 90,
+          "B": 80,
+          "C": 70,
+          "rewrite_below": 70
+        },
+        "criteria": [
+          {
+            "full_marks": "The decision, the owner and the date appear in the first three sentences, and a reader could act on them without asking a question.",
+            "name": "Decision named, with owner and date"
+          },
+          {
+            "full_marks": "Every load-bearing claim carries a number with its unit and its period, and the one assumption you would test first is named.",
+            "name": "Numbers behind the recommendation"
+          },
+          {
+            "full_marks": "At least two rejected options are costed with the same arithmetic as the recommendation, and each is rejected for a stated reason.",
+            "name": "Alternatives priced and rejected"
+          },
+          {
+            "full_marks": "The deliverable names the risk that would stop the plan and the operating indicator that would show it first.",
+            "name": "Risk and its early warning signal"
+          },
+          {
+            "full_marks": "One page of decisions: no adjectives doing the work of evidence, no summary of the reading, nothing a supervisor could not act on.",
+            "name": "Executive register, no filler"
+          }
+        ],
+        "points_each": 20
+      },
+      "schema_version": "track.v1",
+      "terms": [
+        {
+          "defense_minutes": 45,
+          "name": "Diagnosing the operating system",
+          "number": 1,
+          "outcome": "Produce a defended diagnosis of the constraint in your own operation, not a list of symptoms.",
+          "weeks": [
+            {
+              "case": {
+                "decision_question": "Should the new operations director spend the capital budget on the bottleneck machine or on the scheduling desk that feeds it?",
+                "public_sources": [
+                  "Public filing: annual report, manufacturing note, fiscal 2021",
+                  "Public account: plant tour write-up, trade weekly, 2019"
+                ],
+                "title": "The line that speeds up when it slows down"
+              },
+              "deliverable": {
+                "brief": "One page naming the constraint in your own operation, the evidence that it is the constraint rather than a symptom, and the decision you would take this quarter. Numbers, not adjectives.",
+                "pages": 2,
+                "title": "Constraint memo"
+              },
+              "number": 1,
+              "readings": [
+                {
+                  "author": "Dana Oyelaran",
+                  "chapters": "chapters 2-4",
+                  "title": "Reading the plant floor as a queue"
+                },
+                {
+                  "author": "Marcus Delacroix",
+                  "title": "The five questions a new operator should ask"
+                }
+              ],
+              "theme": "Where the constraint actually sits"
+            },
+            {
+              "case": {
+                "decision_question": "Should the COO release a third of working capital before the customer promise has been renegotiated?",
+                "public_sources": [
+                  "Public filing: annual report, inventory footnote, fiscal 2022",
+                  "Public interview: supply chief, industry podcast, 2021"
+                ],
+                "title": "Four days of inventory, one day of trust"
+              },
+              "deliverable": {
+                "brief": "Model the cost of one day of waiting at three points in your own flow, show the arithmetic, and name the assumption you would defend under challenge.",
+                "pages": 2,
+                "title": "Waiting-cost worksheet"
+              },
+              "number": 2,
+              "readings": [
+                {
+                  "author": "Henrik Aaltonen",
+                  "chapters": "chapters 1 and 5",
+                  "title": "Variation is a policy, not a weather event"
+                }
+              ],
+              "theme": "Cycle time and the cost of waiting"
+            },
+            {
+              "case": {
+                "decision_question": "Do you disclose the defect rate before the regulator asks, knowing the quarter closes in nine days?",
+                "public_sources": [
+                  "Public filing: current report, product safety disclosure, 2020",
+                  "Public notice: regulator recall bulletin, 2020"
+                ],
+                "title": "The recall that was cheaper to hide"
+              },
+              "deliverable": {
+                "brief": "Rebuild last year's rework, scrap and warranty cost for one product line in your operation, and state which line item you would attack first and why.",
+                "pages": 3,
+                "title": "Cost-of-quality ledger"
+              },
+              "number": 3,
+              "readings": [
+                {
+                  "author": "Priya Raghunathan",
+                  "title": "The rework ledger nobody reads"
+                },
+                {
+                  "author": "Anneke Brouwer",
+                  "title": "Costing a defect twice"
+                }
+              ],
+              "theme": "Quality as an operating choice"
+            },
+            {
+              "case": {
+                "decision_question": "Should the monthly operating review be killed outright, or rebuilt around three decisions and a standing owner?",
+                "public_sources": [
+                  "Public account: board letter on operating cadence, 2018",
+                  "Public filing: annual report, governance section, 2021"
+                ],
+                "title": "Eleven slides, no decision"
+              },
+              "deliverable": {
+                "brief": "Redesign your own monthly review: the three decisions it must produce, the inputs each needs, the owner of each, and what you will stop sending.",
+                "pages": 2,
+                "title": "Review redesign brief"
+              },
+              "number": 4,
+              "readings": [
+                {
+                  "author": "Marcus Delacroix",
+                  "chapters": "chapters 3 and 6",
+                  "title": "Meetings that decide"
+                }
+              ],
+              "theme": "The operating review that changes nothing"
+            }
+          ]
+        },
+        {
+          "defense_minutes": 45,
+          "name": "Designing flow",
+          "number": 2,
+          "outcome": "Redesign a delivery flow end to end and defend the service level it can actually hold.",
+          "weeks": [
+            {
+              "case": {
+                "decision_question": "Should the COO publish a next-day delivery promise while two of four depots still miss two-day delivery?",
+                "public_sources": [
+                  "Public filing: annual report, fulfilment commitments, fiscal 2022",
+                  "Public press: customer complaint coverage, 2021"
+                ],
+                "title": "The twenty-four hour promise"
+              },
+              "deliverable": {
+                "brief": "Measure your own on-time performance by segment, and state the promise you could publish next month without breaching it in the first week.",
+                "pages": 2,
+                "title": "Promise audit"
+              },
+              "number": 5,
+              "readings": [
+                {
+                  "author": "Ines Kowalczyk",
+                  "chapters": "chapters 1-3",
+                  "title": "Promising a date you can keep"
+                }
+              ],
+              "theme": "Service level as a promise, not a target"
+            },
+            {
+              "case": {
+                "decision_question": "Does the plant add a second shift or buy the machine that removes the changeover?",
+                "public_sources": [
+                  "Public filing: annual report, capital expenditure note, 2020",
+                  "Public account: labour agreement summary, 2019"
+                ],
+                "title": "The second shift nobody scheduled"
+              },
+              "deliverable": {
+                "brief": "Three options to add twenty percent capacity, their true cost including overtime and quality fallout, and your recommendation with the number that decides it.",
+                "pages": 3,
+                "title": "Capacity options memo"
+              },
+              "number": 6,
+              "readings": [
+                {
+                  "author": "Dana Oyelaran",
+                  "title": "Buying capacity you already own"
+                },
+                {
+                  "author": "Tomas Iglesias",
+                  "title": "Overtime is a capital decision"
+                }
+              ],
+              "theme": "Capacity before capital"
+            },
+            {
+              "case": {
+                "decision_question": "Which customer loses the constrained slot when both contracts carry penalty clauses and one is your largest account?",
+                "public_sources": [
+                  "Public filing: annual report, customer concentration note, 2021",
+                  "Public account: contract dispute coverage, 2022"
+                ],
+                "title": "Two customers, one slot, one quarter"
+              },
+              "deliverable": {
+                "brief": "Take a live allocation conflict in your business to a written decision: the criteria, the trade-off accepted, who is told what and by when.",
+                "pages": 2,
+                "title": "Allocation decision"
+              },
+              "number": 7,
+              "readings": [
+                {
+                  "author": "Tomas Iglesias",
+                  "chapters": "chapters 4-5",
+                  "title": "The schedule is a negotiation"
+                }
+              ],
+              "theme": "Scheduling under real constraints"
+            },
+            {
+              "case": {
+                "decision_question": "Do you dual-source at a twelve percent unit cost increase before the tariff review lands?",
+                "public_sources": [
+                  "Public filing: annual report, supply chain risk factor, 2022",
+                  "Public notice: tariff schedule amendment, 2019"
+                ],
+                "title": "One component, three countries, one tariff"
+              },
+              "deliverable": {
+                "brief": "Map the two components that could stop your operation, and price the dual-source option against the exposure it removes.",
+                "pages": 2,
+                "title": "Sourcing risk note"
+              },
+              "number": 8,
+              "readings": [
+                {
+                  "author": "Anneke Brouwer",
+                  "chapters": "chapters 2 and 7",
+                  "title": "Counting your suppliers' suppliers"
+                }
+              ],
+              "theme": "Supplier concentration and the single point of failure"
+            }
+          ]
+        },
+        {
+          "defense_minutes": 45,
+          "name": "Running the numbers and the people",
+          "number": 3,
+          "outcome": "Hold a defensible position on cost, capital and the people who deliver the work.",
+          "weeks": [
+            {
+              "case": {
+                "decision_question": "Do you close the fastest-growing region or reprice it, with the board meeting in three weeks?",
+                "public_sources": [
+                  "Public filing: annual report, segment results, fiscal 2021",
+                  "Public transcript: earnings call commentary on regional mix, 2021"
+                ],
+                "title": "Growth that lost money"
+              },
+              "deliverable": {
+                "brief": "Rebuild contribution margin for your largest product family, and name the volume at which it stops earning its cost of capital.",
+                "pages": 3,
+                "title": "Unit economics paper"
+              },
+              "number": 9,
+              "readings": [
+                {
+                  "author": "Priya Raghunathan",
+                  "title": "The margin that disappears at scale"
+                },
+                {
+                  "author": "Henrik Aaltonen",
+                  "title": "Contribution before conviction"
+                }
+              ],
+              "theme": "Unit economics you can defend"
+            },
+            {
+              "case": {
+                "decision_question": "Should you extend payment terms to win the contract that fills the plant for two years?",
+                "public_sources": [
+                  "Public filing: annual report, receivables note, 2022",
+                  "Public account: receivables ageing disclosure, 2022"
+                ],
+                "title": "The discount that financed the customer"
+              },
+              "deliverable": {
+                "brief": "Model the cash cycle impact of one commercial term you are negotiating now. Show days outstanding and cash released, not adjectives.",
+                "pages": 2,
+                "title": "Cash cycle memo"
+              },
+              "number": 10,
+              "readings": [
+                {
+                  "author": "Henrik Aaltonen",
+                  "chapters": "chapters 6-8",
+                  "title": "Cash is an operating decision"
+                }
+              ],
+              "theme": "Working capital and the cash cycle"
+            },
+            {
+              "case": {
+                "decision_question": "Do you raise pay, change the shift pattern, or change who supervises, with a fixed budget and one year to show a result?",
+                "public_sources": [
+                  "Public filing: annual report, human capital disclosure, 2022",
+                  "Public report: labour turnover survey, 2021"
+                ],
+                "title": "Attrition in the first year"
+              },
+              "deliverable": {
+                "brief": "Diagnose first-year attrition in your own operation, and commit to one intervention with a measurable target and a review date.",
+                "pages": 2,
+                "title": "Retention plan"
+              },
+              "number": 11,
+              "readings": [
+                {
+                  "author": "Marcus Delacroix",
+                  "title": "The first ninety days of a shift lead"
+                },
+                {
+                  "author": "Ines Kowalczyk",
+                  "title": "Why good operators leave"
+                }
+              ],
+              "theme": "The frontline supervisor"
+            },
+            {
+              "case": {
+                "decision_question": "Do you report the near miss that will trigger an audit two weeks before the capital request is heard?",
+                "public_sources": [
+                  "Public filing: annual report, safety performance section, 2021",
+                  "Public notice: regulator inspection findings, 2020"
+                ],
+                "title": "The near miss and the audit"
+              },
+              "deliverable": {
+                "brief": "Take one live safety trade-off in your operation and write the decision as you would defend it to a regulator and to the shift that raised it.",
+                "pages": 2,
+                "title": "Safety decision brief"
+              },
+              "number": 12,
+              "readings": [
+                {
+                  "author": "Anneke Brouwer",
+                  "chapters": "chapters 3-4",
+                  "title": "The incident you did not report"
+                }
+              ],
+              "theme": "Safety, compliance and the licence to operate"
+            }
+          ]
+        },
+        {
+          "defense_minutes": 45,
+          "name": "Leading the transformation",
+          "number": 4,
+          "outcome": "Put a costed transformation in front of a board and survive the defense.",
+          "weeks": [
+            {
+              "case": {
+                "decision_question": "Do you restart the programme under a new name or defend the one the organisation has already disowned?",
+                "public_sources": [
+                  "Public filing: current report, restructuring announcement, 2019",
+                  "Public account: staff meeting coverage, 2020"
+                ],
+                "title": "The transformation that was announced twice"
+              },
+              "deliverable": {
+                "brief": "One page making the financial case for your transformation: baseline, target, investment, payback, and the assumption you are least sure of.",
+                "pages": 1,
+                "title": "Transformation case"
+              },
+              "number": 13,
+              "readings": [
+                {
+                  "author": "Ines Kowalczyk",
+                  "chapters": "chapters 2 and 9",
+                  "title": "Making the case in one page"
+                }
+              ],
+              "theme": "The case for change in numbers"
+            },
+            {
+              "case": {
+                "decision_question": "Which plant goes first when the board funds two of the three and wants a proof point inside a year?",
+                "public_sources": [
+                  "Public filing: annual report, manufacturing footprint disclosure, 2022",
+                  "Public interview: programme director, trade press, 2021"
+                ],
+                "title": "Three plants, one year, no second chance"
+              },
+              "deliverable": {
+                "brief": "Sequence your first hundred days: what changes, in what order, with which owner, and which visible proof point tells you the sequence is working.",
+                "pages": 2,
+                "title": "Sequencing plan"
+              },
+              "number": 14,
+              "readings": [
+                {
+                  "author": "Tomas Iglesias",
+                  "chapters": "chapters 1-2",
+                  "title": "Sequence beats speed"
+                }
+              ],
+              "theme": "Sequencing and the first hundred days"
+            },
+            {
+              "case": {
+                "decision_question": "Do you defend the savings estimate or bring the board the range you actually believe?",
+                "public_sources": [
+                  "Public account: shareholder letter on the cost programme, 2020",
+                  "Public filing: proxy statement, incentive metrics, 2022"
+                ],
+                "title": "The board member who does not believe the number"
+              },
+              "deliverable": {
+                "brief": "Draft the four slides you would take to a board on your programme, with the challenge you expect on each and your answer to it.",
+                "pages": 3,
+                "title": "Board defence pack"
+              },
+              "number": 15,
+              "readings": [
+                {
+                  "author": "Marcus Delacroix",
+                  "chapters": "chapters 5-6",
+                  "title": "Answering the question behind the question"
+                }
+              ],
+              "theme": "The board conversation"
+            },
+            {
+              "case": {
+                "decision_question": "Do you codify the operating standard now, or let the next leader earn the right to reset it?",
+                "public_sources": [
+                  "Public filing: annual report, management changes, 2022",
+                  "Public account: succession coverage, 2021"
+                ],
+                "title": "The standard that left with the manager"
+              },
+              "deliverable": {
+                "brief": "State the three operating standards that must outlive you, how each is made durable, and the one you would deliberately let go.",
+                "pages": 2,
+                "title": "Operating legacy memo"
+              },
+              "number": 16,
+              "readings": [
+                {
+                  "author": "Dana Oyelaran",
+                  "title": "What survives your departure"
+                },
+                {
+                  "author": "Priya Raghunathan",
+                  "title": "Standards as a form of respect"
+                }
+              ],
+              "theme": "Handover and the operating legacy"
+            }
+          ]
+        }
+      ],
+      "weights": {
+        "capstone": 20,
+        "defenses": 20,
+        "memos": 60
+      }
+    }
+  };
+
+  /* ===== SECTION: STATE ===== */
+  const STORAGE_KEY = "executive-programs.v1";
+  const state = { activeTab: "tracks", theme: "", values: {} };
+
+  /* ===== SECTION: ENGINE ===== */
+  function getPath(root, path) {
+    if (!path) { return ""; }
+    var node = root;
+    var parts = String(path).split(".");
+    for (var i = 0; i < parts.length; i += 1) {
+      if (node === null || node === undefined) { return ""; }
+      node = node[parts[i]];
+    }
+    return node === null || node === undefined ? "" : node;
+  }
+
+  function textValue(node) {
+    if (node === null || node === undefined) { return ""; }
+    if (Array.isArray(node)) { return node.map(textValue).join(", "); }
+    if (typeof node === "object") { return JSON.stringify(node); }
+    return String(node);
+  }
+
+  function readStore() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) { return null; }
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") { return parsed; }
+      return null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function writeStore(text) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, String(text));
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function clearStore() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  var toastTimer = 0;
+
+  function toast(message) {
+    var node = document.getElementById("toast");
+    if (!node) { return; }
+    node.textContent = String(message);
+    node.setAttribute("data-visible", "true");
+    if (toastTimer) { window.clearTimeout(toastTimer); }
+    toastTimer = window.setTimeout(function () {
+      node.setAttribute("data-visible", "false");
+      toastTimer = 0;
+    }, 2600);
+  }
+
+  function fallbackCopy(text, label) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "readonly");
+    area.setAttribute("aria-hidden", "true");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    document.body.appendChild(area);
+    area.select();
+    var copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (err) {
+      copied = false;
+    }
+    document.body.removeChild(area);
+    toast(copied ? label + " copied" : "Copy blocked - select the text and copy it");
+  }
+
+  function copyText(text, label) {
+    var body = String(text);
+    function done() { toast(label + " copied"); }
+    function failed() { fallbackCopy(body, label); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(body).then(done).catch(failed);
+      return;
+    }
+    fallbackCopy(body, label);
+  }
+
+  function snapshot() {
+    return { theme: state.theme, activeTab: state.activeTab, values: state.values };
+  }
+
+  function persist() {
+    return writeStore(JSON.stringify(snapshot()));
+  }
+
+  function serializeJson() {
+    return JSON.stringify(snapshot(), null, 2);
+  }
+
+  function serializeMarkdown() {
+    var lines = ["# " + document.title, ""];
+    var keys = Object.keys(state.values).sort();
+    var written = 0;
+    for (var i = 0; i < keys.length; i += 1) {
+      var key = keys[i];
+      var value = state.values[key];
+      if (value === undefined || value === null || String(value) === "") { continue; }
+      lines.push("## " + key);
+      lines.push("");
+      lines.push(String(value));
+      lines.push("");
+      written += 1;
+    }
+    if (!written) { lines.push("_Nothing entered yet._"); }
+    return lines.join("\n");
+  }
+
+  function downloadFile(fileName, text) {
+    if (location.protocol === "file:") {
+      var type = fileName.indexOf(".json") > 0
+        ? "application/json"
+        : "text/markdown";
+      var blob = new Blob([String(text)], { type: type + ";charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement("a");
+      link.setAttribute("download", fileName);
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      toast("Saved " + fileName);
+    } else {
+      toast("Saving a file needs the tool opened from local storage");
+    }
+  }
+
+  function bindClick(id, handler) {
+    var node = document.getElementById(id);
+    if (!node) { return; }
+    node.addEventListener("click", handler);
+  }
+
+  function firstTabId() {
+    var tab = document.querySelector("[role=tab]");
+    return tab ? tab.getAttribute("data-tab") : "";
+  }
+
+  /* ===== SECTION: VIEWS ===== */
+  function renderBindings() {
+    var nodes = document.querySelectorAll("[data-bind]");
+    for (var i = 0; i < nodes.length; i += 1) {
+      var node = nodes[i];
+      var path = node.getAttribute("data-bind") || "";
+      var value = textValue(getPath(DATA, path));
+      if (node.hasAttribute("data-bind-attr")) {
+        node.setAttribute(node.getAttribute("data-bind-attr"), value);
+      } else {
+        node.textContent = value;
+      }
+    }
+  }
+
+  function renderFields() {
+    var nodes = document.querySelectorAll("[data-field]");
+    for (var i = 0; i < nodes.length; i += 1) {
+      var node = nodes[i];
+      var key = node.getAttribute("data-field") || "";
+      var stored = state.values[key];
+      node.value = stored === undefined || stored === null ? "" : String(stored);
+    }
+  }
+
+  function applyTheme() {
+    var root = document.documentElement;
+    if (state.theme === "dark" || state.theme === "light") {
+      root.setAttribute("data-theme", state.theme);
+    } else {
+      root.removeAttribute("data-theme");
+    }
+  }
+
+  function activateTab(tabId) {
+    var wanted = tabId;
+    var tabs = document.querySelectorAll("[role=tab]");
+    var found = false;
+    for (var i = 0; i < tabs.length; i += 1) {
+      var tab = tabs[i];
+      var match = tab.getAttribute("data-tab") === wanted;
+      if (match) { found = true; }
+      tab.setAttribute("aria-selected", match ? "true" : "false");
+      tab.setAttribute("tabindex", match ? "0" : "-1");
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      if (!panel) { continue; }
+      if (match) { panel.removeAttribute("hidden"); } else { panel.setAttribute("hidden", "hidden"); }
+    }
+    if (!found) {
+      var first = firstTabId();
+      if (first && first !== wanted) { return activateTab(first); }
+    }
+    state.activeTab = wanted;
+    return found;
+  }
+
+  function renderExportAvailability() {
+    var zone = document.getElementById("export-zone");
+    if (!zone) { return; }
+    if (location.protocol === "file:") {
+      zone.removeAttribute("hidden");
+    } else {
+      zone.setAttribute("hidden", "hidden");
+    }
+  }
+
+  /* ===== SECTION: EVENTS ===== */
+  var pendingSave = 0;
+
+  function saveSoon() {
+    if (pendingSave) { window.clearTimeout(pendingSave); }
+    pendingSave = window.setTimeout(function () {
+      pendingSave = 0;
+      persist();
+    }, 200);
+  }
+
+  function fieldFor(target) {
+    var node = target;
+    while (node && node !== document.body) {
+      if (node.getAttribute && node.getAttribute("data-field")) { return node; }
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function wireTabs() {
+    var list = document.getElementById("tablist");
+    if (!list) { return; }
+    list.addEventListener("click", function (event) {
+      var node = event.target;
+      while (node && node !== list) {
+        if (node.getAttribute && node.getAttribute("role") === "tab") {
+          activateTab(node.getAttribute("data-tab"));
+          persist();
+          return;
+        }
+        node = node.parentNode;
+      }
+    });
+    list.addEventListener("keydown", function (event) {
+      var step = event.key === "ArrowRight" ? 1 : (event.key === "ArrowLeft" ? -1 : 0);
+      if (!step) { return; }
+      var tabs = list.querySelectorAll("[role=tab]");
+      if (!tabs.length) { return; }
+      var index = 0;
+      for (var i = 0; i < tabs.length; i += 1) {
+        if (tabs[i].getAttribute("aria-selected") === "true") { index = i; }
+      }
+      var next = tabs[(index + step + tabs.length) % tabs.length];
+      next.focus();
+      persist();
+      event.preventDefault();
+    });
+  }
+
+  function wireFields() {
+    function absorb(event) {
+      var field = fieldFor(event.target);
+      if (!field) { return; }
+      state.values[field.getAttribute("data-field")] = field.value;
+      saveSoon();
+    }
+    document.addEventListener("input", absorb);
+    document.addEventListener("change", absorb);
+  }
+
+  function wireCopy() {
+    bindClick("btn-copy-md", function () { copyText(serializeMarkdown(), "Markdown"); });
+    bindClick("btn-copy-json", function () { copyText(serializeJson(), "JSON"); });
+  }
+
+  function wireTheme() {
+    bindClick("btn-theme", function () {
+      var current = document.documentElement.getAttribute("data-theme");
+      var prefers = window.matchMedia
+        ? window.matchMedia("(prefers-color-scheme: dark)").matches
+        : false;
+      if (current === "dark") { state.theme = "light"; }
+      else if (current === "light") { state.theme = "dark"; }
+      else { state.theme = prefers ? "light" : "dark"; }
+      applyTheme();
+      persist();
+      toast(state.theme === "dark" ? "Dark theme" : "Light theme");
+    });
+  }
+
+  function wireExport() {
+    if (location.protocol === "file:") {
+      bindClick("btn-export-md", function () {
+        downloadFile("tool-export.md", serializeMarkdown());
+      });
+      bindClick("btn-export-json", function () {
+        downloadFile("tool-export.json", serializeJson());
+      });
+    }
+  }
+
+  function mergeRestored(text) {
+    var parsed = null;
+    try {
+      parsed = JSON.parse(text);
+    } catch (err) {
+      parsed = null;
+    }
+    if (!parsed || typeof parsed !== "object") {
+      toast("That does not look like saved JSON");
+      return;
+    }
+    var source = parsed.values && typeof parsed.values === "object" ? parsed.values : parsed;
+    var keys = Object.keys(source);
+    for (var i = 0; i < keys.length; i += 1) {
+      var value = source[keys[i]];
+      if (value === null || value === undefined) { continue; }
+      state.values[keys[i]] = typeof value === "string" ? value : textValue(value);
+    }
+    if (typeof parsed.theme === "string") { state.theme = parsed.theme; }
+    if (typeof parsed.activeTab === "string") { state.activeTab = parsed.activeTab; }
+    applyTheme();
+    renderFields();
+    activateTab(state.activeTab);
+    persist();
+    toast("Restored " + keys.length + (keys.length === 1 ? " field" : " fields"));
+  }
+
+  function wireRestore() {
+    bindClick("btn-restore-paste", function () {
+      var box = document.getElementById("restore-text");
+      if (!box) { return; }
+      var text = String(box.value || "").trim();
+      if (!text) { toast("Paste saved JSON first"); return; }
+      mergeRestored(text);
+    });
+    var picker = document.getElementById("restore-file");
+    if (!picker) { return; }
+    picker.addEventListener("change", function () {
+      var choice = picker.files && picker.files[0];
+      if (!choice) { return; }
+      var reader = new FileReader();
+      reader.onload = function () { mergeRestored(String(reader.result || "")); };
+      reader.onerror = function () { toast("Could not read that file"); };
+      reader.readAsText(choice);
+    });
+  }
+
+  var clearArmed = false;
+  var clearTimer = 0;
+
+  function disarmClear() {
+    clearArmed = false;
+    if (clearTimer) { window.clearTimeout(clearTimer); clearTimer = 0; }
+    var button = document.getElementById("btn-clear");
+    if (button) { button.textContent = "Clear saved data"; }
+  }
+
+  function wireClear() {
+    var button = document.getElementById("btn-clear");
+    if (!button) { return; }
+    button.addEventListener("click", function () {
+      if (!clearArmed) {
+        clearArmed = true;
+        button.textContent = "Tap again to confirm";
+        clearTimer = window.setTimeout(disarmClear, 4000);
+        return;
+      }
+      clearArmed = false;
+      if (clearTimer) { window.clearTimeout(clearTimer); clearTimer = 0; }
+      state.values = {};
+      state.theme = "";
+      clearStore();
+      applyTheme();
+      renderFields();
+      activateTab(firstTabId());
+      button.textContent = "Clear saved data";
+      toast("Saved data cleared");
+    });
+  }
+
+  function dictationTarget() {
+    return document.getElementById("dictation-text");
+  }
+
+  function setupDictation() {
+    var button = document.getElementById("btn-dictate");
+    if (!button) { return; }
+    var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Recognition) { button.hidden = true; return; }
+    button.hidden = false;
+    var active = null;
+
+    function stop() {
+      if (!active) { return; }
+      active.stop();
+      active = null;
+      button.setAttribute("aria-pressed", "false");
+      button.textContent = "Start dictation";
+    }
+
+    function append(text) {
+      var field = dictationTarget();
+      if (!field) { return; }
+      var clean = String(text).replace(/\s+/g, " ").trim();
+      if (!clean) { return; }
+      var prior = String(field.value || "").replace(/\s+$/, "");
+      field.value = prior ? prior + " " + clean : clean;
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
+    button.addEventListener("click", function () {
+      if (active) { stop(); return; }
+      var recognizer = new Recognition();
+      recognizer.continuous = true;
+      recognizer.interimResults = true;
+      recognizer.lang = document.documentElement.getAttribute("lang") || "en";
+      recognizer.onresult = function (event) {
+        var finalText = "";
+        for (var i = event.resultIndex; i < event.results.length; i += 1) {
+          if (event.results[i].isFinal) { finalText += event.results[i][0].transcript; }
+        }
+        append(finalText);
+      };
+      recognizer.onerror = function () {
+        button.hidden = true;
+        stop();
+        toast("Dictation is unavailable on this device");
+      };
+      recognizer.onend = function () { stop(); };
+      try {
+        recognizer.start();
+        active = recognizer;
+        button.setAttribute("aria-pressed", "true");
+        button.textContent = "Stop dictation";
+        toast("Listening");
+      } catch (err) {
+        button.hidden = true;
+        toast("Dictation is unavailable on this device");
+      }
+    });
+  }
+
+  function init() {
+    var saved = readStore();
+    if (saved) {
+      if (saved.values && typeof saved.values === "object") { state.values = saved.values; }
+      if (typeof saved.theme === "string") { state.theme = saved.theme; }
+      if (typeof saved.activeTab === "string") { state.activeTab = saved.activeTab; }
+    }
+
+    applyTheme();
+    renderBindings();
+    renderFields();
+    activateTab(state.activeTab);
+    renderExportAvailability();
+    wireTabs();
+    wireFields();
+    wireCopy();
+    wireTheme();
+    wireExport();
+    wireRestore();
+    wireClear();
+    setupDictation();
+  }
+
+  /* ===== SECTION: INIT ===== */
+  init();
+  </script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "id": "program_engine",
+  "name": "Program Engine",
+  "version": "1.0.0",
+  "kit": "platform",
+  "layer": 3,
+  "trust_tier": "platform",
+  "description": "Runs any structured program: tracks, terms, weeks, sessions, rubric grading, calendar, prompts. Pure engine - all track content comes from the caller's track.v1 document.",
+  "inputs": [
+    {
+      "name": "input",
+      "type": "json",
+      "required": true,
+      "description": "Engine operation payload (operation + arguments)"
+    }
+  ],
+  "reads": [{"kind": "caller", "scope": "input"}],
+  "writes": [{"kind": "caller", "scope": "output"}],
+  "never": [],
+  "permissions": {
+    "network": false,
+    "filesystem": true,
+    "blocks": []
+  },
+  "exports": [
+    "load_track",
+    "week_start",
+    "sessions",
+    "current_week",
+    "total",
+    "band",
+    "weighted_average",
+    "graduated",
+    "session_prompt",
+    "defense_prompt",
+    "jury_prompt",
+    "markdown",
+    "backup",
+    "restore"
+  ],
+  "package": "vendor/blocks/program_engine/block.py",
+  "engine": "vendor/cerebrum/blocks/program_engine.py"
+}

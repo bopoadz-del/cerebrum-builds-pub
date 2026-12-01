@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:education.hat.export_backup_restore"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "export_backup_restore"
+      },
+      {
+        "type": "capability",
+        "value": "export_backup_restore"
+      }
+    ]
+  },
+  "agent_id": "education.hat.export_backup_restore",
+  "allowed_actions": [
+    "education.export_backup_restore"
+  ],
+  "block_ids": [],
+  "discipline": "export_backup_restore",
+  "display_name": "Executive Programs Export Backup Restore Hat",
+  "extends": "education.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'export_backup_restore' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "education",
+    "export_backup_restore"
+  ]
+}

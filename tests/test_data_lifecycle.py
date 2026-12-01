@@ -15,12 +15,12 @@ import pytest
 from app import backup, store
 from app.migrations import current_revision, downgrade, upgrade_head, upgrade_to
 
-ENTITY = ''
-SAMPLE = {}
+ENTITY = 'audit'
+SAMPLE = {'title': 's10-row', 'message': 's10-row', 'resource_type': 's10-row', 'status': 'draft'}
 #: Tenant the generated tests act as. Tenant-scoped store calls require
 #: an explicit tenant — never a default (the tenancy module's rule).
 TENANT = "test-tenant"
-ENTITIES = []
+ENTITIES = ['audit', 'auth', 'code', 'domain_packs_and_reference_build', 'education_v2', 'export_backup_restore', 'image', 'ocr', 'pdf', 'program_calendar', 'program_engine', 'rubric_grading', 'session_modes_and_prompts', 'single_file_tool_skill_generator_lint', 'skills', 'storage', 'store_block_and_quality_gates', 'track_schema_kernel', 'version', 'web']
 REV_V1 = '0001_baseline'
 REV_V2 = '0002_lifecycle_audit'
 AUDIT = 'lifecycle_audit'

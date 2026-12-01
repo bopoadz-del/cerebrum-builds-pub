@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:education.hat.program_engine"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "program_engine"
+      },
+      {
+        "type": "capability",
+        "value": "program_engine"
+      }
+    ]
+  },
+  "agent_id": "education.hat.program_engine",
+  "allowed_actions": [
+    "education.program_engine"
+  ],
+  "block_ids": [
+    "program_engine"
+  ],
+  "discipline": "program_engine",
+  "display_name": "Executive Programs Program Engine Hat",
+  "extends": "education.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'program_engine' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "education",
+    "program_engine"
+  ]
+}

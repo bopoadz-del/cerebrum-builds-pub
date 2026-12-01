@@ -1,0 +1,335 @@
+schema_version: "track.v1"
+id: "ceo"
+name: "The Chief Executive Officer Program"
+audience: "Sitting chief executives and divisional presidents moving to group leadership of a listed business."
+length_weeks: 16
+hours_per_week: 9
+
+rubric:
+  points_each: 20
+  bands:
+    A: 90
+    B: 80
+    C: 70
+    rewrite_below: 70
+  criteria:
+    - name: "Mandate and stakeholder named"
+      full_marks: "The deliverable states whose mandate you are acting on and which stakeholders the decision serves or costs."
+    - name: "Trade-off stated, not hedged"
+      full_marks: "One option is chosen and the foregone benefit is written down in the same paragraph, with no both-ways recommendation."
+    - name: "Capital or talent consequence costed"
+      full_marks: "The chosen path carries a number in money or in senior people, with the period it is measured over."
+    - name: "Disconfirming evidence addressed"
+      full_marks: "The strongest fact against the recommendation is quoted and answered, not omitted or softened."
+    - name: "Board-ready in one page"
+      full_marks: "A director could vote on the page as written; no appendix is needed to find the decision."
+
+weights:
+  memos: 60
+  defenses: 20
+  capstone: 20
+
+terms:
+  - number: 1
+    name: "The mandate"
+    outcome: "Define the mandate you actually hold, the one you need, and the first decision that proves the difference."
+    defense_minutes: 45
+    weeks:
+      - number: 1
+        theme: "What the board hired you to do"
+        readings:
+          - title: "The mandate you are given and the one you need"
+            author: "Rosalind Achterberg"
+            chapters: "chapters 1-3"
+          - title: "Reading a chair before the first meeting"
+            author: "Julian Mbeki"
+        case:
+          title: "The mandate that arrived with the offer letter"
+          decision_question: "Do you accept the stated turnaround mandate or negotiate a growth mandate before you sign?"
+          public_sources:
+            - "Public filing: annual report, chair statement, fiscal 2021"
+            - "Public account: appointment coverage, financial press, 2020"
+        deliverable:
+          title: "Mandate memo"
+          brief: "Write the mandate you believe you hold in one page: what you own, what you merely influence, and the first decision that will show which of the two you have."
+          pages: 2
+
+      - number: 2
+        theme: "Strategy as a set of choices, not a plan"
+        readings:
+          - title: "Five choices that decide a decade"
+            author: "Rosalind Achterberg"
+            chapters: "chapters 4-6"
+        case:
+          title: "The strategy document with eleven priorities"
+          decision_question: "Do you cut the plan to three priorities before the capital markets day, knowing two businesses will be told they are no longer core?"
+          public_sources:
+            - "Public filing: annual report, strategy review section, 2022"
+            - "Public transcript: capital markets day presentation, 2021"
+        deliverable:
+          title: "Three-choices paper"
+          brief: "Reduce your own strategy to the three choices that actually decide the next five years, and name what each choice forbids."
+          pages: 2
+
+      - number: 3
+        theme: "The first hundred days, again"
+        readings:
+          - title: "Listening tours that change nothing"
+            author: "Julian Mbeki"
+            chapters: "chapters 2-4"
+          - title: "The decision you make in week six"
+            author: "Constance Oloo"
+        case:
+          title: "Six weeks in, one plant still waits"
+          decision_question: "Do you make the unpopular plant decision in week six or spend a quarter building consent?"
+          public_sources:
+            - "Public filing: annual report, operational footprint note, 2020"
+            - "Public account: site closure coverage, regional press, 2019"
+        deliverable:
+          title: "First-hundred-days plan"
+          brief: "Write your first hundred days as a decision calendar: what you decide, when, on what evidence, and what you deliberately leave alone."
+          pages: 2
+
+      - number: 4
+        theme: "Capital allocation as the real strategy"
+        readings:
+          - title: "The balance sheet is the strategy"
+            author: "Constance Oloo"
+            chapters: "chapters 3 and 8"
+        case:
+          title: "Buyback, dividend or the plant"
+          decision_question: "How do you split a fixed pool of capital between a buyback the market expects and a plant the operation needs?"
+          public_sources:
+            - "Public filing: annual report, capital allocation policy, 2022"
+            - "Public transcript: earnings call commentary on shareholder returns, 2021"
+        deliverable:
+          title: "Capital allocation rule"
+          brief: "State the rule you will actually apply to capital requests for the next three years, and show it deciding two live cases in your business."
+          pages: 3
+
+  - number: 2
+    name: "Growth and the portfolio"
+    outcome: "Take a portfolio position: what you will grow, what you will sell, and what you will stop funding."
+    defense_minutes: 45
+    weeks:
+      - number: 5
+        theme: "Where growth actually comes from"
+        readings:
+          - title: "Growth arithmetic for sceptics"
+            author: "Emeka Nwosu"
+            chapters: "chapters 1-4"
+        case:
+          title: "The fastest-growing line that eats cash"
+          decision_question: "Do you fund the growth line that consumes cash for another three years, or hold it at its current size?"
+          public_sources:
+            - "Public filing: annual report, segment disclosure, fiscal 2022"
+            - "Public account: analyst note on working capital, 2022"
+        deliverable:
+          title: "Growth source memo"
+          brief: "Decompose your last three years of growth into price, volume, mix and acquisition, then say which source you are actually betting on next year."
+          pages: 2
+
+      - number: 6
+        theme: "The acquisition you would not repeat"
+        readings:
+          - title: "The synergy spreadsheet nobody revisits"
+            author: "Emeka Nwosu"
+            chapters: "chapters 5-7"
+          - title: "Buying a management team you cannot keep"
+            author: "Rosalind Achterberg"
+        case:
+          title: "The integration that lost the founders"
+          decision_question: "Do you hold the earn-out and the founders, or take the savings and let them leave?"
+          public_sources:
+            - "Public filing: current report, acquisition completion, 2019"
+            - "Public filing: annual report, goodwill impairment note, 2022"
+        deliverable:
+          title: "Post-mortem on an acquisition"
+          brief: "Write the post-mortem of one acquisition you lived through: the thesis, what the diligence missed, and the clause you would now insist on."
+          pages: 3
+
+      - number: 7
+        theme: "Divestment and the courage to shrink"
+        readings:
+          - title: "Selling the business you built"
+            author: "Constance Oloo"
+        case:
+          title: "The division that flatters the multiple"
+          decision_question: "Do you sell the division that carries the group multiple, with the proceeds uncertain and the board split?"
+          public_sources:
+            - "Public filing: annual report, portfolio review, 2021"
+            - "Public account: divestment speculation coverage, 2022"
+        deliverable:
+          title: "Divestment case"
+          brief: "Make the case for or against divesting one part of your business: the buyer, the price logic, the stranded cost, and the story you tell the people inside it."
+          pages: 3
+
+      - number: 8
+        theme: "Pricing power and the customer you can lose"
+        readings:
+          - title: "Pricing is a board decision"
+            author: "Emeka Nwosu"
+            chapters: "chapters 2 and 6"
+        case:
+          title: "The price rise that lost the anchor account"
+          decision_question: "Do you hold the price rise through the loss of the account that made your reputation?"
+          public_sources:
+            - "Public filing: annual report, customer concentration note, 2022"
+            - "Public transcript: earnings call commentary on pricing, 2021"
+        deliverable:
+          title: "Pricing decision brief"
+          brief: "Take a live price move in your business and defend it: the elasticity evidence, the account you are willing to lose, and the signal it sends to the rest."
+          pages: 2
+
+  - number: 3
+    name: "The organisation as an instrument"
+    outcome: "Set the incentives, the top two layers and the culture that the strategy actually needs."
+    defense_minutes: 45
+    weeks:
+      - number: 9
+        theme: "Incentives are the real org chart"
+        readings:
+          - title: "Paying for the behaviour you said you wanted"
+            author: "Constance Oloo"
+            chapters: "chapters 1-3"
+          - title: "The bonus that punished honesty"
+            author: "Julian Mbeki"
+        case:
+          title: "The sales incentive that sold the wrong thing"
+          decision_question: "Do you change the incentive plan mid-year, accepting the pay cut it implies for your best performers?"
+          public_sources:
+            - "Public filing: proxy statement, incentive plan disclosure, 2022"
+            - "Public account: sales compensation coverage, trade press, 2021"
+        deliverable:
+          title: "Incentive redesign"
+          brief: "Redesign one incentive plan in your business so it pays for what the strategy needs, and show who loses money under the new plan."
+          pages: 2
+
+      - number: 10
+        theme: "Talent at the top two layers"
+        readings:
+          - title: "Succession is not a list"
+            author: "Rosalind Achterberg"
+            chapters: "chapters 7-9"
+        case:
+          title: "Two candidates, one seat, one resignation"
+          decision_question: "Do you appoint the internal candidate now or run an external search and risk losing both?"
+          public_sources:
+            - "Public filing: annual report, management changes, 2021"
+            - "Public account: executive search coverage, financial press, 2022"
+        deliverable:
+          title: "Top-team assessment"
+          brief: "Assess your own top two layers against the strategy: who is in the wrong seat, who is ready, and what you will do this quarter about the gap."
+          pages: 3
+
+      - number: 11
+        theme: "Culture when the numbers turn"
+        readings:
+          - title: "What a bad quarter reveals"
+            author: "Julian Mbeki"
+            chapters: "chapters 4-6"
+          - title: "The cost programme and the people who stay"
+            author: "Emeka Nwosu"
+        case:
+          title: "The cost cut that took the wrong people"
+          decision_question: "Do you take the headcount reduction in one move or stage it across two quarters to protect capability?"
+          public_sources:
+            - "Public filing: current report, restructuring plan, 2020"
+            - "Public account: employee reaction coverage, 2020"
+        deliverable:
+          title: "Culture-under-pressure memo"
+          brief: "Describe what your organisation does when the numbers turn, with evidence, and name the one behaviour you will change before the next downturn."
+          pages: 2
+
+      - number: 12
+        theme: "The investor conversation"
+        readings:
+          - title: "The guidance you should not give"
+            author: "Constance Oloo"
+            chapters: "chapters 5-7"
+        case:
+          title: "The quarter you could have guided down"
+          decision_question: "Do you guide the market down two weeks early, or report the miss and explain it afterwards?"
+          public_sources:
+            - "Public transcript: earnings call, guidance commentary, 2021"
+            - "Public account: share price reaction coverage, 2021"
+        deliverable:
+          title: "Investor narrative"
+          brief: "Write the three sentences you would use to describe your business to a long-only investor, and the metric you would put beside them."
+          pages: 2
+
+  - number: 4
+    name: "The chief executive in public"
+    outcome: "Act as a public officer of the company: stakeholders, crisis, succession and your own exit."
+    defense_minutes: 45
+    weeks:
+      - number: 13
+        theme: "Stakeholders and the licence to operate"
+        readings:
+          - title: "The stakeholder map that changes decisions"
+            author: "Rosalind Achterberg"
+            chapters: "chapters 10-11"
+        case:
+          title: "The plant town and the closure notice"
+          decision_question: "Do you close the plant on the announced date, or extend for a year to let the town find a buyer?"
+          public_sources:
+            - "Public filing: annual report, community commitments, 2022"
+            - "Public account: local press coverage of the closure, 2021"
+        deliverable:
+          title: "Stakeholder decision memo"
+          brief: "Take one decision in your business with a clear loser, and write how you will tell that stakeholder, when, and what you will offer."
+          pages: 2
+
+      - number: 14
+        theme: "Crisis in the first hour"
+        readings:
+          - title: "The first hour of a crisis"
+            author: "Julian Mbeki"
+            chapters: "chapters 1-4"
+          - title: "Speaking before the facts are in"
+            author: "Constance Oloo"
+        case:
+          title: "The outage that made the news"
+          decision_question: "Do you speak publicly within the first hour, before the cause is known, or wait for the facts and lose the narrative?"
+          public_sources:
+            - "Public notice: service outage statement, 2021"
+            - "Public account: news coverage of the outage, 2021"
+        deliverable:
+          title: "Crisis protocol"
+          brief: "Write the first-hour protocol you would actually follow: who is called, what you say, what you refuse to say, and who owns the facts."
+          pages: 2
+
+      - number: 15
+        theme: "Succession and the long shadow"
+        readings:
+          - title: "Leaving well"
+            author: "Emeka Nwosu"
+            chapters: "chapters 8-10"
+        case:
+          title: "The successor the board did not choose"
+          decision_question: "Do you back the internal successor the board doubts, or accept the external candidate and shorten your own influence?"
+          public_sources:
+            - "Public filing: proxy statement, succession disclosure, 2022"
+            - "Public account: leadership transition coverage, 2022"
+        deliverable:
+          title: "Succession position"
+          brief: "State your succession position: the criteria, the candidates, the timing, and the honest reason you might be wrong about the best one."
+          pages: 3
+
+      - number: 16
+        theme: "The legacy question"
+        readings:
+          - title: "What a tenure is measured by"
+            author: "Rosalind Achterberg"
+          - title: "The decision you would make again"
+            author: "Emeka Nwosu"
+        case:
+          title: "The last capital request"
+          decision_question: "Do you approve the ten-year investment on your final board paper, knowing the payback lands after you leave?"
+          public_sources:
+            - "Public filing: annual report, capital commitments, 2022"
+            - "Public transcript: final earnings call commentary, 2023"
+        deliverable:
+          title: "Tenure memo"
+          brief: "Write the memo you would want read at your own exit: the three decisions that mattered, the one you would repeat, and the one you would not."
+          pages: 2
