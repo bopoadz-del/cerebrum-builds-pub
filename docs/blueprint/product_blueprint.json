@@ -1,0 +1,206 @@
+{
+  "build_level": "prototype",
+  "canonical_output": null,
+  "capabilities": [
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Creates interim payment certificates against the single contract, capturing measured/claimed value, assessed value, previously certified amounts, deductions and net amount due, and drives each certificate through its status lifecycle (draft, submitted, reviewed, certified/issued, paid) with every st",
+      "id": "payment_certificate_lifecycle",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "create and issue interim payment certificates against the contract",
+        "capturing measured/claimed value, assessed value, previously certified amounts, deductions and net amount due",
+        "Certificate lifecycle with statuses (draft, submitted, reviewed, certified/issued, paid)",
+        "Numbers are held and reported inside the platform"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Reads the configured retention percentage, cap and release terms, auto-calculates the retention deduction on each certificate as it is created/issued, shows the deducted retention as an explicit line on the certificate, and maintains a running retention ledger balance with releases applied at the co",
+      "id": "retention_auto_calculation",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "retention percentage and release terms are NOT known and there are no contract documents to upload yet, so they must be configurable settings (retention %, cap if any, release triggers such as practical completion and defects-liability expiry, and how much is released at each trigger)",
+        "Retention must be AUTO-CALCULATED off each certificate as it is created/issued, with the deducted retention shown as a line on the certificate and a running retention ledger balance",
+        "No retention figure may be hard-coded or assumed.",
+        "(1) retention auto-calculated off each certificate"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Tracks the contractual completion date and, once it is missed, accrues delay damages day by day from the configured rate (per day or per week) up to the configured cap, auto-deducting them on the relevant certificate(s) and exposing a calculation trail (days late \u00d7 configured rate, capped). Records ",
+      "id": "delay_damages_accrual",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "the delay-damages rate (per day or per week) and the cap are also unknown and must be configurable settings",
+        "The platform tracks the contractual completion date; once that date is missed, delay damages are AUTO-DEDUCTED and reflected on the relevant certificate(s), accruing day by day up to the configured cap, with a visible calculation trail (days late x configured rate, capped)",
+        "Revisions to the completion date (extensions of time) are recordable and change the accrual from that point.",
+        "(2) delay damages auto-deducted once the completion date is missed"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "When a certificate is issued, automatically routes it to the external client reviewer, holds the certificate at a pending-decision state until the reviewer's decision is recorded, and only then lets the certificate become final. The gate is fail-closed: no approved reviewer decision means the certif",
+      "id": "client_reviewer_signoff_routing",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "certificate sign-off automatically routed to the client reviewer when a certificate is issued, with the reviewer's decision recorded before the certificate becomes final",
+        "the client reviewer is an external-facing approval role limited to reviewing and signing off issued certificates",
+        "(3) certificate sign-off automatically routed to the client reviewer when a certificate is issued, with the reviewer's decision recorded before the certificate becomes final"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "A settings area holding the contract's key commercial figures \u2014 contract sum, currency (AED), retention % and cap, retention release terms and amounts per trigger, delay-damages rate and cap, contractual completion date, certification/interest terms \u2014 as the single source every calculation reads fro",
+      "id": "contract_commercial_settings",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "a settings area where the contract's key commercial figures live (contract sum, currency AED, retention % and cap, retention release terms, delay-damages rate and cap, contractual completion date, certification/interest terms) so the platform never assumes them.",
+        "no contract documents to upload yet, so they must be configurable settings",
+        "No retention figure may be hard-coded or assumed."
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "connectors": [],
+      "description": "Enforces the five-role permission model (contracts manager, quantity surveyor, site engineer, finance, client reviewer) so each role sees and can act only on what its permissions allow, with the client reviewer restricted to reviewing and signing off issued certificates.",
+      "id": "role_based_permissions",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "a small team of 5 with role-based permissions: contracts manager, quantity surveyor, site engineer, finance, and client reviewer",
+        "Each role sees and can act only on what its permissions allow",
+        "the client reviewer is an external-facing approval role limited to reviewing and signing off issued certificates"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "connectors": [],
+      "description": "Maintains an auditable history of who changed what and when across certificates, retention ledger movements, delay-damages accruals, extensions of time and reviewer decisions, so every commercial change is attributable and replayable.",
+      "id": "certificate_audit_history",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "an auditable history of who changed what and when",
+        "with the reviewer's decision recorded before the certificate becomes final"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "connectors": [],
+      "description": "Code capability (reused from the block store)",
+      "id": "code",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "config"
+      ],
+      "connectors": [],
+      "description": "Config capability (reused from the block store)",
+      "id": "config",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "review"
+      ],
+      "connectors": [],
+      "description": "Review capability (reused from the block store)",
+      "id": "review",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "team"
+      ],
+      "connectors": [],
+      "description": "Team capability (reused from the block store)",
+      "id": "team",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "workflow"
+      ],
+      "connectors": [],
+      "description": "Workflow capability (reused from the block store)",
+      "id": "workflow",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "connectors": [],
+      "description": "Notification capability (reused from the block store)",
+      "id": "notification",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    }
+  ],
+  "connectors": [],
+  "delivery_format": "zip",
+  "drafting_mode": "architect_llm",
+  "drafting_note": "inventory: 'product' is not on the declared-ready list (construction, finance, finance_ops, hotel_management, insurance, retail); the Store kit for this vertical is unverified \u2014 domain depth not guaranteed",
+  "edge_profile": "standard",
+  "factory_scenario": "CREATE_PRODUCT",
+  "golden_suggestion": null,
+  "human_authority": true,
+  "locale": {
+    "country": "AE",
+    "currency": "AED"
+  },
+  "n_required": 13,
+  "product_id": "product",
+  "product_name": "Civil-Works Contracts Administration",
+  "schema_version": "product_blueprint.v1",
+  "serves_verticals": [],
+  "summary": "A single-contract contracts-administration platform for one civil-works contract in the UAE, with all money in AED, used by a team of five (contracts manager, quantity surveyor, site engineer, finance, client reviewer) under role-based permissions. It creates and issues interim payment certificates \u2014 measured/claimed value, assessed value, previously certified, deductions, net amount due \u2014 and runs them through a draft \u2192 submitted \u2192 reviewed \u2192 certified/issued \u2192 paid lifecycle with an auditable ",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "product"
+}
