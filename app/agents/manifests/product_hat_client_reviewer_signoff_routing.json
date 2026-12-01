@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.client_reviewer_signoff_routing"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "client_reviewer_signoff_routing"
+      },
+      {
+        "type": "capability",
+        "value": "client_reviewer_signoff_routing"
+      }
+    ]
+  },
+  "agent_id": "product.hat.client_reviewer_signoff_routing",
+  "allowed_actions": [
+    "product.client_reviewer_signoff_routing"
+  ],
+  "block_ids": [],
+  "discipline": "client_reviewer_signoff_routing",
+  "display_name": "Civil-Works Contracts Administration Client Reviewer Signoff Routing Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'client_reviewer_signoff_routing' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "client_reviewer_signoff_routing"
+  ]
+}

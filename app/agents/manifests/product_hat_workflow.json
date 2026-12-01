@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.workflow"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "workflow"
+      },
+      {
+        "type": "capability",
+        "value": "workflow"
+      }
+    ]
+  },
+  "agent_id": "product.hat.workflow",
+  "allowed_actions": [
+    "product.workflow"
+  ],
+  "block_ids": [
+    "workflow"
+  ],
+  "discipline": "workflow",
+  "display_name": "Civil-Works Contracts Administration Workflow Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'workflow' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "workflow"
+  ]
+}

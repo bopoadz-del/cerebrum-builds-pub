@@ -1,0 +1,61 @@
+{
+  "acceptance": {
+    "passed": 0,
+    "total": 20
+  },
+  "advisory_checks": [],
+  "build_level": {
+    "build_level": "prototype",
+    "stop_gate": "CODE"
+  },
+  "build_state": "failed",
+  "certified": false,
+  "failed": {
+    "check": "writer_contract",
+    "finding": "app/actions/delay_damages_accrual.py:39: a money value is scaled by a factor not taken from app.money_settings -- `rate / period_days` scales a money value by `period_days` -- Scale a money value only by a factor read from app.money_settings (tax_rate(), or rate('<name>') for a rate the customer own",
+    "gate": "WRITER"
+  },
+  "failed_label": "FAILED(WRITER, writer_contract, app/actions/delay_damages_accrual.py:39: a money value is scaled by a factor not taken from app.money_settings -- `rate / period_days` scales a money value by `period_days` -- Scale a money value only by a factor read from app.money_settings (tax_rate(), or rate('<name>') for a rate the customer own)",
+  "failure_narrative": {
+    "attempts": 0,
+    "cites": [
+      "e8",
+      "e28",
+      "e77",
+      "e93"
+    ],
+    "mode": "off",
+    "refusals": [],
+    "source": "ledger",
+    "text": "What was tried: the run passed COLLECTOR and CLONER. It ran 1 rework round (WRITER/writer_contract). Where it stopped: WRITER (writer_contract). Why: app/actions/delay_damages_accrual.py:39: a money value is scaled by a factor not taken from app.money_settings -- `rate / period_days` scales a money value by `period_days` -- Scale a money value only by a factor read from app.money_settings (tax_rate(), or rate('<name>') for a rate the customer own"
+  },
+  "next_continue": "Continuing runs this step again with what the check found, using the fix rounds this build has left.",
+  "platform_id": "plt_a2ce3a7ce479455d",
+  "product_id": "product",
+  "schema": "export_manifest.v1",
+  "stopped": {
+    "outcome": "FAILED_GATE",
+    "state": "FAILED",
+    "step": "WRITER",
+    "stop": {
+      "check_plain": null,
+      "elapsed_s": 738,
+      "fix_rounds": 1,
+      "kind": "check_failed",
+      "plain": "A quality check did not pass.",
+      "restarted": false,
+      "step": "WRITER",
+      "step_index": 3,
+      "steps_done": 2,
+      "steps_total": 5,
+      "technical": {
+        "code": "money_assumed_without_a_brief",
+        "message": "money_assumed_without_a_brief: app/actions/delay_damages_accrual.py:39: a money value is scaled by a factor not taken from app.money_settings -- `rate / period_days` scales a money value by `period_da",
+        "reason_chain": [
+          "money_assumed_without_a_brief"
+        ],
+        "reference": "3ce879ebd5"
+      }
+    }
+  }
+}

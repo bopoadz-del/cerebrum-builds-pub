@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.review"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "review"
+      },
+      {
+        "type": "capability",
+        "value": "review"
+      }
+    ]
+  },
+  "agent_id": "product.hat.review",
+  "allowed_actions": [
+    "product.review"
+  ],
+  "block_ids": [
+    "review"
+  ],
+  "discipline": "review",
+  "display_name": "Civil-Works Contracts Administration Review Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'review' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "review"
+  ]
+}

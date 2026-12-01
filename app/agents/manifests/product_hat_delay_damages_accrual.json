@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.delay_damages_accrual"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "delay_damages_accrual"
+      },
+      {
+        "type": "capability",
+        "value": "delay_damages_accrual"
+      }
+    ]
+  },
+  "agent_id": "product.hat.delay_damages_accrual",
+  "allowed_actions": [
+    "product.delay_damages_accrual"
+  ],
+  "block_ids": [],
+  "discipline": "delay_damages_accrual",
+  "display_name": "Civil-Works Contracts Administration Delay Damages Accrual Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'delay_damages_accrual' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "delay_damages_accrual"
+  ]
+}

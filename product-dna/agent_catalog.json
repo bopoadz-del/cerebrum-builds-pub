@@ -1,0 +1,649 @@
+{
+  "agents": [
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "auto",
+        "put_off_by": [
+          "disable:product.base"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "unknown"
+          }
+        ]
+      },
+      "agent_id": "product.base",
+      "allowed_actions": [
+        "product.payment_certificate_lifecycle",
+        "product.retention_auto_calculation",
+        "product.delay_damages_accrual",
+        "product.client_reviewer_signoff_routing",
+        "product.contract_commercial_settings",
+        "product.role_based_permissions",
+        "product.certificate_audit_history",
+        "product.code",
+        "product.config",
+        "product.review",
+        "product.team",
+        "product.workflow",
+        "product.notification"
+      ],
+      "context_sources": [
+        {
+          "description": "Tenant/project documents via hybrid retrieval",
+          "kind": "project_documents",
+          "source_id": "project_docs"
+        }
+      ],
+      "discipline": "base",
+      "display_name": "Civil-Works Contracts Administration Base Agent",
+      "extends": null,
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "base",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "summary": "Shared product cortex adapted from RetailClient hat patterns: trusted context, ActionRegistry awareness, honesty policies. Discipline hats specialize this base \u2014 they never replace it.",
+      "tags": [
+        "base",
+        "factory-generated",
+        "product"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.payment_certificate_lifecycle"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "payment_certificate_lifecycle"
+          },
+          {
+            "type": "capability",
+            "value": "payment_certificate_lifecycle"
+          }
+        ]
+      },
+      "agent_id": "product.hat.payment_certificate_lifecycle",
+      "allowed_actions": [
+        "product.payment_certificate_lifecycle"
+      ],
+      "block_ids": [],
+      "discipline": "payment_certificate_lifecycle",
+      "display_name": "Civil-Works Contracts Administration Payment Certificate Lifecycle Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'payment_certificate_lifecycle' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "payment_certificate_lifecycle"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.retention_auto_calculation"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "retention_auto_calculation"
+          },
+          {
+            "type": "capability",
+            "value": "retention_auto_calculation"
+          }
+        ]
+      },
+      "agent_id": "product.hat.retention_auto_calculation",
+      "allowed_actions": [
+        "product.retention_auto_calculation"
+      ],
+      "block_ids": [],
+      "discipline": "retention_auto_calculation",
+      "display_name": "Civil-Works Contracts Administration Retention Auto Calculation Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'retention_auto_calculation' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "retention_auto_calculation"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.delay_damages_accrual"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "delay_damages_accrual"
+          },
+          {
+            "type": "capability",
+            "value": "delay_damages_accrual"
+          }
+        ]
+      },
+      "agent_id": "product.hat.delay_damages_accrual",
+      "allowed_actions": [
+        "product.delay_damages_accrual"
+      ],
+      "block_ids": [],
+      "discipline": "delay_damages_accrual",
+      "display_name": "Civil-Works Contracts Administration Delay Damages Accrual Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'delay_damages_accrual' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "delay_damages_accrual"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.client_reviewer_signoff_routing"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "client_reviewer_signoff_routing"
+          },
+          {
+            "type": "capability",
+            "value": "client_reviewer_signoff_routing"
+          }
+        ]
+      },
+      "agent_id": "product.hat.client_reviewer_signoff_routing",
+      "allowed_actions": [
+        "product.client_reviewer_signoff_routing"
+      ],
+      "block_ids": [],
+      "discipline": "client_reviewer_signoff_routing",
+      "display_name": "Civil-Works Contracts Administration Client Reviewer Signoff Routing Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'client_reviewer_signoff_routing' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "client_reviewer_signoff_routing"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.contract_commercial_settings"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "contract_commercial_settings"
+          },
+          {
+            "type": "capability",
+            "value": "contract_commercial_settings"
+          }
+        ]
+      },
+      "agent_id": "product.hat.contract_commercial_settings",
+      "allowed_actions": [
+        "product.contract_commercial_settings"
+      ],
+      "block_ids": [],
+      "discipline": "contract_commercial_settings",
+      "display_name": "Civil-Works Contracts Administration Contract Commercial Settings Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'contract_commercial_settings' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "contract_commercial_settings"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.role_based_permissions"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "role_based_permissions"
+          },
+          {
+            "type": "capability",
+            "value": "role_based_permissions"
+          }
+        ]
+      },
+      "agent_id": "product.hat.role_based_permissions",
+      "allowed_actions": [
+        "product.role_based_permissions"
+      ],
+      "block_ids": [
+        "auth"
+      ],
+      "discipline": "role_based_permissions",
+      "display_name": "Civil-Works Contracts Administration Role Based Permissions Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'role_based_permissions' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "role_based_permissions"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.certificate_audit_history"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "certificate_audit_history"
+          },
+          {
+            "type": "capability",
+            "value": "certificate_audit_history"
+          }
+        ]
+      },
+      "agent_id": "product.hat.certificate_audit_history",
+      "allowed_actions": [
+        "product.certificate_audit_history"
+      ],
+      "block_ids": [
+        "audit"
+      ],
+      "discipline": "certificate_audit_history",
+      "display_name": "Civil-Works Contracts Administration Certificate Audit History Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'certificate_audit_history' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "certificate_audit_history"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.code"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "code"
+          },
+          {
+            "type": "capability",
+            "value": "code"
+          }
+        ]
+      },
+      "agent_id": "product.hat.code",
+      "allowed_actions": [
+        "product.code"
+      ],
+      "block_ids": [
+        "code"
+      ],
+      "discipline": "code",
+      "display_name": "Civil-Works Contracts Administration Code Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'code' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "code"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.config"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "config"
+          },
+          {
+            "type": "capability",
+            "value": "config"
+          }
+        ]
+      },
+      "agent_id": "product.hat.config",
+      "allowed_actions": [
+        "product.config"
+      ],
+      "block_ids": [
+        "config"
+      ],
+      "discipline": "config",
+      "display_name": "Civil-Works Contracts Administration Config Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'config' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "config"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.review"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "review"
+          },
+          {
+            "type": "capability",
+            "value": "review"
+          }
+        ]
+      },
+      "agent_id": "product.hat.review",
+      "allowed_actions": [
+        "product.review"
+      ],
+      "block_ids": [
+        "review"
+      ],
+      "discipline": "review",
+      "display_name": "Civil-Works Contracts Administration Review Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'review' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "review"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.team"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "team"
+          },
+          {
+            "type": "capability",
+            "value": "team"
+          }
+        ]
+      },
+      "agent_id": "product.hat.team",
+      "allowed_actions": [
+        "product.team"
+      ],
+      "block_ids": [
+        "team"
+      ],
+      "discipline": "team",
+      "display_name": "Civil-Works Contracts Administration Team Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'team' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "team"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.workflow"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "workflow"
+          },
+          {
+            "type": "capability",
+            "value": "workflow"
+          }
+        ]
+      },
+      "agent_id": "product.hat.workflow",
+      "allowed_actions": [
+        "product.workflow"
+      ],
+      "block_ids": [
+        "workflow"
+      ],
+      "discipline": "workflow",
+      "display_name": "Civil-Works Contracts Administration Workflow Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'workflow' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "workflow"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.notification"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "notification"
+          },
+          {
+            "type": "capability",
+            "value": "notification"
+          }
+        ]
+      },
+      "agent_id": "product.hat.notification",
+      "allowed_actions": [
+        "product.notification"
+      ],
+      "block_ids": [
+        "notification"
+      ],
+      "discipline": "notification",
+      "display_name": "Civil-Works Contracts Administration Notification Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'notification' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "notification"
+      ]
+    }
+  ],
+  "schema_version": "1.0.0"
+}

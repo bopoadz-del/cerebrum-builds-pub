@@ -1,0 +1,208 @@
+schema_version: product_blueprint.v1
+product_id: product
+product_name: Civil-Works Contracts Administration
+vertical: product
+summary: 'A single-contract contracts-administration platform for one civil-works
+  contract in the UAE, with all money in AED, used by a team of five (contracts manager,
+  quantity surveyor, site engineer, finance, client reviewer) under role-based permissions.
+  It creates and issues interim payment certificates — measured/claimed value, assessed
+  value, previously certified, deductions, net amount due — and runs them through
+  a draft → submitted → reviewed → certified/issued → paid lifecycle with an auditable '
+capabilities:
+- id: payment_certificate_lifecycle
+  description: Creates interim payment certificates against the single contract, capturing
+    measured/claimed value, assessed value, previously certified amounts, deductions
+    and net amount due, and drives each certificate through its status lifecycle (draft,
+    submitted, reviewed, certified/issued, paid) with every st
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - create and issue interim payment certificates against the contract
+  - capturing measured/claimed value, assessed value, previously certified amounts,
+    deductions and net amount due
+  - Certificate lifecycle with statuses (draft, submitted, reviewed, certified/issued,
+    paid)
+  - Numbers are held and reported inside the platform
+- id: retention_auto_calculation
+  description: Reads the configured retention percentage, cap and release terms, auto-calculates
+    the retention deduction on each certificate as it is created/issued, shows the
+    deducted retention as an explicit line on the certificate, and maintains a running
+    retention ledger balance with releases applied at the co
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - retention percentage and release terms are NOT known and there are no contract
+    documents to upload yet, so they must be configurable settings (retention %, cap
+    if any, release triggers such as practical completion and defects-liability expiry,
+    and how much is released at each trigger)
+  - Retention must be AUTO-CALCULATED off each certificate as it is created/issued,
+    with the deducted retention shown as a line on the certificate and a running retention
+    ledger balance
+  - No retention figure may be hard-coded or assumed.
+  - (1) retention auto-calculated off each certificate
+- id: delay_damages_accrual
+  description: 'Tracks the contractual completion date and, once it is missed, accrues
+    delay damages day by day from the configured rate (per day or per week) up to
+    the configured cap, auto-deducting them on the relevant certificate(s) and exposing
+    a calculation trail (days late × configured rate, capped). Records '
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - the delay-damages rate (per day or per week) and the cap are also unknown and
+    must be configurable settings
+  - The platform tracks the contractual completion date; once that date is missed,
+    delay damages are AUTO-DEDUCTED and reflected on the relevant certificate(s),
+    accruing day by day up to the configured cap, with a visible calculation trail
+    (days late x configured rate, capped)
+  - Revisions to the completion date (extensions of time) are recordable and change
+    the accrual from that point.
+  - (2) delay damages auto-deducted once the completion date is missed
+- id: client_reviewer_signoff_routing
+  description: 'When a certificate is issued, automatically routes it to the external
+    client reviewer, holds the certificate at a pending-decision state until the reviewer''s
+    decision is recorded, and only then lets the certificate become final. The gate
+    is fail-closed: no approved reviewer decision means the certif'
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - certificate sign-off automatically routed to the client reviewer when a certificate
+    is issued, with the reviewer's decision recorded before the certificate becomes
+    final
+  - the client reviewer is an external-facing approval role limited to reviewing and
+    signing off issued certificates
+  - (3) certificate sign-off automatically routed to the client reviewer when a certificate
+    is issued, with the reviewer's decision recorded before the certificate becomes
+    final
+- id: contract_commercial_settings
+  description: A settings area holding the contract's key commercial figures — contract
+    sum, currency (AED), retention % and cap, retention release terms and amounts
+    per trigger, delay-damages rate and cap, contractual completion date, certification/interest
+    terms — as the single source every calculation reads fro
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - a settings area where the contract's key commercial figures live (contract sum,
+    currency AED, retention % and cap, retention release terms, delay-damages rate
+    and cap, contractual completion date, certification/interest terms) so the platform
+    never assumes them.
+  - no contract documents to upload yet, so they must be configurable settings
+  - No retention figure may be hard-coded or assumed.
+- id: role_based_permissions
+  description: Enforces the five-role permission model (contracts manager, quantity
+    surveyor, site engineer, finance, client reviewer) so each role sees and can act
+    only on what its permissions allow, with the client reviewer restricted to reviewing
+    and signing off issued certificates.
+  block_ids:
+  - auth
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements:
+  - 'a small team of 5 with role-based permissions: contracts manager, quantity surveyor,
+    site engineer, finance, and client reviewer'
+  - Each role sees and can act only on what its permissions allow
+  - the client reviewer is an external-facing approval role limited to reviewing and
+    signing off issued certificates
+- id: certificate_audit_history
+  description: Maintains an auditable history of who changed what and when across
+    certificates, retention ledger movements, delay-damages accruals, extensions of
+    time and reviewer decisions, so every commercial change is attributable and replayable.
+  block_ids:
+  - audit
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements:
+  - an auditable history of who changed what and when
+  - with the reviewer's decision recorded before the certificate becomes final
+- id: code
+  description: Code capability (reused from the block store)
+  block_ids:
+  - code
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: config
+  description: Config capability (reused from the block store)
+  block_ids:
+  - config
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: review
+  description: Review capability (reused from the block store)
+  block_ids:
+  - review
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: team
+  description: Team capability (reused from the block store)
+  block_ids:
+  - team
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: workflow
+  description: Workflow capability (reused from the block store)
+  block_ids:
+  - workflow
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: notification
+  description: Notification capability (reused from the block store)
+  block_ids:
+  - notification
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+ui_modules:
+- command_center
+- operational_chat
+- resident_engineer
+connectors: []
+edge_profile: standard
+serves_verticals: []
+canonical_output: null
+build_level: prototype
+human_authority: true
+factory_scenario: CREATE_PRODUCT
+drafting_mode: architect_llm
+drafting_note: 'inventory: ''product'' is not on the declared-ready list (construction,
+  finance, finance_ops, hotel_management, insurance, retail); the Store kit for this
+  vertical is unverified — domain depth not guaranteed'
+golden_suggestion: null
+delivery_format: zip
+locale:
+  country: AE
+  currency: AED

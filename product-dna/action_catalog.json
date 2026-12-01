@@ -1,0 +1,86 @@
+{
+  "actions": [
+    {
+      "block_ids": [],
+      "capability_id": "payment_certificate_lifecycle",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "retention_auto_calculation",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "delay_damages_accrual",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "client_reviewer_signoff_routing",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "contract_commercial_settings",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "capability_id": "role_based_permissions",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "certificate_audit_history",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "capability_id": "code",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "config"
+      ],
+      "capability_id": "config",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "review"
+      ],
+      "capability_id": "review",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "team"
+      ],
+      "capability_id": "team",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "workflow"
+      ],
+      "capability_id": "workflow",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "capability_id": "notification",
+      "strategy": "REUSE"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

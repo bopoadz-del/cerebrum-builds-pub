@@ -1,0 +1,3 @@
+{"id": "retention_deduction", "label": "improvised, no Store coverage", "source": "Cerebrum universal arithmetic identity certified_amount * retention_rate (universal:proration_v1 family); retention rate and cap supplied by contract settings"}
+{"id": "delay_damages_accrual", "label": "improvised, no Store coverage", "source": "Cerebrum universal arithmetic identity daily_rate * days_late; rate and cap supplied by contract settings"}
+{"id": "certificate_net_due", "label": "improvised, no Store coverage", "source": "Interim payment certificate convention: assessed value less previously certified, deductions, retention and delay damages"}

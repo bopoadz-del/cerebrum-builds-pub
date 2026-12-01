@@ -1,0 +1,190 @@
+{
+  "blocks_commit": "e5e34c7b8aaaf1e7c717fdd668679922d4f1ee50",
+  "blueprint_id": "product:product_blueprint.v1",
+  "factory": "CerebrumDev.ai",
+  "factory_commit": "a417fe4105ef4c8328b477fabc6fafa110ba2811",
+  "generated_at": "blueprint:2dd07eaf45b293b8eb83b185494eb4120061a6fcfa2c285709bdc8044f82d0b4",
+  "inputs_hash": "2dd07eaf45b293b8eb83b185494eb4120061a6fcfa2c285709bdc8044f82d0b4",
+  "kernel_version": "1.0.0",
+  "plan": {
+    "budget_class": "small",
+    "capabilities": [
+      {
+        "block_ids": [],
+        "capability_id": "payment_certificate_lifecycle",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "create and issue interim payment certificates against the contract",
+          "capturing measured/claimed value, assessed value, previously certified amounts, deductions and net amount due",
+          "Certificate lifecycle with statuses (draft, submitted, reviewed, certified/issued, paid)",
+          "Numbers are held and reported inside the platform"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "retention_auto_calculation",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "retention percentage and release terms are NOT known and there are no contract documents to upload yet, so they must be configurable settings (retention %, cap if any, release triggers such as practical completion and defects-liability expiry, and how much is released at each trigger)",
+          "Retention must be AUTO-CALCULATED off each certificate as it is created/issued, with the deducted retention shown as a line on the certificate and a running retention ledger balance",
+          "No retention figure may be hard-coded or assumed.",
+          "(1) retention auto-calculated off each certificate"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "delay_damages_accrual",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "the delay-damages rate (per day or per week) and the cap are also unknown and must be configurable settings",
+          "The platform tracks the contractual completion date; once that date is missed, delay damages are AUTO-DEDUCTED and reflected on the relevant certificate(s), accruing day by day up to the configured cap, with a visible calculation trail (days late x configured rate, capped)",
+          "Revisions to the completion date (extensions of time) are recordable and change the accrual from that point.",
+          "(2) delay damages auto-deducted once the completion date is missed"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "client_reviewer_signoff_routing",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "certificate sign-off automatically routed to the client reviewer when a certificate is issued, with the reviewer's decision recorded before the certificate becomes final",
+          "the client reviewer is an external-facing approval role limited to reviewing and signing off issued certificates",
+          "(3) certificate sign-off automatically routed to the client reviewer when a certificate is issued, with the reviewer's decision recorded before the certificate becomes final"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "contract_commercial_settings",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "a settings area where the contract's key commercial figures live (contract sum, currency AED, retention % and cap, retention release terms, delay-damages rate and cap, contractual completion date, certification/interest terms) so the platform never assumes them.",
+          "no contract documents to upload yet, so they must be configurable settings",
+          "No retention figure may be hard-coded or assumed."
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [
+          "auth"
+        ],
+        "capability_id": "role_based_permissions",
+        "notes": "dual-registered",
+        "requirements": [
+          "a small team of 5 with role-based permissions: contracts manager, quantity surveyor, site engineer, finance, and client reviewer",
+          "Each role sees and can act only on what its permissions allow",
+          "the client reviewer is an external-facing approval role limited to reviewing and signing off issued certificates"
+        ],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "audit"
+        ],
+        "capability_id": "certificate_audit_history",
+        "notes": "dual-registered",
+        "requirements": [
+          "an auditable history of who changed what and when",
+          "with the reviewer's decision recorded before the certificate becomes final"
+        ],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "code"
+        ],
+        "capability_id": "code",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "config"
+        ],
+        "capability_id": "config",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "review"
+        ],
+        "capability_id": "review",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "team"
+        ],
+        "capability_id": "team",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "workflow"
+        ],
+        "capability_id": "workflow",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "notification"
+        ],
+        "capability_id": "notification",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      }
+    ],
+    "dual_registered_blocks": [
+      "audit",
+      "auth",
+      "code",
+      "config",
+      "notification",
+      "review",
+      "team",
+      "workflow"
+    ],
+    "fail_closed": true,
+    "inventory_domain_gaps": [],
+    "no_store_block_share": 0.38461538461538464,
+    "product_id": "product",
+    "unsupported": [],
+    "vertical_scoped_out": []
+  },
+  "product_id": "product",
+  "schema": "factory_provenance.v1",
+  "writer_formulas": [
+    {
+      "file": "app/formulas/__init__.py",
+      "id": "retention_deduction",
+      "label": "improvised, no Store coverage",
+      "source": "Cerebrum universal arithmetic identity certified_amount * retention_rate; the rate, cap and prior ledger balance are contract settings"
+    },
+    {
+      "file": "app/formulas/__init__.py",
+      "id": "delay_damages_accrual",
+      "label": "improvised, no Store coverage",
+      "source": "Cerebrum universal arithmetic identity daily_rate * days_late; rate, cap and completion date are contract settings"
+    },
+    {
+      "file": "app/formulas/__init__.py",
+      "id": "certificate_net_due",
+      "label": "improvised, no Store coverage",
+      "source": "Interim payment certificate convention (assessed less previously certified, deductions, retention, delay damages)"
+    }
+  ],
+  "writer_receipt": "sha256:b8f78edceceff84ea20893a522bc9b1f0833f74ffc6d1ccce469ca4731f56ce9"
+}

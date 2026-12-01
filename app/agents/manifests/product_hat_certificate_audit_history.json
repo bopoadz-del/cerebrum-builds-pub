@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.certificate_audit_history"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "certificate_audit_history"
+      },
+      {
+        "type": "capability",
+        "value": "certificate_audit_history"
+      }
+    ]
+  },
+  "agent_id": "product.hat.certificate_audit_history",
+  "allowed_actions": [
+    "product.certificate_audit_history"
+  ],
+  "block_ids": [
+    "audit"
+  ],
+  "discipline": "certificate_audit_history",
+  "display_name": "Civil-Works Contracts Administration Certificate Audit History Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'certificate_audit_history' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "certificate_audit_history"
+  ]
+}

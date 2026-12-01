@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.retention_auto_calculation"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "retention_auto_calculation"
+      },
+      {
+        "type": "capability",
+        "value": "retention_auto_calculation"
+      }
+    ]
+  },
+  "agent_id": "product.hat.retention_auto_calculation",
+  "allowed_actions": [
+    "product.retention_auto_calculation"
+  ],
+  "block_ids": [],
+  "discipline": "retention_auto_calculation",
+  "display_name": "Civil-Works Contracts Administration Retention Auto Calculation Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'retention_auto_calculation' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "retention_auto_calculation"
+  ]
+}
