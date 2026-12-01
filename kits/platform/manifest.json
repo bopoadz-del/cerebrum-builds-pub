@@ -1,0 +1,51 @@
+{
+  "blocks": [
+    "audit",
+    "auth",
+    "code",
+    "education_v2",
+    "image",
+    "ocr",
+    "pdf",
+    "program_engine",
+    "skills",
+    "storage",
+    "validation",
+    "version",
+    "web"
+  ],
+  "id": "platform",
+  "name": "Platform",
+  "product_blocks": [
+    "audit",
+    "auth",
+    "code",
+    "education_v2",
+    "image",
+    "ocr",
+    "pdf",
+    "program_engine",
+    "skills",
+    "storage",
+    "validation",
+    "version",
+    "web"
+  ],
+  "source": "synthesized-from-factory-shelf",
+  "vendored_blocks": {
+    "audit": "vendor/blocks/audit",
+    "auth": "vendor/blocks/auth",
+    "code": "vendor/blocks/code",
+    "education_v2": "vendor/blocks/education_v2",
+    "image": "vendor/blocks/image",
+    "ocr": "vendor/blocks/ocr",
+    "pdf": "vendor/blocks/pdf",
+    "program_engine": "vendor/blocks/program_engine",
+    "skills": "vendor/blocks/skills",
+    "storage": "vendor/blocks/storage",
+    "validation": "vendor/blocks/validation",
+    "version": "vendor/blocks/version",
+    "web": "vendor/blocks/web"
+  },
+  "version": "1.0.0"
+}
