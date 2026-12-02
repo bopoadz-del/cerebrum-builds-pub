@@ -1,0 +1,64 @@
+{
+  "acceptance": {
+    "passed": 0,
+    "total": 17
+  },
+  "advisory_checks": [],
+  "build_level": {
+    "build_level": "light",
+    "stop_gate": "STORE"
+  },
+  "build_state": "failed",
+  "certified": false,
+  "failed": {
+    "check": "vendored_integrity_failed",
+    "finding": "__pycache__: vendored with no clone-time integrity record",
+    "gate": "CLONER"
+  },
+  "failed_label": "FAILED(CLONER, vendored_integrity_failed, __pycache__: vendored with no clone-time integrity record)",
+  "failure_narrative": {
+    "attempts": 0,
+    "cites": [
+      "e8",
+      "e38",
+      "e112",
+      "e115",
+      "e165",
+      "e198",
+      "e280"
+    ],
+    "mode": "off",
+    "refusals": [],
+    "source": "ledger",
+    "text": "What was tried: the run passed COLLECTOR, CLONER and WRITER. It ran 3 rework rounds (WRITER/grader). Where it stopped: CLONER. Why: CLONER gate 'vendored_integrity' failed: a vendored block failed or skipped clone-time integrity verification"
+  },
+  "next_continue": "Continuing runs this step again with what the check found, using the fix rounds this build has left.",
+  "platform_id": "plt_bfd706f09e4d475f",
+  "product_id": "education",
+  "schema": "export_manifest.v1",
+  "stopped": {
+    "outcome": "FAILED_GATE",
+    "state": "FAILED",
+    "step": "CLONER",
+    "stop": {
+      "check_plain": null,
+      "elapsed_s": 81200,
+      "fix_rounds": 3,
+      "kind": "check_failed",
+      "plain": "A quality check did not pass.",
+      "restarted": false,
+      "step": "CLONER",
+      "step_index": 2,
+      "steps_done": 1,
+      "steps_total": 5,
+      "technical": {
+        "code": "vendored_integrity_failed",
+        "message": "a vendored block failed or skipped clone-time integrity verification",
+        "reason_chain": [
+          "vendored_integrity_failed"
+        ],
+        "reference": "51dfccd3a9"
+      }
+    }
+  }
+}
