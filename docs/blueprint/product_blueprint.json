@@ -1,0 +1,218 @@
+{
+  "build_level": "prototype",
+  "canonical_output": null,
+  "capabilities": [
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "The quantity surveyor raises an interim payment certificate against the contract using measured work / bill-of-quantities lines, the certificate moves through a review and approval chain, and is issued with a clear status trail and AED figures that stay inside the platform.",
+      "id": "interim_payment_certificates",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Payment certificates: the QS raises an interim payment certificate against the contract (measured work / bill of quantities lines)",
+        "it flows through a review and approval chain",
+        "and is issued as a certificate with a clear status trail",
+        "We operate in UAE, currency AED."
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "config"
+      ],
+      "connectors": [],
+      "description": "A per-contract settings registry where every commercial figure is entered and edited by an authorised role \u2014 delay-damages rate and cap, retention percentage, cap and release/half-release trigger, and VAT treatment on certificates \u2014 with nothing hard-coded or assumed.",
+      "id": "commercial_settings_control",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "the required figures (delay-damages rate and cap, retention percentage and release terms) will be configurable settings",
+        "all commercial figures (delay-damages rate and cap, retention percentage and release terms, and any VAT treatment on certificates) must be entered and edited as configurable settings rather than assumed",
+        "retention percentage and release terms are not hard-coded \u2014 they are configurable settings (percentage to be withheld, cap, and release/half-release trigger)",
+        "delay-damages rate and cap are also configurable settings, not assumptions"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Retention is calculated automatically off each issued certificate using the configured percentage, cap and release/half-release trigger, and carried as a running withheld/released balance per contract.",
+      "id": "retention_ledger",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Retention is auto-calculated off each certificate and shown as a running withheld/released balance per contract",
+        "retention auto-calculated off each certificate"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Once a contract completion date is missed, delay damages are calculated automatically from the configured rate and deducted on subsequent certificates up to the configured cap, with each deduction traced back to the missed completion date.",
+      "id": "delay_damages_deduction",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Once a completion date is missed, delay damages are automatically calculated and deducted on subsequent certificates up to the configured cap, with the deduction traced back to the missed completion date",
+        "delay damages auto-deducted once completion date is missed"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "connectors": [],
+      "description": "Issue of a certificate automatically routes sign-off to the client reviewer, and the reviewer's response is recorded against that certificate.",
+      "id": "client_reviewer_signoff",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Sign-off is routed automatically to the client reviewer when a certificate is issued, and the client reviewer's response is recorded on the certificate",
+        "certificate sign-off routed to the client reviewer"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "connectors": [],
+      "description": "Role-based access for the five-person team \u2014 contracts manager, quantity surveyor, site engineer, finance, client reviewer \u2014 gating who can raise, review, approve, issue, configure settings and respond as client reviewer.",
+      "id": "role_based_permissions",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Small team of 5: contracts manager, QS, site engineer, finance, client reviewer, role-based permissions",
+        "small team of 5 with role-based permissions: contracts manager, quantity surveyor, site engineer, finance, and a client reviewer"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Readiness to ingest, cite and answer from contract documents and the bill of quantities when the user supplies them later (conditions of contract, BOQ, agreed delay-damages rate and cap, retention terms); until then the capability stays dormant and figures come from settings.",
+      "id": "contract_document_grounding",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "the platform should be ready to additionally cite uploaded contract documents and BOQ when the user supplies them later",
+        "If yes, the platform will read and cite them",
+        "No contract documents to upload yet",
+        "we don't have a top-notch kit for this in the store today, but we can build a simple one for you now"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Certificates, retention balances and delay-damages deductions are viewed and exported from inside the platform itself, with no hooks to Xero, QuickBooks, SAP or Excel.",
+      "id": "certificate_view_and_export",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "No external accounting integration is required \u2014 no hooks to Xero, QuickBooks, SAP or Excel; certificate figures stay inside the platform and can be viewed/exported from it",
+        "No external accounting integration needed"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "connectors": [],
+      "description": "Audit capability (reused from the block store)",
+      "id": "audit",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "billing"
+      ],
+      "connectors": [],
+      "description": "Billing capability (reused from the block store)",
+      "id": "billing",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "connectors": [],
+      "description": "Code capability (reused from the block store)",
+      "id": "code",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction"
+      ],
+      "connectors": [],
+      "description": "Construction capability (reused from the block store)",
+      "id": "construction",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "review"
+      ],
+      "connectors": [],
+      "description": "Review capability (reused from the block store)",
+      "id": "review",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "team"
+      ],
+      "connectors": [],
+      "description": "Team capability (reused from the block store)",
+      "id": "team",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    }
+  ],
+  "connectors": [],
+  "delivery_format": "zip",
+  "drafting_mode": "architect_llm",
+  "drafting_note": "inventory: 'product' is not on the declared-ready list (construction, finance, finance_ops, hotel_management, insurance, retail); the Store kit for this vertical is unverified \u2014 domain depth not guaranteed",
+  "edge_profile": "standard",
+  "factory_scenario": "CREATE_PRODUCT",
+  "golden_suggestion": null,
+  "human_authority": true,
+  "locale": {
+    "country": "AE",
+    "currency": "AED"
+  },
+  "n_required": 14,
+  "product_id": "construction",
+  "product_name": "Construction Commercial Management Platform",
+  "schema_version": "product_blueprint.v1",
+  "serves_verticals": [],
+  "summary": "A commercial-management platform for a single civil-works contract in the UAE, billed in AED, operated by a team of five with role-based permissions (contracts manager, quantity surveyor, site engineer, finance, client reviewer). The QS raises interim payment certificates against measured bill-of-quantities lines, certificates flow through a review and approval chain to issue with a full status trail, retention is auto-calculated and tracked as a running withheld/released balance per contract, d",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "construction"
+}
