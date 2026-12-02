@@ -1,0 +1,39 @@
+{
+  "blocks": [
+    "audit",
+    "auth",
+    "billing",
+    "code",
+    "config",
+    "construction",
+    "notification",
+    "review",
+    "team"
+  ],
+  "id": "platform",
+  "name": "Platform",
+  "product_blocks": [
+    "audit",
+    "auth",
+    "billing",
+    "code",
+    "config",
+    "construction",
+    "notification",
+    "review",
+    "team"
+  ],
+  "source": "synthesized-from-factory-shelf",
+  "vendored_blocks": {
+    "audit": "vendor/blocks/audit",
+    "auth": "vendor/blocks/auth",
+    "billing": "vendor/blocks/billing",
+    "code": "vendor/blocks/code",
+    "config": "vendor/blocks/config",
+    "construction": "vendor/blocks/construction",
+    "notification": "vendor/blocks/notification",
+    "review": "vendor/blocks/review",
+    "team": "vendor/blocks/team"
+  },
+  "version": "1.0.0"
+}
