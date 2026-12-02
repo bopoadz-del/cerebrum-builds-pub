@@ -1,0 +1,345 @@
+{
+  "build_level": "pilot",
+  "canonical_output": null,
+  "capabilities": [
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Reusable Python package with track.v1 Pydantic models, dotted-path YAML loading, and the Store/Factory registration that re-exports the kernel API as program_engine.",
+      "id": "program_kernel_track_schema",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "A PROGRAM KERNEL \u2014 a reusable Python package (backend/app/cerebrum_product_kernel/programs/) with schema.py, calendar.py, rubric.py, modes.py, prompts.py, export.py and track.v1.schema.json.",
+        "Pydantic models (extra=\"forbid\") for Reading, Case, Deliverable, Week, Term, Criterion, Rubric (5 criteria at 20 points each, bands A/B/C/rewrite_below), Weights (memos+defenses+capstone must equal 100) and Track (schema_version track.v1, id pattern, length_weeks >= 4, hours_per_week, terms whose weeks must sum to length_weeks).",
+        "load_track reads YAML and re-raises validation errors as TrackError naming the dotted field path.",
+        "STORE BLOCK program_engine \u2014 registered in the Store (block.json: id program_engine, version 1.0.0, kit platform, description 'Runs any structured program (tracks, terms, weeks, sessions, rubric grading, calendar, prompts)', trust_tier platform) re-exporting the kernel API with its own tests, and dual-registered in the Factory shelf listing.",
+        "Everything generic \u2014 serves any program (COO, CEO, future tracks), not one learner or one cohort."
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Anchors the six-session week template to an enrolment start date, computes session offsets, deliverable due dates, term defense placement and current_week bounds.",
+      "id": "session_calendar",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Calendar: a six-session week template (framework 90, case_prep 60, case_class 120, lab 90, lab 90, exam 60) anchored to the enrolment start date, sessions at day offsets 0,1,2,4,5,6 (no offset 3), deliverables due week_start+5, term defense in the last week of the term, 16 weeks = 96 sessions, current_week returning 0 before start and length+1 after."
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Scores five 0-20 rubric criteria, resolves bands, computes weighted averages across memos, defenses and capstone, and applies the graduated rule.",
+      "id": "rubric_grading",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Rubric: total over five 0-20 scores (None if any missing, ValueError outside range), band lookup, weighted average across memos/defenses/capstone, graduated rule (average at or above band B, all defenses passed, capstone accepted)."
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Maps session kinds to seven faculty modes and assembles session, defense and jury prompts with track context, THIS WEEK material, rubric criteria and the sparring refusal instruction.",
+      "id": "faculty_modes_session_prompts",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Modes: seven faculty session modes (lecture, brief, socratic, sparring, oral_quiz, examiner, jury) mapped from session kind, with the mode behaviour paragraphs held as code (behaviour, not content).",
+        "Prompts: session_prompt assembling track name, week n of N, term, session name and minutes, rules-of-the-room, THIS WEEK block (theme, readings, case, decision question, deliverable and pages), the mode text, the five rubric criteria and a start instruction; plus defense_prompt and jury_prompt; the sparring prompt must carry the refusal instruction that it never drafts the learner's work."
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Runtime YAML domain packs for the COO and CEO tracks written strictly to the track.v1 schema, with tests proving both load and every week carries a one-page-plus deliverable.",
+      "id": "domain_packs_coo_ceo",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "DOMAIN PACK \u2014 executive_programs packs coo.v1.yaml and ceo.v1.yaml written into the track.v1 schema (16 weeks, 9 hours per week, weights 60/20/20, bands A 90 / B 80 / C 70 / rewrite below 70, five rubric criteria), with tests proving both load through load_track, weeks sum to 16, and every week carries a deliverable of at least one page.",
+        "Content is transcribed data, not code."
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Skill contract, real single-file HTML generator that refuses hardwired data in view strings, and a lint gate that returns one finding per failing contract line.",
+      "id": "single_file_tool_generator_lint",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "D. SINGLE-FILE TOOL SKILL \u2014 the skill contract doc plus a real generator and lint gate.",
+        "Contract, each line a gate: one .html file, no build step, no server, opens from a phone file browser;",
+        "fixed file order (title, viewport meta, one Google Fonts link, token block first, markup, ONE script ordered DATA \u2192 STATE \u2192 ENGINE \u2192 VIEWS \u2192 EVENTS \u2192 init);",
+        "light and dark CSS token blocks with color-scheme dark both ways and no literal colours outside the token blocks;",
+        "sticky program bar honouring safe-area insets, tab strip with aria-selected, 760px main, min-width:0 on text flex/grid children, tables inside a horizontal scroll wrapper, usable at 400px with no horizontal scroll;",
+        "ONE versioned localStorage key with every access in try/catch and correct render on empty storage;",
+        "copy via navigator.clipboard inside the click handler with a textarea + execCommand fallback and a toast;",
+        "Web Speech dictation (SpeechRecognition or webkitSpeechRecognition) with the button hidden until supported, continuous results appended and an input event dispatched, error hiding the button with a toast;",
+        "export as Markdown and JSON always, download links only when location.protocol is file:, restore from paste and from a FileReader file input;",
+        "destructive actions two-tap with relabelling and no alert/confirm/prompt;",
+        "stable ids on every control, focus-visible outlines, prefers-reduced-motion respected;",
+        "no external hosts except fonts.googleapis.com and fonts.gstatic.com, no fetch, no iframes; content never in code."
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Renders a track plus enrolment state to Markdown, produces JSON backups, and restores only payloads carrying a data key.",
+      "id": "export_backup_restore",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "Export: Markdown rendering of a track plus enrolment state, JSON backup, and restore that rejects payloads without a data key with RestoreError."
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Reference-build parity checks plus pytest coverage across schema, calendar, rubric, prompts, single-file generation/lint and a no-hardwiring grep of kernel, Factory and Store source.",
+      "id": "proof_no_hardwiring",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "E. PROOF AND TESTS \u2014 a reference build regenerates the executive-programs file from a spec plus the domain pack and must match the reference in tabs, in week-1 Thursday session prompts for each track, and in Markdown export for an empty state, with zero lint findings on both the regenerated file and the owner's original file.",
+        "Pytest coverage: kernel schema (both packs load; missing rubric, weights summing to 110 instead of 100, and 15 weeks against length 16 each raising TrackError), calendar (Thursday and Monday starts giving the same offsets, 96 sessions, no offset 3, current_week bounds), rubric (90 \u2192 A, 75 \u2192 C, missing score \u2192 None, 21 \u2192 ValueError, hand-checked weighted average, not graduated after one failed defe"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "connectors": [],
+      "description": "Audit capability (reused from the block store)",
+      "id": "audit",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "connectors": [],
+      "description": "Auth capability (reused from the block store)",
+      "id": "auth",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "connectors": [],
+      "description": "Code capability (reused from the block store)",
+      "id": "code",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "education_v2"
+      ],
+      "connectors": [],
+      "description": "Education V2 capability (reused from the block store)",
+      "id": "education_v2",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "connectors": [],
+      "description": "Email capability (reused from the block store)",
+      "id": "email",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "google_drive"
+      ],
+      "connectors": [],
+      "description": "Google Drive capability (reused from the block store)",
+      "id": "google_drive",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "image"
+      ],
+      "connectors": [],
+      "description": "Image capability (reused from the block store)",
+      "id": "image",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "microsoft_365"
+      ],
+      "connectors": [],
+      "description": "Microsoft 365 capability (reused from the block store)",
+      "id": "microsoft_365",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "ocr"
+      ],
+      "connectors": [],
+      "description": "Ocr capability (reused from the block store)",
+      "id": "ocr",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "onedrive"
+      ],
+      "connectors": [],
+      "description": "Onedrive capability (reused from the block store)",
+      "id": "onedrive",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "pdf"
+      ],
+      "connectors": [],
+      "description": "Pdf capability (reused from the block store)",
+      "id": "pdf",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "program_engine"
+      ],
+      "connectors": [],
+      "description": "Program Engine capability (reused from the block store)",
+      "id": "program_engine",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "storage"
+      ],
+      "connectors": [],
+      "description": "Storage capability (reused from the block store)",
+      "id": "storage",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "team"
+      ],
+      "connectors": [],
+      "description": "Team capability (reused from the block store)",
+      "id": "team",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "validation"
+      ],
+      "connectors": [],
+      "description": "Validation capability (reused from the block store)",
+      "id": "validation",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "version"
+      ],
+      "connectors": [],
+      "description": "Version capability (reused from the block store)",
+      "id": "version",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "web"
+      ],
+      "connectors": [],
+      "description": "Web capability (reused from the block store)",
+      "id": "web",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    }
+  ],
+  "connectors": [],
+  "delivery_format": "zip",
+  "drafting_mode": "architect_llm",
+  "drafting_note": "inventory: 'education' is not on the declared-ready list (construction, finance, finance_ops, hotel_management, insurance, retail); the Store kit for this vertical is unverified \u2014 domain depth not guaranteed",
+  "edge_profile": "standard",
+  "factory_scenario": "CREATE_PRODUCT",
+  "golden_suggestion": null,
+  "human_authority": true,
+  "locale": null,
+  "n_required": 25,
+  "product_id": "education",
+  "product_name": "Executive-programs education platform",
+  "schema_version": "product_blueprint.v1",
+  "serves_verticals": [],
+  "summary": "A pilot, worldwide executive-education platform that runs structured COO and CEO programs from YAML domain packs rather than hardwired content: a reusable Python program kernel loads track.v1 YAML, generates a six-session week calendar, grades against a five-criterion rubric, assembles faculty session, defense and jury prompts, and exports Markdown/JSON with restore; the same kernel ships as the Store block program_engine and as a single-file HTML tool skill with a generator and lint gate. It se",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "education"
+}
