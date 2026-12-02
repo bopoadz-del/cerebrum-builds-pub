@@ -1,0 +1,443 @@
+schema_version: track.v1
+id: ceo-v1
+name: 'Chief Executive Officer Program: Strategy, Capital and Governance'
+audience: Sitting and incoming chief executives, business-unit presidents on an enterprise track, and
+  board members who need to read a management case the way a shareholder does.
+length_weeks: 16
+hours_per_week: 9.0
+rubric:
+  points_each: 20
+  bands:
+    A: 90
+    B: 80
+    C: 70
+    rewrite_below: 70
+  criteria:
+  - name: 'Strategic diagnosis: the quality of the where-to-play and how-to-win argument'
+    full_marks: 20 points
+  - name: 'Economic rigour: cash flow, return on invested capital and cost-of-capital reasoning'
+    full_marks: 20 points
+  - name: 'Stakeholder judgement: board, shareholders, employees and regulators weighed explicitly'
+    full_marks: 20 points
+  - name: 'Execution and governance realism: sequence, accountability and the board''s role'
+    full_marks: 20 points
+  - name: 'Defense: written clarity and command of the strongest counter-case'
+    full_marks: 20 points
+weights:
+  memos: 60
+  defenses: 20
+  capstone: 20
+terms:
+- number: 1
+  name: Strategy as Integrated Choices
+  outcome: Make and defend an enterprise strategy as a set of integrated choices about where to play,
+    how to win, and what the company will stop doing.
+  defense_minutes: 45
+  weeks:
+  - number: 1
+    theme: 'Strategy as integrated choices: where to play, how to win, and what you will stop doing'
+    readings:
+    - title: 'Playing to Win: How Strategy Really Works'
+      author: A. G. Lafley and Roger L. Martin
+      chapters: Chapters 1-3, the choice cascade
+    - title: 'Good Strategy Bad Strategy: The Difference and Why It Matters'
+      author: Richard P. Rumelt
+      chapters: Part I, good and bad strategy
+    - title: 'Competitive Advantage: Creating and Sustaining Superior Performance'
+      author: Michael E. Porter
+      chapters: The value chain and competitive scope
+    case:
+      title: Netflix and the pivot to advertising-supported subscription
+      decision_question: Which customer would you deliberately disappoint in order to fund the cheaper
+        tier, and what would have to be true for the new tier to grow profit rather than cannibalise it?
+      public_sources:
+      - Netflix, Inc., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+      - Netflix, Inc., fourth-quarter 2022 shareholder letter, January 2023
+    deliverable:
+      title: Strategy choice cascade memo
+      brief: Write your enterprise's strategy as five linked choices with the logic between them, then
+        name the two things you will stop doing and the money that frees. State the assumption that, if
+        wrong, collapses the whole cascade.
+      pages: 3
+  - number: 2
+    theme: 'Industry structure and profit pools: why a good company can sit in a bad industry'
+    readings:
+    - title: 'Competitive Strategy: Techniques for Analyzing Industries and Competitors'
+      author: Michael E. Porter
+      chapters: Chapters 1-2, structural analysis
+    - title: The Five Competitive Forces That Shape Strategy
+      author: Michael E. Porter
+      chapters: Harvard Business Review, January 2008
+    - title: 'The Profit Zone: How Strategic Business Design Will Lead You to Tomorrow''s Profits'
+      author: Adrian J. Slywotzky and David J. Morrison
+    case:
+      title: Global airlines and the profit pool after the 2020 demand collapse
+      decision_question: Where in the value chain will the next decade's profit be earned, and what structural
+        position would you buy rather than build to reach it?
+      public_sources:
+      - International Air Transport Association, Annual Review 2021
+      - Delta Air Lines, Inc., Form 10-K for fiscal year 2020, filed with the SEC (EDGAR)
+    deliverable:
+      title: Profit-pool map with a structural forecast
+      brief: Map the profit pool of your industry across the chain, with the five forces scored and evidenced
+        for each stage. Forecast which pool grows and which is competed away, and state the move that
+        would shift your firm into the better pool.
+      pages: 3
+  - number: 3
+    theme: Competitive advantage and the durability of a moat
+    readings:
+    - title: '7 Powers: The Foundations of Business Strategy'
+      author: Hamilton Helmer
+      chapters: Chapters 2-4, the seven powers
+    - title: 'Competitive Advantage: Creating and Sustaining Superior Performance'
+      author: Michael E. Porter
+      chapters: Chapters 1-3, cost and differentiation advantage
+    - title: 'The Innovator''s Dilemma: When New Technologies Cause Great Firms to Fail'
+      author: Clayton M. Christensen
+    case:
+      title: Nvidia and the CUDA software ecosystem
+      decision_question: Which layer of your advantage would a well-funded competitor need two product
+        cycles to replicate, and how much would you spend this year to lengthen that clock?
+      public_sources:
+      - NVIDIA Corporation, Form 10-K for fiscal year 2023, filed with the SEC (EDGAR)
+      - NVIDIA Corporation, GPU Technology Conference keynote materials, March 2023
+    deliverable:
+      title: Moat durability assessment
+      brief: Name the source of your advantage and the mechanism that protects it, then stress it against
+        three competitor vectors. Estimate the number of years of pricing power the moat supports and
+        the reinvestment required to hold it, with the evidence you would accept for each claim.
+      pages: 3
+  - number: 4
+    theme: 'Growth: the core, the adjacent and the portfolio of bets'
+    readings:
+    - title: 'Profit from the Core: A Return to Growth in Turbulent Times'
+      author: Chris Zook and James Allen
+    - title: The Granularity of Growth
+      author: Patrick Viguerie, Sven Smit and Mehrdad Baghai
+    - title: 'Beyond the Core: Expand Your Market Without Abandoning Your Roots'
+      author: Chris Zook
+      chapters: Adjacency and repeatability
+    case:
+      title: Costco and the membership model as a growth engine
+      decision_question: Which growth bet would you fund at the expense of the core, and what evidence
+        in the first two quarters would make you close it rather than double it?
+      public_sources:
+      - Costco Wholesale Corporation, Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+      - Costco Wholesale Corporation, annual report letter to shareholders, 2022
+    deliverable:
+      title: Growth options portfolio memo
+      brief: Build a portfolio of four growth options scored on adjacency distance, capital intensity,
+        time to proof and right to win. Stage the funding as a series of decisions rather than a plan,
+        and write the kill criteria for the option you personally favour.
+      pages: 3
+- number: 2
+  name: Capital, Portfolio and Value
+  outcome: Allocate capital with discipline across the core, adjacent bets and the portfolio, and explain
+    the value created to an investor.
+  defense_minutes: 45
+  weeks:
+  - number: 5
+    theme: 'Capital allocation: the framework, the discipline and the returns that compound'
+    readings:
+    - title: 'Value: The Four Cornerstones of Corporate Finance'
+      author: Tim Koller, Richard Dobbs and Bill Huyett
+      chapters: Chapters 2-3, the value creation principle
+    - title: 'The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success'
+      author: William N. Thorndike Jr.
+    - title: 'Capital Returns: Investing Through the Capital Cycle'
+      author: Edward Chancellor
+    case:
+      title: Berkshire Hathaway and the buyback threshold
+      decision_question: At what price is a share repurchase a better use of a dollar than the marginal
+        internal investment, and who should be allowed to disagree with that number in public?
+      public_sources:
+      - Berkshire Hathaway Inc., 2022 Annual Report
+      - Berkshire Hathaway Inc., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+    deliverable:
+      title: Capital allocation policy for the next three years
+      brief: Write a standing policy that ranks internal investment, acquisition, debt reduction, dividend
+        and buyback against one hurdle rate. Show the arithmetic at the margin, name the metric the board
+        will use to audit you, and state the decision you would make differently if the share price halved.
+      pages: 3
+  - number: 6
+    theme: Shareholder value, total shareholder return and the cost of capital
+    readings:
+    - title: 'Creating Shareholder Value: A Guide for Managers and Investors'
+      author: Alfred Rappaport
+    - title: 'Valuation: Measuring and Managing the Value of Companies'
+      author: Tim Koller, Marc Goedhart and David Wessels
+      chapters: Part One, foundations of value
+    - title: 'Expectations Investing: Reading Stock Prices for Better Returns'
+      author: Alfred Rappaport and Michael J. Mauboussin
+    case:
+      title: General Electric and the 2018 dividend reset
+      decision_question: When the market's expectations and your own forecast disagree by a wide margin,
+        what do you owe shareholders by way of disclosure, and where does the dividend sit in that answer?
+      public_sources:
+      - General Electric Company, Form 10-K for fiscal year 2018, filed with the SEC (EDGAR)
+      - General Electric Company, investor update presentation, December 2018
+    deliverable:
+      title: Total shareholder return bridge
+      brief: Decompose five years of total shareholder return into earnings growth, multiple change, dividends
+        and buybacks. Separate what management controlled from what the market did, then state the two
+        levers with the most influence on the next five years and the evidence for your estimate of the
+        cost of equity.
+      pages: 2
+  - number: 7
+    theme: 'Mergers and acquisitions: thesis first, price second, synergy last'
+    readings:
+    - title: 'Deals from Hell: M&A Lessons That Rise Above the Ashes'
+      author: Robert F. Bruner
+    - title: 'The Synergy Trap: How Companies Lose the Acquisition Game'
+      author: Mark L. Sirower
+    - title: 'Valuation: Measuring and Managing the Value of Companies'
+      author: Tim Koller, Marc Goedhart and David Wessels
+      chapters: Mergers and acquisitions
+    case:
+      title: Microsoft's acquisition of Activision Blizzard
+      decision_question: Which component of the deal thesis would you be willing to lose in negotiation,
+        and what would you insist on keeping even at the cost of walking away from the transaction?
+      public_sources:
+      - Microsoft Corporation, Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+      - Microsoft Corporation and Activision Blizzard, Inc., agreement and plan of merger, Form 8-K filed
+        January 2022
+      - UK Competition and Markets Authority, final report on the Microsoft and Activision Blizzard merger,
+        2023
+    deliverable:
+      title: Deal thesis and synergy plan
+      brief: 'Write a one-page acquisition thesis with the value creation mechanism, then price it: standalone
+        value, synergy value, control premium and the walk-away price. Split synergies into cost and revenue,
+        date each one, and state the integration decision that would destroy the most value if taken late.'
+      pages: 4
+  - number: 8
+    theme: 'Divestitures, separations and portfolio pruning: owning less, better'
+    readings:
+    - title: 'Divestitures: Creating Value Through Strategy, Structure, and Implementation'
+      author: Emilie R. Feldman
+    - title: Why Good Companies Go Bad
+      author: Donald N. Sull
+      chapters: Harvard Business Review, July-August 1999
+    - title: 'The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success'
+      author: William N. Thorndike Jr.
+    case:
+      title: Kellogg Company's separation into three businesses
+      decision_question: Which business should be separated rather than fixed, and what does the parent
+        still owe the business after the separation is announced?
+      public_sources:
+      - Kellogg Company, Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+      - Kellogg Company, Form 8-K announcing the planned separation into three independent companies,
+        June 2022
+    deliverable:
+      title: Portfolio review with separation logic
+      brief: Score every business unit on growth, return on invested capital against cost of capital,
+        and strategic fit. Choose the unit to separate, argue the standalone value against the value inside
+        the portfolio, and list the dis-synergies the transaction must fund.
+      pages: 3
+- number: 3
+  name: Governance, Board and Risk
+  outcome: 'Govern the enterprise: a board that governs rather than applauds, a stated risk appetite,
+    and the succession decision made in time.'
+  defense_minutes: 45
+  weeks:
+  - number: 9
+    theme: 'Board governance and fiduciary duty: what the board owes, and to whom'
+    readings:
+    - title: 'Pawns or Potentates: The Reality of America''s Corporate Boards'
+      author: Jay W. Lorsch and Elizabeth MacIver
+    - title: Corporate Governance
+      author: Robert A. G. Monks and Nell Minow
+      chapters: Chapters 4-5, boards and directors
+    - title: 'The Activist Director: Lessons from the Boardroom and the Future of the Corporation'
+      author: Ira M. Millstein
+    case:
+      title: WeWork and the withdrawal of the 2019 initial public offering
+      decision_question: Which governance failure in the case would you have caught at the board table,
+        and what information right would have made the difference?
+      public_sources:
+      - The We Company, registration statement on Form S-1, publicly filed 2019 and subsequently withdrawn
+      - SoftBank Group Corp., annual report for the fiscal year ended March 2020
+    deliverable:
+      title: Board calendar and information-rights redesign
+      brief: Design a twelve-month board calendar that spends its time on the two decisions that matter
+        rather than on retrospective reporting. Specify the information directors receive and when, the
+        pre-read discipline, and the executive-session rule that lets a board disagree with its chief
+        executive.
+      pages: 3
+  - number: 10
+    theme: 'The chief executive and the board: partnership, disclosure and shareholder activism'
+    readings:
+    - title: 'Boards That Lead: When to Take Charge, When to Partner, and When to Stay Out of the Way'
+      author: Ram Charan, Michael Useem and Dennis Carey
+    - title: 'The CEO Test: Master the Challenges That Make or Break All Leaders'
+      author: Adam Bryant and Kevin Sharer
+    - title: 'Dear Chairman: Boardroom Battles and the Rise of Shareholder Activism'
+      author: Jeff Gramm
+    case:
+      title: Engine No. 1 and the 2021 ExxonMobil proxy contest
+      decision_question: If an activist with a small stake wins seats on your board, what is the legitimate
+        concession and what is the point at which you would spend the company's money to resist?
+      public_sources:
+      - Exxon Mobil Corporation, definitive proxy statement for the 2021 annual meeting, filed with the
+        SEC
+      - Engine No. 1, campaign materials and open letters to ExxonMobil shareholders, 2020-2021
+    deliverable:
+      title: Activism readiness defence memo
+      brief: Write the vulnerability assessment a hostile fund would produce about your company, then
+        answer it. Include the three governance changes you would make voluntarily, the engagement plan
+        with your ten largest holders, and the disclosure you would refuse to make and why.
+      pages: 3
+  - number: 11
+    theme: Risk, audit and a stated appetite for risk the board has actually approved
+    readings:
+    - title: 'Against the Gods: The Remarkable Story of Risk'
+      author: Peter L. Bernstein
+    - title: The Essentials of Risk Management
+      author: Michel Crouhy, Dan Galai and Robert Mark
+      chapters: Chapters 1-2, risk management foundations
+    - title: 'The Failure of Risk Management: Why It''s Broken and How to Fix It'
+      author: Douglas W. Hubbard
+    case:
+      title: Silicon Valley Bank and interest-rate risk in 2023
+      decision_question: Which risk was the board told about, which risk was structurally invisible, and
+        what appetite statement would have forced the second one into the open?
+      public_sources:
+      - SVB Financial Group, Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+      - Board of Governors of the Federal Reserve System, review of the Federal Reserve's supervision
+        of Silicon Valley Bank, April 2023
+      - Federal Deposit Insurance Corporation, press releases on the receivership of Silicon Valley Bank,
+        March 2023
+    deliverable:
+      title: Enterprise risk appetite statement
+      brief: Write an appetite statement in units the business actually trades in, with a limit, an owner
+        and an escalation trigger for each of the six risks that could end the company. Show how the board
+        would learn about a breach, and name the risk that is currently unowned in your own organisation.
+      pages: 2
+  - number: 12
+    theme: 'Succession and talent: the decision a board most often defers too long'
+    readings:
+    - title: 'The Leadership Pipeline: How to Build the Leadership-Powered Company'
+      author: Ram Charan, Stephen Drotter and James Noel
+    - title: 'Talent Wins: The New Playbook for Putting People First'
+      author: Ram Charan, Dominic Barton and Dennis Carey
+    - title: 'The First 90 Days: Proven Strategies for Getting Up to Speed Faster and Smarter'
+      author: Michael D. Watkins
+      chapters: Chapters 2-3, accelerating the transition
+    case:
+      title: Nike's 2019 chief executive transition
+      decision_question: What would you require of a successor before you would hand over, and what would
+        you do with the internal candidate you decide not to promote?
+      public_sources:
+      - NIKE, Inc., Form 10-K for fiscal year 2019, filed with the SEC (EDGAR)
+      - NIKE, Inc., Form 8-K on the chief executive officer transition, October 2019
+    deliverable:
+      title: Succession plan and talent review design
+      brief: Name the three roles whose vacancy would stop the company, and for each give a ready-now
+        and a ready-in-two-years candidate with the development gap stated plainly. Design the talent
+        review that produces this information annually, and the retention answer for the candidate who
+        is not chosen.
+      pages: 3
+- number: 4
+  name: Leadership, Stakeholders and the Long Game
+  outcome: Lead through stakeholders, crisis and culture, and defend a five-year strategic plan with an
+    investor case attached.
+  defense_minutes: 45
+  weeks:
+  - number: 13
+    theme: Organisation design and culture as strategy, not as atmosphere
+    readings:
+    - title: 'Designing Organizations: Strategy, Structure, and Process at the Business Unit and Enterprise
+        Levels'
+      author: Jay R. Galbraith
+    - title: Corporate Culture and Performance
+      author: John P. Kotter and James L. Heskett
+      chapters: Chapters 2-4
+    - title: 'The Advantage: Why Organizational Health Trumps Everything Else in Business'
+      author: Patrick Lencioni
+    case:
+      title: Intel and the reset of an engineering culture
+      decision_question: Which structural change would you make to force the behaviour you want, and which
+        behaviour would you stop rewarding even though it produced last year's numbers?
+      public_sources:
+      - Intel Corporation, Form 10-K for fiscal year 2021, filed with the SEC (EDGAR)
+      - Intel Corporation, Form 8-K on the appointment of a new chief executive officer, January 2021
+    deliverable:
+      title: Operating-model and culture alignment memo
+      brief: 'Diagnose the gap between the strategy and the organisation: structure, decision rights,
+        incentives and information flows. Propose the smallest structural change that closes the largest
+        gap, and state the promotion and the exit that would make the new culture credible within a year.'
+      pages: 3
+  - number: 14
+    theme: Stakeholders, sustainability and the licence to operate
+    readings:
+    - title: Creating Shared Value
+      author: Michael E. Porter and Mark R. Kramer
+      chapters: Harvard Business Review, January-February 2011
+    - title: 'The Shareholder Value Myth: How Putting Shareholders First Harms Investors, Corporations,
+        and the Public'
+      author: Lynn A. Stout
+    - title: 'Net Positive: How Courageous Companies Thrive by Giving More Than They Take'
+      author: Paul Polman and Andrew S. Winston
+      chapters: Part I, the case for net positive
+    case:
+      title: Shell and the 2021 Dutch court ruling on its energy transition strategy
+      decision_question: When a court, an investor coalition and a host government want different transition
+        speeds, which commitment do you make in public and which do you deliberately leave unpriced?
+      public_sources:
+      - Shell plc, Annual Report and Accounts 2021
+      - District Court of The Hague, judgment in Milieudefensie et al. v. Royal Dutch Shell plc, May 2021
+      - Shell plc, Energy Transition Progress Report, 2023
+    deliverable:
+      title: Stakeholder materiality and licence-to-operate assessment
+      brief: Rank stakeholders by their actual capacity to stop you, not by their stated interest. For
+        the top three, write the commitment you would make, the cost of honouring it and the disclosure
+        that goes with it. Then answer the hostile question you would least like to be asked.
+      pages: 3
+  - number: 15
+    theme: 'Crisis leadership: decisions in the first forty-eight hours and the story told afterwards'
+    readings:
+    - title: Leadership in Turbulent Times
+      author: Doris Kearns Goodwin
+    - title: 'The Hard Thing About Hard Things: Building a Business When There Are No Easy Answers'
+      author: Ben Horowitz
+      chapters: Chapters 5-7, the struggle
+    - title: 'Reputation Rules: Strategies for Building Your Company''s Most Valuable Asset'
+      author: Daniel Diermeier
+    case:
+      title: Airbnb and the 2020 collapse in travel demand
+      decision_question: Which stakeholder do you protect first when the cash runway is measured in weeks,
+        and what do you tell the others in the same week?
+      public_sources:
+      - Airbnb, Inc., registration statement on Form S-1, filed with the SEC, 2020
+      - Airbnb, Inc., second-quarter 2020 shareholder letter, August 2020
+    deliverable:
+      title: Crisis playbook and first-48-hours script
+      brief: 'Write the decision sequence for the first two days of a liquidity or safety crisis: who
+        decides, what is said publicly and when, and which commitments are honoured before any other creditor
+        is paid. Include the sentence you would use to tell employees the truth without destroying the
+        recovery.'
+      pages: 2
+  - number: 16
+    theme: 'Capstone: a five-year strategic plan with an investor case attached'
+    readings:
+    - title: 'Expectations Investing: Reading Stock Prices for Better Returns'
+      author: Alfred Rappaport and Michael J. Mauboussin
+    - title: 'Capital Allocation: Principles, Strategies, and Processes for Creating Long-Term Shareholder
+        Value'
+      author: David R. Giroux
+    - title: 'Good Strategy Bad Strategy: The Difference and Why It Matters'
+      author: Richard P. Rumelt
+      chapters: Part III, thinking like a strategist
+    case:
+      title: Walmart and the 2023 investment community meeting
+      decision_question: Which part of a five-year plan should be committed to publicly, and which should
+        stay an internal ambition so that the company is not managed to its own press release?
+      public_sources:
+      - Walmart Inc., Form 10-K for fiscal year 2023, filed with the SEC (EDGAR)
+      - Walmart Inc., investment community meeting presentation, April 2023
+    deliverable:
+      title: Capstone strategic plan and investor-day story
+      brief: 'Bring the program together: the where-to-play and how-to-win choices, the profit-pool position
+        they buy, the capital allocation that funds them and the returns they earn above the cost of capital,
+        the governance and succession that make it durable, and the three questions you would refuse to
+        answer on investor day with the reason.'
+      pages: 4

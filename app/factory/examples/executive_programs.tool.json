@@ -1,0 +1,36 @@
+{
+  "name": "Executive Programs",
+  "app_key": "executive-programs",
+  "fonts": ["Inter", "400;600", "family=Inter:wght@400;600"],
+  "tokens": {
+    "light": {
+      "bg": "#f6f5f2",
+      "surface": "#ffffff",
+      "text": "#14161a",
+      "muted": "#5b6169",
+      "accent": "#1f6feb",
+      "accent-ink": "#ffffff",
+      "line": "#d8d6d0",
+      "danger": "#b42318",
+      "ok": "#1f7a4d"
+    },
+    "dark": {
+      "bg": "#0f1115",
+      "surface": "#171a20",
+      "text": "#e8eaee",
+      "muted": "#a0a6b0",
+      "accent": "#6ea8fe",
+      "accent-ink": "#10131a",
+      "line": "#2a2f38",
+      "danger": "#ff8a80",
+      "ok": "#6ad39a"
+    }
+  },
+  "features": ["copy", "dictation", "export", "restore", "two_tap_clear"],
+  "tabs": [
+    { "id": "programs", "label": "Programs", "kind": "grid" },
+    { "id": "sessions", "label": "Sessions", "kind": "prompt" },
+    { "id": "gradebook", "label": "Gradebook", "kind": "grade" },
+    { "id": "export", "label": "Export", "kind": "export" }
+  ]
+}

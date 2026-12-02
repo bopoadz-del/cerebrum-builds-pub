@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Executive Programs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="generator" content="codewhale exec single_file_tool">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap">
+<style>
+:root{
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --radius: 10px;
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --text: #14161a;
+  --muted: #5b6169;
+  --accent: #1f6feb;
+  --accent-ink: #ffffff;
+  --line: #d8d6d0;
+  --danger: #b42318;
+  --ok: #1f7a4d;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg: #0f1115;
+    --surface: #171a20;
+    --text: #e8eaee;
+    --muted: #a0a6b0;
+    --accent: #6ea8fe;
+    --accent-ink: #10131a;
+    --line: #2a2f38;
+    --danger: #ff8a80;
+    --ok: #6ad39a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+    --bg: #0f1115;
+    --surface: #171a20;
+    --text: #e8eaee;
+    --muted: #a0a6b0;
+    --accent: #6ea8fe;
+    --accent-ink: #10131a;
+    --line: #2a2f38;
+    --danger: #ff8a80;
+    --ok: #6ad39a;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.5;min-height:100vh}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30;pointer-events:none}
+[hidden]{display:none !important}
+.program-bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.program-bar,.tabstrip,main{padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+.program-inner{display:flex;align-items:baseline;gap:10px;min-width:0;padding:10px 0}
+.program-name{margin:0;font-size:17px;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.program-meta{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap;min-width:0}
+.tabstrip{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;background:var(--surface);border-bottom:1px solid var(--line)}
+.tab{flex:0 0 auto;min-width:0;font:inherit;font-size:14px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+main{max-width: 760px;margin:0 auto;padding-top:16px;padding-bottom:56px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack>*{min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.row>*{min-width:0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.grid>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;min-width:0}
+.card p{margin:0}
+.card-title{margin:0;font-size:15px;font-weight:600;min-width:0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.week-cell{display:flex;flex-direction:column;gap:2px;text-align:left;min-width:0;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+.week-no{font-weight:600}
+.week-theme{color:var(--muted);overflow-wrap:anywhere}
+button{font:inherit;font-size:14px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;min-width:0}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.danger{border-color:var(--danger);color:var(--danger)}
+button:focus-visible,.tab:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type="number"],input[type="text"],textarea,select{font:inherit;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;min-width:0}
+textarea{min-height:96px;resize:vertical}
+.picker{width:auto;max-width:100%}
+.score{width:66px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);min-width:0}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+pre{margin:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:12px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow-y:auto}
+a{color:var(--accent)}
+.btn{display:inline-block;font-size:14px;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;min-width:0}
+.toast{position:fixed;left:50%;bottom:max(16px, env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;padding:9px 15px;border-radius:999px;background:var(--text);color:var(--surface);font-size:13px;opacity:0;transition:opacity 150ms ease;pointer-events:none}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+@media (max-width: 400px){
+  .grid{grid-template-columns:1fr}
+  .program-meta{display:none}
+  .score{width:56px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="program-bar">
+<div class="program-inner">
+<h1 class="program-name" id="program-name"></h1>
+<span class="program-meta" id="program-meta"></span>
+</div>
+</header>
+<div class="tabstrip" role="tablist" aria-label="Views">
+<button type="button" class="tab" role="tab" id="tab-programs" data-tab="programs" aria-selected="true" aria-controls="view-root">Programs</button>
+<button type="button" class="tab" role="tab" id="tab-sessions" data-tab="sessions" aria-selected="false" aria-controls="view-root">Sessions</button>
+<button type="button" class="tab" role="tab" id="tab-gradebook" data-tab="gradebook" aria-selected="false" aria-controls="view-root">Gradebook</button>
+<button type="button" class="tab" role="tab" id="tab-export" data-tab="export" aria-selected="false" aria-controls="view-root">Export</button>
+</div>
+<main id="main" role="tabpanel" aria-labelledby="tab-programs">
+<div id="view-root" class="stack"></div>
+</main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+/* DATA */
+const DATA = {"programs": [{"id": "ceo-v1", "name": "Chief Executive Officer Program: Strategy, Capital and Governance", "audience": "Sitting and incoming chief executives, business-unit presidents on an enterprise track, and board members who need to read a management case the way a shareholder does.", "length_weeks": 16, "hours_per_week": 9, "rubric": {"points_each": 20, "bands": {"A": 90, "B": 80, "C": 70, "rewrite_below": 70}, "criteria": [{"name": "Strategic diagnosis: the quality of the where-to-play and how-to-win argument", "full_marks": 20}, {"name": "Economic rigour: cash flow, return on invested capital and cost-of-capital reasoning", "full_marks": 20}, {"name": "Stakeholder judgement: board, shareholders, employees and regulators weighed explicitly", "full_marks": 20}, {"name": "Execution and governance realism: sequence, accountability and the board's role", "full_marks": 20}, {"name": "Defense: written clarity and command of the strongest counter-case", "full_marks": 20}]}, "weights": {"memos": 60, "defenses": 20, "capstone": 20}, "terms": [{"number": 1, "name": "Strategy as Integrated Choices", "outcome": "Make and defend an enterprise strategy as a set of integrated choices about where to play, how to win, and what the company will stop doing.", "defense_minutes": 45, "weeks": [{"number": 1, "theme": "Strategy as integrated choices: where to play, how to win, and what you will stop doing", "term": 1, "term_name": "Strategy as Integrated Choices", "term_outcome": "Make and defend an enterprise strategy as a set of integrated choices about where to play, how to win, and what the company will stop doing.", "defense_minutes": 45, "readings": [{"title": "Playing to Win: How Strategy Really Works", "author": "A. G. Lafley and Roger L. Martin", "chapters": "Chapters 1-3, the choice cascade"}, {"title": "Good Strategy Bad Strategy: The Difference and Why It Matters", "author": "Richard P. Rumelt", "chapters": "Part I, good and bad strategy"}, {"title": "Competitive Advantage: Creating and Sustaining Superior Performance", "author": "Michael E. Porter", "chapters": "The value chain and competitive scope"}], "case": {"title": "Netflix and the pivot to advertising-supported subscription", "decision_question": "Which customer would you deliberately disappoint in order to fund the cheaper tier, and what would have to be true for the new tier to grow profit rather than cannibalise it?", "public_sources": ["Netflix, Inc., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)", "Netflix, Inc., fourth-quarter 2022 shareholder letter, January 2023"]}, "deliverable": {"title": "Strategy choice cascade memo", "brief": "Write your enterprise's strategy as five linked choices with the logic between them, then name the two things you will stop doing and the money that frees. State the assumption that, if wrong, collapses the whole cascade.", "pages": "3"}}, {"number": 2, "theme": "Industry structure and profit pools: why a good company can sit in a bad industry", "term": 1, "term_name": "Strategy as Integrated Choices", "term_outcome": "Make and defend an enterprise strategy as a set of integrated choices about where to play, how to win, and what the company will stop doing.", "defense_minutes": 45, "readings": [{"title": "Competitive Strategy: Techniques for Analyzing Industries and Competitors", "author": "Michael E. Porter", "chapters": "Chapters 1-2, structural analysis"}, {"title": "The Five Competitive Forces That Shape Strategy", "author": "Michael E. Porter", "chapters": "Harvard Business Review, January 2008"}, {"title": "The Profit Zone: How Strategic Business Design Will Lead You to Tomorrow's Profits", "author": "Adrian J. Slywotzky and David J. Morrison", "chapters": ""}], "case": {"title": "Global airlines and the profit pool after the 2020 demand collapse", "decision_question": "Where in the value chain will the next decade's profit be earned, and what structural position would you buy rather than build to reach it?", "public_sources": ["International Air Transport Association, Annual Review 2021", "Delta Air Lines, Inc., Form 10-K for fiscal year 2020, filed with the SEC (EDGAR)"]}, "deliverable": {"title": "Profit-pool map with a structural forecast", "brief": "Map the profit pool of your industry across the chain, with the five forces scored and evidenced for each stage. Forecast which pool grows and which is competed away, and state the move that would shift your firm into the better pool.", "pages": "3"}}, {"number": 3, "theme": "Competitive advantage and the durability of a moat", "term": 1, "term_name": "Strategy as Integrated Choices", "term_outcome": "Make and defend an enterprise strategy as a set of integrated choices about where to play, how to win, and what the company will stop doing.", "defense_minutes": 45, "readings": [{"title": "7 Powers: The Foundations of Business Strategy", "author": "Hamilton Helmer", "chapters": "Chapters 2-4, the seven powers"}, {"title": "Competitive Advantage: Creating and Sustaining Superior Performance", "author": "Michael E. Porter", "chapters": "Chapters 1-3, cost and differentiation advantage"}, {"title": "The Innovator's Dilemma: When New Technologies Cause Great Firms to Fail", "author": "Clayton M. Christensen", "chapters": ""}], "case": {"title": "Nvidia and the CUDA software ecosystem", "decision_question": "Which layer of your advantage would a well-funded competitor need two product cycles to replicate, and how much would you spend this year to lengthen that clock?", "public_sources": ["NVIDIA Corporation, Form 10-K for fiscal year 2023, filed with the SEC (EDGAR)", "NVIDIA Corporation, GPU Technology Conference keynote materials, March 2023"]}, "deliverable": {"title": "Moat durability assessment", "brief": "Name the source of your advantage and the mechanism that protects it, then stress it against three competitor vectors. Estimate the number of years of pricing power the moat supports and the reinvestment required to hold it, with the evidence you would accept for each claim.", "pages": "3"}}, {"number": 4, "theme": "Growth: the core, the adjacent and the portfolio of bets", "term": 1, "term_name": "Strategy as Integrated Choices", "term_outcome": "Make and defend an enterprise strategy as a set of integrated choices about where to play, how to win, and what the company will stop doing.", "defense_minutes": 45, "readings": [{"title": "Profit from the Core: A Return to Growth in Turbulent Times", "author": "Chris Zook and James Allen", "chapters": ""}, {"title": "The Granularity of Growth", "author": "Patrick Viguerie, Sven Smit and Mehrdad Baghai", "chapters": ""}, {"title": "Beyond the Core: Expand Your Market Without Abandoning Your Roots", "author": "Chris Zook", "chapters": "Adjacency and repeatability"}], "case": {"title": "Costco and the membership model as a growth engine", "decision_question": "Which growth bet would you fund at the expense of the core, and what evidence in the first two quarters would make you close it rather than double it?", "public_sources": ["Costco Wholesale Corporation, Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)", "Costco Wholesale Corporation, annual report letter to shareholders, 2022"]}, "deliverable": {"title": "Growth options portfolio memo", "brief": "Build a portfolio of four growth options scored on adjacency distance, capital intensity, time to proof and right to win. Stage the funding as a series of decisions rather than a plan, and write the kill criteria for the option you personally favour.", "pages": "3"}}]}, {"number": 2, "name": "Capital, Portfolio and Value", "outcome": "Allocate capital with discipline across the core, adjacent bets and the portfolio, and explain the value created to an investor.", "defense_minutes": 45, "weeks": [{"number": 5, "theme": "Capital allocation: the framework, the discipline and the returns that compound", "term": 2, "term_name": "Capital, Portfolio and Value", "term_outcome": "Allocate capital with discipline across the core, adjacent bets and the portfolio, and explain the value created to an investor.", "defense_minutes": 45, "readings": [{"title": "Value: The Four Cornerstones of Corporate Finance", "author": "Tim Koller, Richard Dobbs and Bill Huyett", "chapters": "Chapters 2-3, the value creation principle"}, {"title": "The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success", "author": "William N. Thorndike Jr.", "chapters": ""}, {"title": "Capital Returns: Investing Through the Capital Cycle", "author": "Edward Chancellor", "chapters": ""}], "case": {"title": "Berkshire Hathaway and the buyback threshold", "decision_question": "At what price is a share repurchase a better use of a dollar than the marginal internal investment, and who should be allowed to disagree with that number in public?", "public_sources": ["Berkshire Hathaway Inc., 2022 Annual Report", "Berkshire Hathaway Inc., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)"]}, "deliverable": {"title": "Capital allocation policy for the next three years", "brief": "Write a standing policy that ranks internal investment, acquisition, debt reduction, dividend and buyback against one hurdle rate. Show the arithmetic at the margin, name the metric the board will use to audit you, and state the decision you would make differently if the share price halved.", "pages": "3"}}, {"number": 6, "theme": "Shareholder value, total shareholder return and the cost of capital", "term": 2, "term_name": "Capital, Portfolio and Value", "term_outcome": "Allocate capital with discipline across the core, adjacent bets and the portfolio, and explain the value created to an investor.", "defense_minutes": 45, "readings": [{"title": "Creating Shareholder Value: A Guide for Managers and Investors", "author": "Alfred Rappaport", "chapters": ""}, {"title": "Valuation: Measuring and Managing the Value of Companies", "author": "Tim Koller, Marc Goedhart and David Wessels", "chapters": "Part One, foundations of value"}, {"title": "Expectations Investing: Reading Stock Prices for Better Returns", "author": "Alfred Rappaport and Michael J. Mauboussin", "chapters": ""}], "case": {"title": "General Electric and the 2018 dividend reset", "decision_question": "When the market's expectations and your own forecast disagree by a wide margin, what do you owe shareholders by way of disclosure, and where does the dividend sit in that answer?", "public_sources": ["General Electric Company, Form 10-K for fiscal year 2018, filed with the SEC (EDGAR)", "General Electric Company, investor update presentation, December 2018"]}, "deliverable": {"title": "Total shareholder return bridge", "brief": "Decompose five years of total shareholder return into earnings growth, multiple change, dividends and buybacks. Separate what management controlled from what the market did, then state the two levers with the most influence on the next five years and the evidence for your estimate of the cost of equity.", "pages": "2"}}, {"number": 7, "theme": "Mergers and acquisitions: thesis first, price second, synergy last", "term": 2, "term_name": "Capital, Portfolio and Value", "term_outcome": "Allocate capital with discipline across the core, adjacent bets and the portfolio, and explain the value created to an investor.", "defense_minutes": 45, "readings": [{"title": "Deals from Hell: M&A Lessons That Rise Above the Ashes", "author": "Robert F. Bruner", "chapters": ""}, {"title": "The Synergy Trap: How Companies Lose the Acquisition Game", "author": "Mark L. Sirower", "chapters": ""}, {"title": "Valuation: Measuring and Managing the Value of Companies", "author": "Tim Koller, Marc Goedhart and David Wessels", "chapters": "Mergers and acquisitions"}], "case": {"title": "Microsoft's acquisition of Activision Blizzard", "decision_question": "Which component of the deal thesis would you be willing to lose in negotiation, and what would you insist on keeping even at the cost of walking away from the transaction?", "public_sources": ["Microsoft Corporation, Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)", "Microsoft Corporation and Activision Blizzard, Inc., agreement and plan of merger, Form 8-K filed January 2022", "UK Competition and Markets Authority, final report on the Microsoft and Activision Blizzard merger, 2023"]}, "deliverable": {"title": "Deal thesis and synergy plan", "brief": "Write a one-page acquisition thesis with the value creation mechanism, then price it: standalone value, synergy value, control premium and the walk-away price. Split synergies into cost and revenue, date each one, and state the integration decision that would destroy the most value if taken late.", "pages": "4"}}, {"number": 8, "theme": "Divestitures, separations and portfolio pruning: owning less, better", "term": 2, "term_name": "Capital, Portfolio and Value", "term_outcome": "Allocate capital with discipline across the core, adjacent bets and the portfolio, and explain the value created to an investor.", "defense_minutes": 45, "readings": [{"title": "Divestitures: Creating Value Through Strategy, Structure, and Implementation", "author": "Emilie R. Feldman", "chapters": ""}, {"title": "Why Good Companies Go Bad", "author": "Donald N. Sull", "chapters": "Harvard Business Review, July-August 1999"}, {"title": "The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success", "author": "William N. Thorndike Jr.", "chapters": ""}], "case": {"title": "Kellogg Company's separation into three businesses", "decision_question": "Which business should be separated rather than fixed, and what does the parent still owe the business after the separation is announced?", "public_sources": ["Kellogg Company, Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)", "Kellogg Company, Form 8-K announcing the planned separation into three independent companies, June 2022"]}, "deliverable": {"title": "Portfolio review with separation logic", "brief": "Score every business unit on growth, return on invested capital against cost of capital, and strategic fit. Choose the unit to separate, argue the standalone value against the value inside the portfolio, and list the dis-synergies the transaction must fund.", "pages": "3"}}]}, {"number": 3, "name": "Governance, Board and Risk", "outcome": "Govern the enterprise: a board that governs rather than applauds, a stated risk appetite, and the succession decision made in time.", "defense_minutes": 45, "weeks": [{"number": 9, "theme": "Board governance and fiduciary duty: what the board owes, and to whom", "term": 3, "term_name": "Governance, Board and Risk", "term_outcome": "Govern the enterprise: a board that governs rather than applauds, a stated risk appetite, and the succession decision made in time.", "defense_minutes": 45, "readings": [{"title": "Pawns or Potentates: The Reality of America's Corporate Boards", "author": "Jay W. Lorsch and Elizabeth MacIver", "chapters": ""}, {"title": "Corporate Governance", "author": "Robert A. G. Monks and Nell Minow", "chapters": "Chapters 4-5, boards and directors"}, {"title": "The Activist Director: Lessons from the Boardroom and the Future of the Corporation", "author": "Ira M. Millstein", "chapters": ""}], "case": {"title": "WeWork and the withdrawal of the 2019 initial public offering", "decision_question": "Which governance failure in the case would you have caught at the board table, and what information right would have made the difference?", "public_sources": ["The We Company, registration statement on Form S-1, publicly filed 2019 and subsequently withdrawn", "SoftBank Group Corp., annual report for the fiscal year ended March 2020"]}, "deliverable": {"title": "Board calendar and information-rights redesign", "brief": "Design a twelve-month board calendar that spends its time on the two decisions that matter rather than on retrospective reporting. Specify the information directors receive and when, the pre-read discipline, and the executive-session rule that lets a board disagree with its chief executive.", "pages": "3"}}, {"number": 10, "theme": "The chief executive and the board: partnership, disclosure and shareholder activism", "term": 3, "term_name": "Governance, Board and Risk", "term_outcome": "Govern the enterprise: a board that governs rather than applauds, a stated risk appetite, and the succession decision made in time.", "defense_minutes": 45, "readings": [{"title": "Boards That Lead: When to Take Charge, When to Partner, and When to Stay Out of the Way", "author": "Ram Charan, Michael Useem and Dennis Carey", "chapters": ""}, {"title": "The CEO Test: Master the Challenges That Make or Break All Leaders", "author": "Adam Bryant and Kevin Sharer", "chapters": ""}, {"title": "Dear Chairman: Boardroom Battles and the Rise of Shareholder Activism", "author": "Jeff Gramm", "chapters": ""}], "case": {"title": "Engine No. 1 and the 2021 ExxonMobil proxy contest", "decision_question": "If an activist with a small stake wins seats on your board, what is the legitimate concession and what is the point at which you would spend the company's money to resist?", "public_sources": ["Exxon Mobil Corporation, definitive proxy statement for the 2021 annual meeting, filed with the SEC", "Engine No. 1, campaign materials and open letters to ExxonMobil shareholders, 2020-2021"]}, "deliverable": {"title": "Activism readiness defence memo", "brief": "Write the vulnerability assessment a hostile fund would produce about your company, then answer it. Include the three governance changes you would make voluntarily, the engagement plan with your ten largest holders, and the disclosure you would refuse to make and why.", "pages": "3"}}, {"number": 11, "theme": "Risk, audit and a stated appetite for risk the board has actually approved", "term": 3, "term_name": "Governance, Board and Risk", "term_outcome": "Govern the enterprise: a board that governs rather than applauds, a stated risk appetite, and the succession decision made in time.", "defense_minutes": 45, "readings": [{"title": "Against the Gods: The Remarkable Story of Risk", "author": "Peter L. Bernstein", "chapters": ""}, {"title": "The Essentials of Risk Management", "author": "Michel Crouhy, Dan Galai and Robert Mark", "chapters": "Chapters 1-2, risk management foundations"}, {"title": "The Failure of Risk Management: Why It's Broken and How to Fix It", "author": "Douglas W. Hubbard", "chapters": ""}], "case": {"title": "Silicon Valley Bank and interest-rate risk in 2023", "decision_question": "Which risk was the board told about, which risk was structurally invisible, and what appetite statement would have forced the second one into the open?", "public_sources": ["SVB Financial Group, Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)", "Board of Governors of the Federal Reserve System, review of the Federal Reserve's supervision of Silicon Valley Bank, April 2023", "Federal Deposit Insurance Corporation, press releases on the receivership of Silicon Valley Bank, March 2023"]}, "deliverable": {"title": "Enterprise risk appetite statement", "brief": "Write an appetite statement in units the business actually trades in, with a limit, an owner and an escalation trigger for each of the six risks that could end the company. Show how the board would learn about a breach, and name the risk that is currently unowned in your own organisation.", "pages": "2"}}, {"number": 12, "theme": "Succession and talent: the decision a board most often defers too long", "term": 3, "term_name": "Governance, Board and Risk", "term_outcome": "Govern the enterprise: a board that governs rather than applauds, a stated risk appetite, and the succession decision made in time.", "defense_minutes": 45, "readings": [{"title": "The Leadership Pipeline: How to Build the Leadership-Powered Company", "author": "Ram Charan, Stephen Drotter and James Noel", "chapters": ""}, {"title": "Talent Wins: The New Playbook for Putting People First", "author": "Ram Charan, Dominic Barton and Dennis Carey", "chapters": ""}, {"title": "The First 90 Days: Proven Strategies for Getting Up to Speed Faster and Smarter", "author": "Michael D. Watkins", "chapters": "Chapters 2-3, accelerating the transition"}], "case": {"title": "Nike's 2019 chief executive transition", "decision_question": "What would you require of a successor before you would hand over, and what would you do with the internal candidate you decide not to promote?", "public_sources": ["NIKE, Inc., Form 10-K for fiscal year 2019, filed with the SEC (EDGAR)", "NIKE, Inc., Form 8-K on the chief executive officer transition, October 2019"]}, "deliverable": {"title": "Succession plan and talent review design", "brief": "Name the three roles whose vacancy would stop the company, and for each give a ready-now and a ready-in-two-years candidate with the development gap stated plainly. Design the talent review that produces this information annually, and the retention answer for the candidate who is not chosen.", "pages": "3"}}]}, {"number": 4, "name": "Leadership, Stakeholders and the Long Game", "outcome": "Lead through stakeholders, crisis and culture, and defend a five-year strategic plan with an investor case attached.", "defense_minutes": 45, "weeks": [{"number": 13, "theme": "Organisation design and culture as strategy, not as atmosphere", "term": 4, "term_name": "Leadership, Stakeholders and the Long Game", "term_outcome": "Lead through stakeholders, crisis and culture, and defend a five-year strategic plan with an investor case attached.", "defense_minutes": 45, "readings": [{"title": "Designing Organizations: Strategy, Structure, and Process at the Business Unit and Enterprise Levels", "author": "Jay R. Galbraith", "chapters": ""}, {"title": "Corporate Culture and Performance", "author": "John P. Kotter and James L. Heskett", "chapters": "Chapters 2-4"}, {"title": "The Advantage: Why Organizational Health Trumps Everything Else in Business", "author": "Patrick Lencioni", "chapters": ""}], "case": {"title": "Intel and the reset of an engineering culture", "decision_question": "Which structural change would you make to force the behaviour you want, and which behaviour would you stop rewarding even though it produced last year's numbers?", "public_sources": ["Intel Corporation, Form 10-K for fiscal year 2021, filed with the SEC (EDGAR)", "Intel Corporation, Form 8-K on the appointment of a new chief executive officer, January 2021"]}, "deliverable": {"title": "Operating-model and culture alignment memo", "brief": "Diagnose the gap between the strategy and the organisation: structure, decision rights, incentives and information flows. Propose the smallest structural change that closes the largest gap, and state the promotion and the exit that would make the new culture credible within a year.", "pages": "3"}}, {"number": 14, "theme": "Stakeholders, sustainability and the licence to operate", "term": 4, "term_name": "Leadership, Stakeholders and the Long Game", "term_outcome": "Lead through stakeholders, crisis and culture, and defend a five-year strategic plan with an investor case attached.", "defense_minutes": 45, "readings": [{"title": "Creating Shared Value", "author": "Michael E. Porter and Mark R. Kramer", "chapters": "Harvard Business Review, January-February 2011"}, {"title": "The Shareholder Value Myth: How Putting Shareholders First Harms Investors, Corporations, and the Public", "author": "Lynn A. Stout", "chapters": ""}, {"title": "Net Positive: How Courageous Companies Thrive by Giving More Than They Take", "author": "Paul Polman and Andrew S. Winston", "chapters": "Part I, the case for net positive"}], "case": {"title": "Shell and the 2021 Dutch court ruling on its energy transition strategy", "decision_question": "When a court, an investor coalition and a host government want different transition speeds, which commitment do you make in public and which do you deliberately leave unpriced?", "public_sources": ["Shell plc, Annual Report and Accounts 2021", "District Court of The Hague, judgment in Milieudefensie et al. v. Royal Dutch Shell plc, May 2021", "Shell plc, Energy Transition Progress Report, 2023"]}, "deliverable": {"title": "Stakeholder materiality and licence-to-operate assessment", "brief": "Rank stakeholders by their actual capacity to stop you, not by their stated interest. For the top three, write the commitment you would make, the cost of honouring it and the disclosure that goes with it. Then answer the hostile question you would least like to be asked.", "pages": "3"}}, {"number": 15, "theme": "Crisis leadership: decisions in the first forty-eight hours and the story told afterwards", "term": 4, "term_name": "Leadership, Stakeholders and the Long Game", "term_outcome": "Lead through stakeholders, crisis and culture, and defend a five-year strategic plan with an investor case attached.", "defense_minutes": 45, "readings": [{"title": "Leadership in Turbulent Times", "author": "Doris Kearns Goodwin", "chapters": ""}, {"title": "The Hard Thing About Hard Things: Building a Business When There Are No Easy Answers", "author": "Ben Horowitz", "chapters": "Chapters 5-7, the struggle"}, {"title": "Reputation Rules: Strategies for Building Your Company's Most Valuable Asset", "author": "Daniel Diermeier", "chapters": ""}], "case": {"title": "Airbnb and the 2020 collapse in travel demand", "decision_question": "Which stakeholder do you protect first when the cash runway is measured in weeks, and what do you tell the others in the same week?", "public_sources": ["Airbnb, Inc., registration statement on Form S-1, filed with the SEC, 2020", "Airbnb, Inc., second-quarter 2020 shareholder letter, August 2020"]}, "deliverable": {"title": "Crisis playbook and first-48-hours script", "brief": "Write the decision sequence for the first two days of a liquidity or safety crisis: who decides, what is said publicly and when, and which commitments are honoured before any other creditor is paid. Include the sentence you would use to tell employees the truth without destroying the recovery.", "pages": "2"}}, {"number": 16, "theme": "Capstone: a five-year strategic plan with an investor case attached", "term": 4, "term_name": "Leadership, Stakeholders and the Long Game", "term_outcome": "Lead through stakeholders, crisis and culture, and defend a five-year strategic plan with an investor case attached.", "defense_minutes": 45, "readings": [{"title": "Expectations Investing: Reading Stock Prices for Better Returns", "author": "Alfred Rappaport and Michael J. Mauboussin", "chapters": ""}, {"title": "Capital Allocation: Principles, Strategies, and Processes for Creating Long-Term Shareholder Value", "author": "David R. Giroux", "chapters": ""}, {"title": "Good Strategy Bad Strategy: The Difference and Why It Matters", "author": "Richard P. Rumelt", "chapters": "Part III, thinking like a strategist"}], "case": {"title": "Walmart and the 2023 investment community meeting", "decision_question": "Which part of a five-year plan should be committed to publicly, and which should stay an internal ambition so that the company is not managed to its own press release?", "public_sources": ["Walmart Inc., Form 10-K for fiscal year 2023, filed with the SEC (EDGAR)", "Walmart Inc., investment community meeting presentation, April 2023"]}, "deliverable": {"title": "Capstone strategic plan and investor-day story", "brief": "Bring the program together: the where-to-play and how-to-win choices, the profit-pool position they buy, the capital allocation that funds them and the returns they earn above the cost of capital, the governance and succession that make it durable, and the three questions you would refuse to answer on investor day with the reason.", "pages": "4"}}]}]}, {"id": "coo-v1", "name": "Chief Operating Officer Program: Delivery, Quality and Operating Economics", "audience": "Sitting and incoming COOs, operations and supply-chain vice presidents, plant and network leaders, and functional executives taking on enterprise-wide operating responsibility.", "length_weeks": 16, "hours_per_week": 9, "rubric": {"points_each": 20, "bands": {"A": 90, "B": 80, "C": 70, "rewrite_below": 70}, "criteria": [{"name": "Diagnosis: framing the operating problem from evidence, not anecdote", "full_marks": 20}, {"name": "Quantitative rigour: flow, constraint, unit cost and working-capital analysis", "full_marks": 20}, {"name": "Decision quality: the trade-off chosen and the alternatives explicitly rejected", "full_marks": 20}, {"name": "Execution realism: sequence, ownership, capacity to deliver and operating cadence", "full_marks": 20}, {"name": "Defense: written clarity and command of the strongest counter-argument", "full_marks": 20}]}, "weights": {"memos": 60, "defenses": 20, "capstone": 20}, "terms": [{"number": 1, "name": "Diagnosing the Operating System", "outcome": "Produce a quantified operating diagnosis a board would fund: the binding constraint in the value stream, its cost, and the evidence behind it.", "defense_minutes": 45, "weeks": [{"number": 1, "theme": "The operating model as a system: value streams, flow and the diagnostic that must precede action", "term": 1, "term_name": "Diagnosing the Operating System", "term_outcome": "Produce a quantified operating diagnosis a board would fund: the binding constraint in the value stream, its cost, and the evidence behind it.", "defense_minutes": 45, "readings": [{"title": "Lean Thinking: Banish Waste and Create Wealth in Your Corporation", "author": "James P. Womack and Daniel T. Jones", "chapters": "Chapters 2-3, value and the value stream"}, {"title": "Learning to See: Value Stream Mapping to Add Value and Eliminate Muda", "author": "Mike Rother and John Shook", "chapters": "Current-state mapping"}, {"title": "Factory Physics: Foundations of Manufacturing Management", "author": "Wallace J. Hopp and Mark L. Spearman", "chapters": "Basic factory dynamics"}], "case": {"title": "Boeing Commercial Airplanes and the 737 MAX production system", "decision_question": "As the incoming COO, which end-to-end constraint in the commercial aircraft value stream would you attack first, and what would you stop funding in order to pay for it?", "public_sources": ["Boeing Company, Form 10-K for fiscal year 2019, filed with the SEC (EDGAR)", "U.S. House Committee on Transportation and Infrastructure, Final Committee Report on the Design, Development and Certification of the 737 MAX, September 2020"]}, "deliverable": {"title": "Value-stream diagnostic memo with a current-state flow map", "brief": "Map order-to-delivery for one product family, in the case or in your own organisation. Quantify the value-added ratio, work-in-process and the two largest queues; then name the single constraint you would exploit this quarter and the measure that would prove the intervention worked or failed.", "pages": "3"}}, {"number": 2, "theme": "Capacity, bottlenecks and the constraint: why local efficiency destroys system throughput", "term": 1, "term_name": "Diagnosing the Operating System", "term_outcome": "Produce a quantified operating diagnosis a board would fund: the binding constraint in the value stream, its cost, and the evidence behind it.", "defense_minutes": 45, "readings": [{"title": "The Goal: A Process of Ongoing Improvement", "author": "Eliyahu M. Goldratt and Jeff Cox", "chapters": ""}, {"title": "Matching Supply with Demand: An Introduction to Operations Management", "author": "Gerard Cachon and Christian Terwiesch", "chapters": "Capacity and flow analysis"}, {"title": "Factory Physics: Foundations of Manufacturing Management", "author": "Wallace J. Hopp and Mark L. Spearman", "chapters": "Simple plant-like queues"}], "case": {"title": "Intel and the foundry capacity build-out", "decision_question": "How would you sequence a multi-year capacity programme when the constraint sits outside your own walls, and which capacity commitment would you refuse to make?", "public_sources": ["Intel Corporation, Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)", "Intel Corporation, 2022 investor meeting presentation, February 2022"]}, "deliverable": {"title": "Constraint exploitation plan", "brief": "Build a capacity model with arrival and processing variability for two or three work centres. Show the throughput lost by levelling utilisation at a non-bottleneck, size the buffer at the constraint, and state the three moves you would make in the first 90 days with the expected throughput gain on each.", "pages": "3"}}, {"number": 3, "theme": "Demand sensing and sales-and-operations planning: matching supply to a forecast nobody believes", "term": 1, "term_name": "Diagnosing the Operating System", "term_outcome": "Produce a quantified operating diagnosis a board would fund: the binding constraint in the value stream, its cost, and the evidence behind it.", "defense_minutes": 45, "readings": [{"title": "Sales and Operations Planning: The How-To Handbook", "author": "Thomas F. Wallace and Robert A. Stahl", "chapters": "Demand planning and the monthly cycle"}, {"title": "Forecasting: Principles and Practice", "author": "Rob J. Hyndman and George Athanasopoulos", "chapters": "The forecaster's toolkit"}, {"title": "Matching Supply with Demand: An Introduction to Operations Management", "author": "Gerard Cachon and Christian Terwiesch", "chapters": "The newsvendor model"}], "case": {"title": "Nike's inventory reset after a demand forecast miss", "decision_question": "If the forecast is the wrong instrument, which decision rights over supply should move from the demand plan to the operating plan, and who should hold them?", "public_sources": ["NIKE, Inc., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)", "NIKE, Inc., first-quarter fiscal 2023 earnings release and call transcript, September 2022"]}, "deliverable": {"title": "Sales-and-operations planning redesign", "brief": "Diagnose the forecast error in the case, decompose it into bias and volatility, and design an S&OP cycle with named decision rights, one number and a documented escalation rule. Include the inventory and service consequence of a deliberately pessimistic plan.", "pages": "3"}}, {"number": 4, "theme": "Quality systems and the cost of poor quality: prevention, appraisal and the failure nobody sees twice", "term": 1, "term_name": "Diagnosing the Operating System", "term_outcome": "Produce a quantified operating diagnosis a board would fund: the binding constraint in the value stream, its cost, and the evidence behind it.", "defense_minutes": 45, "readings": [{"title": "Out of the Crisis", "author": "W. Edwards Deming", "chapters": ""}, {"title": "Quality Is Free: The Art of Making Quality Certain", "author": "Philip B. Crosby", "chapters": ""}, {"title": "The Six Sigma Handbook", "author": "Thomas Pyzdek and Paul Keller", "chapters": "Statistical process control and process capability"}], "case": {"title": "Medtronic and the HeartWare HVAD recall", "decision_question": "When a quality signal is ambiguous but the failure mode is severe, what evidence threshold should trigger a voluntary field action, and how do you price the reputational cost of waiting?", "public_sources": ["Medtronic plc, Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)", "U.S. Food and Drug Administration, HeartWare HVAD System recall notices, 2021"]}, "deliverable": {"title": "Cost-of-poor-quality business case", "brief": "Build a cost-of-poor-quality model split into prevention, appraisal, internal failure and external failure for one product or service line. Show the payback of one prevention investment, and state the detection limit below which your cost system is blind to the defect you most fear.", "pages": "3"}}]}, {"number": 2, "name": "Flow, Cost to Serve and Resilience", "outcome": "Redesign flow, supplier resilience and service promises so delivery, working capital and cost to serve are designed properties, not outcomes of heroism.", "defense_minutes": 45, "weeks": [{"number": 5, "theme": "Flow and cycle time: delivery as a design property, not an act of heroism", "term": 2, "term_name": "Flow, Cost to Serve and Resilience", "term_outcome": "Redesign flow, supplier resilience and service promises so delivery, working capital and cost to serve are designed properties, not outcomes of heroism.", "defense_minutes": 45, "readings": [{"title": "Toyota Production System: Beyond Large-Scale Production", "author": "Taiichi Ohno", "chapters": ""}, {"title": "This Is Lean: Resolving the Efficiency Paradox", "author": "Niklas Modig and Par Ahlstrom", "chapters": "Part II, flow efficiency"}, {"title": "Competing Against Time", "author": "George Stalk Jr. and Thomas M. Hout", "chapters": ""}], "case": {"title": "Amazon and the economics of same-day delivery", "decision_question": "How far should a delivery promise be pushed ahead of the economics that support it, and what would have to be true for the faster promise to be the cheaper one?", "public_sources": ["Amazon.com, Inc., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)", "Amazon.com, Inc., fourth-quarter 2022 earnings release, February 2023"]}, "deliverable": {"title": "Cycle-time reduction plan", "brief": "Measure touch time against throughput time for one service or product route, identify the three largest waiting states, and propose a small-batch or pull mechanism for each. Estimate the cash and service effect of halving throughput time, and name the metric that would move first.", "pages": "2"}}, {"number": 6, "theme": "Supply-chain resilience and supplier risk: designing for the disruption you cannot forecast", "term": 2, "term_name": "Flow, Cost to Serve and Resilience", "term_outcome": "Redesign flow, supplier resilience and service promises so delivery, working capital and cost to serve are designed properties, not outcomes of heroism.", "defense_minutes": 45, "readings": [{"title": "The Resilient Enterprise: Overcoming Vulnerability for Competitive Advantage", "author": "Yossi Sheffi", "chapters": "Chapters 4-6, resilience and redundancy"}, {"title": "Supply Chain Management: Strategy, Planning and Operation", "author": "Sunil Chopra and Peter Meindl", "chapters": "Sourcing decisions and supplier risk"}, {"title": "The Wide Lens: A New Strategy for Innovation", "author": "Ron Adner", "chapters": ""}], "case": {"title": "Ford Motor Company and the semiconductor shortage", "decision_question": "Which tier of the supply base should you have visibility into before you hold inventory in it, and how do you write a contract that survives a shortage the contract never contemplated?", "public_sources": ["Ford Motor Company, Form 10-K for fiscal year 2021, filed with the SEC (EDGAR)", "Ford Motor Company, third-quarter 2021 earnings release, October 2021"]}, "deliverable": {"title": "Supplier-risk heat map and mitigation memo", "brief": "Map the critical supply base across single-source exposure, time to recover and revenue at risk. Price three mitigations, a qualified second source, a strategic buffer and a design substitution, against the expected loss each removes, and state which risk you will consciously retain and why.", "pages": "3"}}, {"number": 7, "theme": "Inventory, working capital and the cash-to-cash cycle: where growth silently consumes capital", "term": 2, "term_name": "Flow, Cost to Serve and Resilience", "term_outcome": "Redesign flow, supplier resilience and service promises so delivery, working capital and cost to serve are designed properties, not outcomes of heroism.", "defense_minutes": 45, "readings": [{"title": "Supply Chain Management: Strategy, Planning and Operation", "author": "Sunil Chopra and Peter Meindl", "chapters": "Cycle inventory and safety inventory"}, {"title": "Principles of Corporate Finance", "author": "Richard A. Brealey, Stewart C. Myers and Franklin Allen", "chapters": "Working capital management"}, {"title": "Financial Intelligence: A Manager's Guide to Knowing What the Numbers Really Mean", "author": "Karen Berman and Joe Knight", "chapters": ""}], "case": {"title": "Peloton Interactive and the 2021 demand whipsaw", "decision_question": "How much of the inventory build was a forecasting failure and how much was a deliberate bet on a demand curve that did not exist, and which of the two should the operating plan own?", "public_sources": ["Peloton Interactive, Inc., Form 10-K for fiscal year 2021, filed with the SEC (EDGAR)", "Peloton Interactive, Inc., fourth-quarter fiscal 2022 shareholder letter, August 2022"]}, "deliverable": {"title": "Cash-to-cash cycle analysis and release plan", "brief": "Compute days inventory outstanding, days sales outstanding and days payables outstanding from the case or from your own accounts. Identify the two levers that release cash without damaging service, quantify the release, and show how it changes the operating plan rather than the finance narrative.", "pages": "3"}}, {"number": 8, "theme": "Service economics: cost to serve, service promises and the mathematics of waiting", "term": 2, "term_name": "Flow, Cost to Serve and Resilience", "term_outcome": "Redesign flow, supplier resilience and service promises so delivery, working capital and cost to serve are designed properties, not outcomes of heroism.", "defense_minutes": 45, "readings": [{"title": "The Service Profit Chain", "author": "James L. Heskett, W. Earl Sasser Jr. and Leonard A. Schlesinger", "chapters": ""}, {"title": "Uncommon Service: How to Win by Putting Customers at the Core of Your Business", "author": "Frances Frei and Anne Morriss", "chapters": "Chapters 3-4, the service model"}, {"title": "Matching Supply with Demand: An Introduction to Operations Management", "author": "Gerard Cachon and Christian Terwiesch", "chapters": "Managing service operations and waiting lines"}], "case": {"title": "Southwest Airlines and the December 2022 operational meltdown", "decision_question": "Which service promise should the operator deliberately make worse in order to protect the promises that carry the margin, and what does the regulator need to hear first?", "public_sources": ["Southwest Airlines Co., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)", "U.S. Senate Committee on Commerce, Science and Transportation, hearing record on the December 2022 flight disruptions, February 2023"]}, "deliverable": {"title": "Cost-to-serve model and service-promise redesign", "brief": "Segment customers by real cost to serve rather than by revenue, build the queueing argument behind the current staffing rule, and propose a tiered service promise with a stated breach cost. Show which segment becomes unprofitable under today's promise and what you would tell that segment.", "pages": "3"}}]}, {"number": 3, "name": "Scale, Automation and Improvement", "outcome": "Decide the boundary of the firm and install a management system -- metrics, review cadence and continuous improvement -- that makes change routine.", "defense_minutes": 45, "weeks": [{"number": 9, "theme": "Make, buy or partner: total cost of ownership and the boundary of the firm", "term": 3, "term_name": "Scale, Automation and Improvement", "term_outcome": "Decide the boundary of the firm and install a management system -- metrics, review cadence and continuous improvement -- that makes change routine.", "defense_minutes": 45, "readings": [{"title": "Purchasing and Supply Chain Management", "author": "Robert M. Monczka, Robert B. Handfield, Larry C. Giunipero and James L. Patterson", "chapters": "Outsourcing and make-or-buy decisions"}, {"title": "The Core Competence of the Corporation", "author": "C. K. Prahalad and Gary Hamel", "chapters": "Harvard Business Review, May-June 1990"}, {"title": "Vested Outsourcing: Five Rules That Will Transform Outsourcing", "author": "Kate Vitasek and Karl Manrodt", "chapters": ""}], "case": {"title": "Apple and the concentration of contract manufacturing", "decision_question": "What share of a critical process should never leave your own control, and how would you price the optionality you give up when the rest moves to a partner?", "public_sources": ["Apple Inc., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)", "Apple Inc., Supplier List, published annually"]}, "deliverable": {"title": "Make-versus-buy decision memo", "brief": "Compare in-house, outsourced and partnered options for one process on total cost of ownership over five years, including transition cost, quality risk and the value of reversibility. Name the contract clause that would carry the most risk if volume fell by half.", "pages": "3"}}, {"number": 10, "theme": "Automation, digital operations and the data spine that makes them worth buying", "term": 3, "term_name": "Scale, Automation and Improvement", "term_outcome": "Decide the boundary of the firm and install a management system -- metrics, review cadence and continuous improvement -- that makes change routine.", "defense_minutes": 45, "readings": [{"title": "Prediction Machines: The Simple Economics of Artificial Intelligence", "author": "Ajay Agrawal, Joshua Gans and Avi Goldfarb", "chapters": ""}, {"title": "Human + Machine: Reimagining Work in the Age of AI", "author": "Paul R. Daugherty and H. James Wilson", "chapters": "Chapters 1-2, the missing middle"}, {"title": "Lean Thinking: Banish Waste and Create Wealth in Your Corporation", "author": "James P. Womack and Daniel T. Jones", "chapters": "Chapters 8-9, perfection"}], "case": {"title": "A.P. Moller-Maersk and terminal automation in integrated logistics", "decision_question": "Which automation should be bought only after the process is simplified, and how do you stop a capital programme from automating waste that should have been removed?", "public_sources": ["A.P. Moller-Maersk A/S, Annual Report 2022", "A.P. Moller-Maersk A/S, capital markets day presentation, 2022"]}, "deliverable": {"title": "Automation business case with payback and failure modes", "brief": "Take one candidate automation, separate the value that comes from the data from the value that comes from the machine, and build a payback model that includes ramp-up loss, retraining and the cost of the exception process. State the two conditions under which you would halt the programme.", "pages": "3"}}, {"number": 11, "theme": "Operating metrics and the management review: making the numbers change behaviour", "term": 3, "term_name": "Scale, Automation and Improvement", "term_outcome": "Decide the boundary of the firm and install a management system -- metrics, review cadence and continuous improvement -- that makes change routine.", "defense_minutes": 45, "readings": [{"title": "The Balanced Scorecard: Translating Strategy into Action", "author": "Robert S. Kaplan and David P. Norton", "chapters": "Chapters 2-3, the scorecard measures"}, {"title": "Measure What Matters", "author": "John Doerr", "chapters": "Part Two, OKRs in action"}, {"title": "How to Measure Anything: Finding the Value of Intangibles in Business", "author": "Douglas W. Hubbard", "chapters": ""}], "case": {"title": "General Electric and the 2018 operating review", "decision_question": "Which three metrics would you stop reporting first, and what would you need to see in the operating review to believe a turnaround had begun rather than been narrated?", "public_sources": ["General Electric Company, Form 10-K for fiscal year 2018, filed with the SEC (EDGAR)", "General Electric Company, investor update presentation, December 2018"]}, "deliverable": {"title": "One-page operating review pack", "brief": "Design a KPI tree from one customer promise down to the process measures that move it. Then design the weekly review: who attends, what is decided rather than discussed, and the rule that lets a red metric escalate. Include the gaming risk of every metric you chose.", "pages": "2"}}, {"number": 12, "theme": "Continuous-improvement governance: A3 thinking, daily management and improvement that outlives the programme", "term": 3, "term_name": "Scale, Automation and Improvement", "term_outcome": "Decide the boundary of the firm and install a management system -- metrics, review cadence and continuous improvement -- that makes change routine.", "defense_minutes": 45, "readings": [{"title": "Managing to Learn: Using the A3 Management Process to Solve Problems, Gain Agreement, Mentor and Lead", "author": "John Shook", "chapters": ""}, {"title": "The Toyota Way: 14 Management Principles from the World's Greatest Manufacturer", "author": "Jeffrey K. Liker", "chapters": "Chapters 12-14, developing people and partners"}, {"title": "Kaizen: The Key to Japan's Competitive Success", "author": "Masaaki Imai", "chapters": ""}], "case": {"title": "Danaher and the Danaher Business System", "decision_question": "How do you make continuous improvement a management system rather than a campaign, and which governance artefact would you remove first if the system is to survive a change of chief executive?", "public_sources": ["Danaher Corporation, 2022 Annual Report", "Danaher Corporation, investor and analyst day materials, 2022"]}, "deliverable": {"title": "90-day continuous-improvement governance design", "brief": "Specify the daily huddle, the weekly problem-solving review and the monthly strategy check, with the decision rights of each. Write the A3 for one live problem in your own organisation, and state how you would know within one quarter whether the system is real or theatrical.", "pages": "2"}}]}, {"number": 4, "name": "Risk, Transformation and Footprint", "outcome": "Lead a safe, sequenced operating transformation and defend the next operating model, its footprint and its risk posture under stress.", "defense_minutes": 45, "weeks": [{"number": 13, "theme": "Safety, asset reliability and high-consequence operations: the risk you cannot delegate", "term": 4, "term_name": "Risk, Transformation and Footprint", "term_outcome": "Lead a safe, sequenced operating transformation and defend the next operating model, its footprint and its risk posture under stress.", "defense_minutes": 45, "readings": [{"title": "Reliability-Centered Maintenance", "author": "John Moubray", "chapters": ""}, {"title": "TPM in Process Industries", "author": "Tokutaro Suzuki", "chapters": ""}, {"title": "Normal Accidents: Living with High-Risk Technologies", "author": "Charles Perrow", "chapters": "Chapters 1-3"}], "case": {"title": "PG&E, wildfire risk and the asset-inspection regime", "decision_question": "When the consequence of failure is existential and the probability is contested, what inspection and de-energisation standard would you defend in front of a regulator and a court?", "public_sources": ["PG&E Corporation, Form 10-K for fiscal year 2020, filed with the SEC (EDGAR)", "California Public Utilities Commission, order instituting investigation into the 2019 wildfire season, 2021"]}, "deliverable": {"title": "Asset-criticality and reliability plan", "brief": "Rank a critical asset set by consequence and detectability, then set a maintenance regime for each band. Justify the deferral you are accepting, price the residual risk, and write the two sentences you would give the board about the exposure you chose to keep.", "pages": "3"}}, {"number": 14, "theme": "Transformation at scale: programme design, sequencing and the change that sticks", "term": 4, "term_name": "Risk, Transformation and Footprint", "term_outcome": "Lead a safe, sequenced operating transformation and defend the next operating model, its footprint and its risk posture under stress.", "defense_minutes": 45, "readings": [{"title": "Leading Change", "author": "John P. Kotter", "chapters": "Chapters 3-7"}, {"title": "Switch: How to Change Things When Change Is Hard", "author": "Chip Heath and Dan Heath", "chapters": ""}, {"title": "The Fifth Discipline: The Art and Practice of the Learning Organization", "author": "Peter M. Senge", "chapters": "Chapters 5-7, systems thinking in practice"}], "case": {"title": "Unilever's reorganisation into five business groups", "decision_question": "Which part of the transformation must land in the first hundred days because it funds the rest, and where would you accept a slower, messier change in exchange for durability?", "public_sources": ["Unilever PLC, Annual Report and Accounts 2022", "Unilever PLC, announcement of the new operating model and business group structure, January 2022"]}, "deliverable": {"title": "Transformation blueprint with staging and stakeholder map", "brief": "Write the transformation as four waves with the value released by each and the decision that unlocks the next. Map the stakeholders who can stop it, price their resistance honestly, and define the two early wins you would engineer rather than hope for.", "pages": "4"}}, {"number": 15, "theme": "Footprint and network design: the logistics economics of where work is done", "term": 4, "term_name": "Risk, Transformation and Footprint", "term_outcome": "Lead a safe, sequenced operating transformation and defend the next operating model, its footprint and its risk posture under stress.", "defense_minutes": 45, "readings": [{"title": "Supply Chain Management: Strategy, Planning and Operation", "author": "Sunil Chopra and Peter Meindl", "chapters": "Designing distribution networks"}, {"title": "Supply Chain Network Design: Applying Optimization and Analytics to the Global Supply Chain", "author": "Michael Watson, Sara Lewis, Peter Cacioppi and Jay Jayaraman", "chapters": "Chapters 3-4"}, {"title": "The Box: How the Shipping Container Made the World Smaller and the World Economy Bigger", "author": "Marc Levinson", "chapters": "Chapters 8-9"}], "case": {"title": "Inditex and the economics of nearshored production for Zara", "decision_question": "What response-time premium is worth paying for a shorter supply line, and at what level of demand volatility does nearshoring stop being a luxury?", "public_sources": ["Industria de Diseno Textil, S.A. (Inditex), Annual Report 2022", "Inditex, capital markets day presentation, 2022"]}, "deliverable": {"title": "Network footprint option appraisal", "brief": "Appraise three footprint options on landed cost, lead time, capital employed and disruption exposure. Show the volatility threshold at which the ranking reverses, and name the one non-financial constraint that would overrule the model in your own business.", "pages": "4"}}, {"number": 16, "theme": "Capstone: the next operating model, stress-tested", "term": 4, "term_name": "Risk, Transformation and Footprint", "term_outcome": "Lead a safe, sequenced operating transformation and defend the next operating model, its footprint and its risk posture under stress.", "defense_minutes": 45, "readings": [{"title": "The Lean Turnaround: How Business Leaders Use Lean Principles to Create Value and Transform Their Company", "author": "James P. Womack and Orest J. Fiume", "chapters": "Chapters 7-9"}, {"title": "The Checklist Manifesto: How to Get Things Right", "author": "Atul Gawande", "chapters": ""}, {"title": "Thinking in Systems: A Primer", "author": "Donella H. Meadows", "chapters": "Part II, systems and us"}], "case": {"title": "Caterpillar, the dealer network and a demand shock through the channel", "decision_question": "Who should carry the inventory risk between a manufacturer and an independent channel when demand reverses, and what operating model would you build so that the question is answered before the next shock?", "public_sources": ["Caterpillar Inc., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)", "Caterpillar Inc., third-quarter 2022 earnings release, October 2022"]}, "deliverable": {"title": "Capstone operating plan", "brief": "Integrate the term's work into one operating plan for your organisation: the constraint you will exploit, the quality and cash release it produces, the make-buy and footprint moves it requires, and the review cadence that keeps it honest. Include a resilience stress test with two shocks and the commitments you would break first.", "pages": "4"}}]}]}], "sessions": [{"id": "ceo-v1-w01-s1", "program_id": "ceo-v1", "week": 1, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w01-s2", "program_id": "ceo-v1", "week": 1, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w01-s3", "program_id": "ceo-v1", "week": 1, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w01-s4", "program_id": "ceo-v1", "week": 1, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w01-s5", "program_id": "ceo-v1", "week": 1, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w01-s6", "program_id": "ceo-v1", "week": 1, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w02-s1", "program_id": "ceo-v1", "week": 2, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w02-s2", "program_id": "ceo-v1", "week": 2, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w02-s3", "program_id": "ceo-v1", "week": 2, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w02-s4", "program_id": "ceo-v1", "week": 2, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w02-s5", "program_id": "ceo-v1", "week": 2, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w02-s6", "program_id": "ceo-v1", "week": 2, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w03-s1", "program_id": "ceo-v1", "week": 3, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w03-s2", "program_id": "ceo-v1", "week": 3, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w03-s3", "program_id": "ceo-v1", "week": 3, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w03-s4", "program_id": "ceo-v1", "week": 3, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w03-s5", "program_id": "ceo-v1", "week": 3, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w03-s6", "program_id": "ceo-v1", "week": 3, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w04-s1", "program_id": "ceo-v1", "week": 4, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w04-s2", "program_id": "ceo-v1", "week": 4, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w04-s3", "program_id": "ceo-v1", "week": 4, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w04-s4", "program_id": "ceo-v1", "week": 4, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w04-s5", "program_id": "ceo-v1", "week": 4, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w04-s6", "program_id": "ceo-v1", "week": 4, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w05-s1", "program_id": "ceo-v1", "week": 5, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w05-s2", "program_id": "ceo-v1", "week": 5, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w05-s3", "program_id": "ceo-v1", "week": 5, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w05-s4", "program_id": "ceo-v1", "week": 5, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w05-s5", "program_id": "ceo-v1", "week": 5, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w05-s6", "program_id": "ceo-v1", "week": 5, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w06-s1", "program_id": "ceo-v1", "week": 6, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w06-s2", "program_id": "ceo-v1", "week": 6, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w06-s3", "program_id": "ceo-v1", "week": 6, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w06-s4", "program_id": "ceo-v1", "week": 6, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w06-s5", "program_id": "ceo-v1", "week": 6, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w06-s6", "program_id": "ceo-v1", "week": 6, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w07-s1", "program_id": "ceo-v1", "week": 7, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w07-s2", "program_id": "ceo-v1", "week": 7, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w07-s3", "program_id": "ceo-v1", "week": 7, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w07-s4", "program_id": "ceo-v1", "week": 7, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w07-s5", "program_id": "ceo-v1", "week": 7, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w07-s6", "program_id": "ceo-v1", "week": 7, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w08-s1", "program_id": "ceo-v1", "week": 8, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w08-s2", "program_id": "ceo-v1", "week": 8, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w08-s3", "program_id": "ceo-v1", "week": 8, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w08-s4", "program_id": "ceo-v1", "week": 8, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w08-s5", "program_id": "ceo-v1", "week": 8, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w08-s6", "program_id": "ceo-v1", "week": 8, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w09-s1", "program_id": "ceo-v1", "week": 9, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w09-s2", "program_id": "ceo-v1", "week": 9, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w09-s3", "program_id": "ceo-v1", "week": 9, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w09-s4", "program_id": "ceo-v1", "week": 9, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w09-s5", "program_id": "ceo-v1", "week": 9, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w09-s6", "program_id": "ceo-v1", "week": 9, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w10-s1", "program_id": "ceo-v1", "week": 10, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w10-s2", "program_id": "ceo-v1", "week": 10, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w10-s3", "program_id": "ceo-v1", "week": 10, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w10-s4", "program_id": "ceo-v1", "week": 10, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w10-s5", "program_id": "ceo-v1", "week": 10, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w10-s6", "program_id": "ceo-v1", "week": 10, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w11-s1", "program_id": "ceo-v1", "week": 11, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w11-s2", "program_id": "ceo-v1", "week": 11, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w11-s3", "program_id": "ceo-v1", "week": 11, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w11-s4", "program_id": "ceo-v1", "week": 11, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w11-s5", "program_id": "ceo-v1", "week": 11, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w11-s6", "program_id": "ceo-v1", "week": 11, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w12-s1", "program_id": "ceo-v1", "week": 12, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w12-s2", "program_id": "ceo-v1", "week": 12, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w12-s3", "program_id": "ceo-v1", "week": 12, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w12-s4", "program_id": "ceo-v1", "week": 12, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w12-s5", "program_id": "ceo-v1", "week": 12, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w12-s6", "program_id": "ceo-v1", "week": 12, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w13-s1", "program_id": "ceo-v1", "week": 13, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w13-s2", "program_id": "ceo-v1", "week": 13, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w13-s3", "program_id": "ceo-v1", "week": 13, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w13-s4", "program_id": "ceo-v1", "week": 13, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w13-s5", "program_id": "ceo-v1", "week": 13, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w13-s6", "program_id": "ceo-v1", "week": 13, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w14-s1", "program_id": "ceo-v1", "week": 14, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w14-s2", "program_id": "ceo-v1", "week": 14, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w14-s3", "program_id": "ceo-v1", "week": 14, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w14-s4", "program_id": "ceo-v1", "week": 14, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w14-s5", "program_id": "ceo-v1", "week": 14, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w14-s6", "program_id": "ceo-v1", "week": 14, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w15-s1", "program_id": "ceo-v1", "week": 15, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w15-s2", "program_id": "ceo-v1", "week": 15, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w15-s3", "program_id": "ceo-v1", "week": 15, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w15-s4", "program_id": "ceo-v1", "week": 15, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w15-s5", "program_id": "ceo-v1", "week": 15, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w15-s6", "program_id": "ceo-v1", "week": 15, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "ceo-v1-w16-s1", "program_id": "ceo-v1", "week": 16, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "ceo-v1-w16-s2", "program_id": "ceo-v1", "week": 16, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "ceo-v1-w16-s3", "program_id": "ceo-v1", "week": 16, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "ceo-v1-w16-s4", "program_id": "ceo-v1", "week": 16, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "ceo-v1-w16-s5", "program_id": "ceo-v1", "week": 16, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "ceo-v1-w16-s6", "program_id": "ceo-v1", "week": 16, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w01-s1", "program_id": "coo-v1", "week": 1, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w01-s2", "program_id": "coo-v1", "week": 1, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w01-s3", "program_id": "coo-v1", "week": 1, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w01-s4", "program_id": "coo-v1", "week": 1, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w01-s5", "program_id": "coo-v1", "week": 1, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w01-s6", "program_id": "coo-v1", "week": 1, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w02-s1", "program_id": "coo-v1", "week": 2, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w02-s2", "program_id": "coo-v1", "week": 2, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w02-s3", "program_id": "coo-v1", "week": 2, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w02-s4", "program_id": "coo-v1", "week": 2, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w02-s5", "program_id": "coo-v1", "week": 2, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w02-s6", "program_id": "coo-v1", "week": 2, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w03-s1", "program_id": "coo-v1", "week": 3, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w03-s2", "program_id": "coo-v1", "week": 3, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w03-s3", "program_id": "coo-v1", "week": 3, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w03-s4", "program_id": "coo-v1", "week": 3, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w03-s5", "program_id": "coo-v1", "week": 3, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w03-s6", "program_id": "coo-v1", "week": 3, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w04-s1", "program_id": "coo-v1", "week": 4, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w04-s2", "program_id": "coo-v1", "week": 4, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w04-s3", "program_id": "coo-v1", "week": 4, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w04-s4", "program_id": "coo-v1", "week": 4, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w04-s5", "program_id": "coo-v1", "week": 4, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w04-s6", "program_id": "coo-v1", "week": 4, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w05-s1", "program_id": "coo-v1", "week": 5, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w05-s2", "program_id": "coo-v1", "week": 5, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w05-s3", "program_id": "coo-v1", "week": 5, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w05-s4", "program_id": "coo-v1", "week": 5, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w05-s5", "program_id": "coo-v1", "week": 5, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w05-s6", "program_id": "coo-v1", "week": 5, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w06-s1", "program_id": "coo-v1", "week": 6, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w06-s2", "program_id": "coo-v1", "week": 6, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w06-s3", "program_id": "coo-v1", "week": 6, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w06-s4", "program_id": "coo-v1", "week": 6, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w06-s5", "program_id": "coo-v1", "week": 6, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w06-s6", "program_id": "coo-v1", "week": 6, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w07-s1", "program_id": "coo-v1", "week": 7, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w07-s2", "program_id": "coo-v1", "week": 7, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w07-s3", "program_id": "coo-v1", "week": 7, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w07-s4", "program_id": "coo-v1", "week": 7, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w07-s5", "program_id": "coo-v1", "week": 7, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w07-s6", "program_id": "coo-v1", "week": 7, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w08-s1", "program_id": "coo-v1", "week": 8, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w08-s2", "program_id": "coo-v1", "week": 8, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w08-s3", "program_id": "coo-v1", "week": 8, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w08-s4", "program_id": "coo-v1", "week": 8, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w08-s5", "program_id": "coo-v1", "week": 8, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w08-s6", "program_id": "coo-v1", "week": 8, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w09-s1", "program_id": "coo-v1", "week": 9, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w09-s2", "program_id": "coo-v1", "week": 9, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w09-s3", "program_id": "coo-v1", "week": 9, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w09-s4", "program_id": "coo-v1", "week": 9, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w09-s5", "program_id": "coo-v1", "week": 9, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w09-s6", "program_id": "coo-v1", "week": 9, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w10-s1", "program_id": "coo-v1", "week": 10, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w10-s2", "program_id": "coo-v1", "week": 10, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w10-s3", "program_id": "coo-v1", "week": 10, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w10-s4", "program_id": "coo-v1", "week": 10, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w10-s5", "program_id": "coo-v1", "week": 10, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w10-s6", "program_id": "coo-v1", "week": 10, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w11-s1", "program_id": "coo-v1", "week": 11, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w11-s2", "program_id": "coo-v1", "week": 11, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w11-s3", "program_id": "coo-v1", "week": 11, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w11-s4", "program_id": "coo-v1", "week": 11, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w11-s5", "program_id": "coo-v1", "week": 11, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w11-s6", "program_id": "coo-v1", "week": 11, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w12-s1", "program_id": "coo-v1", "week": 12, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w12-s2", "program_id": "coo-v1", "week": 12, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w12-s3", "program_id": "coo-v1", "week": 12, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w12-s4", "program_id": "coo-v1", "week": 12, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w12-s5", "program_id": "coo-v1", "week": 12, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w12-s6", "program_id": "coo-v1", "week": 12, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w13-s1", "program_id": "coo-v1", "week": 13, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w13-s2", "program_id": "coo-v1", "week": 13, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w13-s3", "program_id": "coo-v1", "week": 13, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w13-s4", "program_id": "coo-v1", "week": 13, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w13-s5", "program_id": "coo-v1", "week": 13, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w13-s6", "program_id": "coo-v1", "week": 13, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w14-s1", "program_id": "coo-v1", "week": 14, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w14-s2", "program_id": "coo-v1", "week": 14, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w14-s3", "program_id": "coo-v1", "week": 14, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w14-s4", "program_id": "coo-v1", "week": 14, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w14-s5", "program_id": "coo-v1", "week": 14, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w14-s6", "program_id": "coo-v1", "week": 14, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w15-s1", "program_id": "coo-v1", "week": 15, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w15-s2", "program_id": "coo-v1", "week": 15, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w15-s3", "program_id": "coo-v1", "week": 15, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w15-s4", "program_id": "coo-v1", "week": 15, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w15-s5", "program_id": "coo-v1", "week": 15, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w15-s6", "program_id": "coo-v1", "week": 15, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}, {"id": "coo-v1-w16-s1", "program_id": "coo-v1", "week": 16, "order": 1, "kind": "framework", "label": "Framework session", "minutes": 90, "day_offset": 0}, {"id": "coo-v1-w16-s2", "program_id": "coo-v1", "week": 16, "order": 2, "kind": "case_prep", "label": "Case preparation", "minutes": 60, "day_offset": 1}, {"id": "coo-v1-w16-s3", "program_id": "coo-v1", "week": 16, "order": 3, "kind": "case_class", "label": "Case discussion", "minutes": 120, "day_offset": 2}, {"id": "coo-v1-w16-s4", "program_id": "coo-v1", "week": 16, "order": 4, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 4}, {"id": "coo-v1-w16-s5", "program_id": "coo-v1", "week": 16, "order": 5, "kind": "lab", "label": "Applied lab", "minutes": 90, "day_offset": 5}, {"id": "coo-v1-w16-s6", "program_id": "coo-v1", "week": 16, "order": 6, "kind": "exam", "label": "Week exam", "minutes": 60, "day_offset": 6}]};
+
+/* STATE */
+const STORE_KEY = "executive-programs.v1";
+const FEATURES = {"copy": true, "dictation": true, "export": true, "restore": true, "two_tap_clear": true};
+const VIEW_KINDS = {"programs": "grid", "sessions": "prompt", "gradebook": "grade", "export": "export"};
+
+const STATE = {
+  tab: "",
+  program: 0,
+  week: 0,
+  session: 0,
+  scores: {},
+  notes: {}
+};
+
+let toastTimer = 0;
+
+function saveState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      tab: STATE.tab,
+      program: STATE.program,
+      week: STATE.week,
+      session: STATE.session,
+      scores: STATE.scores,
+      notes: STATE.notes
+    }));
+  } catch (err) {
+    return;
+  }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) {
+      return;
+    }
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== "object") {
+      return;
+    }
+    if (typeof saved.tab === "string") { STATE.tab = saved.tab; }
+    if (typeof saved.program === "number") { STATE.program = saved.program; }
+    if (typeof saved.week === "number") { STATE.week = saved.week; }
+    if (typeof saved.session === "number") { STATE.session = saved.session; }
+    if (saved.scores && typeof saved.scores === "object") { STATE.scores = saved.scores; }
+    if (saved.notes && typeof saved.notes === "object") { STATE.notes = saved.notes; }
+  } catch (err) {
+    STATE.scores = {};
+    STATE.notes = {};
+    return;
+  }
+}
+
+function forgetState() {
+  try {
+    localStorage.removeItem(STORE_KEY);
+  } catch (err) {
+    return;
+  }
+  STATE.scores = {};
+  STATE.notes = {};
+}
+
+/* ENGINE */
+function on(flag) {
+  return FEATURES[flag] === true;
+}
+
+function programs() {
+  return DATA.programs || [];
+}
+
+function programById(id) {
+  const list = programs();
+  for (let i = 0; i < list.length; i += 1) {
+    if (list[i].id === id) { return list[i]; }
+  }
+  return null;
+}
+
+function currentProgram() {
+  const list = programs();
+  if (!list.length) { return null; }
+  const index = Math.min(Math.max(STATE.program, 0), list.length - 1);
+  return list[index];
+}
+
+function weeksOf(program) {
+  const out = [];
+  if (!program) { return out; }
+  const terms = program.terms || [];
+  for (let t = 0; t < terms.length; t += 1) {
+    const term = terms[t];
+    const weeks = term.weeks || [];
+    for (let w = 0; w < weeks.length; w += 1) { out.push(weeks[w]); }
+  }
+  return out;
+}
+
+function weekOf(program, number) {
+  const weeks = weeksOf(program);
+  for (let i = 0; i < weeks.length; i += 1) {
+    if (weeks[i].number === number) { return weeks[i]; }
+  }
+  return weeks.length ? weeks[0] : null;
+}
+
+function currentWeek() {
+  return weekOf(currentProgram(), STATE.week);
+}
+
+function sessionsFor(programId, weekNumber) {
+  const all = DATA.sessions || [];
+  const out = [];
+  for (let i = 0; i < all.length; i += 1) {
+    if (all[i].program_id === programId && all[i].week === weekNumber) { out.push(all[i]); }
+  }
+  return out;
+}
+
+function currentSession() {
+  const program = currentProgram();
+  if (!program) { return null; }
+  const list = sessionsFor(program.id, STATE.week);
+  if (!list.length) { return null; }
+  return list[Math.min(Math.max(STATE.session, 0), list.length - 1)];
+}
+
+function pad(value, size) {
+  let text = String(value);
+  while (text.length < size) { text = "0" + text; }
+  return text;
+}
+
+function weekKey(programId, weekNumber) {
+  return programId + "-w" + pad(weekNumber, 2);
+}
+
+function cellKey(programId, weekNumber, index) {
+  return weekKey(programId, weekNumber) + "-c" + index;
+}
+
+function notesKey() {
+  const program = currentProgram();
+  if (!program) { return "none"; }
+  return weekKey(program.id, STATE.week);
+}
+
+function criteriaOf(program) {
+  const rubric = (program && program.rubric) || {};
+  return rubric.criteria || [];
+}
+
+function pointsEach(program) {
+  const rubric = (program && program.rubric) || {};
+  const value = Number(rubric.points_each);
+  return isFinite(value) && value > 0 ? value : 20;
+}
+
+function scoreOf(programId, weekNumber, index) {
+  const raw = STATE.scores[cellKey(programId, weekNumber, index)];
+  if (raw === null || raw === undefined || raw === "") { return null; }
+  const value = Number(raw);
+  return isFinite(value) ? value : null;
+}
+
+function weekScore(program, weekNumber) {
+  const criteria = criteriaOf(program);
+  let total = 0;
+  let filled = 0;
+  for (let i = 0; i < criteria.length; i += 1) {
+    const value = scoreOf(program.id, weekNumber, i);
+    if (value !== null) { total += value; filled += 1; }
+  }
+  return {
+    total: total,
+    possible: criteria.length * pointsEach(program),
+    filled: filled,
+    count: criteria.length
+  };
+}
+
+function threshold(value) {
+  if (typeof value === "number") { return value; }
+  const text = value === undefined || value === null ? "" : String(value);
+  const match = text.match(/-?[0-9]+(\.[0-9]+)?/);
+  return match ? Number(match[0]) : null;
+}
+
+function bandFor(program, total) {
+  const rubric = (program && program.rubric) || {};
+  const bands = rubric.bands || {};
+  const a = threshold(bands.A);
+  const b = threshold(bands.B);
+  const c = threshold(bands.C);
+  if (a !== null && total >= a) { return "A"; }
+  if (b !== null && total >= b) { return "B"; }
+  if (c !== null && total >= c) { return "C"; }
+  return "rewrite";
+}
+
+function sourceLines(item) {
+  const value = item && item.public_sources;
+  if (!value) { return []; }
+  if (Array.isArray(value)) {
+    return value.map(function (entry) { return String(entry); });
+  }
+  return [String(value)];
+}
+
+function readingLines(week) {
+  const readings = (week && week.readings) || [];
+  return readings.map(function (reading) {
+    const parts = [];
+    if (reading.title) { parts.push(String(reading.title)); }
+    if (reading.author) { parts.push(String(reading.author)); }
+    if (reading.chapters) { parts.push(String(reading.chapters)); }
+    return parts.join(" / ");
+  });
+}
+
+function buildPrompt() {
+  const program = currentProgram();
+  const week = currentWeek();
+  if (!program || !week) { return ""; }
+  const session = currentSession();
+  const lines = [];
+  lines.push(program.name + " - week " + week.number);
+  lines.push("Term " + week.term + " - " + week.term_name);
+  lines.push("Theme: " + week.theme);
+  if (session) {
+    lines.push("Block " + session.order + " - " + session.label + " (" + session.minutes + " minutes, day " + session.day_offset + ")");
+  }
+  lines.push("");
+  lines.push("Readings");
+  const readings = readingLines(week);
+  for (let i = 0; i < readings.length; i += 1) {
+    lines.push("  " + (i + 1) + ". " + readings[i]);
+  }
+  lines.push("");
+  lines.push("Case: " + week.case.title);
+  if (week.case.decision_question) { lines.push("Decision question: " + week.case.decision_question); }
+  const sources = sourceLines(week.case);
+  for (let s = 0; s < sources.length; s += 1) {
+    lines.push("Source " + (s + 1) + ": " + sources[s]);
+  }
+  lines.push("");
+  lines.push("Deliverable: " + week.deliverable.title);
+  if (week.deliverable.brief) { lines.push(week.deliverable.brief); }
+  if (week.deliverable.pages) { lines.push("Length: " + week.deliverable.pages + " pages"); }
+  lines.push("");
+  lines.push("Graded against: " + criteriaOf(program).map(function (item) {
+    return item.name + " (" + item.full_marks + ")";
+  }).join(", "));
+  if (week.defense_minutes) {
+    lines.push("Defense slot: " + week.defense_minutes + " minutes; outcome: " + week.term_outcome);
+  }
+  return lines.join("\n");
+}
+
+function weight(program, name) {
+  const weights = (program && program.weights) || {};
+  const value = weights[name];
+  return value === undefined || value === null ? "" : String(value);
+}
+
+function buildRecord() {
+  const scores = {};
+  const noteOut = {};
+  const scoreKeys = Object.keys(STATE.scores);
+  for (let i = 0; i < scoreKeys.length; i += 1) { scores[scoreKeys[i]] = STATE.scores[scoreKeys[i]]; }
+  const noteKeys = Object.keys(STATE.notes);
+  for (let n = 0; n < noteKeys.length; n += 1) { noteOut[noteKeys[n]] = STATE.notes[noteKeys[n]]; }
+  return {
+    app: STORE_KEY,
+    version: 1,
+    exported_at: new Date().toISOString(),
+    programs: programs().map(function (program) { return program.id; }),
+    scores: scores,
+    notes: noteOut
+  };
+}
+
+function toJSON() {
+  return JSON.stringify(buildRecord(), null, 2);
+}
+
+function toMarkdown() {
+  const lines = [];
+  lines.push("# Executive program record");
+  lines.push("");
+  const all = programs();
+  for (let i = 0; i < all.length; i += 1) {
+    const program = all[i];
+    lines.push("## " + program.name);
+    lines.push("");
+    lines.push("- Audience: " + program.audience);
+    lines.push("- Length: " + program.length_weeks + " weeks, " + program.hours_per_week + " hours per week");
+    lines.push("- Weights: memos " + weight(program, "memos") + ", defenses " + weight(program, "defenses") + ", capstone " + weight(program, "capstone"));
+    lines.push("");
+    const criteria = criteriaOf(program);
+    const header = ["Week", "Theme"];
+    for (let c = 0; c < criteria.length; c += 1) { header.push(criteria[c].name); }
+    header.push("Total");
+    header.push("Band");
+    lines.push("| " + header.join(" | ") + " |");
+    const rule = [];
+    for (let r = 0; r < header.length; r += 1) { rule.push("---"); }
+    lines.push("| " + rule.join(" | ") + " |");
+    const weeks = weeksOf(program);
+    for (let w = 0; w < weeks.length; w += 1) {
+      const week = weeks[w];
+      const row = [String(week.number), week.theme];
+      for (let c = 0; c < criteria.length; c += 1) {
+        const value = scoreOf(program.id, week.number, c);
+        row.push(value === null ? "" : String(value));
+      }
+      const score = weekScore(program, week.number);
+      row.push(score.total + " / " + score.possible);
+      row.push(bandFor(program, score.total));
+      lines.push("| " + row.join(" | ") + " |");
+    }
+    lines.push("");
+    const noteNames = Object.keys(STATE.notes);
+    for (let n = 0; n < noteNames.length; n += 1) {
+      if (noteNames[n].indexOf(program.id) !== 0) { continue; }
+      lines.push("- " + noteNames[n] + ": " + STATE.notes[noteNames[n]]);
+    }
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+
+/* VIEWS */
+function esc(value) {
+  const text = value === undefined || value === null ? "" : String(value);
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function toast(message) {
+  const element = document.getElementById("toast");
+  if (!element) { return; }
+  element.textContent = message;
+  element.classList.add("show");
+  if (toastTimer) { window.clearTimeout(toastTimer); }
+  toastTimer = window.setTimeout(function () {
+    element.classList.remove("show");
+    toastTimer = 0;
+  }, 2200);
+}
+
+function viewFor(tabId) {
+  const kind = VIEW_KINDS[tabId] || "";
+  if (kind === "prompt") { return viewPrompt(); }
+  if (kind === "grade") { return viewGrade(); }
+  if (kind === "export") { return viewExport(); }
+  return viewGrid();
+}
+
+function viewGrid() {
+  const list = programs();
+  if (!list.length) {
+    return '<div class="card">No programs are bundled in this tool.</div>';
+  }
+  const blocks = [];
+  for (let i = 0; i < list.length; i += 1) {
+    const program = list[i];
+    const weeks = weeksOf(program);
+    const cells = [];
+    for (let w = 0; w < weeks.length; w += 1) {
+      const week = weeks[w];
+      cells.push('<button type="button" class="week-cell" data-action="goto-week" data-week="' + esc(week.number) + '"><span class="week-no">Week ' + esc(week.number) + '</span><span class="week-theme">' + esc(week.theme) + '</span></button>');
+    }
+    const criteria = criteriaOf(program).map(function (item) {
+      return esc(item.name) + " (" + esc(item.full_marks) + ")";
+    }).join(", ");
+    blocks.push(
+      '<section class="card stack">' +
+        '<h2 class="card-title">' + esc(program.name) + '</h2>' +
+        '<p class="small muted">' + esc(program.audience) + '</p>' +
+        '<p class="small muted">' + esc(program.length_weeks) + ' weeks at ' + esc(program.hours_per_week) + ' hours per week</p>' +
+        '<p class="small muted">Criteria: ' + criteria + '</p>' +
+        '<div class="grid">' + cells.join("") + '</div>' +
+      '</section>'
+    );
+  }
+  return blocks.join("");
+}
+
+function viewPrompt() {
+  const program = currentProgram();
+  if (!program) {
+    return '<div class="card">No programs are bundled in this tool.</div>';
+  }
+  const weeks = weeksOf(program);
+  const week = currentWeek();
+  const options = weeks.map(function (item) {
+    const selected = week && item.number === week.number ? ' selected' : '';
+    return '<option value="' + esc(item.number) + '"' + selected + '>Week ' + esc(item.number) + ' - ' + esc(item.theme) + '</option>';
+  }).join("");
+  const list = sessionsFor(program.id, week ? week.number : 0);
+  const session = currentSession();
+  const sessionOptions = list.map(function (item) {
+    const selected = session && item.order === session.order ? ' selected' : '';
+    return '<option value="' + esc(item.order) + '"' + selected + '>' + esc(item.label) + ' (' + esc(item.minutes) + ' min)</option>';
+  }).join("");
+  const value = STATE.notes[notesKey()] || "";
+  const parts = [];
+  parts.push('<section class="card stack">');
+  parts.push('<h2 class="card-title">' + esc(program.name) + '</h2>');
+  parts.push('<div class="row">' +
+    '<label class="small muted" for="session-week">Week</label>' +
+    '<select id="session-week" class="picker">' + options + '</select>' +
+    '<label class="small muted" for="session-slot">Block</label>' +
+    '<select id="session-slot" class="picker">' + sessionOptions + '</select>' +
+    '</div>');
+  parts.push('<pre id="session-prompt">' + esc(buildPrompt()) + '</pre>');
+  parts.push('<div class="row"><button type="button" class="primary" data-action="copy-prompt">Copy prompt</button></div>');
+  parts.push('</section>');
+  if (on("dictation")) {
+    parts.push('<section class="card stack">');
+    parts.push('<h2 class="card-title">Notes</h2>');
+    parts.push('<p class="small muted">' + esc(week ? week.theme : "") + '</p>');
+    parts.push('<textarea id="notes-input" rows="5">' + esc(value) + '</textarea>');
+    parts.push('<div class="row">' +
+      '<button type="button" id="dictate-btn" data-action="dictate" hidden>Start dictation</button>' +
+      '<button type="button" data-action="save-notes">Save note</button>' +
+      '</div>');
+    parts.push('</section>');
+  }
+  return parts.join("");
+}
+
+function viewGrade() {
+  const program = currentProgram();
+  if (!program) {
+    return '<div class="card">No programs are bundled in this tool.</div>';
+  }
+  const weeks = weeksOf(program);
+  const criteria = criteriaOf(program);
+  const each = pointsEach(program);
+  const head = ['<th scope="col">Week</th>', '<th scope="col">Theme</th>'];
+  for (let c = 0; c < criteria.length; c += 1) {
+    head.push('<th scope="col">' + esc(criteria[c].name) + ' <span class="muted">/ ' + esc(criteria[c].full_marks) + '</span></th>');
+  }
+  head.push('<th scope="col">Total</th>');
+  head.push('<th scope="col">Band</th>');
+  const rows = [];
+  for (let w = 0; w < weeks.length; w += 1) {
+    const week = weeks[w];
+    const key = weekKey(program.id, week.number);
+    const cells = ['<th scope="row">' + esc(week.number) + '</th>', '<td>' + esc(week.theme) + '</td>'];
+    for (let c = 0; c < criteria.length; c += 1) {
+      const value = scoreOf(program.id, week.number, c);
+      cells.push('<td><input type="number" class="score" id="' + esc("score-" + key + "-" + c) + '" data-score="1" data-program="' + esc(program.id) + '" data-week="' + esc(week.number) + '" data-index="' + esc(c) + '" min="0" max="' + esc(each) + '" step="1" inputmode="numeric" value="' + (value === null ? "" : esc(value)) + '"></td>');
+    }
+    const score = weekScore(program, week.number);
+    cells.push('<td id="' + esc("total-" + key) + '" data-total-key="' + esc(key) + '">' + esc(score.total) + ' / ' + esc(score.possible) + '</td>');
+    cells.push('<td id="' + esc("band-" + key) + '" data-band-key="' + esc(key) + '">' + esc(bandFor(program, score.total)) + '</td>');
+    rows.push('<tr>' + cells.join("") + '</tr>');
+  }
+  return '<section class="card stack">' +
+    '<h2 class="card-title">' + esc(program.name) + '</h2>' +
+    '<p class="small muted">Each criterion is scored from 0 to ' + esc(each) + '; totals and bands follow the program rubric.</p>' +
+    '<div class="wrap"><table><thead><tr>' + head.join("") + '</tr></thead><tbody>' + rows.join("") + '</tbody></table></div>' +
+    '</section>';
+}
+
+function viewExport() {
+  const parts = [];
+  if (on("copy") || on("export")) {
+    parts.push('<section class="card stack">');
+    parts.push('<h2 class="card-title">Copy</h2>');
+    parts.push('<div class="row">' +
+      '<button type="button" class="primary" data-action="copy-markdown">Copy as Markdown</button>' +
+      '<button type="button" data-action="copy-json">Copy as JSON</button>' +
+      '</div>');
+    parts.push('<pre id="export-markdown">' + esc(toMarkdown()) + '</pre>');
+    parts.push('</section>');
+  }
+  if (location.protocol === "file:") {
+    parts.push('<section class="card stack">');
+    parts.push('<h2 class="card-title">Download</h2>');
+    parts.push('<div class="row">' +
+      '<a class="btn" id="download-md" href="#" download="gradebook.md">Download Markdown</a>' +
+      '<a class="btn" id="download-json" href="#" download="gradebook.json">Download JSON</a>' +
+      '</div>');
+    parts.push('<p class="small muted">Downloads are offered because this file is open from disk.</p>');
+    parts.push('</section>');
+  }
+  if (on("restore")) {
+    parts.push('<section class="card stack">');
+    parts.push('<h2 class="card-title">Restore</h2>');
+    parts.push('<textarea id="restore-input" rows="4" placeholder="Paste an exported JSON record"></textarea>');
+    parts.push('<div class="row">' +
+      '<button type="button" data-action="restore-paste">Restore from paste</button>' +
+      '<label class="small muted" for="restore-file">or read a file</label>' +
+      '<input type="file" id="restore-file" accept="application/json,.json,.md,.txt">' +
+      '</div>');
+    parts.push('</section>');
+  }
+  if (on("two_tap_clear")) {
+    parts.push('<section class="card stack">');
+    parts.push('<h2 class="card-title">Clear</h2>');
+    parts.push('<p class="small muted">Clears every score and note stored on this device.</p>');
+    parts.push('<div class="row"><button type="button" class="danger" id="clear-all" data-action="clear-all">Clear scores and notes</button></div>');
+    parts.push('</section>');
+  }
+  return parts.join("");
+}
+
+/* EVENTS */
+function bindEvents(root) {
+  if (!root) { return; }
+  root.addEventListener("click", onClick);
+  root.addEventListener("change", onChange);
+  root.addEventListener("input", onInput);
+}
+
+function onClick(event) {
+  const tab = event.target.closest("[data-tab]");
+  if (tab) {
+    STATE.tab = tab.getAttribute("data-tab") || "";
+    STATE.session = 0;
+    saveState();
+    render();
+    return;
+  }
+  const trigger = event.target.closest("[data-action]");
+  if (!trigger) { return; }
+  const action = trigger.getAttribute("data-action");
+  if (action === "goto-week") {
+    STATE.week = Number(trigger.getAttribute("data-week")) || STATE.week;
+    STATE.session = 0;
+    const promptTab = tabIdForKind("prompt");
+    if (promptTab) { STATE.tab = promptTab; }
+    saveState();
+    render();
+    return;
+  }
+  if (action === "copy-prompt") { copyText(buildPrompt()); return; }
+  if (action === "copy-markdown") { copyText(toMarkdown()); return; }
+  if (action === "copy-json") { copyText(toJSON()); return; }
+  if (action === "save-notes") { saveState(); toast("Note saved"); return; }
+  if (action === "dictate") { startDictation(); return; }
+  if (action === "restore-paste") { restoreFromTextarea(); return; }
+  if (action === "clear-all") { clearAll(trigger); return; }
+}
+
+function onChange(event) {
+  const element = event.target;
+  if (!element || !element.id) { return; }
+  if (element.id === "session-week") {
+    STATE.week = Number(element.value) || STATE.week;
+    STATE.session = 0;
+    saveState();
+    render();
+    return;
+  }
+  if (element.id === "session-slot") {
+    STATE.session = Number(element.value) || 0;
+    saveState();
+    render();
+    return;
+  }
+  if (element.id === "restore-file") { readRestoreFile(element); return; }
+}
+
+function onInput(event) {
+  const element = event.target;
+  if (!element) { return; }
+  if (element.hasAttribute && element.hasAttribute("data-score")) {
+    const index = Number(element.getAttribute("data-index"));
+    const programId = element.getAttribute("data-program");
+    const weekNumber = Number(element.getAttribute("data-week"));
+    const key = cellKey(programId, weekNumber, index);
+    const value = element.value === "" ? null : Number(element.value);
+    if (value === null || !isFinite(value)) {
+      delete STATE.scores[key];
+    } else {
+      STATE.scores[key] = Math.min(Math.max(value, 0), pointsEach(programById(programId)));
+    }
+    saveState();
+    refreshTotals(programId);
+    return;
+  }
+  if (element.id === "notes-input") {
+    STATE.notes[notesKey()] = element.value;
+    saveState();
+  }
+}
+
+function tabIdForKind(kind) {
+  const ids = Object.keys(VIEW_KINDS);
+  for (let i = 0; i < ids.length; i += 1) {
+    if (VIEW_KINDS[ids[i]] === kind) { return ids[i]; }
+  }
+  return "";
+}
+
+function refreshTotals(programId) {
+  const program = programById(programId);
+  if (!program) { return; }
+  const weeks = weeksOf(program);
+  for (let i = 0; i < weeks.length; i += 1) {
+    const week = weeks[i];
+    const key = weekKey(program.id, week.number);
+    const score = weekScore(program, week.number);
+    const totalCell = document.querySelector('[data-total-key="' + key + '"]');
+    if (totalCell) { totalCell.textContent = score.total + " / " + score.possible; }
+    const bandCell = document.querySelector('[data-band-key="' + key + '"]');
+    if (bandCell) { bandCell.textContent = bandFor(program, score.total); }
+  }
+}
+
+function copyText(text) {
+  const done = function () { toast("Copied"); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(String(text)).then(done).catch(function () {
+      fallbackCopy(text, done);
+    });
+    return;
+  }
+  fallbackCopy(text, done);
+}
+
+function fallbackCopy(text, done) {
+  const field = document.createElement("textarea");
+  field.value = String(text);
+  field.setAttribute("readonly", "readonly");
+  field.style.position = "fixed";
+  field.style.top = "-1000px";
+  document.body.appendChild(field);
+  field.select();
+  try {
+    document.execCommand("copy");
+  } catch (err) {
+    toast("Copy failed");
+  }
+  document.body.removeChild(field);
+  done();
+}
+
+function restoreFromTextarea() {
+  const field = document.getElementById("restore-input");
+  if (!field) { return; }
+  applyRestore(field.value);
+}
+
+function readRestoreFile(element) {
+  const file = element.files && element.files[0];
+  if (!file) { return; }
+  const reader = new FileReader();
+  reader.onload = function () { applyRestore(String(reader.result || "")); };
+  reader.onerror = function () { toast("Could not read that file"); };
+  reader.readAsText(file);
+}
+
+function applyRestore(text) {
+  let parsed = null;
+  try {
+    parsed = JSON.parse(String(text || ""));
+  } catch (err) {
+    toast("Restore failed: paste an exported JSON record");
+    return;
+  }
+  if (!parsed || typeof parsed !== "object") {
+    toast("Restore failed");
+    return;
+  }
+  if (parsed.scores && typeof parsed.scores === "object") { STATE.scores = parsed.scores; }
+  if (parsed.notes && typeof parsed.notes === "object") { STATE.notes = parsed.notes; }
+  saveState();
+  render();
+  toast("Restored");
+}
+
+function clearAll(trigger) {
+  const armed = trigger.getAttribute("data-armed") === "1";
+  if (!armed) {
+    trigger.setAttribute("data-armed", "1");
+    trigger.textContent = "Tap again to confirm";
+    window.setTimeout(function () {
+      trigger.setAttribute("data-armed", "0");
+      trigger.textContent = "Clear scores and notes";
+    }, 4000);
+    return;
+  }
+  forgetState();
+  render();
+  toast("Cleared");
+}
+
+function speechEngine() {
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+}
+
+function refreshDictation() {
+  const button = document.getElementById("dictate-btn");
+  if (!button) { return; }
+  button.hidden = !speechEngine();
+}
+
+function startDictation() {
+  const Engine = speechEngine();
+  const button = document.getElementById("dictate-btn");
+  if (!Engine) {
+    if (button) { button.hidden = true; }
+    toast("Dictation is not supported here");
+    return;
+  }
+  const target = document.getElementById("notes-input");
+  if (!target) { return; }
+  const recognizer = new Engine();
+  recognizer.continuous = true;
+  recognizer.interimResults = false;
+  recognizer.onresult = function (event) {
+    let heard = "";
+    for (let i = event.resultIndex; i < event.results.length; i += 1) {
+      if (event.results[i].isFinal) { heard += event.results[i][0].transcript; }
+    }
+    if (!heard) { return; }
+    const addition = heard.trim();
+    target.value = target.value ? target.value + " " + addition : addition;
+    target.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  recognizer.onerror = function () {
+    if (button) { button.hidden = true; }
+    toast("Dictation stopped");
+  };
+  try {
+    recognizer.start();
+    toast("Listening");
+  } catch (err) {
+    if (button) { button.hidden = true; }
+    toast("Dictation unavailable");
+  }
+}
+
+/* INIT */
+function syncTabs() {
+  const tabs = document.querySelectorAll("[data-tab]");
+  for (let i = 0; i < tabs.length; i += 1) {
+    const id = tabs[i].getAttribute("data-tab");
+    tabs[i].setAttribute("aria-selected", id === STATE.tab ? "true" : "false");
+  }
+}
+
+function primeDownloads() {
+  if (location.protocol !== "file:") { return; }
+  const markdown = document.getElementById("download-md");
+  const jsonLink = document.getElementById("download-json");
+  if (markdown) { markdown.href = URL.createObjectURL(new Blob([toMarkdown()], { type: "text/markdown" })); }
+  if (jsonLink) { jsonLink.href = URL.createObjectURL(new Blob([toJSON()], { type: "application/json" })); }
+}
+
+function render() {
+  const root = document.getElementById("view-root");
+  if (!root) { return; }
+  const program = currentProgram();
+  const nameElement = document.getElementById("program-name");
+  const metaElement = document.getElementById("program-meta");
+  if (nameElement) { nameElement.textContent = program ? program.name : "Programs"; }
+  if (metaElement) {
+    metaElement.textContent = program ? program.length_weeks + " weeks - " + program.hours_per_week + " hours/week" : "";
+  }
+  root.innerHTML = viewFor(STATE.tab);
+  syncTabs();
+  refreshDictation();
+  primeDownloads();
+}
+
+function init() {
+  loadState();
+  const tabIds = Object.keys(VIEW_KINDS);
+  if (!STATE.tab || !VIEW_KINDS[STATE.tab]) { STATE.tab = tabIds.length ? tabIds[0] : ""; }
+  if (programs().length) {
+    STATE.program = Math.min(Math.max(STATE.program, 0), programs().length - 1);
+    const weeks = weeksOf(currentProgram());
+    let known = false;
+    for (let i = 0; i < weeks.length; i += 1) {
+      if (weeks[i].number === STATE.week) { known = true; }
+    }
+    if (!known) { STATE.week = weeks.length ? weeks[0].number : 0; }
+  }
+  bindEvents(document.getElementById("app"));
+  render();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>

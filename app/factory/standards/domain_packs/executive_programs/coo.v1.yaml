@@ -1,0 +1,453 @@
+schema_version: track.v1
+id: coo-v1
+name: 'Chief Operating Officer Program: Delivery, Quality and Operating Economics'
+audience: Sitting and incoming COOs, operations and supply-chain vice presidents, plant and network leaders,
+  and functional executives taking on enterprise-wide operating responsibility.
+length_weeks: 16
+hours_per_week: 9.0
+rubric:
+  points_each: 20
+  bands:
+    A: 90
+    B: 80
+    C: 70
+    rewrite_below: 70
+  criteria:
+  - name: 'Diagnosis: framing the operating problem from evidence, not anecdote'
+    full_marks: 20 points
+  - name: 'Quantitative rigour: flow, constraint, unit cost and working-capital analysis'
+    full_marks: 20 points
+  - name: 'Decision quality: the trade-off chosen and the alternatives explicitly rejected'
+    full_marks: 20 points
+  - name: 'Execution realism: sequence, ownership, capacity to deliver and operating cadence'
+    full_marks: 20 points
+  - name: 'Defense: written clarity and command of the strongest counter-argument'
+    full_marks: 20 points
+weights:
+  memos: 60
+  defenses: 20
+  capstone: 20
+terms:
+- number: 1
+  name: Diagnosing the Operating System
+  outcome: 'Produce a quantified operating diagnosis a board would fund: the binding constraint in the
+    value stream, its cost, and the evidence behind it.'
+  defense_minutes: 45
+  weeks:
+  - number: 1
+    theme: 'The operating model as a system: value streams, flow and the diagnostic that must precede
+      action'
+    readings:
+    - title: 'Lean Thinking: Banish Waste and Create Wealth in Your Corporation'
+      author: James P. Womack and Daniel T. Jones
+      chapters: Chapters 2-3, value and the value stream
+    - title: 'Learning to See: Value Stream Mapping to Add Value and Eliminate Muda'
+      author: Mike Rother and John Shook
+      chapters: Current-state mapping
+    - title: 'Factory Physics: Foundations of Manufacturing Management'
+      author: Wallace J. Hopp and Mark L. Spearman
+      chapters: Basic factory dynamics
+    case:
+      title: Boeing Commercial Airplanes and the 737 MAX production system
+      decision_question: As the incoming COO, which end-to-end constraint in the commercial aircraft value
+        stream would you attack first, and what would you stop funding in order to pay for it?
+      public_sources:
+      - Boeing Company, Form 10-K for fiscal year 2019, filed with the SEC (EDGAR)
+      - U.S. House Committee on Transportation and Infrastructure, Final Committee Report on the Design,
+        Development and Certification of the 737 MAX, September 2020
+    deliverable:
+      title: Value-stream diagnostic memo with a current-state flow map
+      brief: Map order-to-delivery for one product family, in the case or in your own organisation. Quantify
+        the value-added ratio, work-in-process and the two largest queues; then name the single constraint
+        you would exploit this quarter and the measure that would prove the intervention worked or failed.
+      pages: 3
+  - number: 2
+    theme: 'Capacity, bottlenecks and the constraint: why local efficiency destroys system throughput'
+    readings:
+    - title: 'The Goal: A Process of Ongoing Improvement'
+      author: Eliyahu M. Goldratt and Jeff Cox
+    - title: 'Matching Supply with Demand: An Introduction to Operations Management'
+      author: Gerard Cachon and Christian Terwiesch
+      chapters: Capacity and flow analysis
+    - title: 'Factory Physics: Foundations of Manufacturing Management'
+      author: Wallace J. Hopp and Mark L. Spearman
+      chapters: Simple plant-like queues
+    case:
+      title: Intel and the foundry capacity build-out
+      decision_question: How would you sequence a multi-year capacity programme when the constraint sits
+        outside your own walls, and which capacity commitment would you refuse to make?
+      public_sources:
+      - Intel Corporation, Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+      - Intel Corporation, 2022 investor meeting presentation, February 2022
+    deliverable:
+      title: Constraint exploitation plan
+      brief: Build a capacity model with arrival and processing variability for two or three work centres.
+        Show the throughput lost by levelling utilisation at a non-bottleneck, size the buffer at the
+        constraint, and state the three moves you would make in the first 90 days with the expected throughput
+        gain on each.
+      pages: 3
+  - number: 3
+    theme: 'Demand sensing and sales-and-operations planning: matching supply to a forecast nobody believes'
+    readings:
+    - title: 'Sales and Operations Planning: The How-To Handbook'
+      author: Thomas F. Wallace and Robert A. Stahl
+      chapters: Demand planning and the monthly cycle
+    - title: 'Forecasting: Principles and Practice'
+      author: Rob J. Hyndman and George Athanasopoulos
+      chapters: The forecaster's toolkit
+    - title: 'Matching Supply with Demand: An Introduction to Operations Management'
+      author: Gerard Cachon and Christian Terwiesch
+      chapters: The newsvendor model
+    case:
+      title: Nike's inventory reset after a demand forecast miss
+      decision_question: If the forecast is the wrong instrument, which decision rights over supply should
+        move from the demand plan to the operating plan, and who should hold them?
+      public_sources:
+      - NIKE, Inc., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+      - NIKE, Inc., first-quarter fiscal 2023 earnings release and call transcript, September 2022
+    deliverable:
+      title: Sales-and-operations planning redesign
+      brief: Diagnose the forecast error in the case, decompose it into bias and volatility, and design
+        an S&OP cycle with named decision rights, one number and a documented escalation rule. Include
+        the inventory and service consequence of a deliberately pessimistic plan.
+      pages: 3
+  - number: 4
+    theme: 'Quality systems and the cost of poor quality: prevention, appraisal and the failure nobody
+      sees twice'
+    readings:
+    - title: Out of the Crisis
+      author: W. Edwards Deming
+    - title: 'Quality Is Free: The Art of Making Quality Certain'
+      author: Philip B. Crosby
+    - title: The Six Sigma Handbook
+      author: Thomas Pyzdek and Paul Keller
+      chapters: Statistical process control and process capability
+    case:
+      title: Medtronic and the HeartWare HVAD recall
+      decision_question: When a quality signal is ambiguous but the failure mode is severe, what evidence
+        threshold should trigger a voluntary field action, and how do you price the reputational cost
+        of waiting?
+      public_sources:
+      - Medtronic plc, Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+      - U.S. Food and Drug Administration, HeartWare HVAD System recall notices, 2021
+    deliverable:
+      title: Cost-of-poor-quality business case
+      brief: Build a cost-of-poor-quality model split into prevention, appraisal, internal failure and
+        external failure for one product or service line. Show the payback of one prevention investment,
+        and state the detection limit below which your cost system is blind to the defect you most fear.
+      pages: 3
+- number: 2
+  name: Flow, Cost to Serve and Resilience
+  outcome: Redesign flow, supplier resilience and service promises so delivery, working capital and cost
+    to serve are designed properties, not outcomes of heroism.
+  defense_minutes: 45
+  weeks:
+  - number: 5
+    theme: 'Flow and cycle time: delivery as a design property, not an act of heroism'
+    readings:
+    - title: 'Toyota Production System: Beyond Large-Scale Production'
+      author: Taiichi Ohno
+    - title: 'This Is Lean: Resolving the Efficiency Paradox'
+      author: Niklas Modig and Par Ahlstrom
+      chapters: Part II, flow efficiency
+    - title: Competing Against Time
+      author: George Stalk Jr. and Thomas M. Hout
+    case:
+      title: Amazon and the economics of same-day delivery
+      decision_question: How far should a delivery promise be pushed ahead of the economics that support
+        it, and what would have to be true for the faster promise to be the cheaper one?
+      public_sources:
+      - Amazon.com, Inc., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+      - Amazon.com, Inc., fourth-quarter 2022 earnings release, February 2023
+    deliverable:
+      title: Cycle-time reduction plan
+      brief: Measure touch time against throughput time for one service or product route, identify the
+        three largest waiting states, and propose a small-batch or pull mechanism for each. Estimate the
+        cash and service effect of halving throughput time, and name the metric that would move first.
+      pages: 2
+  - number: 6
+    theme: 'Supply-chain resilience and supplier risk: designing for the disruption you cannot forecast'
+    readings:
+    - title: 'The Resilient Enterprise: Overcoming Vulnerability for Competitive Advantage'
+      author: Yossi Sheffi
+      chapters: Chapters 4-6, resilience and redundancy
+    - title: 'Supply Chain Management: Strategy, Planning and Operation'
+      author: Sunil Chopra and Peter Meindl
+      chapters: Sourcing decisions and supplier risk
+    - title: 'The Wide Lens: A New Strategy for Innovation'
+      author: Ron Adner
+    case:
+      title: Ford Motor Company and the semiconductor shortage
+      decision_question: Which tier of the supply base should you have visibility into before you hold
+        inventory in it, and how do you write a contract that survives a shortage the contract never contemplated?
+      public_sources:
+      - Ford Motor Company, Form 10-K for fiscal year 2021, filed with the SEC (EDGAR)
+      - Ford Motor Company, third-quarter 2021 earnings release, October 2021
+    deliverable:
+      title: Supplier-risk heat map and mitigation memo
+      brief: Map the critical supply base across single-source exposure, time to recover and revenue at
+        risk. Price three mitigations, a qualified second source, a strategic buffer and a design substitution,
+        against the expected loss each removes, and state which risk you will consciously retain and why.
+      pages: 3
+  - number: 7
+    theme: 'Inventory, working capital and the cash-to-cash cycle: where growth silently consumes capital'
+    readings:
+    - title: 'Supply Chain Management: Strategy, Planning and Operation'
+      author: Sunil Chopra and Peter Meindl
+      chapters: Cycle inventory and safety inventory
+    - title: Principles of Corporate Finance
+      author: Richard A. Brealey, Stewart C. Myers and Franklin Allen
+      chapters: Working capital management
+    - title: 'Financial Intelligence: A Manager''s Guide to Knowing What the Numbers Really Mean'
+      author: Karen Berman and Joe Knight
+    case:
+      title: Peloton Interactive and the 2021 demand whipsaw
+      decision_question: How much of the inventory build was a forecasting failure and how much was a
+        deliberate bet on a demand curve that did not exist, and which of the two should the operating
+        plan own?
+      public_sources:
+      - Peloton Interactive, Inc., Form 10-K for fiscal year 2021, filed with the SEC (EDGAR)
+      - Peloton Interactive, Inc., fourth-quarter fiscal 2022 shareholder letter, August 2022
+    deliverable:
+      title: Cash-to-cash cycle analysis and release plan
+      brief: Compute days inventory outstanding, days sales outstanding and days payables outstanding
+        from the case or from your own accounts. Identify the two levers that release cash without damaging
+        service, quantify the release, and show how it changes the operating plan rather than the finance
+        narrative.
+      pages: 3
+  - number: 8
+    theme: 'Service economics: cost to serve, service promises and the mathematics of waiting'
+    readings:
+    - title: The Service Profit Chain
+      author: James L. Heskett, W. Earl Sasser Jr. and Leonard A. Schlesinger
+    - title: 'Uncommon Service: How to Win by Putting Customers at the Core of Your Business'
+      author: Frances Frei and Anne Morriss
+      chapters: Chapters 3-4, the service model
+    - title: 'Matching Supply with Demand: An Introduction to Operations Management'
+      author: Gerard Cachon and Christian Terwiesch
+      chapters: Managing service operations and waiting lines
+    case:
+      title: Southwest Airlines and the December 2022 operational meltdown
+      decision_question: Which service promise should the operator deliberately make worse in order to
+        protect the promises that carry the margin, and what does the regulator need to hear first?
+      public_sources:
+      - Southwest Airlines Co., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+      - U.S. Senate Committee on Commerce, Science and Transportation, hearing record on the December
+        2022 flight disruptions, February 2023
+    deliverable:
+      title: Cost-to-serve model and service-promise redesign
+      brief: Segment customers by real cost to serve rather than by revenue, build the queueing argument
+        behind the current staffing rule, and propose a tiered service promise with a stated breach cost.
+        Show which segment becomes unprofitable under today's promise and what you would tell that segment.
+      pages: 3
+- number: 3
+  name: Scale, Automation and Improvement
+  outcome: Decide the boundary of the firm and install a management system -- metrics, review cadence
+    and continuous improvement -- that makes change routine.
+  defense_minutes: 45
+  weeks:
+  - number: 9
+    theme: 'Make, buy or partner: total cost of ownership and the boundary of the firm'
+    readings:
+    - title: Purchasing and Supply Chain Management
+      author: Robert M. Monczka, Robert B. Handfield, Larry C. Giunipero and James L. Patterson
+      chapters: Outsourcing and make-or-buy decisions
+    - title: The Core Competence of the Corporation
+      author: C. K. Prahalad and Gary Hamel
+      chapters: Harvard Business Review, May-June 1990
+    - title: 'Vested Outsourcing: Five Rules That Will Transform Outsourcing'
+      author: Kate Vitasek and Karl Manrodt
+    case:
+      title: Apple and the concentration of contract manufacturing
+      decision_question: What share of a critical process should never leave your own control, and how
+        would you price the optionality you give up when the rest moves to a partner?
+      public_sources:
+      - Apple Inc., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+      - Apple Inc., Supplier List, published annually
+    deliverable:
+      title: Make-versus-buy decision memo
+      brief: Compare in-house, outsourced and partnered options for one process on total cost of ownership
+        over five years, including transition cost, quality risk and the value of reversibility. Name
+        the contract clause that would carry the most risk if volume fell by half.
+      pages: 3
+  - number: 10
+    theme: Automation, digital operations and the data spine that makes them worth buying
+    readings:
+    - title: 'Prediction Machines: The Simple Economics of Artificial Intelligence'
+      author: Ajay Agrawal, Joshua Gans and Avi Goldfarb
+    - title: 'Human + Machine: Reimagining Work in the Age of AI'
+      author: Paul R. Daugherty and H. James Wilson
+      chapters: Chapters 1-2, the missing middle
+    - title: 'Lean Thinking: Banish Waste and Create Wealth in Your Corporation'
+      author: James P. Womack and Daniel T. Jones
+      chapters: Chapters 8-9, perfection
+    case:
+      title: A.P. Moller-Maersk and terminal automation in integrated logistics
+      decision_question: Which automation should be bought only after the process is simplified, and how
+        do you stop a capital programme from automating waste that should have been removed?
+      public_sources:
+      - A.P. Moller-Maersk A/S, Annual Report 2022
+      - A.P. Moller-Maersk A/S, capital markets day presentation, 2022
+    deliverable:
+      title: Automation business case with payback and failure modes
+      brief: Take one candidate automation, separate the value that comes from the data from the value
+        that comes from the machine, and build a payback model that includes ramp-up loss, retraining
+        and the cost of the exception process. State the two conditions under which you would halt the
+        programme.
+      pages: 3
+  - number: 11
+    theme: 'Operating metrics and the management review: making the numbers change behaviour'
+    readings:
+    - title: 'The Balanced Scorecard: Translating Strategy into Action'
+      author: Robert S. Kaplan and David P. Norton
+      chapters: Chapters 2-3, the scorecard measures
+    - title: Measure What Matters
+      author: John Doerr
+      chapters: Part Two, OKRs in action
+    - title: 'How to Measure Anything: Finding the Value of Intangibles in Business'
+      author: Douglas W. Hubbard
+    case:
+      title: General Electric and the 2018 operating review
+      decision_question: Which three metrics would you stop reporting first, and what would you need to
+        see in the operating review to believe a turnaround had begun rather than been narrated?
+      public_sources:
+      - General Electric Company, Form 10-K for fiscal year 2018, filed with the SEC (EDGAR)
+      - General Electric Company, investor update presentation, December 2018
+    deliverable:
+      title: One-page operating review pack
+      brief: 'Design a KPI tree from one customer promise down to the process measures that move it. Then
+        design the weekly review: who attends, what is decided rather than discussed, and the rule that
+        lets a red metric escalate. Include the gaming risk of every metric you chose.'
+      pages: 2
+  - number: 12
+    theme: 'Continuous-improvement governance: A3 thinking, daily management and improvement that outlives
+      the programme'
+    readings:
+    - title: 'Managing to Learn: Using the A3 Management Process to Solve Problems, Gain Agreement, Mentor
+        and Lead'
+      author: John Shook
+    - title: 'The Toyota Way: 14 Management Principles from the World''s Greatest Manufacturer'
+      author: Jeffrey K. Liker
+      chapters: Chapters 12-14, developing people and partners
+    - title: 'Kaizen: The Key to Japan''s Competitive Success'
+      author: Masaaki Imai
+    case:
+      title: Danaher and the Danaher Business System
+      decision_question: How do you make continuous improvement a management system rather than a campaign,
+        and which governance artefact would you remove first if the system is to survive a change of chief
+        executive?
+      public_sources:
+      - Danaher Corporation, 2022 Annual Report
+      - Danaher Corporation, investor and analyst day materials, 2022
+    deliverable:
+      title: 90-day continuous-improvement governance design
+      brief: Specify the daily huddle, the weekly problem-solving review and the monthly strategy check,
+        with the decision rights of each. Write the A3 for one live problem in your own organisation,
+        and state how you would know within one quarter whether the system is real or theatrical.
+      pages: 2
+- number: 4
+  name: Risk, Transformation and Footprint
+  outcome: Lead a safe, sequenced operating transformation and defend the next operating model, its footprint
+    and its risk posture under stress.
+  defense_minutes: 45
+  weeks:
+  - number: 13
+    theme: 'Safety, asset reliability and high-consequence operations: the risk you cannot delegate'
+    readings:
+    - title: Reliability-Centered Maintenance
+      author: John Moubray
+    - title: TPM in Process Industries
+      author: Tokutaro Suzuki
+    - title: 'Normal Accidents: Living with High-Risk Technologies'
+      author: Charles Perrow
+      chapters: Chapters 1-3
+    case:
+      title: PG&E, wildfire risk and the asset-inspection regime
+      decision_question: When the consequence of failure is existential and the probability is contested,
+        what inspection and de-energisation standard would you defend in front of a regulator and a court?
+      public_sources:
+      - PG&E Corporation, Form 10-K for fiscal year 2020, filed with the SEC (EDGAR)
+      - California Public Utilities Commission, order instituting investigation into the 2019 wildfire
+        season, 2021
+    deliverable:
+      title: Asset-criticality and reliability plan
+      brief: Rank a critical asset set by consequence and detectability, then set a maintenance regime
+        for each band. Justify the deferral you are accepting, price the residual risk, and write the
+        two sentences you would give the board about the exposure you chose to keep.
+      pages: 3
+  - number: 14
+    theme: 'Transformation at scale: programme design, sequencing and the change that sticks'
+    readings:
+    - title: Leading Change
+      author: John P. Kotter
+      chapters: Chapters 3-7
+    - title: 'Switch: How to Change Things When Change Is Hard'
+      author: Chip Heath and Dan Heath
+    - title: 'The Fifth Discipline: The Art and Practice of the Learning Organization'
+      author: Peter M. Senge
+      chapters: Chapters 5-7, systems thinking in practice
+    case:
+      title: Unilever's reorganisation into five business groups
+      decision_question: Which part of the transformation must land in the first hundred days because
+        it funds the rest, and where would you accept a slower, messier change in exchange for durability?
+      public_sources:
+      - Unilever PLC, Annual Report and Accounts 2022
+      - Unilever PLC, announcement of the new operating model and business group structure, January 2022
+    deliverable:
+      title: Transformation blueprint with staging and stakeholder map
+      brief: Write the transformation as four waves with the value released by each and the decision that
+        unlocks the next. Map the stakeholders who can stop it, price their resistance honestly, and define
+        the two early wins you would engineer rather than hope for.
+      pages: 4
+  - number: 15
+    theme: 'Footprint and network design: the logistics economics of where work is done'
+    readings:
+    - title: 'Supply Chain Management: Strategy, Planning and Operation'
+      author: Sunil Chopra and Peter Meindl
+      chapters: Designing distribution networks
+    - title: 'Supply Chain Network Design: Applying Optimization and Analytics to the Global Supply Chain'
+      author: Michael Watson, Sara Lewis, Peter Cacioppi and Jay Jayaraman
+      chapters: Chapters 3-4
+    - title: 'The Box: How the Shipping Container Made the World Smaller and the World Economy Bigger'
+      author: Marc Levinson
+      chapters: Chapters 8-9
+    case:
+      title: Inditex and the economics of nearshored production for Zara
+      decision_question: What response-time premium is worth paying for a shorter supply line, and at
+        what level of demand volatility does nearshoring stop being a luxury?
+      public_sources:
+      - Industria de Diseno Textil, S.A. (Inditex), Annual Report 2022
+      - Inditex, capital markets day presentation, 2022
+    deliverable:
+      title: Network footprint option appraisal
+      brief: Appraise three footprint options on landed cost, lead time, capital employed and disruption
+        exposure. Show the volatility threshold at which the ranking reverses, and name the one non-financial
+        constraint that would overrule the model in your own business.
+      pages: 4
+  - number: 16
+    theme: 'Capstone: the next operating model, stress-tested'
+    readings:
+    - title: 'The Lean Turnaround: How Business Leaders Use Lean Principles to Create Value and Transform
+        Their Company'
+      author: James P. Womack and Orest J. Fiume
+      chapters: Chapters 7-9
+    - title: 'The Checklist Manifesto: How to Get Things Right'
+      author: Atul Gawande
+    - title: 'Thinking in Systems: A Primer'
+      author: Donella H. Meadows
+      chapters: Part II, systems and us
+    case:
+      title: Caterpillar, the dealer network and a demand shock through the channel
+      decision_question: Who should carry the inventory risk between a manufacturer and an independent
+        channel when demand reverses, and what operating model would you build so that the question is
+        answered before the next shock?
+      public_sources:
+      - Caterpillar Inc., Form 10-K for fiscal year 2022, filed with the SEC (EDGAR)
+      - Caterpillar Inc., third-quarter 2022 earnings release, October 2022
+    deliverable:
+      title: Capstone operating plan
+      brief: 'Integrate the term''s work into one operating plan for your organisation: the constraint
+        you will exploit, the quality and cash release it produces, the make-buy and footprint moves it
+        requires, and the review cadence that keeps it honest. Include a resilience stress test with two
+        shocks and the commitments you would break first.'
+      pages: 4

@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cerebrum.local/app/cerebrum_product_kernel/programs/track.v1.schema.json",
+  "title": "track.v1",
+  "description": "JSON Schema mirror of the Program Kernel track.v1 pydantic models (vendor/cerebrum/blocks/program_engine/schema.py). Every object is closed (additionalProperties false), matching pydantic extra='forbid'. Fields that carry a pydantic default (rubric.points_each, term.defense_minutes, case.public_sources, reading.chapters) are optional here with the same default, so this document agrees with the models field for field.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "audience",
+    "length_weeks",
+    "hours_per_week",
+    "rubric",
+    "weights",
+    "terms"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "track.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "length_weeks": {
+      "type": "integer",
+      "minimum": 4
+    },
+    "hours_per_week": {
+      "type": "number"
+    },
+    "rubric": {
+      "$ref": "#/$defs/Rubric"
+    },
+    "weights": {
+      "$ref": "#/$defs/Weights"
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Term"
+      }
+    }
+  },
+  "$defs": {
+    "Reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "author"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "chapters": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      }
+    },
+    "Case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "decision_question"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "decision_question": {
+          "type": "string"
+        },
+        "public_sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "Deliverable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "brief",
+        "pages"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "brief": {
+          "type": "string"
+        },
+        "pages": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "Week": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "theme",
+        "readings",
+        "case",
+        "deliverable"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer"
+        },
+        "theme": {
+          "type": "string"
+        },
+        "readings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reading"
+          }
+        },
+        "case": {
+          "$ref": "#/$defs/Case"
+        },
+        "deliverable": {
+          "$ref": "#/$defs/Deliverable"
+        }
+      }
+    },
+    "Term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "name",
+        "outcome",
+        "weeks"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "defense_minutes": {
+          "type": "integer",
+          "default": 45
+        },
+        "weeks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Week"
+          }
+        }
+      }
+    },
+    "Criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "full_marks"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "full_marks": {
+          "type": "string"
+        }
+      }
+    },
+    "Rubric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bands",
+        "criteria"
+      ],
+      "properties": {
+        "points_each": {
+          "type": "integer",
+          "const": 20,
+          "default": 20
+        },
+        "bands": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "A": {
+              "type": "integer"
+            },
+            "B": {
+              "type": "integer"
+            },
+            "C": {
+              "type": "integer"
+            },
+            "rewrite_below": {
+              "type": "integer"
+            }
+          }
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "minItems": 5,
+          "maxItems": 5
+        }
+      }
+    },
+    "Weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "memos",
+        "defenses",
+        "capstone"
+      ],
+      "properties": {
+        "memos": {
+          "type": "integer"
+        },
+        "defenses": {
+          "type": "integer"
+        },
+        "capstone": {
+          "type": "integer"
+        }
+      },
+      "$comment": "memos + defenses + capstone must equal 100; the sum rule lives in the pydantic model validator because plain JSON Schema cannot express it."
+    }
+  }
+}

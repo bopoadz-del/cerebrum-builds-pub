@@ -1,0 +1,284 @@
+{
+  "blocks_commit": "e5e34c7b8aaaf1e7c717fdd668679922d4f1ee50",
+  "blueprint_id": "education:product_blueprint.v1",
+  "factory": "CerebrumDev.ai",
+  "factory_commit": "4565b9488e948eeffea50c7a3eedb42d62073f3c",
+  "generated_at": "blueprint:ac88fe05ba9c7f3ea1c5c323a09d56f7eb0ed20427208a5bc7b9b609b49909b0",
+  "inputs_hash": "ac88fe05ba9c7f3ea1c5c323a09d56f7eb0ed20427208a5bc7b9b609b49909b0",
+  "kernel_version": "1.0.0",
+  "plan": {
+    "budget_class": "small",
+    "capabilities": [
+      {
+        "block_ids": [],
+        "capability_id": "program_kernel_track_schema",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "A PROGRAM KERNEL \u2014 a reusable Python package (backend/app/cerebrum_product_kernel/programs/) with schema.py, calendar.py, rubric.py, modes.py, prompts.py, export.py and track.v1.schema.json.",
+          "Pydantic models (extra=\"forbid\") for Reading, Case, Deliverable, Week, Term, Criterion, Rubric (5 criteria at 20 points each, bands A/B/C/rewrite_below), Weights (memos+defenses+capstone must equal 100) and Track (schema_version track.v1, id pattern, length_weeks >= 4, hours_per_week, terms whose weeks must sum to length_weeks).",
+          "load_track reads YAML and re-raises validation errors as TrackError naming the dotted field path.",
+          "STORE BLOCK program_engine \u2014 registered in the Store (block.json: id program_engine, version 1.0.0, kit platform, description 'Runs any structured program (tracks, terms, weeks, sessions, rubric grading, calendar, prompts)', trust_tier platform) re-exporting the kernel API with its own tests, and dual-registered in the Factory shelf listing.",
+          "Everything generic \u2014 serves any program (COO, CEO, future tracks), not one learner or one cohort."
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "session_calendar",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "Calendar: a six-session week template (framework 90, case_prep 60, case_class 120, lab 90, lab 90, exam 60) anchored to the enrolment start date, sessions at day offsets 0,1,2,4,5,6 (no offset 3), deliverables due week_start+5, term defense in the last week of the term, 16 weeks = 96 sessions, current_week returning 0 before start and length+1 after."
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "rubric_grading",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "Rubric: total over five 0-20 scores (None if any missing, ValueError outside range), band lookup, weighted average across memos/defenses/capstone, graduated rule (average at or above band B, all defenses passed, capstone accepted)."
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "faculty_modes_session_prompts",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "Modes: seven faculty session modes (lecture, brief, socratic, sparring, oral_quiz, examiner, jury) mapped from session kind, with the mode behaviour paragraphs held as code (behaviour, not content).",
+          "Prompts: session_prompt assembling track name, week n of N, term, session name and minutes, rules-of-the-room, THIS WEEK block (theme, readings, case, decision question, deliverable and pages), the mode text, the five rubric criteria and a start instruction; plus defense_prompt and jury_prompt; the sparring prompt must carry the refusal instruction that it never drafts the learner's work."
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "domain_packs_coo_ceo",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "DOMAIN PACK \u2014 executive_programs packs coo.v1.yaml and ceo.v1.yaml written into the track.v1 schema (16 weeks, 9 hours per week, weights 60/20/20, bands A 90 / B 80 / C 70 / rewrite below 70, five rubric criteria), with tests proving both load through load_track, weeks sum to 16, and every week carries a deliverable of at least one page.",
+          "Content is transcribed data, not code."
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "single_file_tool_generator_lint",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "D. SINGLE-FILE TOOL SKILL \u2014 the skill contract doc plus a real generator and lint gate.",
+          "Contract, each line a gate: one .html file, no build step, no server, opens from a phone file browser;",
+          "fixed file order (title, viewport meta, one Google Fonts link, token block first, markup, ONE script ordered DATA \u2192 STATE \u2192 ENGINE \u2192 VIEWS \u2192 EVENTS \u2192 init);",
+          "light and dark CSS token blocks with color-scheme dark both ways and no literal colours outside the token blocks;",
+          "sticky program bar honouring safe-area insets, tab strip with aria-selected, 760px main, min-width:0 on text flex/grid children, tables inside a horizontal scroll wrapper, usable at 400px with no horizontal scroll;",
+          "ONE versioned localStorage key with every access in try/catch and correct render on empty storage;",
+          "copy via navigator.clipboard inside the click handler with a textarea + execCommand fallback and a toast;",
+          "Web Speech dictation (SpeechRecognition or webkitSpeechRecognition) with the button hidden until supported, continuous results appended and an input event dispatched, error hiding the button with a toast;",
+          "export as Markdown and JSON always, download links only when location.protocol is file:, restore from paste and from a FileReader file input;",
+          "destructive actions two-tap with relabelling and no alert/confirm/prompt;",
+          "stable ids on every control, focus-visible outlines, prefers-reduced-motion respected;",
+          "no external hosts except fonts.googleapis.com and fonts.gstatic.com, no fetch, no iframes; content never in code."
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "export_backup_restore",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "Export: Markdown rendering of a track plus enrolment state, JSON backup, and restore that rejects payloads without a data key with RestoreError."
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "proof_no_hardwiring",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "E. PROOF AND TESTS \u2014 a reference build regenerates the executive-programs file from a spec plus the domain pack and must match the reference in tabs, in week-1 Thursday session prompts for each track, and in Markdown export for an empty state, with zero lint findings on both the regenerated file and the owner's original file.",
+          "Pytest coverage: kernel schema (both packs load; missing rubric, weights summing to 110 instead of 100, and 15 weeks against length 16 each raising TrackError), calendar (Thursday and Monday starts giving the same offsets, 96 sessions, no offset 3, current_week bounds), rubric (90 \u2192 A, 75 \u2192 C, missing score \u2192 None, 21 \u2192 ValueError, hand-checked weighted average, not graduated after one failed defe"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [
+          "audit"
+        ],
+        "capability_id": "audit",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "auth"
+        ],
+        "capability_id": "auth",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "code"
+        ],
+        "capability_id": "code",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "education_v2"
+        ],
+        "capability_id": "education_v2",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "email"
+        ],
+        "capability_id": "email",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "google_drive"
+        ],
+        "capability_id": "google_drive",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "image"
+        ],
+        "capability_id": "image",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "microsoft_365"
+        ],
+        "capability_id": "microsoft_365",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "ocr"
+        ],
+        "capability_id": "ocr",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "onedrive"
+        ],
+        "capability_id": "onedrive",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "pdf"
+        ],
+        "capability_id": "pdf",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "program_engine"
+        ],
+        "capability_id": "program_engine",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "storage"
+        ],
+        "capability_id": "storage",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "team"
+        ],
+        "capability_id": "team",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "validation"
+        ],
+        "capability_id": "validation",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "version"
+        ],
+        "capability_id": "version",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "web"
+        ],
+        "capability_id": "web",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      }
+    ],
+    "dual_registered_blocks": [
+      "audit",
+      "auth",
+      "code",
+      "education_v2",
+      "email",
+      "google_drive",
+      "image",
+      "microsoft_365",
+      "ocr",
+      "onedrive",
+      "pdf",
+      "program_engine",
+      "storage",
+      "team",
+      "validation",
+      "version",
+      "web"
+    ],
+    "fail_closed": true,
+    "inventory_domain_gaps": [],
+    "no_store_block_share": 0.32,
+    "product_id": "education",
+    "unsupported": [],
+    "vertical_scoped_out": []
+  },
+  "product_id": "education",
+  "schema": "factory_provenance.v1"
+}
