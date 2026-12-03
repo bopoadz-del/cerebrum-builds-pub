@@ -1,0 +1,164 @@
+{
+  "capabilities": [
+    {
+      "block_ids": [],
+      "capability_id": "interim_payment_certificates",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "Payment certificates: the QS raises an interim payment certificate against the contract (measured work / bill of quantities lines)",
+        "it flows through a review and approval chain",
+        "and is issued as a certificate with a clear status trail",
+        "We operate in UAE, currency AED."
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "config"
+      ],
+      "capability_id": "commercial_settings_control",
+      "notes": "dual-registered",
+      "requirements": [
+        "the required figures (delay-damages rate and cap, retention percentage and release terms) will be configurable settings",
+        "all commercial figures (delay-damages rate and cap, retention percentage and release terms, and any VAT treatment on certificates) must be entered and edited as configurable settings rather than assumed",
+        "retention percentage and release terms are not hard-coded \u2014 they are configurable settings (percentage to be withheld, cap, and release/half-release trigger)",
+        "delay-damages rate and cap are also configurable settings, not assumptions"
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "retention_ledger",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "Retention is auto-calculated off each certificate and shown as a running withheld/released balance per contract",
+        "retention auto-calculated off each certificate"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "delay_damages_deduction",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "Once a completion date is missed, delay damages are automatically calculated and deducted on subsequent certificates up to the configured cap, with the deduction traced back to the missed completion date",
+        "delay damages auto-deducted once completion date is missed"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "capability_id": "client_reviewer_signoff",
+      "notes": "dual-registered",
+      "requirements": [
+        "Sign-off is routed automatically to the client reviewer when a certificate is issued, and the client reviewer's response is recorded on the certificate",
+        "certificate sign-off routed to the client reviewer"
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "capability_id": "role_based_permissions",
+      "notes": "dual-registered",
+      "requirements": [
+        "Small team of 5: contracts manager, QS, site engineer, finance, client reviewer, role-based permissions",
+        "small team of 5 with role-based permissions: contracts manager, quantity surveyor, site engineer, finance, and a client reviewer"
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "contract_document_grounding",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "the platform should be ready to additionally cite uploaded contract documents and BOQ when the user supplies them later",
+        "If yes, the platform will read and cite them",
+        "No contract documents to upload yet",
+        "we don't have a top-notch kit for this in the store today, but we can build a simple one for you now"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "certificate_view_and_export",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "No external accounting integration is required \u2014 no hooks to Xero, QuickBooks, SAP or Excel; certificate figures stay inside the platform and can be viewed/exported from it",
+        "No external accounting integration needed"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "audit",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "billing"
+      ],
+      "capability_id": "billing",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "capability_id": "code",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction"
+      ],
+      "capability_id": "construction",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "review"
+      ],
+      "capability_id": "review",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "team"
+      ],
+      "capability_id": "team",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    }
+  ],
+  "dual_registered_blocks": [
+    "audit",
+    "auth",
+    "billing",
+    "code",
+    "config",
+    "construction",
+    "notification",
+    "review",
+    "team"
+  ],
+  "notes": [],
+  "schema_version": "1.0.0",
+  "unsupported": []
+}

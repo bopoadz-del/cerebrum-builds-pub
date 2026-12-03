@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.client_reviewer_signoff"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "client_reviewer_signoff"
+      },
+      {
+        "type": "capability",
+        "value": "client_reviewer_signoff"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.client_reviewer_signoff",
+  "allowed_actions": [
+    "construction.client_reviewer_signoff"
+  ],
+  "block_ids": [
+    "notification"
+  ],
+  "discipline": "client_reviewer_signoff",
+  "display_name": "Construction Commercial Management Platform Client Reviewer Signoff Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'client_reviewer_signoff' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "client_reviewer_signoff"
+  ]
+}

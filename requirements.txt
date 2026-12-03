@@ -1,0 +1,16 @@
+# Runtime dependencies. Resolve against the Factory-pinned constraints.txt.
+fastapi
+uvicorn
+pydantic
+starlette
+sqlalchemy
+alembic
+psycopg[binary]
+# --- BEGIN factory block: stamped by the Factory, edits here are replaced ---
+# Packages this tree needs and did not declare: vendored block
+# imports, and framework features FastAPI does not declare.
+python-multipart>=0.0.9
+aiosmtplib  # action: aiosmtplib in notification.py
+httpx  # action: httpx in code.py, notification.py
+stripe  # action: stripe in billing.py
+# --- END factory block ---

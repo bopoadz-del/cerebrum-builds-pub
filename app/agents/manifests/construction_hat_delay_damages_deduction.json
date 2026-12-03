@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.delay_damages_deduction"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "delay_damages_deduction"
+      },
+      {
+        "type": "capability",
+        "value": "delay_damages_deduction"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.delay_damages_deduction",
+  "allowed_actions": [
+    "construction.delay_damages_deduction"
+  ],
+  "block_ids": [],
+  "discipline": "delay_damages_deduction",
+  "display_name": "Construction Commercial Management Platform Delay Damages Deduction Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'delay_damages_deduction' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "delay_damages_deduction"
+  ]
+}

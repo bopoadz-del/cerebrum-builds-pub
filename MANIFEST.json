@@ -1,0 +1,67 @@
+{
+  "acceptance": {
+    "passed": 0,
+    "total": 17
+  },
+  "advisory_checks": [],
+  "build_level": {
+    "build_level": "prototype",
+    "stop_gate": "CODE"
+  },
+  "build_state": "failed",
+  "certified": false,
+  "failed": {
+    "check": "grader_not_certified",
+    "finding": "re-run writer on: Does the product deliver capability 'client_reviewer_signoff' as the brief asked: Issue of a certificate automatically routes sign-off to the client reviewer, and the reviewer's response is recorded against that certificate. Requirements: Sign-off is routed automatically to the client reviewer when a certificate is issued, and the client reviewer's response is recorded on the certificate | certificate sign-off routed to the client reviewer? -- grader FAIL: \"The handler can route and record, but nothing shown makes issuing a certificate trigger the routing automatically. `handle` only acts when called with `signoff_action` of \"route\" or \"record_response\", and the only link to issuance is a comment: \"the route supplies the stored sign-off row for the certificate, so a response keeps the routed_at the issue actually stamped\". The issue action in `interim_payment_certificates` is not shown calling it, so the brief's \"routed automatically ... when a cer\"",
+    "gate": "WRITER"
+  },
+  "failed_label": "FAILED(WRITER, grader_not_certified, re-run writer on: Does the product deliver capability 'client_reviewer_signoff' as the brief asked: Issue of a certificate automatically routes sign-off to the client reviewer, and the reviewer's response is recorded against that certificate. Requirements: Sign-off is routed automatically to the client reviewer when a certificate is issued, and the client reviewer's response is recorded on the certificate | certificate sign-off routed to the client reviewer? -- grader FAIL: \"The handler can route and record, but nothing shown makes issuing a certificate trigger the routing automatically. `handle` only acts when called with `signoff_action` of \"route\" or \"record_response\", and the only link to issuance is a comment: \"the route supplies the stored sign-off row for the certificate, so a response keeps the routed_at the issue actually stamped\". The issue action in `interim_payment_certificates` is not shown calling it, so the brief's \"routed automatically ... when a cer\")",
+  "failure_narrative": {
+    "attempts": 0,
+    "cites": [
+      "e8",
+      "e30",
+      "e136",
+      "e76",
+      "e139",
+      "e174",
+      "e221",
+      "e255"
+    ],
+    "mode": "off",
+    "refusals": [],
+    "source": "ledger",
+    "text": "What was tried: the run passed COLLECTOR, CLONER and WRITER. It ran 4 rework rounds (WRITER/grader, WRITER/writer_contract). Where it stopped: WRITER. Why: GRADER: NOT_CERTIFIED after 3 round(s) -- grader rework budget of 3 rounds spent: re-run writer on: Does the product deliver capability 'client_reviewer_signoff' as the brief asked: Issue of a certificate automatically routes sign-off to the client reviewer, and the reviewer's response is recorded a"
+  },
+  "next_continue": "Continuing runs this step again with what the check found, using the fix rounds this build has left.",
+  "platform_id": "plt_fb7646ad658944ec",
+  "product_id": "construction",
+  "schema": "export_manifest.v1",
+  "stopped": {
+    "outcome": "FAILED_GATE",
+    "state": "FAILED",
+    "step": "WRITER",
+    "stop": {
+      "check_plain": null,
+      "elapsed_s": 7436,
+      "fix_rounds": 4,
+      "kind": "check_failed",
+      "plain": "A quality check did not pass.",
+      "restarted": false,
+      "step": "WRITER",
+      "step_index": 3,
+      "steps_done": 2,
+      "steps_total": 5,
+      "technical": {
+        "code": "grader_not_certified",
+        "message": "GRADER: NOT_CERTIFIED",
+        "reason_chain": [
+          "grader_not_certified",
+          "GRADER",
+          "NOT_CERTIFIED"
+        ],
+        "reference": "2624de58b0"
+      }
+    }
+  }
+}

@@ -1,0 +1,616 @@
+{
+  "certified": false,
+  "hardwiring": {
+    "clean": true,
+    "findings": [],
+    "ran": true
+  },
+  "layer1": {
+    "functions": {
+      "failing": [],
+      "functions": [
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "interim_payment_certificates",
+          "depends_on": [
+            "status",
+            "certificate_action",
+            "actor",
+            "actor_role",
+            "note"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "commercial_settings_control",
+          "depends_on": [
+            "contract_reference",
+            "retention_percentage",
+            "retention_cap",
+            "retention_release_trigger",
+            "retention_half_release_fraction",
+            "delay_damages_rate",
+            "delay_damages_cap",
+            "delay_damages_grace_days",
+            "vat_enabled",
+            "vat_rate"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "retention_ledger",
+          "depends_on": [
+            "release_trigger",
+            "ledger_action"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "delay_damages_deduction",
+          "depends_on": [
+            "completion_date",
+            "delay_damages_rate",
+            "previously_deducted",
+            "days_late"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "client_reviewer_signoff",
+          "depends_on": [
+            "signoff_action"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "role_based_permissions",
+          "depends_on": [
+            "member_role",
+            "requested_permission"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "contract_document_grounding",
+          "depends_on": [
+            "content_hash",
+            "grounding_action"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "certificate_view_and_export",
+          "depends_on": [
+            "certificate_reference",
+            "export_format",
+            "include_retention",
+            "include_delay_damages"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "audit",
+          "depends_on": [
+            "event",
+            "entity",
+            "actor",
+            "detail",
+            "audit_action"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "billing",
+          "depends_on": [
+            "billing_action"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "code",
+          "depends_on": [
+            "snippet"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "construction",
+          "depends_on": [
+            "analysis_type"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "review",
+          "depends_on": [
+            "review_action"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "team",
+          "depends_on": [
+            "team_name",
+            "team_action"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        }
+      ],
+      "graded": 14,
+      "min_functions": 4,
+      "ok": true,
+      "ungraded": [],
+      "vault": {
+        "entries": [],
+        "gaps": [
+          {
+            "capability_id": "interim_payment_certificates",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "commercial_settings_control",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "retention_ledger",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "delay_damages_deduction",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "client_reviewer_signoff",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "role_based_permissions",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "contract_document_grounding",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "certificate_view_and_export",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "audit",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "billing",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "code",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "construction",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "review",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "team",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          }
+        ],
+        "seed": 703394390291817056
+      }
+    },
+    "ok": true,
+    "ui": {
+      "failing": [],
+      "not_applicable": [
+        {
+          "applicable": false,
+          "kind": "attach_pdf",
+          "name": "attach:pdf",
+          "status": "not_applicable",
+          "target": "fixture.pdf",
+          "why": "the brief's documents field does not turn it on"
+        },
+        {
+          "applicable": false,
+          "kind": "attach_xlsx",
+          "name": "attach:xlsx",
+          "status": "not_applicable",
+          "target": "fixture.xlsx",
+          "why": "the brief's documents field does not turn it on"
+        },
+        {
+          "applicable": false,
+          "kind": "parsed",
+          "name": "parsed:status",
+          "status": "not_applicable",
+          "target": "fixture.pdf",
+          "why": "the brief's documents field does not turn it on"
+        },
+        {
+          "applicable": false,
+          "kind": "cited_answer",
+          "name": "answer:cited",
+          "status": "not_applicable",
+          "target": "interim_payment_certificates",
+          "why": "the brief's documents field does not turn it on"
+        }
+      ],
+      "ok": true,
+      "ran": true,
+      "steps": [
+        {
+          "kind": "load",
+          "name": "load:/",
+          "passed": true,
+          "target": "/"
+        },
+        {
+          "kind": "bind",
+          "name": "bind:name",
+          "passed": true,
+          "target": "Construction Commercial Management Platform"
+        },
+        {
+          "kind": "honest_error",
+          "name": "honest_error:/v1/interim_payment_certificates",
+          "passed": true,
+          "target": "/v1/interim_payment_certificates"
+        },
+        {
+          "kind": "screen",
+          "name": "screen:command_center",
+          "passed": true,
+          "target": "/#/command_center"
+        },
+        {
+          "kind": "screen",
+          "name": "screen:operational_chat",
+          "passed": true,
+          "target": "/#/operational_chat"
+        },
+        {
+          "kind": "screen",
+          "name": "screen:resident_engineer",
+          "passed": true,
+          "target": "/#/resident_engineer"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/interim_payment_certificates",
+          "passed": true,
+          "target": "/v1/interim_payment_certificates"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/commercial_settings_control",
+          "passed": true,
+          "target": "/v1/commercial_settings_control"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/retention_ledger",
+          "passed": true,
+          "target": "/v1/retention_ledger"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/delay_damages_deduction",
+          "passed": true,
+          "target": "/v1/delay_damages_deduction"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/client_reviewer_signoff",
+          "passed": true,
+          "target": "/v1/client_reviewer_signoff"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/role_based_permissions",
+          "passed": true,
+          "target": "/v1/role_based_permissions"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/contract_document_grounding",
+          "passed": true,
+          "target": "/v1/contract_document_grounding"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/certificate_view_and_export",
+          "passed": true,
+          "target": "/v1/certificate_view_and_export"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/audit",
+          "passed": true,
+          "target": "/v1/audit"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/billing",
+          "passed": true,
+          "target": "/v1/billing"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/code",
+          "passed": true,
+          "target": "/v1/code"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/construction",
+          "passed": true,
+          "target": "/v1/construction"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/review",
+          "passed": true,
+          "target": "/v1/review"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/team",
+          "passed": true,
+          "target": "/v1/team"
+        }
+      ]
+    }
+  },
+  "layer2": {
+    "open_fails": [
+      "Does the product deliver capability 'client_reviewer_signoff' as the brief asked: Issue of a certificate automatically routes sign-off to the client reviewer, and the reviewer's response is recorded against that certificate. Requirements: Sign-off is routed automatically to the client reviewer when a certificate is issued, and the client reviewer's response is recorded on the certificate | certificate sign-off routed to the client reviewer?",
+      "Does the product deliver capability 'team' as the brief asked: Team capability (reused from the block store)?",
+      "Is every number the product shows grounded in a kernel computation or a cited source?"
+    ],
+    "ran": true,
+    "unasked": [],
+    "verdicts": [
+      {
+        "evidence": "The action covers the QS raising a certificate from BOQ lines, the review chain, issue, and a status trail. It parses BOQ lines with `lines = parse_lines(payload.get(\"boq_lines\"))` and sets `measured = line_value(lines)`. `VALID_ACTIONS = (\"raise\", \"review\", \"approve\", \"issue\", \"record_response\")` drives `status = next_status(current, action)`, and an illegal move is refused with \"certificate in status %s cannot move by %s\". Each step appends `{\"status\": status, \"action\": action, \"actor\": ..., \"",
+        "question": "Does the product deliver capability 'interim_payment_certificates' as the brief asked: The quantity surveyor raises an interim payment certificate against the contract using measured work / bill-of-quantities lines, the certificate moves through a review and approval chain, and is issued with a clear status trail and AED figures that stay inside the platform. Requirements: Payment certificates: the QS raises an interim payment certificate against the contract (measured work / bill of quantities lines) | it flows through a review and approval chain | and is issued as a certificate with a clear status trail | We operate in UAE, currency AED.?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The handler stores every required commercial figure from caller input with no defaults: SETTING_KEYS = (\"retention_percentage\", \"retention_cap\", \"retention_release_trigger\", \"retention_half_release_fraction\", \"delay_damages_rate\", \"delay_damages_cap\", \"delay_damages_grace_days\", \"vat_enabled\", \"vat_rate\"). Writes go through the config block (execute(\"config\", ... \"key\": \"commercial_settings\")), and rates are validated as numeric and non-negative. A read returns the stored version and reports \"se",
+        "question": "Does the product deliver capability 'commercial_settings_control' as the brief asked: A per-contract settings registry where every commercial figure is entered and edited by an authorised role \u2014 delay-damages rate and cap, retention percentage, cap and release/half-release trigger, and VAT treatment on certificates \u2014 with nothing hard-coded or assumed. Requirements: the required figures (delay-damages rate and cap, retention percentage and release terms) will be configurable settings | all commercial figures (delay-damages rate and cap, retention percentage and release terms, and any VAT treatment on certificates) must be entered and edited as configurable settings rather than assumed | retention percentage and release terms are not hard-coded \u2014 they are configurable settings (percentage to be withheld, cap, and release/half-release trigger) | delay-damages rate and cap are also configurable settings, not assumptions?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The handler computes retention from the certificate and the configured terms: `withheld = retention_withheld(certified, rates.RETENTION_PERCENTAGE, cap, prior)`. The percentage comes from `settings.get(\"retention_percentage\", ...)` and is declared through `rates.declare`, so it is not hard-coded. The cap is read from `settings.get(\"retention_cap\", ...)`, and the record reports `cap_applied`. Release follows the configured trigger: `final_release` releases `balance_before`, and `half_release` rel",
+        "question": "Does the product deliver capability 'retention_ledger' as the brief asked: Retention is calculated automatically off each issued certificate using the configured percentage, cap and release/half-release trigger, and carried as a running withheld/released balance per contract. Requirements: Retention is auto-calculated off each certificate and shown as a running withheld/released balance per contract | retention auto-calculated off each certificate?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The handler takes the rate, cap and grace days from settings (`rate = number(settings.get(\"delay_damages_rate\", ...))`, `cap = number(settings.get(\"delay_damages_cap\", ...))`), so nothing is assumed. It derives days late from the completion date and period end (`delay_damages(completion, period_end, rate, cap, already, grace)`). It bounds the cumulative charge with `previously_deducted`, and returns `deduction_amount`, `cap_remaining_after` and `cap_reached`. Each deduction carries `traced_compl",
+        "question": "Does the product deliver capability 'delay_damages_deduction' as the brief asked: Once a contract completion date is missed, delay damages are calculated automatically from the configured rate and deducted on subsequent certificates up to the configured cap, with each deduction traced back to the missed completion date. Requirements: Once a completion date is missed, delay damages are automatically calculated and deducted on subsequent certificates up to the configured cap, with the deduction traced back to the missed completion date | delay damages auto-deducted once completion date is missed?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The handler can route and record, but nothing shown makes issuing a certificate trigger the routing automatically. `handle` only acts when called with `signoff_action` of \"route\" or \"record_response\", and the only link to issuance is a comment: \"the route supplies the stored sign-off row for the certificate, so a response keeps the routed_at the issue actually stamped\". The issue action in `interim_payment_certificates` is not shown calling it, so the brief's \"routed automatically ... when a cer",
+        "question": "Does the product deliver capability 'client_reviewer_signoff' as the brief asked: Issue of a certificate automatically routes sign-off to the client reviewer, and the reviewer's response is recorded against that certificate. Requirements: Sign-off is routed automatically to the client reviewer when a certificate is issued, and the client reviewer's response is recorded on the certificate | certificate sign-off routed to the client reviewer?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "ROLE_MATRIX defines all five roles: \"contracts_manager\": (\"raise\", \"review\", \"approve\", \"issue\", \"configure\", \"view\", \"export\"), \"quantity_surveyor\": (\"raise\", \"view\", \"export\"), \"site_engineer\": (\"raise\", \"view\"), \"finance\": (\"review\", \"approve\", \"issue\", \"view\", \"export\"), \"client_reviewer\": (\"respond\", \"view\", \"export\"). The permissions cover raise, review, approve, issue, configure and respond. handle() returns \"allowed\", \"decision\": \"granted\"/\"denied\" and the full \"permission_matrix\". The L",
+        "question": "Does the product deliver capability 'role_based_permissions' as the brief asked: Role-based access for the five-person team \u2014 contracts manager, quantity surveyor, site engineer, finance, client reviewer \u2014 gating who can raise, review, approve, issue, configure settings and respond as client reviewer. Requirements: Small team of 5: contracts manager, QS, site engineer, finance, client reviewer, role-based permissions | small team of 5 with role-based permissions: contracts manager, quantity surveyor, site engineer, finance, and a client reviewer?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The handler `app/actions/contract_document_grounding.py` supports `ingest` and `query` actions. Ingest hashes the source text (`content_hash(source.encode(\"utf-8\"))`) and splits it into clauses. Each clause is tagged with `clause_reference`, `clause_text`, `source_document_id` and `\"authority_label\": \"layer 2: documents\"`. Query calls `answer_from_sources(question, clauses)` and returns `reply[\"answer\"]` with `reply[\"citations\"]`, so answers are cited from supplied clauses rather than invented. ",
+        "question": "Does the product deliver capability 'contract_document_grounding' as the brief asked: Readiness to ingest, cite and answer from contract documents and the bill of quantities when the user supplies them later (conditions of contract, BOQ, agreed delay-damages rate and cap, retention terms); until then the capability stays dormant and figures come from settings. Requirements: the platform should be ready to additionally cite uploaded contract documents and BOQ when the user supplies them later | If yes, the platform will read and cite them | No contract documents to upload yet | we don't have a top-notch kit for this in the store today, but we can build a simple one for you now?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The module's header says it will never use external hooks: \"NEVER:  external accounting hooks, network egress, assumed figures.\" It imports only csv, io, json and datetime, and no Xero, QuickBooks, SAP or Excel client appears. It supports `export_action` of \"view\" or \"export\", and `export_format` of \"json\", \"csv\" or \"html\". The output covers \"retention_amount\" and \"delay_damages_amount\" alongside gross, VAT and net, in the configured currency from `currency()`. The route persists the result as a",
+        "question": "Does the product deliver capability 'certificate_view_and_export' as the brief asked: Certificates, retention balances and delay-damages deductions are viewed and exported from inside the platform itself, with no hooks to Xero, QuickBooks, SAP or Excel. Requirements: No external accounting integration is required \u2014 no hooks to Xero, QuickBooks, SAP or Excel; certificate figures stay inside the platform and can be viewed/exported from it | No external accounting integration needed?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "app/actions/audit.py reuses the store audit block (`BLOCK_IDS = [\"audit\"]`, `execute(\"audit\", block_input, action=action ...)`) and supports `ACTIONS = (\"log\", \"query\", \"export\", \"verify_chain\", \"get_stats\")`. It builds a digest chain over the block's ledger and returns `chain_verified`, `chain_hash`, `records_walked` and `payload_hash`. `_walk` names a break as `\"stored link is absent from the ledger\"`. The Layer-1 function check for `audit` passed (`ok: true`, mutant `field_dependence` killed)",
+        "question": "Does the product deliver capability 'audit' as the brief asked: Audit capability (reused from the block store)?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "app/actions/billing.py reuses the billing block (`execute(\"billing\", block_input, action=action, ...)`) and returns a record with `amount`, `currency` (read at run time from `money_settings.currency()`), `certificates_billed`, `quota_remaining` and an authority label. The module docstring says \"there is no Xero/QuickBooks/SAP/Excel call\", which matches the brief's no-accounting-integration rule. Migration 0004 adds `currency` and `certificates_billed` columns to `billing`. Layer-1 shows `route:/",
+        "question": "Does the product deliver capability 'billing' as the brief asked: Billing capability (reused from the block store)?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "app/actions/code.py is a real handler. It defaults the action to \"analyze\" and refuses any other value with \"unknown code action\". It calls `execute(\"code\", block_input, action=..., params={\"operation\": \"analyze\", ...})` on the vendored CodeBlock. It fails closed through `block_failed(result)` and `refuse(\"code block refused: ...\")`. It returns a record holding `snippet`, `language`, `analysis` (the JSON of the block's result) and `authority_label: \"layer 3: formulas\"`. vendor/cerebrum/blocks/co",
+        "question": "Does the product deliver capability 'code' as the brief asked: Code capability (reused from the block store)?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The reused block is wired end to end. app/actions/construction.py calls `execute(\"construction\", {\"text\": document}, ...)`, refuses on block failure, and returns a record with `quantities` and `authority_label: \"layer 3: formulas\"`. vendor/cerebrum/blocks/construction_v2.py supplies the analyser. tests/test_construction_domain.py posts `{\"document_text\": \"contract agreement retention\", \"construction_action\": \"analyze\"}` to `/v1/construction` and expects a 200 with `ok` true and an id. Layer-1 sh",
+        "question": "Does the product deliver capability 'construction' as the brief asked: Construction capability (reused from the block store)?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "app/actions/review.py wraps the reused review block ('Review capability (reused review block)', BLOCK_IDS = [\"review\"]). It exposes the actions get_reviews, submit_review, get_rating, verify_purchase and get_user_reviews, and calls execute(\"review\", block_input, action=action, ...). It refuses on block failure ('review block refused: %s') instead of faking a result. It sets REVIEW_CONFIG = {\"require_verified\": False, \"auto_moderate\": True} so certificate reviews are not blocked by the purchase g",
+        "question": "Does the product deliver capability 'review' as the brief asked: Review capability (reused from the block store)?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The team capability collapses the brief's five roles into the block's storage roles. `PRODUCT_TO_BLOCK` maps `\"quantity_surveyor\": \"member\"`, `\"site_engineer\": \"member\"` and `\"finance\": \"member\"`, so three roles are stored identically. Only `block_role` reaches the block, so the product role is never persisted. The reverse map `BLOCK_TO_PRODUCT` (`\"member\": \"quantity_surveyor\"`) is defined but never used, so a finance or site-engineer member cannot be told apart from a QS after storage. `get_mem",
+        "question": "Does the product deliver capability 'team' as the brief asked: Team capability (reused from the block store)?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "The command_center screen reads the live routes (list(\"interim_payment_certificates\"), list(\"retention_ledger\"), list(\"delay_damages_deduction\"), list(\"client_reviewer_signoff\")). It shows cards for \"Certificates\", \"Retention held\", \"Delay damages\" and \"Awaiting client\". It has a \"Commercial settings\" form with retention %, cap, release trigger, delay rate/cap and VAT, plus a \"Raise an interim payment certificate\" form. It also renders a \"Certificate status trail\" table with Status, Net, Retenti",
+        "question": "Does screen 'command_center' render the capability it is declared for?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The screen is declared as 'operational_chat' and renders a chat thread over the contract documents and live commercial records. It has an ingest form (\"Ingest document\") calling create(\"contract_document_grounding\", {... grounding_action: \"ingest\"}), and an ask form (\"Ask about retention, delay damages, or a clause\") with grounding_action: \"query\". Citations render as `{citation.clause_reference}: {citation.clause_text}` with authority labels. A \"Where does the contract stand?\" button pulls inte",
+        "question": "Does screen 'operational_chat' render the capability it is declared for?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The resident_engineer screen is the site engineer's measured-work surface. It renders a BOQ lines form (\"Measured work\" with Description/Quantity/Rate/Value), a \"Raise certificate\" button that calls create(\"interim_payment_certificates\", {... certificate_action: \"raise\"}), a \"Certificate chain\" table showing status/measured/net/sign-off with an \"advance\" button (submitted\u2192review\u2192approve\u2192issue), a \"Site permissions\" card for the site_engineer role, and \"Client reviewer responses\". This matches th",
+        "question": "Does screen 'resident_engineer' render the capability it is declared for?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "Several displayed numbers come from plain arithmetic, not a kernel formula or a cited source, and some carry a kernel label anyway. `net_payable` is `_dec(gross) - _dec(retention) - _dec(delay) + _dec(vat)`, yet the certificate's `authority_label` reads \"layer 3: formulas; retention ...\". The retention release amount is `money(balance_before * money_settings.rate('retention_half_release_fraction'))`, a plain multiplication, but the record is stamped `authority_label: KERNEL_RETENTION_LABEL` (\"ke",
+        "question": "Is every number the product shows grounded in a kernel computation or a cited source?",
+        "verdict": "FAIL"
+      }
+    ]
+  },
+  "next_tasks": [
+    "re-run writer on: Does the product deliver capability 'client_reviewer_signoff' as the brief asked: Issue of a certificate automatically routes sign-off to the client reviewer, and the reviewer's response is recorded against that certificate. Requirements: Sign-off is routed automatically to the client reviewer when a certificate is issued, and the client reviewer's response is recorded on the certificate | certificate sign-off routed to the client reviewer? -- grader FAIL: \"The handler can route and record, but nothing shown makes issuing a certificate trigger the routing automatically. `handle` only acts when called with `signoff_action` of \"route\" or \"record_response\", and the only link to issuance is a comment: \"the route supplies the stored sign-off row for the certificate, so a response keeps the routed_at the issue actually stamped\". The issue action in `interim_payment_certificates` is not shown calling it, so the brief's \"routed automatically ... when a cer\"",
+    "re-run writer on: Does the product deliver capability 'team' as the brief asked: Team capability (reused from the block store)? -- grader FAIL: \"The team capability collapses the brief's five roles into the block's storage roles. `PRODUCT_TO_BLOCK` maps `\"quantity_surveyor\": \"member\"`, `\"site_engineer\": \"member\"` and `\"finance\": \"member\"`, so three roles are stored identically. Only `block_role` reaches the block, so the product role is never persisted. The reverse map `BLOCK_TO_PRODUCT` (`\"member\": \"quantity_surveyor\"`) is defined but never used, so a finance or site-engineer member cannot be told apart from a QS after storage. `get_mem\"",
+    "re-run writer on: Is every number the product shows grounded in a kernel computation or a cited source? -- grader FAIL: \"Several displayed numbers come from plain arithmetic, not a kernel formula or a cited source, and some carry a kernel label anyway. `net_payable` is `_dec(gross) - _dec(retention) - _dec(delay) + _dec(vat)`, yet the certificate's `authority_label` reads \"layer 3: formulas; retention ...\". The retention release amount is `money(balance_before * money_settings.rate('retention_half_release_fraction'))`, a plain multiplication, but the record is stamped `authority_label: KERNEL_RETENTION_LABEL` (\"ke\""
+  ],
+  "product_id": "construction",
+  "schema": "product_grade.v1"
+}

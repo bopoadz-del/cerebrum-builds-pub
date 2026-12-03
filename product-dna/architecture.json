@@ -1,0 +1,102 @@
+{
+  "capabilities": [
+    {
+      "block_ids": [],
+      "capability_id": "interim_payment_certificates",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "config"
+      ],
+      "capability_id": "commercial_settings_control",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "retention_ledger",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "delay_damages_deduction",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "capability_id": "client_reviewer_signoff",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "capability_id": "role_based_permissions",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "contract_document_grounding",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "certificate_view_and_export",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "audit",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "billing"
+      ],
+      "capability_id": "billing",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "capability_id": "code",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction"
+      ],
+      "capability_id": "construction",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "review"
+      ],
+      "capability_id": "review",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "team"
+      ],
+      "capability_id": "team",
+      "strategy": "REUSE"
+    }
+  ],
+  "connectors": [],
+  "layers": [],
+  "product_id": "construction",
+  "schema_version": "1.0.0",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "construction"
+}

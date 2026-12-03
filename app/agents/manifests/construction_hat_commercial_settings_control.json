@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.commercial_settings_control"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "commercial_settings_control"
+      },
+      {
+        "type": "capability",
+        "value": "commercial_settings_control"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.commercial_settings_control",
+  "allowed_actions": [
+    "construction.commercial_settings_control"
+  ],
+  "block_ids": [
+    "config"
+  ],
+  "discipline": "commercial_settings_control",
+  "display_name": "Construction Commercial Management Platform Commercial Settings Control Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'commercial_settings_control' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "commercial_settings_control"
+  ]
+}

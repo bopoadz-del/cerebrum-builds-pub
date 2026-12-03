@@ -1,0 +1,3 @@
+# Code-phase and CI dependencies (never needed by the running service).
+pytest
+httpx

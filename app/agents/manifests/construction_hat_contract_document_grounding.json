@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.contract_document_grounding"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "contract_document_grounding"
+      },
+      {
+        "type": "capability",
+        "value": "contract_document_grounding"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.contract_document_grounding",
+  "allowed_actions": [
+    "construction.contract_document_grounding"
+  ],
+  "block_ids": [],
+  "discipline": "contract_document_grounding",
+  "display_name": "Construction Commercial Management Platform Contract Document Grounding Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'contract_document_grounding' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "contract_document_grounding"
+  ]
+}

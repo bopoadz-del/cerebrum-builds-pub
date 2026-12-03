@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.retention_ledger"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "retention_ledger"
+      },
+      {
+        "type": "capability",
+        "value": "retention_ledger"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.retention_ledger",
+  "allowed_actions": [
+    "construction.retention_ledger"
+  ],
+  "block_ids": [],
+  "discipline": "retention_ledger",
+  "display_name": "Construction Commercial Management Platform Retention Ledger Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'retention_ledger' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "retention_ledger"
+  ]
+}

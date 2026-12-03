@@ -1,0 +1,57 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "auto",
+    "put_off_by": [
+      "disable:construction.base"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "unknown"
+      }
+    ]
+  },
+  "agent_id": "construction.base",
+  "allowed_actions": [
+    "construction.interim_payment_certificates",
+    "construction.commercial_settings_control",
+    "construction.retention_ledger",
+    "construction.delay_damages_deduction",
+    "construction.client_reviewer_signoff",
+    "construction.role_based_permissions",
+    "construction.contract_document_grounding",
+    "construction.certificate_view_and_export",
+    "construction.audit",
+    "construction.billing",
+    "construction.code",
+    "construction.construction",
+    "construction.review",
+    "construction.team"
+  ],
+  "context_sources": [
+    {
+      "description": "Tenant/project documents via hybrid retrieval",
+      "kind": "project_documents",
+      "source_id": "project_docs"
+    }
+  ],
+  "discipline": "base",
+  "display_name": "Construction Commercial Management Platform Base Agent",
+  "extends": null,
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "base",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "summary": "Shared product cortex adapted from RetailClient hat patterns: trusted context, ActionRegistry awareness, honesty policies. Discipline hats specialize this base \u2014 they never replace it.",
+  "tags": [
+    "base",
+    "factory-generated",
+    "construction"
+  ]
+}

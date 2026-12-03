@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.interim_payment_certificates"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "interim_payment_certificates"
+      },
+      {
+        "type": "capability",
+        "value": "interim_payment_certificates"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.interim_payment_certificates",
+  "allowed_actions": [
+    "construction.interim_payment_certificates"
+  ],
+  "block_ids": [],
+  "discipline": "interim_payment_certificates",
+  "display_name": "Construction Commercial Management Platform Interim Payment Certificates Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'interim_payment_certificates' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "interim_payment_certificates"
+  ]
+}

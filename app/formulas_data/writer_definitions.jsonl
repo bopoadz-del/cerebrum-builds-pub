@@ -1,0 +1,2 @@
+{"id": "universal:tax_amount_v1", "label": "kernel definition", "source": "cerebrum_product_kernel universal:tax_amount_v1 (net_amount x tax_rate; rate supplied by the caller) -- applied to VAT and to retention withheld on a certified amount"}
+{"id": "universal:late_fee_simple_v1", "label": "kernel definition", "source": "cerebrum_product_kernel universal:late_fee_simple_v1 (overdue_amount x annual_rate x days_overdue / days_in_year) -- applied to delay damages with the configured daily rate and a one-day basis"}

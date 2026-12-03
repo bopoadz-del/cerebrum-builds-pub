@@ -1,0 +1,37 @@
+PASS no_token_401 — HTTP 401
+{"acceptance_record": {"name": "no_token_401", "status": "PASS", "detail": "HTTP 401"}}
+FAIL missing_field_422 — HTTP 401 (want 422 for missing event on audit)
+{"acceptance_record": {"name": "missing_field_422", "status": "FAIL", "detail": "HTTP 401 (want 422 for missing event on audit)"}}
+FAIL enum_422 — HTTP 401 (want 422 for invalid enum audit_action on audit)
+{"acceptance_record": {"name": "enum_422", "status": "FAIL", "detail": "HTTP 401 (want 422 for invalid enum audit_action on audit)"}}
+PASS ui_served_200 — GET / HTTP 200 HTML
+{"acceptance_record": {"name": "ui_served_200", "status": "PASS", "detail": "GET / HTTP 200 HTML"}}
+SKIP rag_roundtrip_hit — no capability binds a block that declares the retrieval read
+{"acceptance_record": {"name": "rag_roundtrip_hit", "status": "SKIP", "detail": "no capability binds a block that declares the retrieval read"}}
+PASS ci_present_and_full_suite — CI is the Factory's full-suite workflow (python -m pytest tests)
+{"acceptance_record": {"name": "ci_present_and_full_suite", "status": "PASS", "detail": "CI is the Factory's full-suite workflow (python -m pytest tests)"}}
+PASS health_fail_closed — HTTP 503 fail-closed
+{"acceptance_record": {"name": "health_fail_closed", "status": "PASS", "detail": "HTTP 503 fail-closed"}}
+SKIP docker_health_200 — STORE_DOCKER_HEALTH is measured only by the Store gate (Docker/Postgres/scan); the gate still scores it; build it yourself with `docker build .` -- the Dockerfile must build without dev dependencies or running the test suite
+{"acceptance_record": {"name": "docker_health_200", "status": "SKIP", "detail": "STORE_DOCKER_HEALTH is measured only by the Store gate (Docker/Postgres/scan); the gate still scores it; build it yourself with `docker build .` -- the Dockerfile must build without dev dependencies or running the test suite"}}
+PASS cross_tenant_404 — tenant B read of tenant A audit record: HTTP 404
+{"acceptance_record": {"name": "cross_tenant_404", "status": "PASS", "detail": "tenant B read of tenant A audit record: HTTP 404"}}
+PASS concurrent_writes_hold — 13 write path(s) x 40 concurrent creates, HTTP and store: every one accepted with its own id and stored (N=40: 2x pool 15 [the default pool capacity 15 (app.db exposes no engine pool)]; sync threadpool 40 [the runtime's sync thread limiter]); not driven (refused a single create): retention_ledger: refused: retention_percentage must be a numeric rate
+{"acceptance_record": {"name": "concurrent_writes_hold", "status": "PASS", "detail": "13 write path(s) x 40 concurrent creates, HTTP and store: every one accepted with its own id and stored (N=40: 2x pool 15 [the default pool capacity 15 (app.db exposes no engine pool)]; sync threadpool 40 [the runtime's sync thread limiter]); not driven (refused a single create): retention_ledger: refused: retention_percentage must be a numeric rate"}}
+SKIP postgres_boot_200 — STORE_POSTGRES_BOOT is measured only by the Store gate (Docker/Postgres/scan); the gate still scores it
+{"acceptance_record": {"name": "postgres_boot_200", "status": "SKIP", "detail": "STORE_POSTGRES_BOOT is measured only by the Store gate (Docker/Postgres/scan); the gate still scores it"}}
+SKIP one_live_connector — advisory (not on the floor yet): STORE_LIVE_CONNECTOR unset: no real delivery was observed
+{"acceptance_record": {"name": "one_live_connector", "status": "SKIP", "detail": "advisory (not on the floor yet): STORE_LIVE_CONNECTOR unset: no real delivery was observed"}}
+PASS metrics_served — /metrics serves a request count and latency
+{"acceptance_record": {"name": "metrics_served", "status": "PASS", "detail": "/metrics serves a request count and latency"}}
+SKIP bench_p95 — advisory (not on the floor yet): STORE_BENCH_P95_MS unset: p95 was not measured
+{"acceptance_record": {"name": "bench_p95", "status": "SKIP", "detail": "advisory (not on the floor yet): STORE_BENCH_P95_MS unset: p95 was not measured"}}
+SKIP audit_clean — STORE_AUDIT_CLEAN is measured only by the Store gate (Docker/Postgres/scan); the gate still scores it
+{"acceptance_record": {"name": "audit_clean", "status": "SKIP", "detail": "STORE_AUDIT_CLEAN is measured only by the Store gate (Docker/Postgres/scan); the gate still scores it"}}
+PASS no_token_literal — no token literal or fallback in runtime app/**
+{"acceptance_record": {"name": "no_token_literal", "status": "PASS", "detail": "no token literal or fallback in runtime app/**"}}
+SKIP authorship_floor — authored=14; the build states no required capabilities, nothing to count against
+{"acceptance_record": {"name": "authorship_floor", "status": "SKIP", "detail": "authored=14; the build states no required capabilities, nothing to count against"}}
+ACCEPTANCE: 15/17
+SELF-CHECK: the same 17 checks the Store gate scores; fix every FAIL before you declare done
+{"acceptance_total": {"passed": 15, "required": 17}}

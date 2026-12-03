@@ -1,0 +1,696 @@
+{
+  "agents": [
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "auto",
+        "put_off_by": [
+          "disable:construction.base"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "unknown"
+          }
+        ]
+      },
+      "agent_id": "construction.base",
+      "allowed_actions": [
+        "construction.interim_payment_certificates",
+        "construction.commercial_settings_control",
+        "construction.retention_ledger",
+        "construction.delay_damages_deduction",
+        "construction.client_reviewer_signoff",
+        "construction.role_based_permissions",
+        "construction.contract_document_grounding",
+        "construction.certificate_view_and_export",
+        "construction.audit",
+        "construction.billing",
+        "construction.code",
+        "construction.construction",
+        "construction.review",
+        "construction.team"
+      ],
+      "context_sources": [
+        {
+          "description": "Tenant/project documents via hybrid retrieval",
+          "kind": "project_documents",
+          "source_id": "project_docs"
+        }
+      ],
+      "discipline": "base",
+      "display_name": "Construction Commercial Management Platform Base Agent",
+      "extends": null,
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "base",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "summary": "Shared product cortex adapted from RetailClient hat patterns: trusted context, ActionRegistry awareness, honesty policies. Discipline hats specialize this base \u2014 they never replace it.",
+      "tags": [
+        "base",
+        "factory-generated",
+        "construction"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.interim_payment_certificates"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "interim_payment_certificates"
+          },
+          {
+            "type": "capability",
+            "value": "interim_payment_certificates"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.interim_payment_certificates",
+      "allowed_actions": [
+        "construction.interim_payment_certificates"
+      ],
+      "block_ids": [],
+      "discipline": "interim_payment_certificates",
+      "display_name": "Construction Commercial Management Platform Interim Payment Certificates Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'interim_payment_certificates' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "interim_payment_certificates"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.commercial_settings_control"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "commercial_settings_control"
+          },
+          {
+            "type": "capability",
+            "value": "commercial_settings_control"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.commercial_settings_control",
+      "allowed_actions": [
+        "construction.commercial_settings_control"
+      ],
+      "block_ids": [
+        "config"
+      ],
+      "discipline": "commercial_settings_control",
+      "display_name": "Construction Commercial Management Platform Commercial Settings Control Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'commercial_settings_control' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "commercial_settings_control"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.retention_ledger"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "retention_ledger"
+          },
+          {
+            "type": "capability",
+            "value": "retention_ledger"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.retention_ledger",
+      "allowed_actions": [
+        "construction.retention_ledger"
+      ],
+      "block_ids": [],
+      "discipline": "retention_ledger",
+      "display_name": "Construction Commercial Management Platform Retention Ledger Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'retention_ledger' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "retention_ledger"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.delay_damages_deduction"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "delay_damages_deduction"
+          },
+          {
+            "type": "capability",
+            "value": "delay_damages_deduction"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.delay_damages_deduction",
+      "allowed_actions": [
+        "construction.delay_damages_deduction"
+      ],
+      "block_ids": [],
+      "discipline": "delay_damages_deduction",
+      "display_name": "Construction Commercial Management Platform Delay Damages Deduction Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'delay_damages_deduction' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "delay_damages_deduction"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.client_reviewer_signoff"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "client_reviewer_signoff"
+          },
+          {
+            "type": "capability",
+            "value": "client_reviewer_signoff"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.client_reviewer_signoff",
+      "allowed_actions": [
+        "construction.client_reviewer_signoff"
+      ],
+      "block_ids": [
+        "notification"
+      ],
+      "discipline": "client_reviewer_signoff",
+      "display_name": "Construction Commercial Management Platform Client Reviewer Signoff Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'client_reviewer_signoff' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "client_reviewer_signoff"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.role_based_permissions"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "role_based_permissions"
+          },
+          {
+            "type": "capability",
+            "value": "role_based_permissions"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.role_based_permissions",
+      "allowed_actions": [
+        "construction.role_based_permissions"
+      ],
+      "block_ids": [
+        "auth"
+      ],
+      "discipline": "role_based_permissions",
+      "display_name": "Construction Commercial Management Platform Role Based Permissions Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'role_based_permissions' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "role_based_permissions"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.contract_document_grounding"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "contract_document_grounding"
+          },
+          {
+            "type": "capability",
+            "value": "contract_document_grounding"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.contract_document_grounding",
+      "allowed_actions": [
+        "construction.contract_document_grounding"
+      ],
+      "block_ids": [],
+      "discipline": "contract_document_grounding",
+      "display_name": "Construction Commercial Management Platform Contract Document Grounding Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'contract_document_grounding' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "contract_document_grounding"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.certificate_view_and_export"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "certificate_view_and_export"
+          },
+          {
+            "type": "capability",
+            "value": "certificate_view_and_export"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.certificate_view_and_export",
+      "allowed_actions": [
+        "construction.certificate_view_and_export"
+      ],
+      "block_ids": [],
+      "discipline": "certificate_view_and_export",
+      "display_name": "Construction Commercial Management Platform Certificate View And Export Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'certificate_view_and_export' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "certificate_view_and_export"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.audit"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "audit"
+          },
+          {
+            "type": "capability",
+            "value": "audit"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.audit",
+      "allowed_actions": [
+        "construction.audit"
+      ],
+      "block_ids": [
+        "audit"
+      ],
+      "discipline": "audit",
+      "display_name": "Construction Commercial Management Platform Audit Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'audit' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "audit"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.billing"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "billing"
+          },
+          {
+            "type": "capability",
+            "value": "billing"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.billing",
+      "allowed_actions": [
+        "construction.billing"
+      ],
+      "block_ids": [
+        "billing"
+      ],
+      "discipline": "billing",
+      "display_name": "Construction Commercial Management Platform Billing Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'billing' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "billing"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.code"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "code"
+          },
+          {
+            "type": "capability",
+            "value": "code"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.code",
+      "allowed_actions": [
+        "construction.code"
+      ],
+      "block_ids": [
+        "code"
+      ],
+      "discipline": "code",
+      "display_name": "Construction Commercial Management Platform Code Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'code' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "code"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.construction"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "construction"
+          },
+          {
+            "type": "capability",
+            "value": "construction"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.construction",
+      "allowed_actions": [
+        "construction.construction"
+      ],
+      "block_ids": [
+        "construction"
+      ],
+      "discipline": "construction",
+      "display_name": "Construction Commercial Management Platform Construction Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'construction' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "construction"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.review"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "review"
+          },
+          {
+            "type": "capability",
+            "value": "review"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.review",
+      "allowed_actions": [
+        "construction.review"
+      ],
+      "block_ids": [
+        "review"
+      ],
+      "discipline": "review",
+      "display_name": "Construction Commercial Management Platform Review Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'review' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "review"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.team"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "team"
+          },
+          {
+            "type": "capability",
+            "value": "team"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.team",
+      "allowed_actions": [
+        "construction.team"
+      ],
+      "block_ids": [
+        "team"
+      ],
+      "discipline": "team",
+      "display_name": "Construction Commercial Management Platform Team Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'team' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "team"
+      ]
+    }
+  ],
+  "schema_version": "1.0.0"
+}
