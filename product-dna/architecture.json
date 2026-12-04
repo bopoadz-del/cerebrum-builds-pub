@@ -1,0 +1,43 @@
+{
+  "capabilities": [
+    {
+      "block_ids": [],
+      "capability_id": "add_stock_item",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "update_item_quantity",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "low_stock_list",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "local_drive"
+      ],
+      "capability_id": "local_stock_store",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "audit",
+      "strategy": "REUSE"
+    }
+  ],
+  "connectors": [],
+  "layers": [],
+  "product_id": "retail",
+  "schema_version": "1.0.0",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "retail"
+}

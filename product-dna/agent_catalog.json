@@ -1,0 +1,277 @@
+{
+  "agents": [
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "auto",
+        "put_off_by": [
+          "disable:retail.base"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "unknown"
+          }
+        ]
+      },
+      "agent_id": "retail.base",
+      "allowed_actions": [
+        "retail.add_stock_item",
+        "retail.update_item_quantity",
+        "retail.low_stock_list",
+        "retail.local_stock_store",
+        "retail.audit"
+      ],
+      "context_sources": [
+        {
+          "description": "Tenant/project documents via hybrid retrieval",
+          "kind": "project_documents",
+          "source_id": "project_docs"
+        }
+      ],
+      "discipline": "base",
+      "display_name": "Stock List Base Agent",
+      "extends": null,
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "base",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "summary": "Shared product cortex adapted from RetailClient hat patterns: trusted context, ActionRegistry awareness, honesty policies. Discipline hats specialize this base \u2014 they never replace it.",
+      "tags": [
+        "base",
+        "factory-generated",
+        "retail"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:retail.hat.add_stock_item"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "add_stock_item"
+          },
+          {
+            "type": "capability",
+            "value": "add_stock_item"
+          }
+        ]
+      },
+      "agent_id": "retail.hat.add_stock_item",
+      "allowed_actions": [
+        "retail.add_stock_item"
+      ],
+      "block_ids": [],
+      "discipline": "add_stock_item",
+      "display_name": "Stock List Add Stock Item Hat",
+      "extends": "retail.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'add_stock_item' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "retail",
+        "add_stock_item"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:retail.hat.update_item_quantity"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "update_item_quantity"
+          },
+          {
+            "type": "capability",
+            "value": "update_item_quantity"
+          }
+        ]
+      },
+      "agent_id": "retail.hat.update_item_quantity",
+      "allowed_actions": [
+        "retail.update_item_quantity"
+      ],
+      "block_ids": [],
+      "discipline": "update_item_quantity",
+      "display_name": "Stock List Update Item Quantity Hat",
+      "extends": "retail.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'update_item_quantity' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "retail",
+        "update_item_quantity"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:retail.hat.low_stock_list"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "low_stock_list"
+          },
+          {
+            "type": "capability",
+            "value": "low_stock_list"
+          }
+        ]
+      },
+      "agent_id": "retail.hat.low_stock_list",
+      "allowed_actions": [
+        "retail.low_stock_list"
+      ],
+      "block_ids": [],
+      "discipline": "low_stock_list",
+      "display_name": "Stock List Low Stock List Hat",
+      "extends": "retail.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'low_stock_list' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "retail",
+        "low_stock_list"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:retail.hat.local_stock_store"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "local_stock_store"
+          },
+          {
+            "type": "capability",
+            "value": "local_stock_store"
+          }
+        ]
+      },
+      "agent_id": "retail.hat.local_stock_store",
+      "allowed_actions": [
+        "retail.local_stock_store"
+      ],
+      "block_ids": [
+        "local_drive"
+      ],
+      "discipline": "local_stock_store",
+      "display_name": "Stock List Local Stock Store Hat",
+      "extends": "retail.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'local_stock_store' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "retail",
+        "local_stock_store"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:retail.hat.audit"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "audit"
+          },
+          {
+            "type": "capability",
+            "value": "audit"
+          }
+        ]
+      },
+      "agent_id": "retail.hat.audit",
+      "allowed_actions": [
+        "retail.audit"
+      ],
+      "block_ids": [
+        "audit"
+      ],
+      "discipline": "audit",
+      "display_name": "Stock List Audit Hat",
+      "extends": "retail.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'audit' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "retail",
+        "audit"
+      ]
+    }
+  ],
+  "schema_version": "1.0.0"
+}

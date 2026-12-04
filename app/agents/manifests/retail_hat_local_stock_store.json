@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:retail.hat.local_stock_store"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "local_stock_store"
+      },
+      {
+        "type": "capability",
+        "value": "local_stock_store"
+      }
+    ]
+  },
+  "agent_id": "retail.hat.local_stock_store",
+  "allowed_actions": [
+    "retail.local_stock_store"
+  ],
+  "block_ids": [
+    "local_drive"
+  ],
+  "discipline": "local_stock_store",
+  "display_name": "Stock List Local Stock Store Hat",
+  "extends": "retail.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'local_stock_store' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "retail",
+    "local_stock_store"
+  ]
+}

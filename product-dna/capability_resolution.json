@@ -1,0 +1,63 @@
+{
+  "capabilities": [
+    {
+      "block_ids": [],
+      "capability_id": "add_stock_item",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "add an item with its name and quantity",
+        "a reorder level that the user sets per item",
+        "One user only, no roles, no multi-user access"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "update_item_quantity",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "change an existing item's quantity"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "low_stock_list",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "list the items whose quantity is below a reorder level that the user sets per item",
+        "Nothing needs to run automatically beyond flagging which items fall below their per-item reorder level"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "local_drive"
+      ],
+      "capability_id": "local_stock_store",
+      "notes": "dual-registered",
+      "requirements": [
+        "No integrations with outside systems",
+        "Small, single-site operation",
+        "Build level: light"
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "audit",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    }
+  ],
+  "dual_registered_blocks": [
+    "audit",
+    "local_drive"
+  ],
+  "notes": [],
+  "schema_version": "1.0.0",
+  "unsupported": []
+}

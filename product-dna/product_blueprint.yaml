@@ -1,0 +1,94 @@
+schema_version: product_blueprint.v1
+product_id: retail
+product_name: Stock List
+vertical: retail
+summary: 'A deliberately small, single-user stock list for one small retail shop on
+  one site. It does exactly three things: add an item with its name and quantity,
+  change an existing item''s quantity, and list the items whose quantity has fallen
+  below a reorder level that the user sets per item. There are no roles, no multi-user
+  access, no prices, payments, money, currency, tax or payroll rules, no integrations
+  with outside systems, no document or manual ingestion, and nothing runs automatically
+  beyond fla'
+capabilities:
+- id: add_stock_item
+  description: Create a stock item from a name, an opening quantity, and the reorder
+    level the single user chooses for that item. Rejects an item name that already
+    exists so quantities never fork across duplicates. Used by the one shop user only;
+    there is no owner, role, or sharing concept.
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - add an item with its name and quantity
+  - a reorder level that the user sets per item
+  - One user only, no roles, no multi-user access
+- id: update_item_quantity
+  description: Find an existing item by its name and set its quantity to a new value,
+    replacing the old one in place. No history, no audit trail, no approval step —
+    the single user's edit is the truth.
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - change an existing item's quantity
+- id: low_stock_list
+  description: On request, compare every item's quantity against that item's own reorder
+    level and return the items that fall below it, with name, current quantity, and
+    reorder level. Evaluation happens only when the list is asked for; there is no
+    scheduler, no watcher, and no notification.
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - list the items whose quantity is below a reorder level that the user sets per
+    item
+  - Nothing needs to run automatically beyond flagging which items fall below their
+    per-item reorder level
+- id: local_stock_store
+  description: Keep the item list — name, quantity, reorder level — in a file on the
+    shop's own machine so it survives a restart, with read and write of that file
+    and nothing else. No external database, no cloud service, no outside system of
+    any kind.
+  block_ids:
+  - local_drive
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements:
+  - No integrations with outside systems
+  - Small, single-site operation
+  - 'Build level: light'
+- id: audit
+  description: Audit capability (reused from the block store)
+  block_ids:
+  - audit
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+ui_modules:
+- command_center
+- operational_chat
+- resident_engineer
+connectors: []
+edge_profile: standard
+serves_verticals: []
+canonical_output: null
+build_level: light
+human_authority: true
+factory_scenario: CREATE_PRODUCT
+drafting_mode: architect_llm
+drafting_note: 'inventory: ''product'' is not on the declared-ready list (construction,
+  finance, finance_ops, hotel_management, insurance, retail); the Store kit for this
+  vertical is unverified — domain depth not guaranteed'
+golden_suggestion: null
+delivery_format: zip
+locale: null

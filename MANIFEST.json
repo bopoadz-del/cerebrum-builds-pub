@@ -1,0 +1,66 @@
+{
+  "acceptance": {
+    "passed": 0,
+    "total": 17
+  },
+  "advisory_checks": [],
+  "build_level": {
+    "build_level": "light",
+    "stop_gate": "STORE"
+  },
+  "build_state": "failed",
+  "certified": false,
+  "failed": {
+    "check": "grader_not_certified",
+    "finding": "layer 2 not asked (no rendered file is about 'add_stock_item'): Does the product deliver capability 'add_stock_item' as the brief asked: Create a stock item from a name, an opening quantity, and the reorder level the single user chooses for that item. Rejects an item name that already exists so quantities never fork across duplicates. Used by the one shop user only; there is no owner, role, or sharing concept. Requirements: add an item with its name and quantity | a reorder level that the user sets per item | One user only, no roles, no multi-user access?",
+    "gate": "WRITER"
+  },
+  "failed_label": "FAILED(WRITER, grader_not_certified, layer 2 not asked (no rendered file is about 'add_stock_item'): Does the product deliver capability 'add_stock_item' as the brief asked: Create a stock item from a name, an opening quantity, and the reorder level the single user chooses for that item. Rejects an item name that already exists so quantities never fork across duplicates. Used by the one shop user only; there is no owner, role, or sharing concept. Requirements: add an item with its name and quantity | a reorder level that the user sets per item | One user only, no roles, no multi-user access?)",
+  "failure_narrative": {
+    "attempts": 0,
+    "cites": [
+      "e8",
+      "e16",
+      "e61",
+      "e64",
+      "e92",
+      "e110",
+      "e136"
+    ],
+    "mode": "off",
+    "refusals": [],
+    "source": "ledger",
+    "text": "What was tried: the run passed COLLECTOR, CLONER and WRITER. It ran 3 rework rounds (WRITER/grader). Where it stopped: WRITER. Why: GRADER: NOT_CERTIFIED after 3 round(s) -- grader rework budget of 3 rounds spent: function grade FAIL: add_stock_item -- why: two inputs gave one result; function grade FAIL: update_item_quantity -- why: two inputs gave one result; function grade FAIL: low_stock_list -- why: two inputs gave one resu"
+  },
+  "next_continue": "Continuing runs this step again with what the check found, using the fix rounds this build has left.",
+  "platform_id": "plt_e8c7e859cb3d4187",
+  "product_id": "retail",
+  "schema": "export_manifest.v1",
+  "stopped": {
+    "outcome": "FAILED_GATE",
+    "state": "FAILED",
+    "step": "WRITER",
+    "stop": {
+      "check_plain": null,
+      "elapsed_s": 2643,
+      "fix_rounds": 3,
+      "kind": "check_failed",
+      "plain": "A quality check did not pass.",
+      "restarted": false,
+      "step": "WRITER",
+      "step_index": 3,
+      "steps_done": 2,
+      "steps_total": 5,
+      "technical": {
+        "code": "grader_not_certified",
+        "message": "GRADER: NOT_CERTIFIED",
+        "reason_chain": [
+          "grader_not_certified",
+          "GRADER",
+          "NOT_CERTIFIED"
+        ],
+        "reference": "6a6b01db29"
+      }
+    }
+  }
+}

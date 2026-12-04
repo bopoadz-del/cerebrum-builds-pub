@@ -1,0 +1,94 @@
+{
+  "blocks_commit": "e5e34c7b8aaaf1e7c717fdd668679922d4f1ee50",
+  "blueprint_id": "retail:product_blueprint.v1",
+  "factory": "CerebrumDev.ai",
+  "factory_commit": "dfd492dc5754b91af18dc8c7fe5439e4fc6f16f4",
+  "generated_at": "blueprint:c64de6fc01f314946ba0fb88694fc4289b40362c80008a0e207fb00de5642465",
+  "inputs_hash": "c64de6fc01f314946ba0fb88694fc4289b40362c80008a0e207fb00de5642465",
+  "kernel_version": "1.0.0",
+  "plan": {
+    "budget_class": "new_platform",
+    "capabilities": [
+      {
+        "block_ids": [],
+        "capability_id": "add_stock_item",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "add an item with its name and quantity",
+          "a reorder level that the user sets per item",
+          "One user only, no roles, no multi-user access"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "update_item_quantity",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "change an existing item's quantity"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [],
+        "capability_id": "low_stock_list",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [
+          "list the items whose quantity is below a reorder level that the user sets per item",
+          "Nothing needs to run automatically beyond flagging which items fall below their per-item reorder level"
+        ],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [
+          "local_drive"
+        ],
+        "capability_id": "local_stock_store",
+        "notes": "dual-registered",
+        "requirements": [
+          "No integrations with outside systems",
+          "Small, single-site operation",
+          "Build level: light"
+        ],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "audit"
+        ],
+        "capability_id": "audit",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      }
+    ],
+    "dual_registered_blocks": [
+      "audit",
+      "local_drive"
+    ],
+    "fail_closed": true,
+    "inventory_domain_gaps": [
+      {
+        "blocks": [
+          "local_drive"
+        ],
+        "capability_id": "local_stock_store",
+        "note": "resolved to generic blocks only \u2014 none from the retail kit domain set"
+      },
+      {
+        "blocks": [
+          "audit"
+        ],
+        "capability_id": "audit",
+        "note": "resolved to generic blocks only \u2014 none from the retail kit domain set"
+      }
+    ],
+    "no_store_block_share": 0.6,
+    "product_id": "retail",
+    "unsupported": [],
+    "vertical_scoped_out": []
+  },
+  "product_id": "retail",
+  "schema": "factory_provenance.v1",
+  "writer_receipt": "sha256:cf24386aae3bc9095afcde5add9262451dfb1fb37f49e3e8f24bb887e074ed3f"
+}

@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:retail.hat.add_stock_item"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "add_stock_item"
+      },
+      {
+        "type": "capability",
+        "value": "add_stock_item"
+      }
+    ]
+  },
+  "agent_id": "retail.hat.add_stock_item",
+  "allowed_actions": [
+    "retail.add_stock_item"
+  ],
+  "block_ids": [],
+  "discipline": "add_stock_item",
+  "display_name": "Stock List Add Stock Item Hat",
+  "extends": "retail.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'add_stock_item' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "retail",
+    "add_stock_item"
+  ]
+}

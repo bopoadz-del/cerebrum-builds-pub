@@ -1,0 +1,34 @@
+0 verbose cli /usr/local/bin/node /usr/local/lib/node_modules/npm/bin/npm-cli.js
+1 info using npm@11.21.3
+2 info using node@v24.23.0
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/.npmrc
+5 silly config load:file:/app/storage/factory_outputs/sessions/sess_ba13c3ad5f3a4383/.retail.staging-writer/.codewhale-home/.npmrc
+6 silly config load:file:/usr/local/etc/npmrc
+7 verbose title npm exec tsc --version
+8 verbose argv "exec" "--yes" "false" "--" "tsc" "--version"
+9 verbose logfile logs-max:10 dir:/app/storage/factory_outputs/sessions/sess_ba13c3ad5f3a4383/.retail.staging-writer/.codewhale-home/.npm/_logs/2026-12-04T20_30_44_357Z-
+10 verbose logfile /app/storage/factory_outputs/sessions/sess_ba13c3ad5f3a4383/.retail.staging-writer/.codewhale-home/.npm/_logs/2026-12-04T20_30_44_357Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 http fetch GET 200 https://registry.npmjs.org/npm 126ms
+14 http fetch GET 200 https://registry.npmjs.org/tsc 113ms (cache miss)
+15 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+16 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+17 verbose stack Error: npx canceled due to missing packages and no YES option: ["tsc@2.0.4"]
+17 verbose stack     at exec (/usr/local/lib/node_modules/npm/node_modules/libnpmexec/lib/index.js:299:17)
+17 verbose stack     at async Npm.exec (/usr/local/lib/node_modules/npm/lib/npm.js:193:9)
+17 verbose stack     at async module.exports (/usr/local/lib/node_modules/npm/lib/cli/entry.js:67:5)
+18 error npx canceled due to missing packages and no YES option: ["tsc@2.0.4"]
+19 verbose cwd /app/storage/factory_outputs/sessions/sess_ba13c3ad5f3a4383/.retail.staging-writer
+20 verbose os Linux 6.1.190
+21 verbose node v24.23.0
+22 verbose npm  v11.21.3
+23 notice
+23 notice New major version of npm available! 11.21.3 -> 12.2.3
+23 notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+23 notice To update run: npm install -g npm@12.2.3
+23 notice  { force: true, Symbol(proc-log.meta): true }
+24 verbose exit 1
+25 verbose code 1
+26 error A complete log of this run can be found in: /app/storage/factory_outputs/sessions/sess_ba13c3ad5f3a4383/.retail.staging-writer/.codewhale-home/.npm/_logs/2026-12-04T20_30_44_357Z-debug-0.log

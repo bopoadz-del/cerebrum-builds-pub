@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:retail.hat.update_item_quantity"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "update_item_quantity"
+      },
+      {
+        "type": "capability",
+        "value": "update_item_quantity"
+      }
+    ]
+  },
+  "agent_id": "retail.hat.update_item_quantity",
+  "allowed_actions": [
+    "retail.update_item_quantity"
+  ],
+  "block_ids": [],
+  "discipline": "update_item_quantity",
+  "display_name": "Stock List Update Item Quantity Hat",
+  "extends": "retail.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'update_item_quantity' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "retail",
+    "update_item_quantity"
+  ]
+}

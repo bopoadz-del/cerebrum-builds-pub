@@ -1,0 +1,285 @@
+{
+  "certified": false,
+  "hardwiring": {
+    "clean": true,
+    "findings": [],
+    "ran": true
+  },
+  "layer1": {
+    "functions": {
+      "failing": [],
+      "functions": [
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "add_stock_item",
+          "depends_on": [
+            "name",
+            "quantity"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "update_item_quantity",
+          "depends_on": [
+            "name"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "low_stock_list",
+          "depends_on": [
+            "as_of"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "local_stock_store",
+          "depends_on": [
+            "name"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "audit",
+          "depends_on": [
+            "action"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        }
+      ],
+      "graded": 5,
+      "min_functions": 4,
+      "ok": true,
+      "ungraded": [],
+      "vault": {
+        "entries": [],
+        "gaps": [
+          {
+            "capability_id": "add_stock_item",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "update_item_quantity",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "low_stock_list",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "local_stock_store",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "audit",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          }
+        ],
+        "seed": 7013266806711299986
+      }
+    },
+    "ok": true,
+    "ui": {
+      "failing": [],
+      "not_applicable": [
+        {
+          "applicable": false,
+          "kind": "attach_pdf",
+          "name": "attach:pdf",
+          "status": "not_applicable",
+          "target": "fixture.pdf",
+          "why": "the brief's documents field does not turn it on"
+        },
+        {
+          "applicable": false,
+          "kind": "attach_xlsx",
+          "name": "attach:xlsx",
+          "status": "not_applicable",
+          "target": "fixture.xlsx",
+          "why": "the brief's documents field does not turn it on"
+        },
+        {
+          "applicable": false,
+          "kind": "parsed",
+          "name": "parsed:status",
+          "status": "not_applicable",
+          "target": "fixture.pdf",
+          "why": "the brief's documents field does not turn it on"
+        },
+        {
+          "applicable": false,
+          "kind": "cited_answer",
+          "name": "answer:cited",
+          "status": "not_applicable",
+          "target": "add_stock_item",
+          "why": "the brief's documents field does not turn it on"
+        }
+      ],
+      "ok": true,
+      "ran": true,
+      "steps": [
+        {
+          "kind": "load",
+          "name": "load:/",
+          "passed": true,
+          "target": "/"
+        },
+        {
+          "kind": "bind",
+          "name": "bind:name",
+          "passed": true,
+          "target": "Stock List"
+        },
+        {
+          "kind": "honest_error",
+          "name": "honest_error:/v1/add_stock_item",
+          "passed": true,
+          "target": "/v1/add_stock_item"
+        },
+        {
+          "kind": "screen",
+          "name": "screen:command_center",
+          "passed": true,
+          "target": "/#/command_center"
+        },
+        {
+          "kind": "screen",
+          "name": "screen:operational_chat",
+          "passed": true,
+          "target": "/#/operational_chat"
+        },
+        {
+          "kind": "screen",
+          "name": "screen:resident_engineer",
+          "passed": true,
+          "target": "/#/resident_engineer"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/add_stock_item",
+          "passed": true,
+          "target": "/v1/add_stock_item"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/update_item_quantity",
+          "passed": true,
+          "target": "/v1/update_item_quantity"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/low_stock_list",
+          "passed": true,
+          "target": "/v1/low_stock_list"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/local_stock_store",
+          "passed": true,
+          "target": "/v1/local_stock_store"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/audit",
+          "passed": true,
+          "target": "/v1/audit"
+        }
+      ]
+    }
+  },
+  "layer2": {
+    "memory_evaluation": {
+      "blind_verdicts": [],
+      "compared": 0,
+      "disagreements": 0,
+      "sampled": 0
+    },
+    "open_fails": [],
+    "ran": true,
+    "unasked": [
+      "layer 2 not asked (no rendered file is about 'add_stock_item'): Does the product deliver capability 'add_stock_item' as the brief asked: Create a stock item from a name, an opening quantity, and the reorder level the single user chooses for that item. Rejects an item name that already exists so quantities never fork across duplicates. Used by the one shop user only; there is no owner, role, or sharing concept. Requirements: add an item with its name and quantity | a reorder level that the user sets per item | One user only, no roles, no multi-user access?",
+      "layer 2 not asked (no rendered file is about 'update_item_quantity'): Does the product deliver capability 'update_item_quantity' as the brief asked: Find an existing item by its name and set its quantity to a new value, replacing the old one in place. No history, no audit trail, no approval step \u2014 the single user's edit is the truth. Requirements: change an existing item's quantity?",
+      "layer 2 not asked (no rendered file is about 'low_stock_list'): Does the product deliver capability 'low_stock_list' as the brief asked: On request, compare every item's quantity against that item's own reorder level and return the items that fall below it, with name, current quantity, and reorder level. Evaluation happens only when the list is asked for; there is no scheduler, no watcher, and no notification. Requirements: list the items whose quantity is below a reorder level that the user sets per item | Nothing needs to run automatically beyond flagging which items fall below their per-item reorder level?",
+      "layer 2 not asked (no rendered file is about 'local_stock_store'): Does the product deliver capability 'local_stock_store' as the brief asked: Keep the item list \u2014 name, quantity, reorder level \u2014 in a file on the shop's own machine so it survives a restart, with read and write of that file and nothing else. No external database, no cloud service, no outside system of any kind. Requirements: No integrations with outside systems | Small, single-site operation | Build level: light?"
+    ],
+    "verdicts": [
+      {
+        "evidence": "The audit capability is wired end to end. `app/models.py` declares `class Audit` with `ENTITY = \"audit\"` and an `action` field limited to \"log\", \"query\", \"export\", \"verify_chain\", \"get_stats\" and \"tamper_check\". `app/routers/api.py` maps `\"audit\": audit` in `HANDLERS` and exposes POST, GET list and GET read routes at `/v1/audit`. The create route's generic branch calls `handler.handle(values, {\"tenant_id\": tenant})`, refuses with `_refusal` if the handler fails, and saves the record. It returns ",
+        "question": "Does the product deliver capability 'audit' as the brief asked: Audit capability (reused from the block store)?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The command_center screen is declared for the stock-list capabilities and renders them: an add form (`<form onSubmit={addItem} data-capability=\"add_stock_item\">` with name, quantity and reorder level inputs), a per-item table (`<table data-capability=\"update_item_quantity\">` with a \"Set quantity\" form), and a low-stock section (`<div data-capability=\"low_stock_list\"><button onClick={evaluateLowStock}>Evaluate low stock</button>` listing `{item.name}: {item.quantity} of {item.reorder_level} (shor",
+        "question": "Does screen 'command_center' render the capability it is declared for?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The chat posts each parsed command to the real capability route and shows the route's answer. `add` goes to \"/v1/add_stock_item\" with `{name, quantity, reorder_level}` and renders `${res.body.record.name}: quantity ${res.body.record.quantity}, reorder ${res.body.record.reorder_level} (${res.body.stock_status}, shortfall ${res.body.shortfall})`. `set` goes to \"/v1/update_item_quantity\" and renders `${res.body.previous_quantity} -> ${res.body.quantity}`. `low` goes to \"/v1/low_stock_list\" and rend",
+        "question": "Does screen 'operational_chat' render the capability it is declared for?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The resident_engineer screen renders the declared stock-list capabilities, each bound to a real route. It shows an add form (`<div data-capability=\"add_stock_item\">` posting to `/v1/add_stock_item`). It shows a table with a per-item set-quantity form (`<table data-capability=\"update_item_quantity\">` posting to `/v1/update_item_quantity`). It has an \"Evaluate low stock\" button (`<div data-capability=\"low_stock_list\">`) that lists `{item.name}: {item.quantity} of {item.reorder_level} (short ...)`.",
+        "question": "Does screen 'resident_engineer' render the capability it is declared for?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "Every figure the UI shows is computed by kernel code or echoed from the user's own input. Reorder evaluation is in app/formulas.py: `below_reorder` returns `int(quantity or 0) < int(reorder_level or 0)`, and `shortfall` returns `max(0, int(reorder_level or 0) - int(quantity or 0))`. `low_stock_list` returns `\"items_checked\": len(items)`, `\"count\": len(short)`, and `as_of_date` derived from the `as_of` timestamp via `_as_of_date`. `update_item_quantity` returns `previous_quantity = int(match.get(",
+        "question": "Is every number the product shows grounded in a kernel computation or a cited source?",
+        "verdict": "PASS"
+      }
+    ]
+  },
+  "next_tasks": [],
+  "product_id": "retail",
+  "schema": "product_grade.v1"
+}
