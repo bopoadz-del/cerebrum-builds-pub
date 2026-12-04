@@ -1,0 +1,18 @@
+{
+  "blocks": [
+    "audit",
+    "local_drive"
+  ],
+  "id": "platform",
+  "name": "Platform",
+  "product_blocks": [
+    "audit",
+    "local_drive"
+  ],
+  "source": "synthesized-from-factory-shelf",
+  "vendored_blocks": {
+    "audit": "vendor/blocks/audit",
+    "local_drive": "vendor/blocks/local_drive"
+  },
+  "version": "1.0.0"
+}
