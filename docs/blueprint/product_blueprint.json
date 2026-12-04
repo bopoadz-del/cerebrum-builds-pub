@@ -1,0 +1,94 @@
+{
+  "build_level": "light",
+  "canonical_output": null,
+  "capabilities": [
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Create a stock item from a name, an opening quantity, and the reorder level the single user chooses for that item. Rejects an item name that already exists so quantities never fork across duplicates. Used by the one shop user only; there is no owner, role, or sharing concept.",
+      "id": "add_stock_item",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "add an item with its name and quantity",
+        "a reorder level that the user sets per item",
+        "One user only, no roles, no multi-user access"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Find an existing item by its name and set its quantity to a new value, replacing the old one in place. No history, no audit trail, no approval step \u2014 the single user's edit is the truth.",
+      "id": "update_item_quantity",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "change an existing item's quantity"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "On request, compare every item's quantity against that item's own reorder level and return the items that fall below it, with name, current quantity, and reorder level. Evaluation happens only when the list is asked for; there is no scheduler, no watcher, and no notification.",
+      "id": "low_stock_list",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "list the items whose quantity is below a reorder level that the user sets per item",
+        "Nothing needs to run automatically beyond flagging which items fall below their per-item reorder level"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "local_drive"
+      ],
+      "connectors": [],
+      "description": "Keep the item list \u2014 name, quantity, reorder level \u2014 in a file on the shop's own machine so it survives a restart, with read and write of that file and nothing else. No external database, no cloud service, no outside system of any kind.",
+      "id": "local_stock_store",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "No integrations with outside systems",
+        "Small, single-site operation",
+        "Build level: light"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "connectors": [],
+      "description": "Audit capability (reused from the block store)",
+      "id": "audit",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    }
+  ],
+  "connectors": [],
+  "delivery_format": "zip",
+  "drafting_mode": "architect_llm",
+  "drafting_note": "inventory: 'product' is not on the declared-ready list (construction, finance, finance_ops, hotel_management, insurance, retail); the Store kit for this vertical is unverified \u2014 domain depth not guaranteed",
+  "edge_profile": "standard",
+  "factory_scenario": "CREATE_PRODUCT",
+  "golden_suggestion": null,
+  "human_authority": true,
+  "locale": null,
+  "n_required": 5,
+  "product_id": "retail",
+  "product_name": "Stock List",
+  "schema_version": "product_blueprint.v1",
+  "serves_verticals": [],
+  "summary": "A deliberately small, single-user stock list for one small retail shop on one site. It does exactly three things: add an item with its name and quantity, change an existing item's quantity, and list the items whose quantity has fallen below a reorder level that the user sets per item. There are no roles, no multi-user access, no prices, payments, money, currency, tax or payroll rules, no integrations with outside systems, no document or manual ingestion, and nothing runs automatically beyond fla",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "retail"
+}
