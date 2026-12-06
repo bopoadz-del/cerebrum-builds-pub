@@ -1,0 +1,39 @@
+{
+  "blocks": [
+    "audit",
+    "auth",
+    "code",
+    "config",
+    "database",
+    "email",
+    "image",
+    "notification",
+    "webhook"
+  ],
+  "id": "platform",
+  "name": "Platform",
+  "product_blocks": [
+    "audit",
+    "auth",
+    "code",
+    "config",
+    "database",
+    "email",
+    "image",
+    "notification",
+    "webhook"
+  ],
+  "source": "synthesized-from-factory-shelf",
+  "vendored_blocks": {
+    "audit": "vendor/blocks/audit",
+    "auth": "vendor/blocks/auth",
+    "code": "vendor/blocks/code",
+    "config": "vendor/blocks/config",
+    "database": "vendor/blocks/database",
+    "email": "vendor/blocks/email",
+    "image": "vendor/blocks/image",
+    "notification": "vendor/blocks/notification",
+    "webhook": "vendor/blocks/webhook"
+  },
+  "version": "1.0.0"
+}
