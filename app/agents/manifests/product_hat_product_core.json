@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.product_core"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "product_core"
+      },
+      {
+        "type": "capability",
+        "value": "product_core"
+      }
+    ]
+  },
+  "agent_id": "product.hat.product_core",
+  "allowed_actions": [
+    "product.product_core"
+  ],
+  "block_ids": [],
+  "discipline": "product_core",
+  "display_name": "Product Platform Product Core Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'product_core' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "product_core"
+  ]
+}

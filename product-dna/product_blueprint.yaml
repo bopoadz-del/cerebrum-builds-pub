@@ -1,0 +1,122 @@
+schema_version: product_blueprint.v1
+product_id: product
+product_name: Product Platform
+vertical: product
+summary: 'Hybrid Assistant — a cited-answer chat assistant for company staff, with
+  a cloud control plane and a per-user laptop daemon. Build level: pilot. One tenant,
+  tens of users, real model calls, real documents.
+
+
+  USERS: analysts and managers asking questions about contracts, sales and project
+  documents; a tenant admin who writes and signs the laptop policy. Documents (PDF,
+  text, spreadsheets) are uploaded and indexed by page and row; answers must cite
+  every figure and fact to its source. Calculations '
+capabilities:
+- id: product_core
+  description: Core product workflows and data model
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements: []
+- id: audit
+  description: Audit capability (reused from the block store)
+  block_ids:
+  - audit
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: auth
+  description: Auth capability (reused from the block store)
+  block_ids:
+  - auth
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: code
+  description: Code capability (reused from the block store)
+  block_ids:
+  - code
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: config
+  description: Config capability (reused from the block store)
+  block_ids:
+  - config
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: database
+  description: Database capability (reused from the block store)
+  block_ids:
+  - database
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: email
+  description: Email capability (reused from the block store)
+  block_ids:
+  - email
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: image
+  description: Image capability (reused from the block store)
+  block_ids:
+  - image
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: notification
+  description: Notification capability (reused from the block store)
+  block_ids:
+  - notification
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: webhook
+  description: Webhook capability (reused from the block store)
+  block_ids:
+  - webhook
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+ui_modules:
+- command_center
+- operational_chat
+- resident_engineer
+connectors: []
+edge_profile: standard
+serves_verticals: []
+canonical_output: null
+build_level: pilot
+human_authority: true
+factory_scenario: CREATE_PRODUCT
+drafting_mode: keyword_fallback
+drafting_note: 'LLM drafting failed (ValueError); deterministic fallback used; inventory:
+  ''product'' is not on the declared-ready list (construction, finance, finance_ops,
+  hotel_management, insurance, retail); the Store kit for this vertical is unverified
+  — domain depth not guaranteed'
+golden_suggestion: null
+delivery_format: zip
+locale: null

@@ -1,0 +1,122 @@
+{
+  "blocks_commit": "e5e34c7b8aaaf1e7c717fdd668679922d4f1ee50",
+  "blueprint_id": "product:product_blueprint.v1",
+  "factory": "CerebrumDev.ai",
+  "factory_commit": "dfd492dc5754b91af18dc8c7fe5439e4fc6f16f4",
+  "generated_at": "blueprint:080d05af9960b7d29a6470f09f3c2976153b858c397ad3d9c26ec8581b619f7d",
+  "inputs_hash": "080d05af9960b7d29a6470f09f3c2976153b858c397ad3d9c26ec8581b619f7d",
+  "kernel_version": "1.0.0",
+  "plan": {
+    "budget_class": "small",
+    "capabilities": [
+      {
+        "block_ids": [],
+        "capability_id": "product_core",
+        "notes": "kernel/template generation (no block ids)",
+        "requirements": [],
+        "strategy": "GENERATE"
+      },
+      {
+        "block_ids": [
+          "audit"
+        ],
+        "capability_id": "audit",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "auth"
+        ],
+        "capability_id": "auth",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "code"
+        ],
+        "capability_id": "code",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "config"
+        ],
+        "capability_id": "config",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "database"
+        ],
+        "capability_id": "database",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "email"
+        ],
+        "capability_id": "email",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "image"
+        ],
+        "capability_id": "image",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "notification"
+        ],
+        "capability_id": "notification",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      },
+      {
+        "block_ids": [
+          "webhook"
+        ],
+        "capability_id": "webhook",
+        "notes": "dual-registered",
+        "requirements": [],
+        "strategy": "REUSE"
+      }
+    ],
+    "dual_registered_blocks": [
+      "audit",
+      "auth",
+      "code",
+      "config",
+      "database",
+      "email",
+      "image",
+      "notification",
+      "webhook"
+    ],
+    "fail_closed": true,
+    "inventory_domain_gaps": [],
+    "no_store_block_share": 0.1,
+    "product_id": "product",
+    "unsupported": [],
+    "vertical_scoped_out": []
+  },
+  "product_id": "product",
+  "schema": "factory_provenance.v1",
+  "writer_receipt": "sha256:415e64acc6fd8de9ef99c0fd6fa9a004223b8b4814f3a1ed99e4080d4411c73e"
+}

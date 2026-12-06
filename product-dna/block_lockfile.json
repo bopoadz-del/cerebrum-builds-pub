@@ -1,0 +1,43 @@
+{
+  "blocks_commit": "e5e34c7b8aaaf1e7c717fdd668679922d4f1ee50",
+  "factory_commit": "dfd492dc5754b91af18dc8c7fe5439e4fc6f16f4",
+  "pins": [
+    {
+      "block_id": "audit",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "auth",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "code",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "config",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "database",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "email",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "image",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "notification",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "webhook",
+      "source": "dual_registry"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

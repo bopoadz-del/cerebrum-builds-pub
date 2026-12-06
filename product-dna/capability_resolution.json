@@ -1,0 +1,106 @@
+{
+  "capabilities": [
+    {
+      "block_ids": [],
+      "capability_id": "product_core",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "audit",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "capability_id": "auth",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "capability_id": "code",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "config"
+      ],
+      "capability_id": "config",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "database"
+      ],
+      "capability_id": "database",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "capability_id": "email",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "image"
+      ],
+      "capability_id": "image",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "capability_id": "notification",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "webhook"
+      ],
+      "capability_id": "webhook",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    }
+  ],
+  "dual_registered_blocks": [
+    "audit",
+    "auth",
+    "code",
+    "config",
+    "database",
+    "email",
+    "image",
+    "notification",
+    "webhook"
+  ],
+  "notes": [],
+  "schema_version": "1.0.0",
+  "unsupported": []
+}

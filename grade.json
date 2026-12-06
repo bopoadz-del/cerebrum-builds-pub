@@ -1,0 +1,450 @@
+{
+  "certified": false,
+  "hardwiring": {
+    "clean": true,
+    "findings": [],
+    "ran": true
+  },
+  "layer1": {
+    "functions": {
+      "failing": [],
+      "functions": [
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "product_core",
+          "depends_on": [
+            "answer_text",
+            "citation_file",
+            "authority_label",
+            "formula_id",
+            "source_text"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "audit",
+          "depends_on": [
+            "event",
+            "category",
+            "resource_type",
+            "resource_id",
+            "details"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "auth",
+          "depends_on": [
+            "api_key"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "code",
+          "depends_on": [
+            "operation"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "config",
+          "depends_on": [
+            "block",
+            "key",
+            "value",
+            "scope"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "database",
+          "depends_on": [
+            "table_name"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "email",
+          "depends_on": [
+            "to",
+            "subject",
+            "body"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "image",
+          "depends_on": [
+            "operation"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "notification",
+          "depends_on": [
+            "channel"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "webhook",
+          "depends_on": [
+            "name",
+            "url",
+            "event",
+            "payload"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        }
+      ],
+      "graded": 10,
+      "min_functions": 4,
+      "ok": true,
+      "ungraded": [],
+      "vault": {
+        "entries": [],
+        "gaps": [
+          {
+            "capability_id": "product_core",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "audit",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "auth",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "code",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "config",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "database",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "email",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "image",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "notification",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "webhook",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          }
+        ],
+        "seed": 1574691705746528865
+      }
+    },
+    "ok": true,
+    "ui": {
+      "failing": [],
+      "not_applicable": [
+        {
+          "applicable": false,
+          "kind": "attach_pdf",
+          "name": "attach:pdf",
+          "status": "not_applicable",
+          "target": "fixture.pdf",
+          "why": "the brief's documents field does not turn it on"
+        },
+        {
+          "applicable": false,
+          "kind": "attach_xlsx",
+          "name": "attach:xlsx",
+          "status": "not_applicable",
+          "target": "fixture.xlsx",
+          "why": "the brief's documents field does not turn it on"
+        },
+        {
+          "applicable": false,
+          "kind": "parsed",
+          "name": "parsed:status",
+          "status": "not_applicable",
+          "target": "fixture.pdf",
+          "why": "the brief's documents field does not turn it on"
+        },
+        {
+          "applicable": false,
+          "kind": "cited_answer",
+          "name": "answer:cited",
+          "status": "not_applicable",
+          "target": "product_core",
+          "why": "the brief's documents field does not turn it on"
+        }
+      ],
+      "ok": true,
+      "ran": true,
+      "steps": [
+        {
+          "kind": "load",
+          "name": "load:/",
+          "passed": true,
+          "target": "/"
+        },
+        {
+          "kind": "bind",
+          "name": "bind:name",
+          "passed": true,
+          "target": "Product Platform"
+        },
+        {
+          "kind": "honest_error",
+          "name": "honest_error:/v1/product_core",
+          "passed": true,
+          "target": "/v1/product_core"
+        },
+        {
+          "kind": "screen",
+          "name": "screen:command_center",
+          "passed": true,
+          "target": "/#/command_center"
+        },
+        {
+          "kind": "screen",
+          "name": "screen:operational_chat",
+          "passed": true,
+          "target": "/#/operational_chat"
+        },
+        {
+          "kind": "screen",
+          "name": "screen:resident_engineer",
+          "passed": true,
+          "target": "/#/resident_engineer"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/product_core",
+          "passed": true,
+          "target": "/v1/product_core"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/audit",
+          "passed": true,
+          "target": "/v1/audit"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/auth",
+          "passed": true,
+          "target": "/v1/auth"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/code",
+          "passed": true,
+          "target": "/v1/code"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/config",
+          "passed": true,
+          "target": "/v1/config"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/database",
+          "passed": true,
+          "target": "/v1/database"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/email",
+          "passed": true,
+          "target": "/v1/email"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/image",
+          "passed": true,
+          "target": "/v1/image"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/notification",
+          "passed": true,
+          "target": "/v1/notification"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/webhook",
+          "passed": true,
+          "target": "/v1/webhook"
+        }
+      ]
+    }
+  },
+  "layer2": {
+    "memory_evaluation": {
+      "blind_verdicts": [],
+      "compared": 0,
+      "disagreements": 0,
+      "sampled": 0
+    },
+    "open_fails": [
+      "Does the product deliver capability 'config' as the brief asked: Config capability (reused from the block store)?",
+      "Is every number the product shows grounded in a kernel computation or a cited source?"
+    ],
+    "ran": true,
+    "unasked": [
+      "layer 2 not asked (no rendered file is about 'product_core'): Does the product deliver capability 'product_core' as the brief asked: Core product workflows and data model?",
+      "layer 2 not asked (no rendered file is about 'audit'): Does the product deliver capability 'audit' as the brief asked: Audit capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'code'): Does the product deliver capability 'code' as the brief asked: Code capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'database'): Does the product deliver capability 'database' as the brief asked: Database capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'email'): Does the product deliver capability 'email' as the brief asked: Email capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'image'): Does the product deliver capability 'image' as the brief asked: Image capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'notification'): Does the product deliver capability 'notification' as the brief asked: Notification capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'webhook'): Does the product deliver capability 'webhook' as the brief asked: Webhook capability (reused from the block store)?"
+    ],
+    "verdicts": [
+      {
+        "evidence": "The auth capability is present and works as a generic block. `app/models.py` defines `AuthRecord` with `FIELDS = [\"api_key\", \"principal\", \"owner\"]`, `SENSITIVE_FIELDS = (\"api_key\",)` and `CONSTRAINTS = {\"principal\": {\"required\": True}}`. `app/routes.py` skips sensitive fields when saving: `if name in payload and name not in sensitive`. `app/security.py` does bearer-token authentication with `hmac.compare_digest`, tokens only from the `PLATFORM_TOKEN` and `TENANT_TOKENS` environment variables, an",
+        "question": "Does the product deliver capability 'auth' as the brief asked: Auth capability (reused from the block store)?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The brief asks for a config capability (reused from the block store), but the rendered source contains no config code. It shows only answer.py (\"Kernel-first answering with labelled out-of-kernel improvisation\"), formula_intake.py (overlay submission), retrieval_index.py, router.py (\"/v1/product/ingestion\" upload/answer/overlays routes), retrieval_engine.py and tenancy.py. None reads, writes or scopes config by block, key, value or scope. Layer-1 marks the config function as passing with a probe",
+        "question": "Does the product deliver capability 'config' as the brief asked: Config capability (reused from the block store)?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "The module header says \"command_center -- the operator's control plane view\". It loads /health, /v1/capabilities, /v1/audit and /v1/config. It renders cards titled \"Runtime\", \"Capabilities\", \"Policy (tenant signed)\" and \"Audit trail\". It also renders an \"Ask the documents\" card that posts to /v1/product_core and has a Stop button (`abort.current?.abort()`). Claims show `claim.text`, `claim.label` and cited span IDs, and the typed spans are listed. The daemon is stated plainly as out of scope: \"T",
+        "question": "Does screen 'command_center' render the capability it is declared for?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The screen POSTs the real capability route (`post(token.trim(), \"/v1/product_core\", payload, controller.signal)`) with question, answer_text, citation_file, citation_location, authority_label, source_text and optional formula_id. It renders everything from the response: claims with `authority: <strong>{claim.label}</strong>` and `cited spans`, a typed spans table (`span.id`, `span.kind`, `span.value`, `span.unit`), a Grounding panel (`grounding.figure_checks`), a Formula card (`result.formula`) ",
+        "question": "Does screen 'operational_chat' render the capability it is declared for?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The resident_engineer screen is declared as tenant administration (policy, block config, cited-answer test). It renders: a policy editor with \"Store tenant policy\" (POST /v1/config scope tenant, mounts/sensitivity/relay/allowed_tools/max_age_days), a \"Stored config\" table from GET /v1/config, a \"Live block configuration answer\", and a \"Test the cited-answer path\" posting to /v1/product_core and rendering claims (\"claim.label \u00b7 cited spans\") and a spans table (id, type, value, unit).",
+        "question": "Does screen 'resident_engineer' render the capability it is declared for?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "Not every shown number traces to a kernel computation or a real cited source. (1) The policy editor pre-fills unsourced figures: `DEFAULT_POLICY = { version: 1, ... max_age_days: 7, budgets: { tool_calls: 200, tokens: 400000, minutes: 60 }, consent_prompts_per_10m: 5 }`. (2) The 'cited' source is whatever the caller types. `product_core.handle` grounds `answer_text` against the caller's own `source_text` (default \"Clause 7 Payment: the contract value is SAR 1,250,000.00...\"), and there is no ind",
+        "question": "Is every number the product shows grounded in a kernel computation or a cited source?",
+        "verdict": "FAIL"
+      }
+    ]
+  },
+  "next_tasks": [
+    "re-run writer on: Does the product deliver capability 'config' as the brief asked: Config capability (reused from the block store)? -- grader FAIL: \"The brief asks for a config capability (reused from the block store), but the rendered source contains no config code. It shows only answer.py (\"Kernel-first answering with labelled out-of-kernel improvisation\"), formula_intake.py (overlay submission), retrieval_index.py, router.py (\"/v1/product/ingestion\" upload/answer/overlays routes), retrieval_engine.py and tenancy.py. None reads, writes or scopes config by block, key, value or scope. Layer-1 marks the config function as passing with a probe\"",
+    "re-run writer on: Is every number the product shows grounded in a kernel computation or a cited source? -- grader FAIL: \"Not every shown number traces to a kernel computation or a real cited source. (1) The policy editor pre-fills unsourced figures: `DEFAULT_POLICY = { version: 1, ... max_age_days: 7, budgets: { tool_calls: 200, tokens: 400000, minutes: 60 }, consent_prompts_per_10m: 5 }`. (2) The 'cited' source is whatever the caller types. `product_core.handle` grounds `answer_text` against the caller's own `source_text` (default \"Clause 7 Payment: the contract value is SAR 1,250,000.00...\"), and there is no ind\""
+  ],
+  "product_id": "product",
+  "schema": "product_grade.v1"
+}

@@ -1,0 +1,73 @@
+{
+  "actions": [
+    {
+      "block_ids": [],
+      "capability_id": "product_core",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "audit",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "capability_id": "auth",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "capability_id": "code",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "config"
+      ],
+      "capability_id": "config",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "database"
+      ],
+      "capability_id": "database",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "capability_id": "email",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "image"
+      ],
+      "capability_id": "image",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "capability_id": "notification",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "webhook"
+      ],
+      "capability_id": "webhook",
+      "strategy": "REUSE"
+    }
+  ],
+  "schema_version": "1.0.0"
+}
