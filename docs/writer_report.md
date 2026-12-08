@@ -58,17 +58,20 @@ turn shown as cited to point at a source that exists:
   section, line, schedule, annex, paragraph, cell
   (`error_kind: uncited_answer`, field `citation_location`);
 - a clause/section/line reference that the passage does not contain is
-  refused (`error_kind: citation_not_in_source`);
+  refused (`error_kind: citation_not_in_source`). A locator may name the
+  identifier alone (`"7"`) or repeat its kind (`"Clause 7"`): both resolve to
+  the identifier span the source issued, so a valid locator is not refused
+  for its wording;
 - the passage is content-addressed: `result.provenance.source_sha256` and
   `result.answer.citations[].source_sha256`.
 
 `app/routes.py` now forwards `rejected_field`, `rejection_reason` and
 `violations` on a named refusal instead of only the kind.
 
-**Tests.** `tests/test_product_core_provenance.py` (6 cases): content address
+**Tests.** `tests/test_product_core_provenance.py` (7 cases): content address
 and references on a passing turn, different sources → different hashes, no
-passage refused, no reference refused, absent clause refused, formula-grounded
-turn accepted without a document.
+passage refused, no reference refused, absent clause refused, a locator that
+repeats its kind accepted, formula-grounded turn accepted without a document.
 
 ## Requirement coverage
 
@@ -80,13 +83,21 @@ round-trip test (`tests/test_writer_capabilities.py`,
 
 ## Verification run in this pass
 
-- `python scripts/factory_checks.py` — exit 0, no `[halt]`, `[finding]`,
-  `[miss]` or `[suite]` record.
-- `python -m pytest tests/test_config_scope.py tests/test_product_core_provenance.py tests/test_product_grounding.py tests/test_ui_routes.py tests/test_writer_capabilities.py tests/test_capability_field_dependence.py -q` — 84 passed.
-- UI route check in-process (`.codewhale/checks/ui_route_check.py`): every
-  route the three modules and `App.tsx` call answers — `/health`,
-  `/v1/capabilities`, `/v1/audit`, `/v1/config` (GET, filtered GET, POST),
-  `/v1/product_core` (POST), every `/v1/{capability}` GET/POST, `/openapi.json`.
+- `python scripts/factory_checks.py` — exit 0 on the final run, no `[halt]`,
+  `[finding]`, `[miss]` or `[suite]` record. (An earlier run, before the
+  product_core edit, printed one `[suite]` note for `app/money_settings.py`:
+  the Factory re-stamped that read-only file seconds after the check script,
+  so it was never a file this pass changed; the final run is clean.)
+- `PLATFORM_TOKEN=dev-local-token python scripts/acceptance.py --self-check` —
+  ACCEPTANCE 17/17. Without `PLATFORM_TOKEN` in the shell the two auth-shaped
+  checks (`missing_field_422`, `enum_422`) read 401 and fail; the gate boots
+  with the token set, and with it both answer 422 naming the field.
+- `python -m pytest tests/test_config_scope.py tests/test_product_core_provenance.py tests/test_product_grounding.py tests/test_ui_routes.py tests/test_writer_capabilities.py tests/test_capability_field_dependence.py -q` — 85 passed.
+- `.codewhale/checks/ui_route_check.py` (in-process) — exit 0: every route the
+  three modules and `App.tsx` call answers (`/health`, `/v1/capabilities`,
+  `/v1/audit`, `/v1/config` GET/filtered GET/POST, `/v1/product_core`,
+  every `/v1/{capability}` GET/POST, `/openapi.json`), and each capability's
+  schema-sample POST is listed back from `GET /v1/{capability}`.
 - `tests/test_ui_operator_flow.py` is not present in this checkout (it is
   stamped after TESTER runs); the in-process check above stands in for it and
   is what the ui_end_to_end gate asserts.

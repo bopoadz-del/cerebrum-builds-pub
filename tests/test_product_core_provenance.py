@@ -84,6 +84,20 @@ def test_citation_location_without_a_reference_is_refused(client):
     assert body["rejected_field"] == "citation_location"
 
 
+def test_reference_repeating_its_kind_is_accepted(client):
+    # A locator may name the identifier alone or with its kind; both point at
+    # the identifier span the source issued.
+    response = client.post(
+        "/v1/product_core",
+        json=_payload(citation_location=json.dumps({"clause": "Clause 7"})),
+        headers=AUTH,
+    )
+    assert response.status_code == 200, response.text
+    assert {"kind": "clause", "value": "Clause 7"} in response.json()["result"][
+        "provenance"
+    ]["references"]
+
+
 def test_clause_absent_from_the_source_is_refused(client):
     response = client.post(
         "/v1/product_core",

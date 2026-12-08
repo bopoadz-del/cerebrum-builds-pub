@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from typing import Any, Dict, List
 
 from app.cerebrum_product_kernel.claim_labels import (
@@ -96,6 +97,23 @@ def _references(location: Dict[str, Any]) -> List[Dict[str, str]]:
     return found
 
 
+#: A reference may name the identifier alone (``7``) or repeat its kind
+#: (``Clause 7``); both point at the same identifier span in the source.
+_REFERENCE_PREFIX_RE = re.compile(
+    r"^(?:clause|section|article|order|line|schedule|annex|appendix|"
+    r"paragraph|item|page|row)\s+(.+)$",
+    re.IGNORECASE,
+)
+
+
+def _identifier_value(value: str) -> str:
+    """The identifier a reference names, without a leading kind word."""
+
+    text = str(value).strip()
+    match = _REFERENCE_PREFIX_RE.match(text)
+    return match.group(1).strip() if match else text
+
+
 def _reference_violations(
     references: List[Dict[str, str]], spans: List[Dict[str, Any]]
 ) -> List[Dict[str, str]]:
@@ -109,7 +127,7 @@ def _reference_violations(
     for reference in references:
         if reference["kind"] not in _IDENTIFIER_REFERENCE_KEYS:
             continue
-        if reference["value"] not in identifiers:
+        if _identifier_value(reference["value"]) not in identifiers:
             violations.append(
                 {
                     "kind": "reference_not_in_source",
