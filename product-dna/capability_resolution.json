@@ -1,0 +1,186 @@
+{
+  "capabilities": [
+    {
+      "block_ids": [
+        "database"
+      ],
+      "capability_id": "customer_records",
+      "notes": "dual-registered",
+      "requirements": [
+        "capture name, phone, email, service address, and notes when an enquiry comes in",
+        "deduplicated so repeat customers are recognised"
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "transaction_state_machine"
+      ],
+      "capability_id": "booking_management",
+      "notes": "dual-registered",
+      "requirements": [
+        "create a job against a customer with the service (e.g. carpet steam clean, stain treatment), the property/rooms, the requested date and time, price quoted, and status (enquiry \u2192 quoted \u2192 booked \u2192 in progress \u2192 completed \u2192 paid)"
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "vendor_catalog"
+      ],
+      "capability_id": "contractor_roster",
+      "notes": "dual-registered",
+      "requirements": [
+        "A roster of the 10 contractors, so every booking is tied to the contractor who will do the work"
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "dispatch_matching"
+      ],
+      "capability_id": "office_dispatch_view",
+      "notes": "dual-registered",
+      "requirements": [
+        "a list of incoming and upcoming jobs, and a way to assign a job to one of the 10 contractors",
+        "build the office-assign path and leave the claim path as a clearly marked option"
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "quotes_and_invoices",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "generate a quote and invoice from the booking",
+        "including GST on top of the quoted price if the business charges GST",
+        "GST treatment and any up-front deposit are unconfirmed and must be configurable, not hard-coded",
+        "every money field, tax calculation and invoice must carry the currency as configuration \u2014 do not assume AUD anywhere in the code or the brief"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "capability_id": "contractor_field_view",
+      "notes": "dual-registered",
+      "requirements": [
+        "the contractor sees their assigned jobs with the customer's address and contact number"
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "offer_bidding"
+      ],
+      "capability_id": "claim_pool_mode_optional",
+      "notes": "dual-registered",
+      "requirements": [
+        "a claim/pool mode where a booking is offered to the contractors and one of them accepts it on their phone, instead of the office assigning it",
+        "The user did not say which of these two they want, so build the office-assign path and leave the claim path as a clearly marked option"
+      ],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "document_upload_and_price_list",
+      "notes": "kernel/template generation (no block ids)",
+      "requirements": [
+        "the user did not confirm whether they have a price list, service menu or cleaning procedures to upload",
+        "Build a document upload slot so a price list/procedures file can be attached and used for pricing and answers once supplied"
+      ],
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "audit",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "capture"
+      ],
+      "capability_id": "capture",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "capability_id": "code",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "config"
+      ],
+      "capability_id": "config",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "capability_id": "email",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "team"
+      ],
+      "capability_id": "team",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "voice"
+      ],
+      "capability_id": "voice",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "capability_id": "notification",
+      "notes": "dual-registered",
+      "requirements": [],
+      "strategy": "REUSE"
+    }
+  ],
+  "dual_registered_blocks": [
+    "audit",
+    "auth",
+    "capture",
+    "code",
+    "config",
+    "database",
+    "dispatch_matching",
+    "email",
+    "notification",
+    "offer_bidding",
+    "team",
+    "transaction_state_machine",
+    "vendor_catalog",
+    "voice"
+  ],
+  "notes": [],
+  "schema_version": "1.0.0",
+  "unsupported": []
+}

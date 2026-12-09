@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.claim_pool_mode_optional"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "claim_pool_mode_optional"
+      },
+      {
+        "type": "capability",
+        "value": "claim_pool_mode_optional"
+      }
+    ]
+  },
+  "agent_id": "product.hat.claim_pool_mode_optional",
+  "allowed_actions": [
+    "product.claim_pool_mode_optional"
+  ],
+  "block_ids": [
+    "offer_bidding"
+  ],
+  "discipline": "claim_pool_mode_optional",
+  "display_name": "Carpet Cleaning Booking System Claim Pool Mode Optional Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'claim_pool_mode_optional' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "claim_pool_mode_optional"
+  ]
+}

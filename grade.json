@@ -1,0 +1,608 @@
+{
+  "certified": false,
+  "hardwiring": {
+    "clean": true,
+    "findings": [],
+    "ran": true
+  },
+  "layer1": {
+    "functions": {
+      "failing": [],
+      "functions": [
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "customer_records",
+          "depends_on": [
+            "phone",
+            "email"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "booking_management",
+          "depends_on": [
+            "status"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "contractor_roster",
+          "depends_on": [
+            "full_name"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "office_dispatch_view",
+          "depends_on": [
+            "status"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "quotes_and_invoices",
+          "depends_on": [
+            "price",
+            "tax_treatment"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "contractor_field_view",
+          "depends_on": [
+            "contractor_id"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "claim_pool_mode_optional",
+          "depends_on": [
+            "booking_id",
+            "contractor_id",
+            "offer_amount",
+            "mode"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "document_upload_and_price_list",
+          "depends_on": [
+            "content"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "audit",
+          "depends_on": [
+            "event",
+            "resource_type",
+            "resource_id",
+            "details"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "capture",
+          "depends_on": [
+            "raw_text"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "code",
+          "depends_on": [
+            "code"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "config",
+          "depends_on": [
+            "key",
+            "value",
+            "namespace"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "email",
+          "depends_on": [
+            "to_address",
+            "subject",
+            "body"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "team",
+          "depends_on": [
+            "user_id",
+            "slug"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "voice",
+          "depends_on": [
+            "text",
+            "language"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "notification",
+          "depends_on": [
+            "recipient",
+            "topic",
+            "message"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        }
+      ],
+      "graded": 16,
+      "min_functions": 4,
+      "ok": true,
+      "ungraded": [],
+      "vault": {
+        "entries": [],
+        "gaps": [
+          {
+            "capability_id": "customer_records",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "booking_management",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "contractor_roster",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "office_dispatch_view",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "quotes_and_invoices",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "contractor_field_view",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "claim_pool_mode_optional",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "document_upload_and_price_list",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "audit",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "capture",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "code",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "config",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "email",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "team",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "voice",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "notification",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          }
+        ],
+        "seed": 492552665820944270
+      }
+    },
+    "ok": true,
+    "ui": {
+      "failing": [],
+      "not_applicable": [
+        {
+          "applicable": false,
+          "kind": "attach_pdf",
+          "name": "attach:pdf",
+          "status": "not_applicable",
+          "target": "fixture.pdf",
+          "why": "the brief's documents field does not turn it on"
+        },
+        {
+          "applicable": false,
+          "kind": "attach_xlsx",
+          "name": "attach:xlsx",
+          "status": "not_applicable",
+          "target": "fixture.xlsx",
+          "why": "the brief's documents field does not turn it on"
+        },
+        {
+          "applicable": false,
+          "kind": "parsed",
+          "name": "parsed:status",
+          "status": "not_applicable",
+          "target": "fixture.pdf",
+          "why": "the brief's documents field does not turn it on"
+        },
+        {
+          "applicable": false,
+          "kind": "cited_answer",
+          "name": "answer:cited",
+          "status": "not_applicable",
+          "target": "customer_records",
+          "why": "the brief's documents field does not turn it on"
+        }
+      ],
+      "ok": true,
+      "ran": true,
+      "steps": [
+        {
+          "kind": "load",
+          "name": "load:/",
+          "passed": true,
+          "target": "/"
+        },
+        {
+          "kind": "bind",
+          "name": "bind:name",
+          "passed": true,
+          "target": "Carpet Cleaning Booking System"
+        },
+        {
+          "kind": "honest_error",
+          "name": "honest_error:/v1/customer_records",
+          "passed": true,
+          "target": "/v1/customer_records"
+        },
+        {
+          "kind": "screen",
+          "name": "screen:command_center",
+          "passed": true,
+          "target": "/#/command_center"
+        },
+        {
+          "kind": "screen",
+          "name": "screen:operational_chat",
+          "passed": true,
+          "target": "/#/operational_chat"
+        },
+        {
+          "kind": "screen",
+          "name": "screen:resident_engineer",
+          "passed": true,
+          "target": "/#/resident_engineer"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/customer_records",
+          "passed": true,
+          "target": "/v1/customer_records"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/booking_management",
+          "passed": true,
+          "target": "/v1/booking_management"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/contractor_roster",
+          "passed": true,
+          "target": "/v1/contractor_roster"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/office_dispatch_view",
+          "passed": true,
+          "target": "/v1/office_dispatch_view"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/quotes_and_invoices",
+          "passed": true,
+          "target": "/v1/quotes_and_invoices"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/contractor_field_view",
+          "passed": true,
+          "target": "/v1/contractor_field_view"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/claim_pool_mode_optional",
+          "passed": true,
+          "target": "/v1/claim_pool_mode_optional"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/document_upload_and_price_list",
+          "passed": true,
+          "target": "/v1/document_upload_and_price_list"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/audit",
+          "passed": true,
+          "target": "/v1/audit"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/capture",
+          "passed": true,
+          "target": "/v1/capture"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/code",
+          "passed": true,
+          "target": "/v1/code"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/config",
+          "passed": true,
+          "target": "/v1/config"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/email",
+          "passed": true,
+          "target": "/v1/email"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/team",
+          "passed": true,
+          "target": "/v1/team"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/voice",
+          "passed": true,
+          "target": "/v1/voice"
+        },
+        {
+          "kind": "route",
+          "name": "route:/v1/notification",
+          "passed": true,
+          "target": "/v1/notification"
+        }
+      ]
+    }
+  },
+  "layer2": {
+    "memory_evaluation": {
+      "blind_verdicts": [],
+      "compared": 0,
+      "disagreements": 0,
+      "sampled": 0
+    },
+    "open_fails": [],
+    "ran": true,
+    "unasked": [
+      "layer 2 not asked (no rendered file is about 'customer_records'): Does the product deliver capability 'customer_records' as the brief asked: Capture a customer's name, phone, email, service address and free-text notes at the point an enquiry comes in, storing them as a persistent customer record that a booking is created against. On entry, matching phone/email/address is used to recognise a repeat customer instead of creating a duplicate Requirements: capture name, phone, email, service address, and notes when an enquiry comes in | deduplicated so repeat customers are recognised?",
+      "layer 2 not asked (no rendered file is about 'booking_management'): Does the product deliver capability 'booking_management' as the brief asked: Create and track a job booking against a customer: the service requested (e.g. carpet steam clean, stain treatment), the property and rooms involved, the requested date and time, the price quoted, and the booking status. Status moves through a fixed, fail-closed lifecycle of enquiry \u2192 quoted \u2192 booke Requirements: create a job against a customer with the service (e.g. carpet steam clean, stain treatment), the property/rooms, the requested date and time, price quoted, and status (enquiry \u2192 quoted \u2192 booked \u2192 in progress \u2192 completed \u2192 paid)?",
+      "layer 2 not asked (no rendered file is about 'contractor_roster'): Does the product deliver capability 'contractor_roster' as the brief asked: Maintain the roster of the 10 contractors \u2014 who they are, their contact details, the services/areas they cover, and whether they are active \u2014 so that every booking can be tied to the contractor who will actually do the work. This roster is the pool the office assigns from and the pool the optional c Requirements: A roster of the 10 contractors, so every booking is tied to the contractor who will do the work?",
+      "layer 2 not asked (no rendered file is about 'office_dispatch_view'): Does the product deliver capability 'office_dispatch_view' as the brief asked: The office/dispatcher screen: a single list of incoming and upcoming jobs, showing customer, service, requested date/time, price and status, with the action to assign a given job to one of the 10 contractors. Assignment is scored on suitability (service fit, locality, current load) but the dispatche Requirements: a list of incoming and upcoming jobs, and a way to assign a job to one of the 10 contractors | build the office-assign path and leave the claim path as a clearly marked option?",
+      "layer 2 not asked (no rendered file is about 'quotes_and_invoices'): Does the product deliver capability 'quotes_and_invoices' as the brief asked: Generate a quote and an invoice from an existing booking, carrying the customer, service, rooms, quoted price, GST line and totals. Tax treatment is configuration, not code: whether GST applies, its rate, whether prices are GST-inclusive or exclusive, whether a deposit is taken up front and at what  Requirements: generate a quote and invoice from the booking | including GST on top of the quoted price if the business charges GST | GST treatment and any up-front deposit are unconfirmed and must be configurable, not hard-coded | every money field, tax calculation and invoice must carry the currency as configuration \u2014 do not assume AUD anywhere in the code or the brief?",
+      "layer 2 not asked (no rendered file is about 'contractor_field_view'): Does the product deliver capability 'contractor_field_view' as the brief asked: A signed-in contractor view, usable on a phone, that shows only that contractor's assigned jobs \u2014 customer name, service address, contact number, requested date/time, service and current status \u2014 with authentication and scoping so a contractor cannot read another contractor's jobs or the full custom Requirements: the contractor sees their assigned jobs with the customer's address and contact number?",
+      "layer 2 not asked (no rendered file is about 'claim_pool_mode_optional'): Does the product deliver capability 'claim_pool_mode_optional' as the brief asked: OPTIONAL \u2014 CONFIRM BEFORE BUILD. A pool/claim mode as an alternative to office assignment: an unassigned booking is offered to the contractor pool, and the first eligible contractor to accept it on their phone takes it. Built as a switchable alternative to office assignment, never replacing it, and  Requirements: a claim/pool mode where a booking is offered to the contractors and one of them accepts it on their phone, instead of the office assigning it | The user did not say which of these two they want, so build the office-assign path and leave the claim path as a clearly marked option?",
+      "layer 2 not asked (no rendered file is about 'document_upload_and_price_list'): Does the product deliver capability 'document_upload_and_price_list' as the brief asked: A document upload slot where the business can attach a price list, service menu or cleaning procedures file once it supplies one; the file is ingested and indexed, and the same capability then answers pricing and procedure questions from that uploaded content with sources. When nothing has been uplo Requirements: the user did not confirm whether they have a price list, service menu or cleaning procedures to upload | Build a document upload slot so a price list/procedures file can be attached and used for pricing and answers once supplied?",
+      "layer 2 not asked (no rendered file is about 'audit'): Does the product deliver capability 'audit' as the brief asked: Audit capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'capture'): Does the product deliver capability 'capture' as the brief asked: Capture capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'code'): Does the product deliver capability 'code' as the brief asked: Code capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'email'): Does the product deliver capability 'email' as the brief asked: Email capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'team'): Does the product deliver capability 'team' as the brief asked: Team capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'voice'): Does the product deliver capability 'voice' as the brief asked: Voice capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'notification'): Does the product deliver capability 'notification' as the brief asked: Notification capability (reused from the block store)?"
+    ],
+    "verdicts": [
+      {
+        "evidence": "The rendered source excerpt contains no config module, so this rests on the Layer-1 results. Layer-1 lists the config capability as `{\"capability_id\": \"config\", \"depends_on\": [\"key\", \"value\", \"namespace\"], \"mutants_killed\": [\"field_dependence\"], \"ok\": true, \"two_input_passed\": true}`. The UI step `route:/v1/config` passed, and `failing` is empty. A key/value/namespace store is what the brief needs for configurable currency, GST and deposit. The pass is weak because the vault marks it `not gradab",
+        "question": "Does the product deliver capability 'config' as the brief asked: Config capability (reused from the block store)?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The command_center module renders the office dispatch board: it lists jobs via list(\"office_dispatch_view\") in a table (Booking, Requested, Suburb, Status, Contractor, Assign), loads the contractor roster via list(\"contractor_roster\") into a per-row <select>, and the Assign button POSTs create(\"office_dispatch_view\", {booking_id, contractor_id, ..., status: \"assigned\"}) then reloads. The header says \"Incoming and upcoming jobs. Office assignment is the primary path; the claim pool stays an optio",
+        "question": "Does screen 'command_center' render the capability it is declared for?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The screen is declared for operational chat over the price list and renders that capability: it has an upload panel (`create(\"document_upload_and_price_list\", {filename, content_type: \"text/plain\", content})`), a compose panel with an `ask()` that calls `create(\"document_upload_and_price_list\", { question: text })`, and a transcript showing cited answers (`{String(source.filename || source.document_id)} lines {String(source.line_start)}\u2013{String(source.line_end)}`) plus authority labels. It also ",
+        "question": "Does screen 'operational_chat' render the capability it is declared for?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The resident_engineer module renders an inventory table of CAPABILITIES with live counts (`<tr key={capability} data-capability={capability}><td>{capability}</td><td>{counts[capability] ?? 0}</td>`), a customer intake form calling `create(\"customer_records\", customer)` with repeat-customer recognition (`answer.body.repeat_customer ? \"recognised (repeat)\" : \"captured\"`), a booking form calling `create(\"booking_management\", payload)` with the status select enquiry\u2192paid, and an 'Issue quote' button",
+        "question": "Does screen 'resident_engineer' render the capability it is declared for?",
+        "verdict": "PASS"
+      },
+      {
+        "evidence": "The money figures in quotes_and_invoices carry a named source each. Subtotal is `{\"figure\": \"subtotal\", \"source\": \"booking:price\"}`. Tax comes from `formulas.evaluate(TAX_KEY, ...)` and total from `formulas.evaluate(GROSS_KEY, ...)`, with sources `kernel:universal:tax_amount_v1` and `kernel:universal:gross_from_net_v1`. Deposit is cited as `setting:PLATFORM_RATE_DEPOSIT`. Missing inputs are withheld rather than invented: `total_status = \"withheld: no quoted price\"`, and the test asserts `documen",
+        "question": "Is every number the product shows grounded in a kernel computation or a cited source?",
+        "verdict": "PASS"
+      }
+    ]
+  },
+  "next_tasks": [],
+  "product_id": "product",
+  "schema": "product_grade.v1"
+}

@@ -1,0 +1,64 @@
+{
+  "acceptance": {
+    "passed": 0,
+    "total": 17
+  },
+  "advisory_checks": [],
+  "build_level": {
+    "build_level": "prototype",
+    "stop_gate": "CODE"
+  },
+  "build_state": "failed",
+  "certified": false,
+  "failed": {
+    "check": "stopped_by_owner",
+    "finding": "stopped by the owner: owner stopped the build",
+    "gate": "WRITER"
+  },
+  "failed_label": "FAILED(WRITER, stopped_by_owner, stopped by the owner: owner stopped the build)",
+  "failure_narrative": {
+    "attempts": 0,
+    "cites": [
+      "e8",
+      "e40",
+      "e82",
+      "e85",
+      "e126",
+      "e147",
+      "e175"
+    ],
+    "mode": "off",
+    "refusals": [],
+    "source": "ledger",
+    "text": "What was tried: the run passed COLLECTOR, CLONER and WRITER. It ran 3 rework rounds (WRITER/grader). Where it stopped: WRITER. Why: stopped_by_owner"
+  },
+  "next_continue": "Continuing resumes the build at this step; steps that already passed are not repeated.",
+  "platform_id": "plt_a0d2c59436b74c1a",
+  "product_id": "product",
+  "schema": "export_manifest.v1",
+  "stopped": {
+    "outcome": "STOPPED_BY_OWNER",
+    "state": "STOPPED",
+    "step": "WRITER",
+    "stop": {
+      "check_plain": null,
+      "elapsed_s": 3234,
+      "fix_rounds": 3,
+      "kind": "user_stopped",
+      "plain": "You stopped this build.",
+      "restarted": false,
+      "step": "WRITER",
+      "step_index": 3,
+      "steps_done": 2,
+      "steps_total": 5,
+      "technical": {
+        "code": "STOPPED_BY_OWNER",
+        "message": "stopped by the owner: owner stopped the build",
+        "reason_chain": [
+          "stopped_by_owner"
+        ],
+        "reference": "1b156698f4"
+      }
+    }
+  }
+}

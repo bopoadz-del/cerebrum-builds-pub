@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.quotes_and_invoices"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "quotes_and_invoices"
+      },
+      {
+        "type": "capability",
+        "value": "quotes_and_invoices"
+      }
+    ]
+  },
+  "agent_id": "product.hat.quotes_and_invoices",
+  "allowed_actions": [
+    "product.quotes_and_invoices"
+  ],
+  "block_ids": [],
+  "discipline": "quotes_and_invoices",
+  "display_name": "Carpet Cleaning Booking System Quotes And Invoices Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'quotes_and_invoices' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "quotes_and_invoices"
+  ]
+}

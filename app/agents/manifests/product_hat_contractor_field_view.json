@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.contractor_field_view"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "contractor_field_view"
+      },
+      {
+        "type": "capability",
+        "value": "contractor_field_view"
+      }
+    ]
+  },
+  "agent_id": "product.hat.contractor_field_view",
+  "allowed_actions": [
+    "product.contractor_field_view"
+  ],
+  "block_ids": [
+    "auth"
+  ],
+  "discipline": "contractor_field_view",
+  "display_name": "Carpet Cleaning Booking System Contractor Field View Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'contractor_field_view' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "contractor_field_view"
+  ]
+}

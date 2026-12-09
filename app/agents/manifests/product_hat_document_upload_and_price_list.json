@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:product.hat.document_upload_and_price_list"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "document_upload_and_price_list"
+      },
+      {
+        "type": "capability",
+        "value": "document_upload_and_price_list"
+      }
+    ]
+  },
+  "agent_id": "product.hat.document_upload_and_price_list",
+  "allowed_actions": [
+    "product.document_upload_and_price_list"
+  ],
+  "block_ids": [],
+  "discipline": "document_upload_and_price_list",
+  "display_name": "Carpet Cleaning Booking System Document Upload And Price List Hat",
+  "extends": "product.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'document_upload_and_price_list' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "product",
+    "document_upload_and_price_list"
+  ]
+}

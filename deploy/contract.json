@@ -1,0 +1,71 @@
+{
+  "product_id": "product",
+  "product_name": "Carpet Cleaning Booking System",
+  "version": "1.0.0",
+  "build_level": "prototype",
+  "entrypoint": "scripts/entrypoint.sh",
+  "service": {
+    "module": "app.main:app",
+    "port": 8000,
+    "health": "/health",
+    "readiness": "fail-closed: process, persistent disk, database, alembic head"
+  },
+  "persistence": {
+    "sqlite": "STORAGE_PATH/platform.db",
+    "postgres": "DATABASE_URL",
+    "migrations": "alembic upgrade head"
+  },
+  "capabilities": [
+    "customer_records",
+    "booking_management",
+    "contractor_roster",
+    "office_dispatch_view",
+    "quotes_and_invoices",
+    "contractor_field_view",
+    "claim_pool_mode_optional",
+    "document_upload_and_price_list",
+    "audit",
+    "capture",
+    "code",
+    "config",
+    "email",
+    "team",
+    "voice",
+    "notification"
+  ],
+  "blocks": [
+    "audit",
+    "auth",
+    "capture",
+    "code",
+    "config",
+    "database",
+    "dispatch_matching",
+    "email",
+    "notification",
+    "offer_bidding",
+    "team",
+    "transaction_state_machine",
+    "vendor_catalog",
+    "voice"
+  ],
+  "ui": "app/static/index.html",
+  "required_settings": [
+    "PLATFORM_TOKEN",
+    "STORAGE_PATH"
+  ],
+  "optional_settings": [
+    "TENANT_TOKENS",
+    "PLATFORM_TENANT",
+    "DATABASE_URL",
+    "PLATFORM_COUNTRY",
+    "PLATFORM_CURRENCY",
+    "PLATFORM_TAX_RATE",
+    "PLATFORM_RATE_DEPOSIT",
+    "SMTP_HOST",
+    "SMTP_PORT",
+    "SMTP_USER",
+    "SMTP_PASSWORD",
+    "SMTP_FROM"
+  ]
+}

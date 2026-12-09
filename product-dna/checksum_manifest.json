@@ -1,0 +1,22 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "action_catalog.json": "b2c5894d7161ee0a9a5ea1cfb7ecce1137195cc34fa96ecda169e8770ede658b",
+    "agent_catalog.json": "7b15408aeaa76d1d4001d83cab761a4a94ad8503525e7e610b6cc7babf707f9b",
+    "architecture.json": "8959acb18cfd4cc1fcb453eb649e6ddc99ff2c1a9264f8378120d1e0785103b7",
+    "block_lockfile.json": "3f24d6fceb172d825afba921d602b4a96792412cabd54906eaffc68dd9f66e0a",
+    "capability_resolution.json": "a12b406d01da4563893afd8388b41a5f243fa96ca27294dc8de7db96e0386d7c",
+    "change_history.json": "cd1fe9040e4a7aca231bab819e03e0614890ae5b29c5f489a24e28805dfc3704",
+    "deployment_topology.json": "c865b0b3a24e8c461e9a7c4897aefa8be8ea0171da4cd711ab99b3793d3bd571",
+    "entity_model.json": "0a7682c1e9419a5e367f728fc8b15d0df2c268754d35305c1ec85a45083fb78d",
+    "generation_manifest.json": "163aea02e18869303c50a78e44ebce0b4d4f8b9d5a51b18633eb2d76c1bd9bc2",
+    "known_limitations.json": "60ba6d56c14b7e6776fa84f1618fc0617c905e25f18f3b5184724e27cd2361b4",
+    "product_blueprint.yaml": "e2477c0f79126917a96d8a84ee637a6f8efaeac3569ebd1142a04b1ccff712f4",
+    "security_policy.json": "afc1b928801429063c1fff4979931091aaed7fa377877c34fdbd4825ddfc2cdc",
+    "source_provenance.json": "4d93378b81425fc22e6909670f1566571e57b2d4695f428a01a5b29a76a433ac",
+    "test_catalog.json": "8d6cdf6d0e6d3ee813f1d7a747c87a837d2c4f3bd98ec81f783d85e3a5c4a4a7",
+    "workflow_catalog.json": "7919bd7ea53d9efaf88c2be99809c0aa09c513b43fc55686a25680683b29c041"
+  },
+  "read_only": true,
+  "schema_version": "1.0.0"
+}

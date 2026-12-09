@@ -1,0 +1,796 @@
+{
+  "agents": [
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "auto",
+        "put_off_by": [
+          "disable:product.base"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "unknown"
+          }
+        ]
+      },
+      "agent_id": "product.base",
+      "allowed_actions": [
+        "product.customer_records",
+        "product.booking_management",
+        "product.contractor_roster",
+        "product.office_dispatch_view",
+        "product.quotes_and_invoices",
+        "product.contractor_field_view",
+        "product.claim_pool_mode_optional",
+        "product.document_upload_and_price_list",
+        "product.audit",
+        "product.capture",
+        "product.code",
+        "product.config",
+        "product.email",
+        "product.team",
+        "product.voice",
+        "product.notification"
+      ],
+      "context_sources": [
+        {
+          "description": "Tenant/project documents via hybrid retrieval",
+          "kind": "project_documents",
+          "source_id": "project_docs"
+        }
+      ],
+      "discipline": "base",
+      "display_name": "Carpet Cleaning Booking System Base Agent",
+      "extends": null,
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "base",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "summary": "Shared product cortex adapted from RetailClient hat patterns: trusted context, ActionRegistry awareness, honesty policies. Discipline hats specialize this base \u2014 they never replace it.",
+      "tags": [
+        "base",
+        "factory-generated",
+        "product"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.customer_records"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "customer_records"
+          },
+          {
+            "type": "capability",
+            "value": "customer_records"
+          }
+        ]
+      },
+      "agent_id": "product.hat.customer_records",
+      "allowed_actions": [
+        "product.customer_records"
+      ],
+      "block_ids": [
+        "database"
+      ],
+      "discipline": "customer_records",
+      "display_name": "Carpet Cleaning Booking System Customer Records Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'customer_records' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "customer_records"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.booking_management"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "booking_management"
+          },
+          {
+            "type": "capability",
+            "value": "booking_management"
+          }
+        ]
+      },
+      "agent_id": "product.hat.booking_management",
+      "allowed_actions": [
+        "product.booking_management"
+      ],
+      "block_ids": [
+        "transaction_state_machine"
+      ],
+      "discipline": "booking_management",
+      "display_name": "Carpet Cleaning Booking System Booking Management Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'booking_management' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "booking_management"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.contractor_roster"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "contractor_roster"
+          },
+          {
+            "type": "capability",
+            "value": "contractor_roster"
+          }
+        ]
+      },
+      "agent_id": "product.hat.contractor_roster",
+      "allowed_actions": [
+        "product.contractor_roster"
+      ],
+      "block_ids": [
+        "vendor_catalog"
+      ],
+      "discipline": "contractor_roster",
+      "display_name": "Carpet Cleaning Booking System Contractor Roster Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'contractor_roster' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "contractor_roster"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.office_dispatch_view"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "office_dispatch_view"
+          },
+          {
+            "type": "capability",
+            "value": "office_dispatch_view"
+          }
+        ]
+      },
+      "agent_id": "product.hat.office_dispatch_view",
+      "allowed_actions": [
+        "product.office_dispatch_view"
+      ],
+      "block_ids": [
+        "dispatch_matching"
+      ],
+      "discipline": "office_dispatch_view",
+      "display_name": "Carpet Cleaning Booking System Office Dispatch View Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'office_dispatch_view' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "office_dispatch_view"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.quotes_and_invoices"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "quotes_and_invoices"
+          },
+          {
+            "type": "capability",
+            "value": "quotes_and_invoices"
+          }
+        ]
+      },
+      "agent_id": "product.hat.quotes_and_invoices",
+      "allowed_actions": [
+        "product.quotes_and_invoices"
+      ],
+      "block_ids": [],
+      "discipline": "quotes_and_invoices",
+      "display_name": "Carpet Cleaning Booking System Quotes And Invoices Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'quotes_and_invoices' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "quotes_and_invoices"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.contractor_field_view"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "contractor_field_view"
+          },
+          {
+            "type": "capability",
+            "value": "contractor_field_view"
+          }
+        ]
+      },
+      "agent_id": "product.hat.contractor_field_view",
+      "allowed_actions": [
+        "product.contractor_field_view"
+      ],
+      "block_ids": [
+        "auth"
+      ],
+      "discipline": "contractor_field_view",
+      "display_name": "Carpet Cleaning Booking System Contractor Field View Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'contractor_field_view' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "contractor_field_view"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.claim_pool_mode_optional"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "claim_pool_mode_optional"
+          },
+          {
+            "type": "capability",
+            "value": "claim_pool_mode_optional"
+          }
+        ]
+      },
+      "agent_id": "product.hat.claim_pool_mode_optional",
+      "allowed_actions": [
+        "product.claim_pool_mode_optional"
+      ],
+      "block_ids": [
+        "offer_bidding"
+      ],
+      "discipline": "claim_pool_mode_optional",
+      "display_name": "Carpet Cleaning Booking System Claim Pool Mode Optional Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'claim_pool_mode_optional' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "claim_pool_mode_optional"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.document_upload_and_price_list"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "document_upload_and_price_list"
+          },
+          {
+            "type": "capability",
+            "value": "document_upload_and_price_list"
+          }
+        ]
+      },
+      "agent_id": "product.hat.document_upload_and_price_list",
+      "allowed_actions": [
+        "product.document_upload_and_price_list"
+      ],
+      "block_ids": [],
+      "discipline": "document_upload_and_price_list",
+      "display_name": "Carpet Cleaning Booking System Document Upload And Price List Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'document_upload_and_price_list' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "document_upload_and_price_list"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.audit"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "audit"
+          },
+          {
+            "type": "capability",
+            "value": "audit"
+          }
+        ]
+      },
+      "agent_id": "product.hat.audit",
+      "allowed_actions": [
+        "product.audit"
+      ],
+      "block_ids": [
+        "audit"
+      ],
+      "discipline": "audit",
+      "display_name": "Carpet Cleaning Booking System Audit Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'audit' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "audit"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.capture"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "capture"
+          },
+          {
+            "type": "capability",
+            "value": "capture"
+          }
+        ]
+      },
+      "agent_id": "product.hat.capture",
+      "allowed_actions": [
+        "product.capture"
+      ],
+      "block_ids": [
+        "capture"
+      ],
+      "discipline": "capture",
+      "display_name": "Carpet Cleaning Booking System Capture Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'capture' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "capture"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.code"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "code"
+          },
+          {
+            "type": "capability",
+            "value": "code"
+          }
+        ]
+      },
+      "agent_id": "product.hat.code",
+      "allowed_actions": [
+        "product.code"
+      ],
+      "block_ids": [
+        "code"
+      ],
+      "discipline": "code",
+      "display_name": "Carpet Cleaning Booking System Code Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'code' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "code"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.config"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "config"
+          },
+          {
+            "type": "capability",
+            "value": "config"
+          }
+        ]
+      },
+      "agent_id": "product.hat.config",
+      "allowed_actions": [
+        "product.config"
+      ],
+      "block_ids": [
+        "config"
+      ],
+      "discipline": "config",
+      "display_name": "Carpet Cleaning Booking System Config Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'config' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "config"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.email"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "email"
+          },
+          {
+            "type": "capability",
+            "value": "email"
+          }
+        ]
+      },
+      "agent_id": "product.hat.email",
+      "allowed_actions": [
+        "product.email"
+      ],
+      "block_ids": [
+        "email"
+      ],
+      "discipline": "email",
+      "display_name": "Carpet Cleaning Booking System Email Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'email' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "email"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.team"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "team"
+          },
+          {
+            "type": "capability",
+            "value": "team"
+          }
+        ]
+      },
+      "agent_id": "product.hat.team",
+      "allowed_actions": [
+        "product.team"
+      ],
+      "block_ids": [
+        "team"
+      ],
+      "discipline": "team",
+      "display_name": "Carpet Cleaning Booking System Team Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'team' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "team"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.voice"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "voice"
+          },
+          {
+            "type": "capability",
+            "value": "voice"
+          }
+        ]
+      },
+      "agent_id": "product.hat.voice",
+      "allowed_actions": [
+        "product.voice"
+      ],
+      "block_ids": [
+        "voice"
+      ],
+      "discipline": "voice",
+      "display_name": "Carpet Cleaning Booking System Voice Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'voice' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "voice"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:product.hat.notification"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "notification"
+          },
+          {
+            "type": "capability",
+            "value": "notification"
+          }
+        ]
+      },
+      "agent_id": "product.hat.notification",
+      "allowed_actions": [
+        "product.notification"
+      ],
+      "block_ids": [
+        "notification"
+      ],
+      "discipline": "notification",
+      "display_name": "Carpet Cleaning Booking System Notification Hat",
+      "extends": "product.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'notification' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "product",
+        "notification"
+      ]
+    }
+  ],
+  "schema_version": "1.0.0"
+}

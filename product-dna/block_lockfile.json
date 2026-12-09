@@ -1,0 +1,63 @@
+{
+  "blocks_commit": "e5e34c7b8aaaf1e7c717fdd668679922d4f1ee50",
+  "factory_commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+  "pins": [
+    {
+      "block_id": "audit",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "auth",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "capture",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "code",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "config",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "database",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "dispatch_matching",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "email",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "notification",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "offer_bidding",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "team",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "transaction_state_machine",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "vendor_catalog",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "voice",
+      "source": "dual_registry"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

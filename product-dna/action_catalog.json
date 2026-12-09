@@ -1,0 +1,113 @@
+{
+  "actions": [
+    {
+      "block_ids": [
+        "database"
+      ],
+      "capability_id": "customer_records",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "transaction_state_machine"
+      ],
+      "capability_id": "booking_management",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "vendor_catalog"
+      ],
+      "capability_id": "contractor_roster",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "dispatch_matching"
+      ],
+      "capability_id": "office_dispatch_view",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "quotes_and_invoices",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "capability_id": "contractor_field_view",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "offer_bidding"
+      ],
+      "capability_id": "claim_pool_mode_optional",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "document_upload_and_price_list",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "audit",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "capture"
+      ],
+      "capability_id": "capture",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "capability_id": "code",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "config"
+      ],
+      "capability_id": "config",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "capability_id": "email",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "team"
+      ],
+      "capability_id": "team",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "voice"
+      ],
+      "capability_id": "voice",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "capability_id": "notification",
+      "strategy": "REUSE"
+    }
+  ],
+  "schema_version": "1.0.0"
+}
