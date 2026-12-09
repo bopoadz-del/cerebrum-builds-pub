@@ -1,0 +1,238 @@
+{
+  "build_level": "prototype",
+  "canonical_output": null,
+  "capabilities": [
+    {
+      "block_ids": [
+        "database"
+      ],
+      "connectors": [],
+      "description": "Capture a customer's name, phone, email, service address and free-text notes at the point an enquiry comes in, storing them as a persistent customer record that a booking is created against. On entry, matching phone/email/address is used to recognise a repeat customer instead of creating a duplicate",
+      "id": "customer_records",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "capture name, phone, email, service address, and notes when an enquiry comes in",
+        "deduplicated so repeat customers are recognised"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "transaction_state_machine"
+      ],
+      "connectors": [],
+      "description": "Create and track a job booking against a customer: the service requested (e.g. carpet steam clean, stain treatment), the property and rooms involved, the requested date and time, the price quoted, and the booking status. Status moves through a fixed, fail-closed lifecycle of enquiry \u2192 quoted \u2192 booke",
+      "id": "booking_management",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "create a job against a customer with the service (e.g. carpet steam clean, stain treatment), the property/rooms, the requested date and time, price quoted, and status (enquiry \u2192 quoted \u2192 booked \u2192 in progress \u2192 completed \u2192 paid)"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "vendor_catalog"
+      ],
+      "connectors": [],
+      "description": "Maintain the roster of the 10 contractors \u2014 who they are, their contact details, the services/areas they cover, and whether they are active \u2014 so that every booking can be tied to the contractor who will actually do the work. This roster is the pool the office assigns from and the pool the optional c",
+      "id": "contractor_roster",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "A roster of the 10 contractors, so every booking is tied to the contractor who will do the work"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "dispatch_matching"
+      ],
+      "connectors": [],
+      "description": "The office/dispatcher screen: a single list of incoming and upcoming jobs, showing customer, service, requested date/time, price and status, with the action to assign a given job to one of the 10 contractors. Assignment is scored on suitability (service fit, locality, current load) but the dispatche",
+      "id": "office_dispatch_view",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "a list of incoming and upcoming jobs, and a way to assign a job to one of the 10 contractors",
+        "build the office-assign path and leave the claim path as a clearly marked option"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Generate a quote and an invoice from an existing booking, carrying the customer, service, rooms, quoted price, GST line and totals. Tax treatment is configuration, not code: whether GST applies, its rate, whether prices are GST-inclusive or exclusive, whether a deposit is taken up front and at what ",
+      "id": "quotes_and_invoices",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "generate a quote and invoice from the booking",
+        "including GST on top of the quoted price if the business charges GST",
+        "GST treatment and any up-front deposit are unconfirmed and must be configurable, not hard-coded",
+        "every money field, tax calculation and invoice must carry the currency as configuration \u2014 do not assume AUD anywhere in the code or the brief"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "connectors": [],
+      "description": "A signed-in contractor view, usable on a phone, that shows only that contractor's assigned jobs \u2014 customer name, service address, contact number, requested date/time, service and current status \u2014 with authentication and scoping so a contractor cannot read another contractor's jobs or the full custom",
+      "id": "contractor_field_view",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "the contractor sees their assigned jobs with the customer's address and contact number"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "offer_bidding"
+      ],
+      "connectors": [],
+      "description": "OPTIONAL \u2014 CONFIRM BEFORE BUILD. A pool/claim mode as an alternative to office assignment: an unassigned booking is offered to the contractor pool, and the first eligible contractor to accept it on their phone takes it. Built as a switchable alternative to office assignment, never replacing it, and ",
+      "id": "claim_pool_mode_optional",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "a claim/pool mode where a booking is offered to the contractors and one of them accepts it on their phone, instead of the office assigning it",
+        "The user did not say which of these two they want, so build the office-assign path and leave the claim path as a clearly marked option"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "A document upload slot where the business can attach a price list, service menu or cleaning procedures file once it supplies one; the file is ingested and indexed, and the same capability then answers pricing and procedure questions from that uploaded content with sources. When nothing has been uplo",
+      "id": "document_upload_and_price_list",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "the user did not confirm whether they have a price list, service menu or cleaning procedures to upload",
+        "Build a document upload slot so a price list/procedures file can be attached and used for pricing and answers once supplied"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "connectors": [],
+      "description": "Audit capability (reused from the block store)",
+      "id": "audit",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "capture"
+      ],
+      "connectors": [],
+      "description": "Capture capability (reused from the block store)",
+      "id": "capture",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "connectors": [],
+      "description": "Code capability (reused from the block store)",
+      "id": "code",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "config"
+      ],
+      "connectors": [],
+      "description": "Config capability (reused from the block store)",
+      "id": "config",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "connectors": [],
+      "description": "Email capability (reused from the block store)",
+      "id": "email",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "team"
+      ],
+      "connectors": [],
+      "description": "Team capability (reused from the block store)",
+      "id": "team",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "voice"
+      ],
+      "connectors": [],
+      "description": "Voice capability (reused from the block store)",
+      "id": "voice",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "connectors": [],
+      "description": "Notification capability (reused from the block store)",
+      "id": "notification",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    }
+  ],
+  "connectors": [],
+  "delivery_format": "zip",
+  "drafting_mode": "architect_llm",
+  "drafting_note": "inventory: 'product' is not on the declared-ready list (construction, finance, finance_ops, hotel_management, insurance, retail); the Store kit for this vertical is unverified \u2014 domain depth not guaranteed",
+  "edge_profile": "standard",
+  "factory_scenario": "CREATE_PRODUCT",
+  "golden_suggestion": null,
+  "human_authority": true,
+  "locale": null,
+  "n_required": 16,
+  "product_id": "product",
+  "product_name": "Carpet Cleaning Booking System",
+  "schema_version": "product_blueprint.v1",
+  "serves_verticals": [],
+  "summary": "A booking and customer-record platform for a carpet cleaning business that runs on a network of 10 contractors. It captures an enquiry's customer details once (name, phone, email, service address, notes) and recognises repeat customers, then records a job booking against them \u2014 service, property/rooms, requested date and time, quoted price, and a status that moves from enquiry through quoted, booked, in progress, completed and paid. Every booking is tied to one of the 10 contractors, either by t",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "product"
+}
