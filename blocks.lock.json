@@ -1,0 +1,330 @@
+{
+  "blocks": {
+    "audit": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/audit",
+      "source": "cerebrum-blocks"
+    },
+    "auth": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/auth",
+      "source": "cerebrum-blocks"
+    },
+    "capture": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/capture",
+      "source": "cerebrum-blocks"
+    },
+    "code": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/code",
+      "source": "cerebrum-blocks"
+    },
+    "config": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/config",
+      "source": "cerebrum-blocks"
+    },
+    "database": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/database",
+      "source": "cerebrum-blocks"
+    },
+    "dispatch_matching": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/dispatch_matching",
+      "source": "cerebrum-blocks"
+    },
+    "email": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/email",
+      "source": "cerebrum-blocks"
+    },
+    "notification": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/notification",
+      "source": "cerebrum-blocks"
+    },
+    "offer_bidding": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/offer_bidding",
+      "source": "cerebrum-blocks"
+    },
+    "team": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/team",
+      "source": "cerebrum-blocks"
+    },
+    "transaction_state_machine": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/transaction_state_machine",
+      "source": "cerebrum-blocks"
+    },
+    "vendor_catalog": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/vendor_catalog",
+      "source": "cerebrum-blocks"
+    },
+    "voice": {
+      "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/voice",
+      "source": "cerebrum-blocks"
+    }
+  },
+  "kits": {
+    "platform": {
+      "blocks": [
+        "audit",
+        "auth",
+        "capture",
+        "code",
+        "config",
+        "database",
+        "dispatch_matching",
+        "email",
+        "notification",
+        "offer_bidding",
+        "team",
+        "transaction_state_machine",
+        "vendor_catalog",
+        "voice"
+      ],
+      "files_copied": 0,
+      "path": "kits/platform",
+      "source": "synthesized-from-factory-shelf"
+    }
+  },
+  "runtime": {
+    "commit": "3c7b54e6e218c9bc7a85ffd2214395755e124f70",
+    "files": [
+      "vendor/cerebrum/__init__.py",
+      "vendor/cerebrum/blocks/__init__.py",
+      "vendor/cerebrum/blocks/audit.py",
+      "vendor/cerebrum/blocks/audit_chain.py",
+      "vendor/cerebrum/blocks/auth.py",
+      "vendor/cerebrum/blocks/code.py",
+      "vendor/cerebrum/blocks/config.py",
+      "vendor/cerebrum/blocks/database.py",
+      "vendor/cerebrum/blocks/dispatch_matching.py",
+      "vendor/cerebrum/blocks/email.py",
+      "vendor/cerebrum/blocks/notification.py",
+      "vendor/cerebrum/blocks/offer_bidding.py",
+      "vendor/cerebrum/blocks/team.py",
+      "vendor/cerebrum/blocks/transaction_state_machine.py",
+      "vendor/cerebrum/blocks/vendor_catalog.py",
+      "vendor/cerebrum/blocks/voice.py",
+      "vendor/cerebrum/core/__init__.py",
+      "vendor/cerebrum/core/activation.py",
+      "vendor/cerebrum/core/http_errors.py",
+      "vendor/cerebrum/core/input_adapter.py",
+      "vendor/cerebrum/core/metric_utils.py",
+      "vendor/cerebrum/core/schema_registry.py",
+      "vendor/cerebrum/core/typed_block.py",
+      "vendor/cerebrum/core/universal_base.py",
+      "vendor/cerebrum/core/url_guard.py"
+    ],
+    "for_blocks": [
+      "audit",
+      "auth",
+      "code",
+      "config",
+      "database",
+      "dispatch_matching",
+      "email",
+      "notification",
+      "offer_bidding",
+      "team",
+      "transaction_state_machine",
+      "vendor_catalog",
+      "voice"
+    ],
+    "lazy_foreign_imports": [
+      "vendor/cerebrum/blocks/notification.py: app.dependencies"
+    ],
+    "path": "vendor/cerebrum",
+    "source": "cerebrum-blocks"
+  },
+  "schema": "blocks.lock.v1"
+}
