@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.upload_file_storage"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "upload_file_storage"
+      },
+      {
+        "type": "capability",
+        "value": "upload_file_storage"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.upload_file_storage",
+  "allowed_actions": [
+    "construction.upload_file_storage"
+  ],
+  "block_ids": [
+    "storage"
+  ],
+  "discipline": "upload_file_storage",
+  "display_name": "Melbourne Construction Prototype Upload File Storage Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'upload_file_storage' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "upload_file_storage"
+  ]
+}

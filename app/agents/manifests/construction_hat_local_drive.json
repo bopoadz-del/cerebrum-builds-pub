@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.local_drive"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "local_drive"
+      },
+      {
+        "type": "capability",
+        "value": "local_drive"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.local_drive",
+  "allowed_actions": [
+    "construction.local_drive"
+  ],
+  "block_ids": [
+    "local_drive"
+  ],
+  "discipline": "local_drive",
+  "display_name": "Melbourne Construction Prototype Local Drive Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'local_drive' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "local_drive"
+  ]
+}

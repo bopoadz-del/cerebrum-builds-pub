@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.primavera_parser"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "primavera_parser"
+      },
+      {
+        "type": "capability",
+        "value": "primavera_parser"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.primavera_parser",
+  "allowed_actions": [
+    "construction.primavera_parser"
+  ],
+  "block_ids": [
+    "primavera_parser"
+  ],
+  "discipline": "primavera_parser",
+  "display_name": "Melbourne Construction Prototype Primavera Parser Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'primavera_parser' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "primavera_parser"
+  ]
+}

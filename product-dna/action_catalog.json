@@ -1,0 +1,241 @@
+{
+  "actions": [
+    {
+      "block_ids": [
+        "database"
+      ],
+      "capability_id": "project_site_register",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "database"
+      ],
+      "capability_id": "defects_site_qa_log",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "knowledge"
+      ],
+      "capability_id": "document_qa_grounded",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "capability_id": "team_accounts_login",
+      "strategy": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "capability_id": "change_audit_trail",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "storage"
+      ],
+      "capability_id": "upload_file_storage",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "capability_id": "simple_site_alerts",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "billing"
+      ],
+      "capability_id": "billing",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "bim"
+      ],
+      "capability_id": "bim",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "bim_extractor"
+      ],
+      "capability_id": "bim_extractor",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "boq_processor"
+      ],
+      "capability_id": "boq_processor",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "capability_id": "code",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction"
+      ],
+      "capability_id": "construction",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction_advisor"
+      ],
+      "capability_id": "construction_advisor",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction_v2"
+      ],
+      "capability_id": "construction_v2",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "dashboard"
+      ],
+      "capability_id": "dashboard",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "drawing_qto"
+      ],
+      "capability_id": "drawing_qto",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "capability_id": "email",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "formula_executor"
+      ],
+      "capability_id": "formula_executor",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "historical_benchmark"
+      ],
+      "capability_id": "historical_benchmark",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "image"
+      ],
+      "capability_id": "image",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "jetson_gateway"
+      ],
+      "capability_id": "jetson_gateway",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "learning_engine"
+      ],
+      "capability_id": "learning_engine",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "microsoft_365"
+      ],
+      "capability_id": "microsoft_365",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "ocr"
+      ],
+      "capability_id": "ocr",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "pdf"
+      ],
+      "capability_id": "pdf",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "primavera_parser"
+      ],
+      "capability_id": "primavera_parser",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "project_reasoner"
+      ],
+      "capability_id": "project_reasoner",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "recommendation_template"
+      ],
+      "capability_id": "recommendation_template",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "smart_orchestrator"
+      ],
+      "capability_id": "smart_orchestrator",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "spec_analyzer"
+      ],
+      "capability_id": "spec_analyzer",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "sympy_reasoning"
+      ],
+      "capability_id": "sympy_reasoning",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "team"
+      ],
+      "capability_id": "team",
+      "strategy": "REUSE"
+    },
+    {
+      "block_ids": [
+        "local_drive"
+      ],
+      "capability_id": "local_drive",
+      "strategy": "REUSE"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

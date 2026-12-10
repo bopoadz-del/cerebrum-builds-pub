@@ -1,0 +1,366 @@
+schema_version: product_blueprint.v1
+product_id: construction
+product_name: Melbourne Construction Prototype
+vertical: construction
+summary: 'A minimal construction platform prototype for a small Melbourne site team
+  — one site supervisor and one project manager, single organisation, a few accounts,
+  one to a few live projects. It does exactly three things: a project and site register
+  with a dashboard of that project''s open items; a defects/site QA log (observation
+  or defect with trade, level/grid, priority, assignee, photo, open/in-progress/closed
+  status and close-out note, filterable by project/status/trade and exportable); and
+  docume'
+capabilities:
+- id: project_site_register
+  description: 'Create and hold a project record — name, site address/suburb, client,
+    start date, current stage — for each live Melbourne project, and show a dashboard
+    list of that project''s open items (open defects/observations and outstanding
+    document questions) so the supervisor and project manager can see what '
+  block_ids:
+  - database
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements:
+  - create a project (name, site address/suburb, client, start date, current stage)
+  - see a dashboard list of that project's open items
+- id: defects_site_qa_log
+  description: 'Raise and track site observations and defects against a project: description,
+    trade/discipline, level or grid reference, priority, assignee, photo attachment,
+    and status open / in progress / closed with a close-out note and date. The log
+    can be filtered by project, status and trade, and the filtered'
+  block_ids:
+  - database
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements:
+  - raise an observation or defect with description, trade/discipline, level or grid
+    reference, priority, assignee, photo attachment, and status (open / in progress
+    / closed) with close-out note and date
+  - Filter by project, status and trade
+  - export the list
+- id: document_qa_grounded
+  description: Upload drawing PDFs, spec sections and ITP/safety procedures for a
+    project, then ask plain-language questions and get answers grounded only in those
+    uploaded documents with the source document and page cited; refuses when the answer
+    is not present in the uploaded documents.
+  block_ids:
+  - knowledge
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements:
+  - upload drawing PDFs, spec sections and ITP/safety procedures, then ask plain-language
+    questions and get answers grounded in those documents with the source document
+    and page cited
+  - refuse when the answer is not in the uploaded documents
+- id: team_accounts_login
+  description: Accounts and login for the small site team — a single organisation
+    with a handful of accounts, so every action taken in the platform is attributable
+    to a named supervisor or project manager.
+  block_ids: []
+  kit_ids: []
+  strategy_hint: GENERATE
+  required: true
+  connectors: []
+  requirements:
+  - user accounts/login for the small team
+  - single organisation, a handful of accounts
+- id: change_audit_trail
+  description: Tamper-evident audit trail recording who changed what — project records,
+    defect status changes and close-outs, uploads and document deletions — with hash
+    chaining and retention so the site team can answer 'who changed this and when'.
+  block_ids:
+  - audit
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements:
+  - audit trail of who changed what
+- id: upload_file_storage
+  description: Platform-owned file storage for everything uploaded — drawing PDFs,
+    spec sections, ITP/safety procedures, and defect photo attachments — listed, read
+    and written inside the platform's own storage with no external drive.
+  block_ids:
+  - storage
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements:
+  - file storage for uploads and photos
+  - Files live in the platform's own storage
+- id: simple_site_alerts
+  description: Send simple email/notification alerts to the team — for example a defect
+    assigned to a supervisor or a status change — over email or a webhook channel.
+  block_ids:
+  - notification
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements:
+  - email/notification used for simple alerts
+- id: billing
+  description: Billing capability (reused from the block store)
+  block_ids:
+  - billing
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: bim
+  description: Bim capability (reused from the block store)
+  block_ids:
+  - bim
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: bim_extractor
+  description: Bim Extractor capability (reused from the block store)
+  block_ids:
+  - bim_extractor
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: boq_processor
+  description: Boq Processor capability (reused from the block store)
+  block_ids:
+  - boq_processor
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: code
+  description: Code capability (reused from the block store)
+  block_ids:
+  - code
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: construction
+  description: Construction capability (reused from the block store)
+  block_ids:
+  - construction
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: construction_advisor
+  description: Construction Advisor capability (reused from the block store)
+  block_ids:
+  - construction_advisor
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: construction_v2
+  description: Construction V2 capability (reused from the block store)
+  block_ids:
+  - construction_v2
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: dashboard
+  description: Dashboard capability (reused from the block store)
+  block_ids:
+  - dashboard
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: drawing_qto
+  description: Drawing Qto capability (reused from the block store)
+  block_ids:
+  - drawing_qto
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: email
+  description: Email capability (reused from the block store)
+  block_ids:
+  - email
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: formula_executor
+  description: Formula Executor capability (reused from the block store)
+  block_ids:
+  - formula_executor
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: historical_benchmark
+  description: Historical Benchmark capability (reused from the block store)
+  block_ids:
+  - historical_benchmark
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: image
+  description: Image capability (reused from the block store)
+  block_ids:
+  - image
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: jetson_gateway
+  description: Jetson Gateway capability (reused from the block store)
+  block_ids:
+  - jetson_gateway
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: learning_engine
+  description: Learning Engine capability (reused from the block store)
+  block_ids:
+  - learning_engine
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: microsoft_365
+  description: Microsoft 365 capability (reused from the block store)
+  block_ids:
+  - microsoft_365
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: ocr
+  description: Ocr capability (reused from the block store)
+  block_ids:
+  - ocr
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: pdf
+  description: Pdf capability (reused from the block store)
+  block_ids:
+  - pdf
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: primavera_parser
+  description: Primavera Parser capability (reused from the block store)
+  block_ids:
+  - primavera_parser
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: project_reasoner
+  description: Project Reasoner capability (reused from the block store)
+  block_ids:
+  - project_reasoner
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: recommendation_template
+  description: Recommendation Template capability (reused from the block store)
+  block_ids:
+  - recommendation_template
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: smart_orchestrator
+  description: Smart Orchestrator capability (reused from the block store)
+  block_ids:
+  - smart_orchestrator
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: spec_analyzer
+  description: Spec Analyzer capability (reused from the block store)
+  block_ids:
+  - spec_analyzer
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: sympy_reasoning
+  description: Sympy Reasoning capability (reused from the block store)
+  block_ids:
+  - sympy_reasoning
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: team
+  description: Team capability (reused from the block store)
+  block_ids:
+  - team
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+- id: local_drive
+  description: Local Drive capability (reused from the block store)
+  block_ids:
+  - local_drive
+  kit_ids: []
+  strategy_hint: REUSE
+  required: true
+  connectors: []
+  requirements: []
+ui_modules:
+- command_center
+- operational_chat
+- resident_engineer
+connectors: []
+edge_profile: standard
+serves_verticals: []
+canonical_output: null
+build_level: prototype
+human_authority: true
+factory_scenario: CREATE_PRODUCT
+drafting_mode: architect_llm
+drafting_note: null
+golden_suggestion: null
+delivery_format: zip
+locale: null

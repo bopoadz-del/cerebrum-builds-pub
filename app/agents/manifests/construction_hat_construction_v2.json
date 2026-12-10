@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.construction_v2"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "construction_v2"
+      },
+      {
+        "type": "capability",
+        "value": "construction_v2"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.construction_v2",
+  "allowed_actions": [
+    "construction.construction_v2"
+  ],
+  "block_ids": [
+    "construction_v2"
+  ],
+  "discipline": "construction_v2",
+  "display_name": "Melbourne Construction Prototype Construction V2 Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'construction_v2' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "construction_v2"
+  ]
+}

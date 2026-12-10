@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.spec_analyzer"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "spec_analyzer"
+      },
+      {
+        "type": "capability",
+        "value": "spec_analyzer"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.spec_analyzer",
+  "allowed_actions": [
+    "construction.spec_analyzer"
+  ],
+  "block_ids": [
+    "spec_analyzer"
+  ],
+  "discipline": "spec_analyzer",
+  "display_name": "Melbourne Construction Prototype Spec Analyzer Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'spec_analyzer' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "spec_analyzer"
+  ]
+}

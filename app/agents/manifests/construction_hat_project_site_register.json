@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.project_site_register"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "project_site_register"
+      },
+      {
+        "type": "capability",
+        "value": "project_site_register"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.project_site_register",
+  "allowed_actions": [
+    "construction.project_site_register"
+  ],
+  "block_ids": [
+    "database"
+  ],
+  "discipline": "project_site_register",
+  "display_name": "Melbourne Construction Prototype Project Site Register Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'project_site_register' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "project_site_register"
+  ]
+}

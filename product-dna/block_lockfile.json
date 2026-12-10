@@ -1,0 +1,135 @@
+{
+  "blocks_commit": "e5e34c7b8aaaf1e7c717fdd668679922d4f1ee50",
+  "factory_commit": "0c95961475e43fd9dcff609d79cf81d066f09f3f",
+  "pins": [
+    {
+      "block_id": "audit",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "billing",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "bim",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "bim_extractor",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "boq_processor",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "code",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "construction",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "construction_advisor",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "construction_v2",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "dashboard",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "database",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "drawing_qto",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "email",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "formula_executor",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "historical_benchmark",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "image",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "jetson_gateway",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "knowledge",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "learning_engine",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "local_drive",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "microsoft_365",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "notification",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "ocr",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "pdf",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "primavera_parser",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "project_reasoner",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "recommendation_template",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "smart_orchestrator",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "spec_analyzer",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "storage",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "sympy_reasoning",
+      "source": "dual_registry"
+    },
+    {
+      "block_id": "team",
+      "source": "dual_registry"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

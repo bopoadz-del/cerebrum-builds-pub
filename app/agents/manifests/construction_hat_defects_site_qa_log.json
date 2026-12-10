@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.defects_site_qa_log"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "defects_site_qa_log"
+      },
+      {
+        "type": "capability",
+        "value": "defects_site_qa_log"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.defects_site_qa_log",
+  "allowed_actions": [
+    "construction.defects_site_qa_log"
+  ],
+  "block_ids": [
+    "database"
+  ],
+  "discipline": "defects_site_qa_log",
+  "display_name": "Melbourne Construction Prototype Defects Site Qa Log Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'defects_site_qa_log' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "defects_site_qa_log"
+  ]
+}

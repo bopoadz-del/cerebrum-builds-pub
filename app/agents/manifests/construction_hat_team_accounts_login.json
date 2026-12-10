@@ -1,0 +1,44 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.team_accounts_login"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "team_accounts_login"
+      },
+      {
+        "type": "capability",
+        "value": "team_accounts_login"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.team_accounts_login",
+  "allowed_actions": [
+    "construction.team_accounts_login"
+  ],
+  "block_ids": [],
+  "discipline": "team_accounts_login",
+  "display_name": "Melbourne Construction Prototype Team Accounts Login Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "GENERATE",
+  "summary": "Specialized hat for capability 'team_accounts_login' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "team_accounts_login"
+  ]
+}

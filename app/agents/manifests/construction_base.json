@@ -1,0 +1,77 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "auto",
+    "put_off_by": [
+      "disable:construction.base"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "unknown"
+      }
+    ]
+  },
+  "agent_id": "construction.base",
+  "allowed_actions": [
+    "construction.project_site_register",
+    "construction.defects_site_qa_log",
+    "construction.document_qa_grounded",
+    "construction.team_accounts_login",
+    "construction.change_audit_trail",
+    "construction.upload_file_storage",
+    "construction.simple_site_alerts",
+    "construction.billing",
+    "construction.bim",
+    "construction.bim_extractor",
+    "construction.boq_processor",
+    "construction.code",
+    "construction.construction",
+    "construction.construction_advisor",
+    "construction.construction_v2",
+    "construction.dashboard",
+    "construction.drawing_qto",
+    "construction.email",
+    "construction.formula_executor",
+    "construction.historical_benchmark",
+    "construction.image",
+    "construction.jetson_gateway",
+    "construction.learning_engine",
+    "construction.microsoft_365",
+    "construction.ocr",
+    "construction.pdf",
+    "construction.primavera_parser",
+    "construction.project_reasoner",
+    "construction.recommendation_template",
+    "construction.smart_orchestrator",
+    "construction.spec_analyzer",
+    "construction.sympy_reasoning",
+    "construction.team",
+    "construction.local_drive"
+  ],
+  "context_sources": [
+    {
+      "description": "Tenant/project documents via hybrid retrieval",
+      "kind": "project_documents",
+      "source_id": "project_docs"
+    }
+  ],
+  "discipline": "base",
+  "display_name": "Melbourne Construction Prototype Base Agent",
+  "extends": null,
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "base",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "summary": "Shared product cortex adapted from RetailClient hat patterns: trusted context, ActionRegistry awareness, honesty policies. Discipline hats specialize this base \u2014 they never replace it.",
+  "tags": [
+    "base",
+    "factory-generated",
+    "construction"
+  ]
+}

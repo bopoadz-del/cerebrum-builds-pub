@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.formula_executor"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "formula_executor"
+      },
+      {
+        "type": "capability",
+        "value": "formula_executor"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.formula_executor",
+  "allowed_actions": [
+    "construction.formula_executor"
+  ],
+  "block_ids": [
+    "formula_executor"
+  ],
+  "discipline": "formula_executor",
+  "display_name": "Melbourne Construction Prototype Formula Executor Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'formula_executor' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "formula_executor"
+  ]
+}

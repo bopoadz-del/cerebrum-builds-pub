@@ -1,0 +1,1644 @@
+{
+  "agents": [
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "auto",
+        "put_off_by": [
+          "disable:construction.base"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "unknown"
+          }
+        ]
+      },
+      "agent_id": "construction.base",
+      "allowed_actions": [
+        "construction.project_site_register",
+        "construction.defects_site_qa_log",
+        "construction.document_qa_grounded",
+        "construction.team_accounts_login",
+        "construction.change_audit_trail",
+        "construction.upload_file_storage",
+        "construction.simple_site_alerts",
+        "construction.billing",
+        "construction.bim",
+        "construction.bim_extractor",
+        "construction.boq_processor",
+        "construction.code",
+        "construction.construction",
+        "construction.construction_advisor",
+        "construction.construction_v2",
+        "construction.dashboard",
+        "construction.drawing_qto",
+        "construction.email",
+        "construction.formula_executor",
+        "construction.historical_benchmark",
+        "construction.image",
+        "construction.jetson_gateway",
+        "construction.learning_engine",
+        "construction.microsoft_365",
+        "construction.ocr",
+        "construction.pdf",
+        "construction.primavera_parser",
+        "construction.project_reasoner",
+        "construction.recommendation_template",
+        "construction.smart_orchestrator",
+        "construction.spec_analyzer",
+        "construction.sympy_reasoning",
+        "construction.team",
+        "construction.local_drive"
+      ],
+      "context_sources": [
+        {
+          "description": "Tenant/project documents via hybrid retrieval",
+          "kind": "project_documents",
+          "source_id": "project_docs"
+        }
+      ],
+      "discipline": "base",
+      "display_name": "Melbourne Construction Prototype Base Agent",
+      "extends": null,
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "base",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "summary": "Shared product cortex adapted from RetailClient hat patterns: trusted context, ActionRegistry awareness, honesty policies. Discipline hats specialize this base \u2014 they never replace it.",
+      "tags": [
+        "base",
+        "factory-generated",
+        "construction"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.project_site_register"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "project_site_register"
+          },
+          {
+            "type": "capability",
+            "value": "project_site_register"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.project_site_register",
+      "allowed_actions": [
+        "construction.project_site_register"
+      ],
+      "block_ids": [
+        "database"
+      ],
+      "discipline": "project_site_register",
+      "display_name": "Melbourne Construction Prototype Project Site Register Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'project_site_register' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "project_site_register"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.defects_site_qa_log"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "defects_site_qa_log"
+          },
+          {
+            "type": "capability",
+            "value": "defects_site_qa_log"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.defects_site_qa_log",
+      "allowed_actions": [
+        "construction.defects_site_qa_log"
+      ],
+      "block_ids": [
+        "database"
+      ],
+      "discipline": "defects_site_qa_log",
+      "display_name": "Melbourne Construction Prototype Defects Site Qa Log Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'defects_site_qa_log' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "defects_site_qa_log"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.document_qa_grounded"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "document_qa_grounded"
+          },
+          {
+            "type": "capability",
+            "value": "document_qa_grounded"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.document_qa_grounded",
+      "allowed_actions": [
+        "construction.document_qa_grounded"
+      ],
+      "block_ids": [
+        "knowledge"
+      ],
+      "discipline": "document_qa_grounded",
+      "display_name": "Melbourne Construction Prototype Document Qa Grounded Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'document_qa_grounded' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "document_qa_grounded"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.team_accounts_login"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "team_accounts_login"
+          },
+          {
+            "type": "capability",
+            "value": "team_accounts_login"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.team_accounts_login",
+      "allowed_actions": [
+        "construction.team_accounts_login"
+      ],
+      "block_ids": [],
+      "discipline": "team_accounts_login",
+      "display_name": "Melbourne Construction Prototype Team Accounts Login Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "GENERATE",
+      "summary": "Specialized hat for capability 'team_accounts_login' (strategy=GENERATE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "team_accounts_login"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.change_audit_trail"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "change_audit_trail"
+          },
+          {
+            "type": "capability",
+            "value": "change_audit_trail"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.change_audit_trail",
+      "allowed_actions": [
+        "construction.change_audit_trail"
+      ],
+      "block_ids": [
+        "audit"
+      ],
+      "discipline": "change_audit_trail",
+      "display_name": "Melbourne Construction Prototype Change Audit Trail Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'change_audit_trail' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "change_audit_trail"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.upload_file_storage"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "upload_file_storage"
+          },
+          {
+            "type": "capability",
+            "value": "upload_file_storage"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.upload_file_storage",
+      "allowed_actions": [
+        "construction.upload_file_storage"
+      ],
+      "block_ids": [
+        "storage"
+      ],
+      "discipline": "upload_file_storage",
+      "display_name": "Melbourne Construction Prototype Upload File Storage Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'upload_file_storage' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "upload_file_storage"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.simple_site_alerts"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "simple_site_alerts"
+          },
+          {
+            "type": "capability",
+            "value": "simple_site_alerts"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.simple_site_alerts",
+      "allowed_actions": [
+        "construction.simple_site_alerts"
+      ],
+      "block_ids": [
+        "notification"
+      ],
+      "discipline": "simple_site_alerts",
+      "display_name": "Melbourne Construction Prototype Simple Site Alerts Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'simple_site_alerts' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "simple_site_alerts"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.billing"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "billing"
+          },
+          {
+            "type": "capability",
+            "value": "billing"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.billing",
+      "allowed_actions": [
+        "construction.billing"
+      ],
+      "block_ids": [
+        "billing"
+      ],
+      "discipline": "billing",
+      "display_name": "Melbourne Construction Prototype Billing Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'billing' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "billing"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.bim"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "bim"
+          },
+          {
+            "type": "capability",
+            "value": "bim"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.bim",
+      "allowed_actions": [
+        "construction.bim"
+      ],
+      "block_ids": [
+        "bim"
+      ],
+      "discipline": "bim",
+      "display_name": "Melbourne Construction Prototype Bim Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'bim' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "bim"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.bim_extractor"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "bim_extractor"
+          },
+          {
+            "type": "capability",
+            "value": "bim_extractor"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.bim_extractor",
+      "allowed_actions": [
+        "construction.bim_extractor"
+      ],
+      "block_ids": [
+        "bim_extractor"
+      ],
+      "discipline": "bim_extractor",
+      "display_name": "Melbourne Construction Prototype Bim Extractor Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'bim_extractor' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "bim_extractor"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.boq_processor"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "boq_processor"
+          },
+          {
+            "type": "capability",
+            "value": "boq_processor"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.boq_processor",
+      "allowed_actions": [
+        "construction.boq_processor"
+      ],
+      "block_ids": [
+        "boq_processor"
+      ],
+      "discipline": "boq_processor",
+      "display_name": "Melbourne Construction Prototype Boq Processor Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'boq_processor' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "boq_processor"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.code"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "code"
+          },
+          {
+            "type": "capability",
+            "value": "code"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.code",
+      "allowed_actions": [
+        "construction.code"
+      ],
+      "block_ids": [
+        "code"
+      ],
+      "discipline": "code",
+      "display_name": "Melbourne Construction Prototype Code Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'code' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "code"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.construction"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "construction"
+          },
+          {
+            "type": "capability",
+            "value": "construction"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.construction",
+      "allowed_actions": [
+        "construction.construction"
+      ],
+      "block_ids": [
+        "construction"
+      ],
+      "discipline": "construction",
+      "display_name": "Melbourne Construction Prototype Construction Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'construction' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "construction"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.construction_advisor"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "construction_advisor"
+          },
+          {
+            "type": "capability",
+            "value": "construction_advisor"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.construction_advisor",
+      "allowed_actions": [
+        "construction.construction_advisor"
+      ],
+      "block_ids": [
+        "construction_advisor"
+      ],
+      "discipline": "construction_advisor",
+      "display_name": "Melbourne Construction Prototype Construction Advisor Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'construction_advisor' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "construction_advisor"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.construction_v2"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "construction_v2"
+          },
+          {
+            "type": "capability",
+            "value": "construction_v2"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.construction_v2",
+      "allowed_actions": [
+        "construction.construction_v2"
+      ],
+      "block_ids": [
+        "construction_v2"
+      ],
+      "discipline": "construction_v2",
+      "display_name": "Melbourne Construction Prototype Construction V2 Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'construction_v2' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "construction_v2"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.dashboard"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "dashboard"
+          },
+          {
+            "type": "capability",
+            "value": "dashboard"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.dashboard",
+      "allowed_actions": [
+        "construction.dashboard"
+      ],
+      "block_ids": [
+        "dashboard"
+      ],
+      "discipline": "dashboard",
+      "display_name": "Melbourne Construction Prototype Dashboard Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'dashboard' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "dashboard"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.drawing_qto"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "drawing_qto"
+          },
+          {
+            "type": "capability",
+            "value": "drawing_qto"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.drawing_qto",
+      "allowed_actions": [
+        "construction.drawing_qto"
+      ],
+      "block_ids": [
+        "drawing_qto"
+      ],
+      "discipline": "drawing_qto",
+      "display_name": "Melbourne Construction Prototype Drawing Qto Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'drawing_qto' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "drawing_qto"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.email"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "email"
+          },
+          {
+            "type": "capability",
+            "value": "email"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.email",
+      "allowed_actions": [
+        "construction.email"
+      ],
+      "block_ids": [
+        "email"
+      ],
+      "discipline": "email",
+      "display_name": "Melbourne Construction Prototype Email Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'email' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "email"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.formula_executor"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "formula_executor"
+          },
+          {
+            "type": "capability",
+            "value": "formula_executor"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.formula_executor",
+      "allowed_actions": [
+        "construction.formula_executor"
+      ],
+      "block_ids": [
+        "formula_executor"
+      ],
+      "discipline": "formula_executor",
+      "display_name": "Melbourne Construction Prototype Formula Executor Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'formula_executor' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "formula_executor"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.historical_benchmark"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "historical_benchmark"
+          },
+          {
+            "type": "capability",
+            "value": "historical_benchmark"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.historical_benchmark",
+      "allowed_actions": [
+        "construction.historical_benchmark"
+      ],
+      "block_ids": [
+        "historical_benchmark"
+      ],
+      "discipline": "historical_benchmark",
+      "display_name": "Melbourne Construction Prototype Historical Benchmark Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'historical_benchmark' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "historical_benchmark"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.image"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "image"
+          },
+          {
+            "type": "capability",
+            "value": "image"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.image",
+      "allowed_actions": [
+        "construction.image"
+      ],
+      "block_ids": [
+        "image"
+      ],
+      "discipline": "image",
+      "display_name": "Melbourne Construction Prototype Image Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'image' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "image"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.jetson_gateway"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "jetson_gateway"
+          },
+          {
+            "type": "capability",
+            "value": "jetson_gateway"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.jetson_gateway",
+      "allowed_actions": [
+        "construction.jetson_gateway"
+      ],
+      "block_ids": [
+        "jetson_gateway"
+      ],
+      "discipline": "jetson_gateway",
+      "display_name": "Melbourne Construction Prototype Jetson Gateway Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'jetson_gateway' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "jetson_gateway"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.learning_engine"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "learning_engine"
+          },
+          {
+            "type": "capability",
+            "value": "learning_engine"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.learning_engine",
+      "allowed_actions": [
+        "construction.learning_engine"
+      ],
+      "block_ids": [
+        "learning_engine"
+      ],
+      "discipline": "learning_engine",
+      "display_name": "Melbourne Construction Prototype Learning Engine Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'learning_engine' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "learning_engine"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.microsoft_365"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "microsoft_365"
+          },
+          {
+            "type": "capability",
+            "value": "microsoft_365"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.microsoft_365",
+      "allowed_actions": [
+        "construction.microsoft_365"
+      ],
+      "block_ids": [
+        "microsoft_365"
+      ],
+      "discipline": "microsoft_365",
+      "display_name": "Melbourne Construction Prototype Microsoft 365 Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'microsoft_365' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "microsoft_365"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.ocr"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "ocr"
+          },
+          {
+            "type": "capability",
+            "value": "ocr"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.ocr",
+      "allowed_actions": [
+        "construction.ocr"
+      ],
+      "block_ids": [
+        "ocr"
+      ],
+      "discipline": "ocr",
+      "display_name": "Melbourne Construction Prototype Ocr Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'ocr' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "ocr"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.pdf"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "pdf"
+          },
+          {
+            "type": "capability",
+            "value": "pdf"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.pdf",
+      "allowed_actions": [
+        "construction.pdf"
+      ],
+      "block_ids": [
+        "pdf"
+      ],
+      "discipline": "pdf",
+      "display_name": "Melbourne Construction Prototype Pdf Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'pdf' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "pdf"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.primavera_parser"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "primavera_parser"
+          },
+          {
+            "type": "capability",
+            "value": "primavera_parser"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.primavera_parser",
+      "allowed_actions": [
+        "construction.primavera_parser"
+      ],
+      "block_ids": [
+        "primavera_parser"
+      ],
+      "discipline": "primavera_parser",
+      "display_name": "Melbourne Construction Prototype Primavera Parser Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'primavera_parser' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "primavera_parser"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.project_reasoner"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "project_reasoner"
+          },
+          {
+            "type": "capability",
+            "value": "project_reasoner"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.project_reasoner",
+      "allowed_actions": [
+        "construction.project_reasoner"
+      ],
+      "block_ids": [
+        "project_reasoner"
+      ],
+      "discipline": "project_reasoner",
+      "display_name": "Melbourne Construction Prototype Project Reasoner Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'project_reasoner' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "project_reasoner"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.recommendation_template"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "recommendation_template"
+          },
+          {
+            "type": "capability",
+            "value": "recommendation_template"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.recommendation_template",
+      "allowed_actions": [
+        "construction.recommendation_template"
+      ],
+      "block_ids": [
+        "recommendation_template"
+      ],
+      "discipline": "recommendation_template",
+      "display_name": "Melbourne Construction Prototype Recommendation Template Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'recommendation_template' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "recommendation_template"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.smart_orchestrator"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "smart_orchestrator"
+          },
+          {
+            "type": "capability",
+            "value": "smart_orchestrator"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.smart_orchestrator",
+      "allowed_actions": [
+        "construction.smart_orchestrator"
+      ],
+      "block_ids": [
+        "smart_orchestrator"
+      ],
+      "discipline": "smart_orchestrator",
+      "display_name": "Melbourne Construction Prototype Smart Orchestrator Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'smart_orchestrator' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "smart_orchestrator"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.spec_analyzer"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "spec_analyzer"
+          },
+          {
+            "type": "capability",
+            "value": "spec_analyzer"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.spec_analyzer",
+      "allowed_actions": [
+        "construction.spec_analyzer"
+      ],
+      "block_ids": [
+        "spec_analyzer"
+      ],
+      "discipline": "spec_analyzer",
+      "display_name": "Melbourne Construction Prototype Spec Analyzer Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'spec_analyzer' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "spec_analyzer"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.sympy_reasoning"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "sympy_reasoning"
+          },
+          {
+            "type": "capability",
+            "value": "sympy_reasoning"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.sympy_reasoning",
+      "allowed_actions": [
+        "construction.sympy_reasoning"
+      ],
+      "block_ids": [
+        "sympy_reasoning"
+      ],
+      "discipline": "sympy_reasoning",
+      "display_name": "Melbourne Construction Prototype Sympy Reasoning Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'sympy_reasoning' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "sympy_reasoning"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.team"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "team"
+          },
+          {
+            "type": "capability",
+            "value": "team"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.team",
+      "allowed_actions": [
+        "construction.team"
+      ],
+      "block_ids": [
+        "team"
+      ],
+      "discipline": "team",
+      "display_name": "Melbourne Construction Prototype Team Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'team' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "team"
+      ]
+    },
+    {
+      "activation": {
+        "default_enabled": true,
+        "mode": "hybrid",
+        "put_off_by": [
+          "disable:construction.hat.local_drive"
+        ],
+        "triggers": [
+          {
+            "type": "intent",
+            "value": "local_drive"
+          },
+          {
+            "type": "capability",
+            "value": "local_drive"
+          }
+        ]
+      },
+      "agent_id": "construction.hat.local_drive",
+      "allowed_actions": [
+        "construction.local_drive"
+      ],
+      "block_ids": [
+        "local_drive"
+      ],
+      "discipline": "local_drive",
+      "display_name": "Melbourne Construction Prototype Local Drive Hat",
+      "extends": "construction.base",
+      "handoffs": [],
+      "human_authority": true,
+      "kind": "hat",
+      "manifest_version": "1.0.0",
+      "memory": {
+        "pii_policy": "never_store_pii",
+        "save": [],
+        "scope": "tenant_project"
+      },
+      "strategy": "REUSE",
+      "summary": "Specialized hat for capability 'local_drive' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+      "tags": [
+        "hat",
+        "factory-generated",
+        "construction",
+        "local_drive"
+      ]
+    }
+  ],
+  "schema_version": "1.0.0"
+}

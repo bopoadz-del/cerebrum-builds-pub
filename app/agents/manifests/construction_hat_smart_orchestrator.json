@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.smart_orchestrator"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "smart_orchestrator"
+      },
+      {
+        "type": "capability",
+        "value": "smart_orchestrator"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.smart_orchestrator",
+  "allowed_actions": [
+    "construction.smart_orchestrator"
+  ],
+  "block_ids": [
+    "smart_orchestrator"
+  ],
+  "discipline": "smart_orchestrator",
+  "display_name": "Melbourne Construction Prototype Smart Orchestrator Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'smart_orchestrator' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "smart_orchestrator"
+  ]
+}

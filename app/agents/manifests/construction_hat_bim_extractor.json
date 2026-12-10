@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.bim_extractor"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "bim_extractor"
+      },
+      {
+        "type": "capability",
+        "value": "bim_extractor"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.bim_extractor",
+  "allowed_actions": [
+    "construction.bim_extractor"
+  ],
+  "block_ids": [
+    "bim_extractor"
+  ],
+  "discipline": "bim_extractor",
+  "display_name": "Melbourne Construction Prototype Bim Extractor Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'bim_extractor' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "bim_extractor"
+  ]
+}

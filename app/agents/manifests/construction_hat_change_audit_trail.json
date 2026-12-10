@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.change_audit_trail"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "change_audit_trail"
+      },
+      {
+        "type": "capability",
+        "value": "change_audit_trail"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.change_audit_trail",
+  "allowed_actions": [
+    "construction.change_audit_trail"
+  ],
+  "block_ids": [
+    "audit"
+  ],
+  "discipline": "change_audit_trail",
+  "display_name": "Melbourne Construction Prototype Change Audit Trail Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'change_audit_trail' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "change_audit_trail"
+  ]
+}

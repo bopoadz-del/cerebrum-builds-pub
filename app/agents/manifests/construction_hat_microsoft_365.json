@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.microsoft_365"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "microsoft_365"
+      },
+      {
+        "type": "capability",
+        "value": "microsoft_365"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.microsoft_365",
+  "allowed_actions": [
+    "construction.microsoft_365"
+  ],
+  "block_ids": [
+    "microsoft_365"
+  ],
+  "discipline": "microsoft_365",
+  "display_name": "Melbourne Construction Prototype Microsoft 365 Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'microsoft_365' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "microsoft_365"
+  ]
+}

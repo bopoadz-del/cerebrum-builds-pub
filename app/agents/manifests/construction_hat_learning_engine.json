@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.learning_engine"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "learning_engine"
+      },
+      {
+        "type": "capability",
+        "value": "learning_engine"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.learning_engine",
+  "allowed_actions": [
+    "construction.learning_engine"
+  ],
+  "block_ids": [
+    "learning_engine"
+  ],
+  "discipline": "learning_engine",
+  "display_name": "Melbourne Construction Prototype Learning Engine Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'learning_engine' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "learning_engine"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.recommendation_template"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "recommendation_template"
+      },
+      {
+        "type": "capability",
+        "value": "recommendation_template"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.recommendation_template",
+  "allowed_actions": [
+    "construction.recommendation_template"
+  ],
+  "block_ids": [
+    "recommendation_template"
+  ],
+  "discipline": "recommendation_template",
+  "display_name": "Melbourne Construction Prototype Recommendation Template Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'recommendation_template' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "recommendation_template"
+  ]
+}

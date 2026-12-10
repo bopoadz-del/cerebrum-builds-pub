@@ -1,0 +1,1506 @@
+{
+  "certified": false,
+  "hardwiring": {
+    "clean": true,
+    "findings": [],
+    "ran": true
+  },
+  "layer1": {
+    "functions": {
+      "failing": [
+        "project_site_register",
+        "defects_site_qa_log",
+        "document_qa_grounded",
+        "team_accounts_login",
+        "change_audit_trail",
+        "billing",
+        "bim",
+        "bim_extractor",
+        "boq_processor",
+        "code",
+        "construction",
+        "construction_advisor",
+        "construction_v2",
+        "dashboard",
+        "drawing_qto",
+        "email",
+        "formula_executor",
+        "historical_benchmark",
+        "image",
+        "jetson_gateway",
+        "learning_engine",
+        "microsoft_365",
+        "ocr",
+        "pdf",
+        "primavera_parser",
+        "project_reasoner",
+        "recommendation_template",
+        "smart_orchestrator",
+        "spec_analyzer",
+        "sympy_reasoning",
+        "team",
+        "local_drive"
+      ],
+      "functions": [
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "project_site_register",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"database\": {\"columns\": [\"ok\"], \"count\": 1, \"rows\": [{\"ok\": 1}]}}, \"capability_id\": \"project_site_register\", \"ok\": true, \"record\": {\"client\": \"sample\", \"name\": \"sample\", \"site_address\": \"sample\", \"stage\": \"planning\", \"start_date\": \"2026-09-03\", \"suburb\": \"sample\"}}",
+              "{\"blocks\": {\"database\": {\"columns\": [\"ok\"], \"count\": 1, \"rows\": [{\"ok\": 1}]}}, \"capability_id\": \"project_site_register\", \"ok\": true, \"record\": {\"client\": \"sample 2\", \"name\": \"sample 2\", \"site_address\": \"sample 2\", \"stage\": \"design\", \"start_date\": \"2026-09-04\", \"suburb\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "client": "sample",
+                "name": "sample",
+                "site_address": "sample",
+                "stage": "planning",
+                "start_date": "2026-09-03",
+                "suburb": "sample"
+              },
+              {
+                "client": "sample 2",
+                "name": "sample 2",
+                "site_address": "sample 2",
+                "stage": "design",
+                "start_date": "2026-09-04",
+                "suburb": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "defects_site_qa_log",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"database\": {\"columns\": [\"ok\"], \"count\": 1, \"rows\": [{\"ok\": 1}]}}, \"capability_id\": \"defects_site_qa_log\", \"ok\": true, \"record\": {\"assignee\": \"sample\", \"close_out_note\": \"sample\", \"description\": \"sample\", \"level_or_grid\": \"sample\", \"photo\": \"sample\", \"priority\": \"low\", \"project\": \"sample\", \"status\": \"open\", \"trade\": \"civil\"}}",
+              "{\"blocks\": {\"database\": {\"columns\": [\"ok\"], \"count\": 1, \"rows\": [{\"ok\": 1}]}}, \"capability_id\": \"defects_site_qa_log\", \"ok\": true, \"record\": {\"assignee\": \"sample 2\", \"close_out_note\": \"sample 2\", \"description\": \"sample 2\", \"level_or_grid\": \"sample 2\", \"photo\": \"sample 2\", \"priority\": \"medium\", \"project\": \"sample 2\", \"status\": \"in_progress\", \"trade\": \"structural\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "assignee": "sample",
+                "close_out_note": "sample",
+                "description": "sample",
+                "level_or_grid": "sample",
+                "photo": "sample",
+                "priority": "low",
+                "project": "sample",
+                "status": "open",
+                "trade": "civil"
+              },
+              {
+                "assignee": "sample 2",
+                "close_out_note": "sample 2",
+                "description": "sample 2",
+                "level_or_grid": "sample 2",
+                "photo": "sample 2",
+                "priority": "medium",
+                "project": "sample 2",
+                "status": "in_progress",
+                "trade": "structural"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "document_qa_grounded",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"knowledge\": {\"answer\": \"I don't have any relevant information in my knowledge base.\", \"confidence\": 0.0, \"sources\": [], \"status\": \"success\"}}, \"capability_id\": \"document_qa_grounded\", \"grounded\": {\"answer\": null, \"ok\": false, \"reason\": \"no documents have been uploaded\", \"refused\": true, \"source_document\": null, \"source_page\": null}, \"ok\": true, \"record\": {\"answer\": null, \"documents\": \"sample\", \"project\": \"sample\", \"question\": \"sample\", \"refused\": true, \"source_document\": null, \"source_page\": null}}",
+              "{\"blocks\": {\"knowledge\": {\"answer\": \"I don't have any relevant information in my knowledge base.\", \"confidence\": 0.0, \"sources\": [], \"status\": \"success\"}}, \"capability_id\": \"document_qa_grounded\", \"grounded\": {\"answer\": null, \"ok\": false, \"reason\": \"no documents have been uploaded\", \"refused\": true, \"source_document\": null, \"source_page\": null}, \"ok\": true, \"record\": {\"answer\": null, \"documents\": \"sample 2\", \"project\": \"sample 2\", \"question\": \"sample 2\", \"refused\": true, \"source_document\": null, \"source_page\": null}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "answer": "sample",
+                "documents": "sample",
+                "project": "sample",
+                "question": "sample",
+                "refused": true,
+                "source_document": "sample",
+                "source_page": 1
+              },
+              {
+                "answer": "sample 2",
+                "documents": "sample 2",
+                "project": "sample 2",
+                "question": "sample 2",
+                "refused": false,
+                "source_document": "sample 2",
+                "source_page": 2
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "team_accounts_login",
+          "depends_on": [],
+          "detail": "handle raised: ValueError: non-hexadecimal number found in fromhex() arg at position 0",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [],
+            "corrections": [],
+            "inputs": [
+              {
+                "email": "guest@example.com",
+                "mode": "create_account",
+                "organisation": "sample",
+                "password": "sample",
+                "password_hash": "sample",
+                "role": "site_supervisor",
+                "salt": "sample"
+              },
+              {
+                "email": "second@example.com",
+                "mode": "login",
+                "organisation": "sample 2",
+                "password": "sample 2",
+                "password_hash": "sample 2",
+                "role": "project_manager",
+                "salt": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "change_audit_trail",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"audit\": {\"entry\": {\"action\": \"sample\", \"created_at\": \"2026-12-10T14:42:16.201686+00:00\", \"details\": {\"action\": \"sample\", \"actor\": \"sample\", \"details\": \"sample\", \"resource_id\": \"sample\", \"resource_type\": \"sample\"}, \"id\": \"al-3\", \"principal_id\": \"sample\", \"project_id\": null, \"resource_id\": \"sample\", \"resource_type\": \"sample\", \"status\": \"ok\", \"tenant_id\": \"local\"}, \"status\": \"success\"}}, \"capability_id\": \"change_audit_trail\", \"ok\": true, \"record\": {\"action\": \"sample\", \"actor\": \"sample\", \"details\": \"sample\", \"resource_id\": \"sample\", \"resource_type\": \"sample\"}}",
+              "{\"blocks\": {\"audit\": {\"entry\": {\"action\": \"sample 2\", \"created_at\": \"2026-12-10T14:42:16.202373+00:00\", \"details\": {\"action\": \"sample 2\", \"actor\": \"sample 2\", \"details\": \"sample 2\", \"resource_id\": \"sample 2\", \"resource_type\": \"sample 2\"}, \"id\": \"al-5\", \"principal_id\": \"sample 2\", \"project_id\": null, \"resource_id\": \"sample 2\", \"resource_type\": \"sample 2\", \"status\": \"ok\", \"tenant_id\": \"local\"}, \"status\": \"success\"}}, \"capability_id\": \"change_audit_trail\", \"ok\": true, \"record\": {\"action\": \"sample 2\", \"actor\": \"sample 2\", \"details\": \"sample 2\", \"resource_id\": \"sample 2\", \"resource_type\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "action": "sample",
+                "actor": "sample",
+                "details": "sample",
+                "resource_id": "sample",
+                "resource_type": "sample"
+              },
+              {
+                "action": "sample 2",
+                "actor": "sample 2",
+                "details": "sample 2",
+                "resource_id": "sample 2",
+                "resource_type": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "upload_file_storage",
+          "depends_on": [
+            "content"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "simple_site_alerts",
+          "depends_on": [
+            "channel"
+          ],
+          "detail": "",
+          "mutants_killed": [
+            "field_dependence"
+          ],
+          "mutants_survived": [],
+          "ok": true,
+          "one_input_passed": false,
+          "probe": {},
+          "two_input_passed": true
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "billing",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"billing\": {\"cost_cents\": 0, \"recorded\": true}}, \"capability_id\": \"billing\", \"ok\": true, \"record\": {\"account_id\": \"sample\", \"metric\": \"sample\", \"plan\": \"sample\", \"quantity\": 1}}",
+              "{\"blocks\": {\"billing\": {\"cost_cents\": 0, \"recorded\": true}}, \"capability_id\": \"billing\", \"ok\": true, \"record\": {\"account_id\": \"sample 2\", \"metric\": \"sample 2\", \"plan\": \"sample 2\", \"quantity\": 2}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "account_id": "sample",
+                "metric": "sample",
+                "plan": "sample",
+                "quantity": 1
+              },
+              {
+                "account_id": "sample 2",
+                "metric": "sample 2",
+                "plan": "sample 2",
+                "quantity": 2
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "bim",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"bim\": {\"error\": \"Storage block not connected\"}}, \"capability_id\": \"bim\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {\"bim\": {\"error\": \"Storage block not connected\"}}, \"capability_id\": \"bim\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "bim_extractor",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"bim_extractor\": {\"building_elements\": [{\"count\": 45, \"total_volume_m3\": 125.5, \"type\": \"IfcWall\"}, {\"count\": 24, \"total_volume_m3\": 68.2, \"type\": \"IfcColumn\"}, {\"count\": 12, \"total_volume_m3\": 210.0, \"type\": \"IfcSlab\"}, {\"count\": 36, \"total_volume_m3\": 42.8, \"type\": \"IfcBeam\"}, {\"count\": 18, \"total_count\": 18, \"type\": \"IfcDoor\"}, {\"count\": 32, \"total_count\": 32, \"type\": \"IfcWindow\"}], \"clash_detection\": {\"clashes_found\": 0, \"status\": \"passed\"}, \"mode\": \"demo\", \"note\": \"No valid IFC file provided. Below is demo BIM extraction output.\", \"quantities\": {\"concrete_volume_m3\": 446.5, \"floor_area_m2\": 3200, \"steel_weight_kg\": 53580}, \"status\": \"success\"}}, \"capability_id\": \"bim_extractor\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {\"bim_extractor\": {\"building_elements\": [{\"count\": 45, \"total_volume_m3\": 125.5, \"type\": \"IfcWall\"}, {\"count\": 24, \"total_volume_m3\": 68.2, \"type\": \"IfcColumn\"}, {\"count\": 12, \"total_volume_m3\": 210.0, \"type\": \"IfcSlab\"}, {\"count\": 36, \"total_volume_m3\": 42.8, \"type\": \"IfcBeam\"}, {\"count\": 18, \"total_count\": 18, \"type\": \"IfcDoor\"}, {\"count\": 32, \"total_count\": 32, \"type\": \"IfcWindow\"}], \"clash_detection\": {\"clashes_found\": 0, \"status\": \"passed\"}, \"mode\": \"demo\", \"note\": \"No valid IFC file provided. Below is demo BIM extraction output.\", \"quantities\": {\"concrete_volume_m3\": 446.5, \"floor_area_m2\": 3200, \"steel_weight_kg\": 53580}, \"status\": \"success\"}}, \"capability_id\": \"bim_extractor\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "boq_processor",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"boq_processor\": \"RuntimeError: No valid BOQ file provided. Upload .xlsx, .xls, or .csv\"}, \"capability_id\": \"boq_processor\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"boq_processor\": \"RuntimeError: No valid BOQ file provided. Upload .xlsx, .xls, or .csv\"}, \"capability_id\": \"boq_processor\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "code",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"code\": \"RuntimeError: 'dict' object has no attribute 'strip'\"}, \"capability_id\": \"code\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"code\": \"RuntimeError: 'dict' object has no attribute 'strip'\"}, \"capability_id\": \"code\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "construction",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"construction\": \"RuntimeError: Input validation failed\"}, \"capability_id\": \"construction\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"construction\": \"RuntimeError: Input validation failed\"}, \"capability_id\": \"construction\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "construction_advisor",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"construction_advisor\": \"RuntimeError: 'dict' object has no attribute 'strip'\"}, \"capability_id\": \"construction_advisor\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"construction_advisor\": \"RuntimeError: 'dict' object has no attribute 'strip'\"}, \"capability_id\": \"construction_advisor\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "construction_v2",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"construction_v2\": \"RuntimeError: Input validation failed\"}, \"capability_id\": \"construction_v2\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"construction_v2\": \"RuntimeError: Input validation failed\"}, \"capability_id\": \"construction_v2\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "dashboard",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"dashboard\": {\"generated_at\": \"2026-12-10T14:42:25.880305\", \"layout\": {\"columns\": 4, \"name\": \"default\", \"row_height\": 100, \"type\": \"grid\", \"widgets\": [\"system_health\", \"provider_leaderboard\", \"api_usage\", \"recent_activity\", \"cost_overview\"]}, \"refresh_interval\": 30, \"theme\": \"light\", \"widgets\": [{\"created_at\": \"2026-12-10T14:42:25.880020\", \"data\": {\"source\": \"monitoring\", \"status\": \"no_data\"}, \"data_source\": \"monitoring\", \"enabled\": true, \"id\": \"system_health\", \"position\": {\"h\": 1, \"w\": 2, \"x\": 0, \"y\": 0}, \"refresh\": 10, \"title\": \"System Health\", \"type\": \"status_grid\"}, {\"chart_type\": \"bar\", \"created_at\": \"2026-12-10T14:42:25.880025\", \"data\": {\"source\": \"monitoring\", \"status\": \"no_data\"}, \"data_source\": \"monitoring\", \"enabled\": true, \"id\": \"provider_leaderboard\", \"position\": {\"h\": 2, \"w\": 2, \"x\": 2, \"y\": 0}, \"refresh\": 60, \"title\": \"AI Provider Performance\", \"type\": \"chart\"}, {\"created_at\": \"2026-12-10T14:42:25.880026\", \"data\": {\"source\": \"auth\", \"status\": \"no_data\"}, \"data_source\": \"auth\", \"enabled\": true, \"id\": \"api_usage\", \"metrics\": [\"requests\", \"errors\", \"latency\"], \"position\": {\"h\": 1, \"w\": 2, \"x\": 0, \"y\": 1}, \"refresh\": 30, \"title\": \"API Usage Today\", \"type\": \"metric_cards\"}, {\"columns\": [\"time\", \"user\", \"block\", \"status\"], \"created_at\": \"2026-12-10T14:42:25.880029\", \"data\": {\"source\": \"memory\", \"status\": \"no_data\"}, \"data_source\": \"memory\", \"enabled\": true, \"id\": \"recent_activity\", \"limit\": 10, \"position\": {\"h\": 2, \"w\": 4, \"x\": 0, \"y\": 2}, \"refresh\": 15, \"title\": \"Recent API Calls\", \"type\": \"table\"}, {\"chart_type\": \"line\", \"created_at\": \"2026-12-10T14:42:25.880034\", \"data\": {\"source\": \"billing\", \"status\": \"no_data\"}, \"data_source\": \"billing\", \"enabled\": true, \"id\": \"cost_overview\", \"position\": {\"h\": 2, \"w\": 2, \"x\": 0, \"y\": 4}, \"refresh\": 300, \"title\": \"Cost Trends\", \"type\": \"chart\"}]}}, \"capability_id\": \"dashboard\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {\"dashboard\": {\"generated_at\": \"2026-12-10T14:42:25.881441\", \"layout\": {\"columns\": 4, \"name\": \"default\", \"row_height\": 100, \"type\": \"grid\", \"widgets\": [\"system_health\", \"provider_leaderboard\", \"api_usage\", \"recent_activity\", \"cost_overview\"]}, \"refresh_interval\": 30, \"theme\": \"light\", \"widgets\": [{\"created_at\": \"2026-12-10T14:42:25.881190\", \"data\": {\"source\": \"monitoring\", \"status\": \"no_data\"}, \"data_source\": \"monitoring\", \"enabled\": true, \"id\": \"system_health\", \"position\": {\"h\": 1, \"w\": 2, \"x\": 0, \"y\": 0}, \"refresh\": 10, \"title\": \"System Health\", \"type\": \"status_grid\"}, {\"chart_type\": \"bar\", \"created_at\": \"2026-12-10T14:42:25.881194\", \"data\": {\"source\": \"monitoring\", \"status\": \"no_data\"}, \"data_source\": \"monitoring\", \"enabled\": true, \"id\": \"provider_leaderboard\", \"position\": {\"h\": 2, \"w\": 2, \"x\": 2, \"y\": 0}, \"refresh\": 60, \"title\": \"AI Provider Performance\", \"type\": \"chart\"}, {\"created_at\": \"2026-12-10T14:42:25.881195\", \"data\": {\"source\": \"auth\", \"status\": \"no_data\"}, \"data_source\": \"auth\", \"enabled\": true, \"id\": \"api_usage\", \"metrics\": [\"requests\", \"errors\", \"latency\"], \"position\": {\"h\": 1, \"w\": 2, \"x\": 0, \"y\": 1}, \"refresh\": 30, \"title\": \"API Usage Today\", \"type\": \"metric_cards\"}, {\"columns\": [\"time\", \"user\", \"block\", \"status\"], \"created_at\": \"2026-12-10T14:42:25.881197\", \"data\": {\"source\": \"memory\", \"status\": \"no_data\"}, \"data_source\": \"memory\", \"enabled\": true, \"id\": \"recent_activity\", \"limit\": 10, \"position\": {\"h\": 2, \"w\": 4, \"x\": 0, \"y\": 2}, \"refresh\": 15, \"title\": \"Recent API Calls\", \"type\": \"table\"}, {\"chart_type\": \"line\", \"created_at\": \"2026-12-10T14:42:25.881198\", \"data\": {\"source\": \"billing\", \"status\": \"no_data\"}, \"data_source\": \"billing\", \"enabled\": true, \"id\": \"cost_overview\", \"position\": {\"h\": 2, \"w\": 2, \"x\": 0, \"y\": 4}, \"refresh\": 300, \"title\": \"Cost Trends\", \"type\": \"chart\"}]}}, \"capability_id\": \"dashboard\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "drawing_qto",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"drawing_qto\": \"RuntimeError: stat: path should be string, bytes, os.PathLike or integer, not dict\"}, \"capability_id\": \"drawing_qto\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"drawing_qto\": \"RuntimeError: stat: path should be string, bytes, os.PathLike or integer, not dict\"}, \"capability_id\": \"drawing_qto\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "email",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"email\": {\"error\": \"SendGrid API key not configured\", \"error_kind\": \"unavailable\"}}, \"capability_id\": \"email\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {\"email\": {\"error\": \"SendGrid API key not configured\", \"error_kind\": \"unavailable\"}}, \"capability_id\": \"email\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "formula_executor",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"formula_executor\": {\"execution_result\": null, \"formula_library\": {\"brick_count\": {\"description\": \"Brick count for wall\", \"params\": [\"wall_area_m2\", \"brick_size\", \"mortar_mm\"], \"unit\": \"pcs\"}, \"carbon_concrete\": {\"description\": \"Embodied carbon for concrete\", \"params\": [\"volume_m3\", \"grade\", \"density_kg_m3\"], \"unit\": \"kgCO2e\"}, \"concrete_cost\": {\"description\": \"Concrete cost estimate\", \"params\": [\"volume_m3\", \"rate_per_m3\", \"waste_factor\"], \"unit\": \"USD\"}, \"concrete_volume_column\": {\"description\": \"Rectangular column concrete volume\", \"params\": [\"width_m\", \"depth_m\", \"height_m\", \"count\"], \"unit\": \"m\\u00b3\"}, \"concrete_volume_slab\": {\"description\": \"Flat slab concrete volume\", \"params\": [\"length_m\", \"width_m\", \"thickness_m\"], \"unit\": \"m\\u00b3\"}, \"earned_value\": {\"description\": \"Earned Value Management: SPI, CPI, EAC\", \"params\": [\"bac\", \"pv\", \"ev\", \"ac\"], \"unit\": \"dimensionless\"}, \"formwork_area_wall\": {\"description\": \"Wall formwork area (both faces)\", \"params\": [\"length_m\", \"height_m\"], \"unit\": \"m\\u00b2\"}, \"paint_area\": {\"description\": \"Paintable wall area minus openings\", \"params\": [\"perimeter_m\", \"height_m\", \"opening_m2\"], \"unit\": \"m\\u00b2\"}, \"rebar_weight\": {\"description\": \"Rebar weight from diameter and length\", \"params\": [\"diameter_mm\", \"length_m\"], \"unit\": \"kg\"}, \"steel_beam_weight\": {\"description\": \"Steel beam weight from kg/m and span\", \"params\": [\"kg_per_m\", \"span_m\", \"count\"], \"unit\": \"kg\"}}, \"generated_code\": \"\", \"status\": \"success\", \"total_formulas\": 10, \"unit_validated_output\": {}}}, \"capability_id\": \"formula_executor\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {\"formula_executor\": {\"execution_result\": null, \"formula_library\": {\"brick_count\": {\"description\": \"Brick count for wall\", \"params\": [\"wall_area_m2\", \"brick_size\", \"mortar_mm\"], \"unit\": \"pcs\"}, \"carbon_concrete\": {\"description\": \"Embodied carbon for concrete\", \"params\": [\"volume_m3\", \"grade\", \"density_kg_m3\"], \"unit\": \"kgCO2e\"}, \"concrete_cost\": {\"description\": \"Concrete cost estimate\", \"params\": [\"volume_m3\", \"rate_per_m3\", \"waste_factor\"], \"unit\": \"USD\"}, \"concrete_volume_column\": {\"description\": \"Rectangular column concrete volume\", \"params\": [\"width_m\", \"depth_m\", \"height_m\", \"count\"], \"unit\": \"m\\u00b3\"}, \"concrete_volume_slab\": {\"description\": \"Flat slab concrete volume\", \"params\": [\"length_m\", \"width_m\", \"thickness_m\"], \"unit\": \"m\\u00b3\"}, \"earned_value\": {\"description\": \"Earned Value Management: SPI, CPI, EAC\", \"params\": [\"bac\", \"pv\", \"ev\", \"ac\"], \"unit\": \"dimensionless\"}, \"formwork_area_wall\": {\"description\": \"Wall formwork area (both faces)\", \"params\": [\"length_m\", \"height_m\"], \"unit\": \"m\\u00b2\"}, \"paint_area\": {\"description\": \"Paintable wall area minus openings\", \"params\": [\"perimeter_m\", \"height_m\", \"opening_m2\"], \"unit\": \"m\\u00b2\"}, \"rebar_weight\": {\"description\": \"Rebar weight from diameter and length\", \"params\": [\"diameter_mm\", \"length_m\"], \"unit\": \"kg\"}, \"steel_beam_weight\": {\"description\": \"Steel beam weight from kg/m and span\", \"params\": [\"kg_per_m\", \"span_m\", \"count\"], \"unit\": \"kg\"}}, \"generated_code\": \"\", \"status\": \"success\", \"total_formulas\": 10, \"unit_validated_output\": {}}}, \"capability_id\": \"formula_executor\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "historical_benchmark",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"historical_benchmark\": {\"action\": \"lookup\", \"item\": null, \"location\": null, \"location_factor_source\": null, \"matched_key\": \"concrete\", \"reason\": \"no location factor table is configured (config location_factors_path)\", \"status\": \"no_location_factor\"}}, \"capability_id\": \"historical_benchmark\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {\"historical_benchmark\": {\"action\": \"lookup\", \"item\": null, \"location\": null, \"location_factor_source\": null, \"matched_key\": \"concrete\", \"reason\": \"no location factor table is configured (config location_factors_path)\", \"status\": \"no_location_factor\"}}, \"capability_id\": \"historical_benchmark\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "image",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"image\": \"RuntimeError: Provide file_path or url\"}, \"capability_id\": \"image\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"image\": \"RuntimeError: Provide file_path or url\"}, \"capability_id\": \"image\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "jetson_gateway",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"jetson_gateway\": \"RuntimeError: unhashable type: 'dict'\"}, \"capability_id\": \"jetson_gateway\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"jetson_gateway\": \"RuntimeError: unhashable type: 'dict'\"}, \"capability_id\": \"jetson_gateway\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "learning_engine",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"learning_engine\": \"RuntimeError: 'dict' object has no attribute 'strip'\"}, \"capability_id\": \"learning_engine\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"learning_engine\": \"RuntimeError: 'dict' object has no attribute 'strip'\"}, \"capability_id\": \"learning_engine\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "microsoft_365",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"microsoft_365\": {\"connections\": 0, \"scopes\": [\"https://graph.microsoft.com/Calendars.ReadWrite\", \"https://graph.microsoft.com/Chat.ReadWrite\", \"https://graph.microsoft.com/Files.ReadWrite\", \"https://graph.microsoft.com/Group.ReadWrite.All\", \"https://graph.microsoft.com/Mail.ReadWrite\", \"https://graph.microsoft.com/OnlineMeetings.ReadWrite\", \"https://graph.microsoft.com/Sites.ReadWrite.All\", \"https://graph.microsoft.com/TeamMember.ReadWrite.All\", \"https://graph.microsoft.com/TeamsActivity.Send\", \"https://graph.microsoft.com/User.Read\"], \"service\": \"microsoft_365\"}}, \"capability_id\": \"microsoft_365\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {\"microsoft_365\": {\"connections\": 0, \"scopes\": [\"https://graph.microsoft.com/Calendars.ReadWrite\", \"https://graph.microsoft.com/Chat.ReadWrite\", \"https://graph.microsoft.com/Files.ReadWrite\", \"https://graph.microsoft.com/Group.ReadWrite.All\", \"https://graph.microsoft.com/Mail.ReadWrite\", \"https://graph.microsoft.com/OnlineMeetings.ReadWrite\", \"https://graph.microsoft.com/Sites.ReadWrite.All\", \"https://graph.microsoft.com/TeamMember.ReadWrite.All\", \"https://graph.microsoft.com/TeamsActivity.Send\", \"https://graph.microsoft.com/User.Read\"], \"service\": \"microsoft_365\"}}, \"capability_id\": \"microsoft_365\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "ocr",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"ocr\": \"RuntimeError: No image provided\"}, \"capability_id\": \"ocr\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"ocr\": \"RuntimeError: No image provided\"}, \"capability_id\": \"ocr\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "pdf",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"pdf\": \"RuntimeError: No PDF provided\"}, \"capability_id\": \"pdf\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"pdf\": \"RuntimeError: No PDF provided\"}, \"capability_id\": \"pdf\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "primavera_parser",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"primavera_parser\": \"RuntimeError: stat: path should be string, bytes, os.PathLike or integer, not dict\"}, \"capability_id\": \"primavera_parser\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"primavera_parser\": \"RuntimeError: stat: path should be string, bytes, os.PathLike or integer, not dict\"}, \"capability_id\": \"primavera_parser\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "project_reasoner",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"project_reasoner\": \"RuntimeError: No request provided\"}, \"capability_id\": \"project_reasoner\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"project_reasoner\": \"RuntimeError: No request provided\"}, \"capability_id\": \"project_reasoner\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "recommendation_template",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"recommendation_template\": {\"action_items\": [], \"all_recommendations\": [], \"recommendation_count\": 0, \"recommendation_text\": \"No critical issues found.\", \"rules_applied\": [], \"severity\": \"info\", \"status\": \"success\"}}, \"capability_id\": \"recommendation_template\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {\"recommendation_template\": {\"action_items\": [], \"all_recommendations\": [], \"recommendation_count\": 0, \"recommendation_text\": \"No critical issues found.\", \"rules_applied\": [], \"severity\": \"info\", \"status\": \"success\"}}, \"capability_id\": \"recommendation_template\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "smart_orchestrator",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"smart_orchestrator\": {\"action_queue\": [], \"file_type_hint\": null, \"matched_actions\": [], \"message\": \"No matching actions found. Provide more details or upload a relevant file.\", \"parallel_flag\": false, \"parallel_group\": null, \"session_context\": {}, \"status\": \"success\"}}, \"capability_id\": \"smart_orchestrator\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {\"smart_orchestrator\": {\"action_queue\": [], \"file_type_hint\": null, \"matched_actions\": [], \"message\": \"No matching actions found. Provide more details or upload a relevant file.\", \"parallel_flag\": false, \"parallel_group\": null, \"session_context\": {}, \"status\": \"success\"}}, \"capability_id\": \"smart_orchestrator\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "spec_analyzer",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"spec_analyzer\": \"RuntimeError: expected string or bytes-like object, got 'dict'\"}, \"capability_id\": \"spec_analyzer\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"spec_analyzer\": \"RuntimeError: expected string or bytes-like object, got 'dict'\"}, \"capability_id\": \"spec_analyzer\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "sympy_reasoning",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"sympy_reasoning\": \"RuntimeError: sympy not installed. Run: pip install sympy\"}, \"capability_id\": \"sympy_reasoning\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {}, \"blocks_unavailable\": {\"sympy_reasoning\": \"RuntimeError: sympy not installed. Run: pip install sympy\"}, \"capability_id\": \"sympy_reasoning\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "team",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"team\": {\"error\": \"Team slug 'site-team' already exists\"}}, \"capability_id\": \"team\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {\"team\": {\"error\": \"Team slug 'site-team' already exists\"}}, \"capability_id\": \"team\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        },
+        {
+          "blocks_cannot_run": {},
+          "capability_id": "local_drive",
+          "depends_on": [],
+          "detail": "two inputs gave one result",
+          "mutants_killed": [],
+          "mutants_survived": [
+            "field_dependence"
+          ],
+          "ok": false,
+          "one_input_passed": false,
+          "probe": {
+            "answers": [
+              "{\"blocks\": {\"local_drive\": {\"files\": [{\"is_folder\": true, \"modified\": 1796913737, \"name\": \"storage\", \"size_bytes\": 0}, {\"is_folder\": false, \"modified\": 1796913719, \"name\": \"cerebrum.db\", \"size_bytes\": 4096}], \"operation\": \"list\", \"path\": \".\", \"status\": \"success\", \"total\": 2, \"truncated\": false}}, \"capability_id\": \"local_drive\", \"ok\": true, \"record\": {\"description\": \"sample\", \"input\": \"sample\", \"reference\": \"sample\", \"title\": \"sample\"}}",
+              "{\"blocks\": {\"local_drive\": {\"files\": [{\"is_folder\": true, \"modified\": 1796913737, \"name\": \"storage\", \"size_bytes\": 0}, {\"is_folder\": false, \"modified\": 1796913719, \"name\": \"cerebrum.db\", \"size_bytes\": 4096}], \"operation\": \"list\", \"path\": \".\", \"status\": \"success\", \"total\": 2, \"truncated\": false}}, \"capability_id\": \"local_drive\", \"ok\": true, \"record\": {\"description\": \"sample 2\", \"input\": \"sample 2\", \"reference\": \"sample 2\", \"title\": \"sample 2\"}}"
+            ],
+            "corrections": [],
+            "inputs": [
+              {
+                "description": "sample",
+                "input": "sample",
+                "reference": "sample",
+                "title": "sample"
+              },
+              {
+                "description": "sample 2",
+                "input": "sample 2",
+                "reference": "sample 2",
+                "title": "sample 2"
+              }
+            ]
+          },
+          "two_input_passed": false
+        }
+      ],
+      "graded": 34,
+      "min_functions": 4,
+      "ok": false,
+      "ungraded": [],
+      "vault": {
+        "entries": [],
+        "gaps": [
+          {
+            "capability_id": "project_site_register",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "defects_site_qa_log",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "document_qa_grounded",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "team_accounts_login",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "change_audit_trail",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "upload_file_storage",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "simple_site_alerts",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "billing",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "bim",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "bim_extractor",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "boq_processor",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "code",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "construction",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "construction_advisor",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "construction_v2",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "dashboard",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "drawing_qto",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "email",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "formula_executor",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "historical_benchmark",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "image",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "jetson_gateway",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "learning_engine",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "microsoft_365",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "ocr",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "pdf",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "primavera_parser",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "project_reasoner",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "recommendation_template",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "smart_orchestrator",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "spec_analyzer",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "sympy_reasoning",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "team",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          },
+          {
+            "capability_id": "local_drive",
+            "gradable": false,
+            "reason": "not gradable -- kernel gap"
+          }
+        ],
+        "seed": 3864865298760726564
+      }
+    },
+    "ok": false,
+    "ui": {
+      "failing": [
+        "UI run did not happen: product boot did not answer /health 200 within 60s; last /health: 503; failing checks: database (ArgumentError), migrations (database missing); output tail: 5-4157-b990-63c830f10edf\"} | INFO:     127.0.0.1:45618 - \"GET /health HTTP/1.1\" 503 Service Unavailable | {\"ts\": \"2026-12-10T14:43:42Z\", \"level\": \"INFO\", \"logger\": \"platform.request\", \"msg\": \"GET /health 503\", \"request_id\": \"548d4e7b-34e2-43eb-9e0e-8151ba68d92f\"} | INFO:     127.0.0.1:45622 - \"GET /health HTTP/1.1\" 503 Service Unavailable | {\"ts\": \"2026-12-10T14:43:42Z\", \"level\": \"INFO\", \"logger\": \"platform.request\", \"msg\": \"GET /health 503\", \"request_id\": \"f7651644-08b7-49ce-9aed-f23a370c3279\"} | INFO:     127.0.0.1:45630 - \"GET /health HTTP/1.1\" 503 Service Unavailable | {\"ts\": \"2026-12-10T14:43:43Z\", \"level\": \"INFO\", \"logger\": \"platform.request\", \"msg\": \"GET /health 503\", \"request_id\": \"c0ad279d-ff60-4308-988d-6dfff24986e6\"} | INFO:     127.0.0.1:45636 - \"GET /health HTTP/1.1\" 503 Service Unavailable"
+      ],
+      "ok": false,
+      "ran": false,
+      "steps": []
+    }
+  },
+  "layer2": {
+    "memory_evaluation": {
+      "blind_verdicts": [],
+      "compared": 0,
+      "disagreements": 0,
+      "sampled": 0
+    },
+    "not_asked": [
+      "layer 2 not asked (no rendered file is about 'document_qa_grounded'): Does the product deliver capability 'document_qa_grounded' as the brief asked: Upload drawing PDFs, spec sections and ITP/safety procedures for a project, then ask plain-language questions and get answers grounded only in those uploaded documents with the source document and page cited; refuses when the answer is not present in the uploaded documents. Requirements: upload drawing PDFs, spec sections and ITP/safety procedures, then ask plain-language questions and get answers grounded in those documents with the source document and page cited | refuse when the answer is not in the uploaded documents?",
+      "layer 2 not asked (no rendered file is about 'change_audit_trail'): Does the product deliver capability 'change_audit_trail' as the brief asked: Tamper-evident audit trail recording who changed what \u2014 project records, defect status changes and close-outs, uploads and document deletions \u2014 with hash chaining and retention so the site team can answer 'who changed this and when'. Requirements: audit trail of who changed what?",
+      "layer 2 not asked (no rendered file is about 'upload_file_storage'): Does the product deliver capability 'upload_file_storage' as the brief asked: Platform-owned file storage for everything uploaded \u2014 drawing PDFs, spec sections, ITP/safety procedures, and defect photo attachments \u2014 listed, read and written inside the platform's own storage with no external drive. Requirements: file storage for uploads and photos | Files live in the platform's own storage?",
+      "layer 2 not asked (no rendered file is about 'simple_site_alerts'): Does the product deliver capability 'simple_site_alerts' as the brief asked: Send simple email/notification alerts to the team \u2014 for example a defect assigned to a supervisor or a status change \u2014 over email or a webhook channel. Requirements: email/notification used for simple alerts?",
+      "layer 2 not asked (no rendered file is about 'billing'): Does the product deliver capability 'billing' as the brief asked: Billing capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'bim'): Does the product deliver capability 'bim' as the brief asked: Bim capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'bim_extractor'): Does the product deliver capability 'bim_extractor' as the brief asked: Bim Extractor capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'boq_processor'): Does the product deliver capability 'boq_processor' as the brief asked: Boq Processor capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'code'): Does the product deliver capability 'code' as the brief asked: Code capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'construction_advisor'): Does the product deliver capability 'construction_advisor' as the brief asked: Construction Advisor capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'construction_v2'): Does the product deliver capability 'construction_v2' as the brief asked: Construction V2 capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'drawing_qto'): Does the product deliver capability 'drawing_qto' as the brief asked: Drawing Qto capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'formula_executor'): Does the product deliver capability 'formula_executor' as the brief asked: Formula Executor capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'historical_benchmark'): Does the product deliver capability 'historical_benchmark' as the brief asked: Historical Benchmark capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'image'): Does the product deliver capability 'image' as the brief asked: Image capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'jetson_gateway'): Does the product deliver capability 'jetson_gateway' as the brief asked: Jetson Gateway capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'learning_engine'): Does the product deliver capability 'learning_engine' as the brief asked: Learning Engine capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'microsoft_365'): Does the product deliver capability 'microsoft_365' as the brief asked: Microsoft 365 capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'ocr'): Does the product deliver capability 'ocr' as the brief asked: Ocr capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'pdf'): Does the product deliver capability 'pdf' as the brief asked: Pdf capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'primavera_parser'): Does the product deliver capability 'primavera_parser' as the brief asked: Primavera Parser capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'project_reasoner'): Does the product deliver capability 'project_reasoner' as the brief asked: Project Reasoner capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'recommendation_template'): Does the product deliver capability 'recommendation_template' as the brief asked: Recommendation Template capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'smart_orchestrator'): Does the product deliver capability 'smart_orchestrator' as the brief asked: Smart Orchestrator capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'spec_analyzer'): Does the product deliver capability 'spec_analyzer' as the brief asked: Spec Analyzer capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'sympy_reasoning'): Does the product deliver capability 'sympy_reasoning' as the brief asked: Sympy Reasoning capability (reused from the block store)?",
+      "layer 2 not asked (no rendered file is about 'local_drive'): Does the product deliver capability 'local_drive' as the brief asked: Local Drive capability (reused from the block store)?"
+    ],
+    "open_fails": [
+      "Does the product deliver capability 'project_site_register' as the brief asked: Create and hold a project record \u2014 name, site address/suburb, client, start date, current stage \u2014 for each live Melbourne project, and show a dashboard list of that project's open items (open defects/observations and outstanding document questions) so the supervisor and project manager can see what  Requirements: create a project (name, site address/suburb, client, start date, current stage) | see a dashboard list of that project's open items?",
+      "Does the product deliver capability 'defects_site_qa_log' as the brief asked: Raise and track site observations and defects against a project: description, trade/discipline, level or grid reference, priority, assignee, photo attachment, and status open / in progress / closed with a close-out note and date. The log can be filtered by project, status and trade, and the filtered Requirements: raise an observation or defect with description, trade/discipline, level or grid reference, priority, assignee, photo attachment, and status (open / in progress / closed) with close-out note and date | Filter by project, status and trade | export the list?",
+      "Does the product deliver capability 'team_accounts_login' as the brief asked: Accounts and login for the small site team \u2014 a single organisation with a handful of accounts, so every action taken in the platform is attributable to a named supervisor or project manager. Requirements: user accounts/login for the small team | single organisation, a handful of accounts?",
+      "Does the product deliver capability 'construction' as the brief asked: Construction capability (reused from the block store)?",
+      "Does the product deliver capability 'dashboard' as the brief asked: Dashboard capability (reused from the block store)?",
+      "Does the product deliver capability 'email' as the brief asked: Email capability (reused from the block store)?",
+      "Does the product deliver capability 'team' as the brief asked: Team capability (reused from the block store)?",
+      "Does screen 'command_center' render the capability it is declared for?",
+      "Does screen 'operational_chat' render the capability it is declared for?",
+      "Does screen 'resident_engineer' render the capability it is declared for?",
+      "Is every number the product shows grounded in a kernel computation or a cited source?"
+    ],
+    "ran": true,
+    "unasked": [],
+    "verdicts": [
+      {
+        "evidence": "Layer-1 shows project_site_register failing: \"two inputs gave one result\" (mutants_survived: field_dependence), and the UI run never happened: \"product boot did not answer /health 200 within 60s; last /health: 503; failing checks: database (ArgumentError), migrations (database missing)\". The routes do define a project record and a `/v1/project_site_register/{record_id}/open-items` dashboard endpoint, but it only lists defects_site_qa_log items that are not closed. It leaves out the \"outstanding ",
+        "question": "Does the product deliver capability 'project_site_register' as the brief asked: Create and hold a project record \u2014 name, site address/suburb, client, start date, current stage \u2014 for each live Melbourne project, and show a dashboard list of that project's open items (open defects/observations and outstanding document questions) so the supervisor and project manager can see what  Requirements: create a project (name, site address/suburb, client, start date, current stage) | see a dashboard list of that project's open items?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "The product did not boot, and the defects capability failed its own check. The UI run reports \"product boot did not answer /health 200 within 60s; last /health: 503; failing checks: database (ArgumentError), migrations (database missing)\". The Layer-1 function probe for defects_site_qa_log reports \"ok\": false, \"detail\": \"two inputs gave one result\", with \"mutants_survived\": [\"field_dependence\"]. The handler's output did not depend on the input fields. The routes in app/routes.py do define the in",
+        "question": "Does the product deliver capability 'defects_site_qa_log' as the brief asked: Raise and track site observations and defects against a project: description, trade/discipline, level or grid reference, priority, assignee, photo attachment, and status open / in progress / closed with a close-out note and date. The log can be filtered by project, status and trade, and the filtered Requirements: raise an observation or defect with description, trade/discipline, level or grid reference, priority, assignee, photo attachment, and status (open / in progress / closed) with close-out note and date | Filter by project, status and trade | export the list?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "Layer-1 shows team_accounts_login failing: \"handle raised: ValueError: non-hexadecimal number found in fromhex() arg at position 0\" with one_input_passed false, and the UI run did not happen (\"product boot did not answer /health 200 within 60s\"; database ArgumentError). The rendered product also has no app/actions/team_accounts_login handler. Auth in app/security.py is a shared PLATFORM_TOKEN resolving to a tenant Principal with roles (\"site_supervisor\", \"project_manager\"), not per-user login, s",
+        "question": "Does the product deliver capability 'team_accounts_login' as the brief asked: Accounts and login for the small site team \u2014 a single organisation with a handful of accounts, so every action taken in the platform is attributable to a named supervisor or project manager. Requirements: user accounts/login for the small team | single organisation, a handful of accounts?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "Layer-1 shows capability 'construction' failing: detail \"two inputs gave one result\", mutants_survived [\"field_dependence\"]. Its probe returned \"blocks_unavailable\": {\"construction\": \"RuntimeError: Input validation failed\"} for both inputs, with record fields only {\"description\",\"input\",\"reference\",\"title\"} echoed. The rendered models.py only gives it a generic stub schema (title/description/reference/input), and the UI run did not happen (/health 503: database ArgumentError, migrations missing)",
+        "question": "Does the product deliver capability 'construction' as the brief asked: Construction capability (reused from the block store)?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "The Layer-1 probe for capability 'dashboard' failed with \"two inputs gave one result\" and a surviving field_dependence mutant. Its output is a generic template: widgets \"System Health\", \"AI Provider Performance\", \"API Usage Today\", \"Cost Trends\", all with \"data\": {\"status\": \"no_data\"}. It shows no construction project or defect data, and \"Cost Trends\" is money-related, which the brief excludes. The rendered routes have no 'dashboard' endpoint; the only dashboard-like route is `/v1/project_site_r",
+        "question": "Does the product deliver capability 'dashboard' as the brief asked: Dashboard capability (reused from the block store)?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "The 'email' capability was declared as a generic block capability (title/description/reference/input) and its Layer-1 probe returned {\"blocks\": {\"email\": {\"error\": \"SendGrid API key not configured\", \"error_kind\": \"unavailable\"}}}. Two different inputs produced one identical result (\"two inputs gave one result\"; mutant \"field_dependence\" survived), so 'email' is listed under functions.failing. No email is actually delivered, and the product did not boot (/health 503).",
+        "question": "Does the product deliver capability 'email' as the brief asked: Email capability (reused from the block store)?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "The 'team' capability is only a generic stub in the rendered product: models.py gives it the placeholder fields {title, description, reference, input} through the _BLOCK_CAPABILITIES loop. Layer-1 shows it failing: 'two inputs gave one result', mutants_survived ['field_dependence'], and the probe output was {\"blocks\": {\"team\": {\"error\": \"Team slug 'site-team' already exists\"}}} for both different inputs. The input fields never influence the result, and the block just returned an error. The UI ru",
+        "question": "Does the product deliver capability 'team' as the brief asked: Team capability (reused from the block store)?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "The command_center module renders only a health string and a bare list of capability ids (`{CAPABILITIES.map((id) => (<li key={id} data-capability={id}>{id}</li>))}`), with no project register, defect log or document Q&A UI. It also lists out-of-scope capabilities such as \"billing\", \"boq_processor\" and \"primavera_parser\". Layer-1 shows the UI run did not happen: \"product boot did not answer /health 200 within 60s; last /health: 503\".",
+        "question": "Does screen 'command_center' render the capability it is declared for?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "The module only fetches /health and lists capability ids: `{CAPABILITIES.map((id) => (<li key={id} data-capability={id}>{id}</li>))}`. It has no UI for the declared capabilities (no project form, defect log, or document Q&A input). Layer-1 also shows \"UI run did not happen: product boot did not answer /health 200 within 60s\" and core capabilities such as project_site_register, defects_site_qa_log and document_qa_grounded are failing.",
+        "question": "Does screen 'operational_chat' render the capability it is declared for?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "The module only renders a health indicator and a bare list of capability IDs (`<li key={id} data-capability={id}>{id}</li>`); it has no forms, data, or UI for any capability such as project register, defects log or document Q&A. Layer-1 also reports the UI run did not happen (/health 503) and most listed capabilities fail, including project_site_register, defects_site_qa_log and document_qa_grounded.",
+        "question": "Does screen 'resident_engineer' render the capability it is declared for?",
+        "verdict": "FAIL"
+      },
+      {
+        "evidence": "Several numbers shown come from neither a kernel computation nor a cited source. The bim_extractor block returns demo output with fixed values: `\"mode\": \"demo\"`, `\"concrete_volume_m3\": 446.5`, `\"floor_area_m2\": 3200`, and `\"steel_weight_kg\": 53580`. The formula_executor lists a `concrete_cost` formula in `USD`, even though the brief says no currency is assumed. Layer-1 failed 31 of 34 functions, and the UI run did not happen because /health returned 503 (`database (ArgumentError)`). So no number",
+        "question": "Is every number the product shows grounded in a kernel computation or a cited source?",
+        "verdict": "FAIL"
+      }
+    ]
+  },
+  "next_tasks": [
+    "re-run writer on: Does the product deliver capability 'project_site_register' as the brief asked: Create and hold a project record \u2014 name, site address/suburb, client, start date, current stage \u2014 for each live Melbourne project, and show a dashboard list of that project's open items (open defects/observations and outstanding document questions) so the supervisor and project manager can see what  Requirements: create a project (name, site address/suburb, client, start date, current stage) | see a dashboard list of that project's open items? -- grader FAIL: \"Layer-1 shows project_site_register failing: \"two inputs gave one result\" (mutants_survived: field_dependence), and the UI run never happened: \"product boot did not answer /health 200 within 60s; last /health: 503; failing checks: database (ArgumentError), migrations (database missing)\". The routes do define a project record and a `/v1/project_site_register/{record_id}/open-items` dashboard endpoint, but it only lists defects_site_qa_log items that are not closed. It leaves out the \"outstanding \"",
+    "re-run writer on: Does the product deliver capability 'defects_site_qa_log' as the brief asked: Raise and track site observations and defects against a project: description, trade/discipline, level or grid reference, priority, assignee, photo attachment, and status open / in progress / closed with a close-out note and date. The log can be filtered by project, status and trade, and the filtered Requirements: raise an observation or defect with description, trade/discipline, level or grid reference, priority, assignee, photo attachment, and status (open / in progress / closed) with close-out note and date | Filter by project, status and trade | export the list? -- grader FAIL: \"The product did not boot, and the defects capability failed its own check. The UI run reports \"product boot did not answer /health 200 within 60s; last /health: 503; failing checks: database (ArgumentError), migrations (database missing)\". The Layer-1 function probe for defects_site_qa_log reports \"ok\": false, \"detail\": \"two inputs gave one result\", with \"mutants_survived\": [\"field_dependence\"]. The handler's output did not depend on the input fields. The routes in app/routes.py do define the in\"",
+    "re-run writer on: Does the product deliver capability 'team_accounts_login' as the brief asked: Accounts and login for the small site team \u2014 a single organisation with a handful of accounts, so every action taken in the platform is attributable to a named supervisor or project manager. Requirements: user accounts/login for the small team | single organisation, a handful of accounts? -- grader FAIL: \"Layer-1 shows team_accounts_login failing: \"handle raised: ValueError: non-hexadecimal number found in fromhex() arg at position 0\" with one_input_passed false, and the UI run did not happen (\"product boot did not answer /health 200 within 60s\"; database ArgumentError). The rendered product also has no app/actions/team_accounts_login handler. Auth in app/security.py is a shared PLATFORM_TOKEN resolving to a tenant Principal with roles (\"site_supervisor\", \"project_manager\"), not per-user login, s\"",
+    "re-run writer on: Does the product deliver capability 'construction' as the brief asked: Construction capability (reused from the block store)? -- grader FAIL: \"Layer-1 shows capability 'construction' failing: detail \"two inputs gave one result\", mutants_survived [\"field_dependence\"]. Its probe returned \"blocks_unavailable\": {\"construction\": \"RuntimeError: Input validation failed\"} for both inputs, with record fields only {\"description\",\"input\",\"reference\",\"title\"} echoed. The rendered models.py only gives it a generic stub schema (title/description/reference/input), and the UI run did not happen (/health 503: database ArgumentError, migrations missing)\"",
+    "re-run writer on: Does the product deliver capability 'dashboard' as the brief asked: Dashboard capability (reused from the block store)? -- grader FAIL: \"The Layer-1 probe for capability 'dashboard' failed with \"two inputs gave one result\" and a surviving field_dependence mutant. Its output is a generic template: widgets \"System Health\", \"AI Provider Performance\", \"API Usage Today\", \"Cost Trends\", all with \"data\": {\"status\": \"no_data\"}. It shows no construction project or defect data, and \"Cost Trends\" is money-related, which the brief excludes. The rendered routes have no 'dashboard' endpoint; the only dashboard-like route is `/v1/project_site_r\"",
+    "re-run writer on: Does the product deliver capability 'email' as the brief asked: Email capability (reused from the block store)? -- grader FAIL: \"The 'email' capability was declared as a generic block capability (title/description/reference/input) and its Layer-1 probe returned {\"blocks\": {\"email\": {\"error\": \"SendGrid API key not configured\", \"error_kind\": \"unavailable\"}}}. Two different inputs produced one identical result (\"two inputs gave one result\"; mutant \"field_dependence\" survived), so 'email' is listed under functions.failing. No email is actually delivered, and the product did not boot (/health 503).\"",
+    "re-run writer on: Does the product deliver capability 'team' as the brief asked: Team capability (reused from the block store)? -- grader FAIL: \"The 'team' capability is only a generic stub in the rendered product: models.py gives it the placeholder fields {title, description, reference, input} through the _BLOCK_CAPABILITIES loop. Layer-1 shows it failing: 'two inputs gave one result', mutants_survived ['field_dependence'], and the probe output was {\"blocks\": {\"team\": {\"error\": \"Team slug 'site-team' already exists\"}}} for both different inputs. The input fields never influence the result, and the block just returned an error. The UI ru\"",
+    "re-run writer on: Does screen 'command_center' render the capability it is declared for? -- grader FAIL: \"The command_center module renders only a health string and a bare list of capability ids (`{CAPABILITIES.map((id) => (<li key={id} data-capability={id}>{id}</li>))}`), with no project register, defect log or document Q&A UI. It also lists out-of-scope capabilities such as \"billing\", \"boq_processor\" and \"primavera_parser\". Layer-1 shows the UI run did not happen: \"product boot did not answer /health 200 within 60s; last /health: 503\".\"",
+    "re-run writer on: Does screen 'operational_chat' render the capability it is declared for? -- grader FAIL: \"The module only fetches /health and lists capability ids: `{CAPABILITIES.map((id) => (<li key={id} data-capability={id}>{id}</li>))}`. It has no UI for the declared capabilities (no project form, defect log, or document Q&A input). Layer-1 also shows \"UI run did not happen: product boot did not answer /health 200 within 60s\" and core capabilities such as project_site_register, defects_site_qa_log and document_qa_grounded are failing.\"",
+    "re-run writer on: Does screen 'resident_engineer' render the capability it is declared for? -- grader FAIL: \"The module only renders a health indicator and a bare list of capability IDs (`<li key={id} data-capability={id}>{id}</li>`); it has no forms, data, or UI for any capability such as project register, defects log or document Q&A. Layer-1 also reports the UI run did not happen (/health 503) and most listed capabilities fail, including project_site_register, defects_site_qa_log and document_qa_grounded.\"",
+    "re-run writer on: Is every number the product shows grounded in a kernel computation or a cited source? -- grader FAIL: \"Several numbers shown come from neither a kernel computation nor a cited source. The bim_extractor block returns demo output with fixed values: `\"mode\": \"demo\"`, `\"concrete_volume_m3\": 446.5`, `\"floor_area_m2\": 3200`, and `\"steel_weight_kg\": 53580`. The formula_executor lists a `concrete_cost` formula in `USD`, even though the brief says no currency is assumed. Layer-1 failed 31 of 34 functions, and the UI run did not happen because /health returned 503 (`database (ArgumentError)`). So no number\""
+  ],
+  "product_id": "construction",
+  "schema": "product_grade.v1"
+}

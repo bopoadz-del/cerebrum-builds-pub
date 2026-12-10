@@ -1,0 +1,46 @@
+{
+  "activation": {
+    "default_enabled": true,
+    "mode": "hybrid",
+    "put_off_by": [
+      "disable:construction.hat.construction_advisor"
+    ],
+    "triggers": [
+      {
+        "type": "intent",
+        "value": "construction_advisor"
+      },
+      {
+        "type": "capability",
+        "value": "construction_advisor"
+      }
+    ]
+  },
+  "agent_id": "construction.hat.construction_advisor",
+  "allowed_actions": [
+    "construction.construction_advisor"
+  ],
+  "block_ids": [
+    "construction_advisor"
+  ],
+  "discipline": "construction_advisor",
+  "display_name": "Melbourne Construction Prototype Construction Advisor Hat",
+  "extends": "construction.base",
+  "handoffs": [],
+  "human_authority": true,
+  "kind": "hat",
+  "manifest_version": "1.0.0",
+  "memory": {
+    "pii_policy": "never_store_pii",
+    "save": [],
+    "scope": "tenant_project"
+  },
+  "strategy": "REUSE",
+  "summary": "Specialized hat for capability 'construction_advisor' (strategy=REUSE). Adapted from RetailClient retail hat pattern; product-neutral.",
+  "tags": [
+    "hat",
+    "factory-generated",
+    "construction",
+    "construction_advisor"
+  ]
+}
