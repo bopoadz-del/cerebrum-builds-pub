@@ -20,7 +20,7 @@
     "attempts": 0,
     "cites": [
       "e7",
-      "e57"
+      "e67"
     ],
     "mode": "off",
     "refusals": [],
@@ -37,7 +37,7 @@
     "step": "CLONER",
     "stop": {
       "check_plain": null,
-      "elapsed_s": 92,
+      "elapsed_s": 1109,
       "fix_rounds": 0,
       "kind": "check_failed",
       "plain": "A quality check did not pass.",
@@ -52,7 +52,7 @@
         "reason_chain": [
           "block_import_offline_failed"
         ],
-        "reference": "0fe8a375c8"
+        "reference": "203d645613"
       }
     }
   }
