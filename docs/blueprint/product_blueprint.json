@@ -1,0 +1,453 @@
+{
+  "build_level": "prototype",
+  "canonical_output": null,
+  "capabilities": [
+    {
+      "block_ids": [
+        "database"
+      ],
+      "connectors": [],
+      "description": "Create and hold a project record \u2014 name, site address/suburb, client, start date, current stage \u2014 for each live Melbourne project, and show a dashboard list of that project's open items (open defects/observations and outstanding document questions) so the supervisor and project manager can see what ",
+      "id": "project_site_register",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "create a project (name, site address/suburb, client, start date, current stage)",
+        "see a dashboard list of that project's open items"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "database"
+      ],
+      "connectors": [],
+      "description": "Raise and track site observations and defects against a project: description, trade/discipline, level or grid reference, priority, assignee, photo attachment, and status open / in progress / closed with a close-out note and date. The log can be filtered by project, status and trade, and the filtered",
+      "id": "defects_site_qa_log",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "raise an observation or defect with description, trade/discipline, level or grid reference, priority, assignee, photo attachment, and status (open / in progress / closed) with close-out note and date",
+        "Filter by project, status and trade",
+        "export the list"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "knowledge"
+      ],
+      "connectors": [],
+      "description": "Upload drawing PDFs, spec sections and ITP/safety procedures for a project, then ask plain-language questions and get answers grounded only in those uploaded documents with the source document and page cited; refuses when the answer is not present in the uploaded documents.",
+      "id": "document_qa_grounded",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "upload drawing PDFs, spec sections and ITP/safety procedures, then ask plain-language questions and get answers grounded in those documents with the source document and page cited",
+        "refuse when the answer is not in the uploaded documents"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Accounts and login for the small site team \u2014 a single organisation with a handful of accounts, so every action taken in the platform is attributable to a named supervisor or project manager.",
+      "id": "team_accounts_login",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "user accounts/login for the small team",
+        "single organisation, a handful of accounts"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "connectors": [],
+      "description": "Tamper-evident audit trail recording who changed what \u2014 project records, defect status changes and close-outs, uploads and document deletions \u2014 with hash chaining and retention so the site team can answer 'who changed this and when'.",
+      "id": "change_audit_trail",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "audit trail of who changed what"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "storage"
+      ],
+      "connectors": [],
+      "description": "Platform-owned file storage for everything uploaded \u2014 drawing PDFs, spec sections, ITP/safety procedures, and defect photo attachments \u2014 listed, read and written inside the platform's own storage with no external drive.",
+      "id": "upload_file_storage",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "file storage for uploads and photos",
+        "Files live in the platform's own storage"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "notification"
+      ],
+      "connectors": [],
+      "description": "Send simple email/notification alerts to the team \u2014 for example a defect assigned to a supervisor or a status change \u2014 over email or a webhook channel.",
+      "id": "simple_site_alerts",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "email/notification used for simple alerts"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "billing"
+      ],
+      "connectors": [],
+      "description": "Billing capability (reused from the block store)",
+      "id": "billing",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "bim"
+      ],
+      "connectors": [],
+      "description": "Bim capability (reused from the block store)",
+      "id": "bim",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "bim_extractor"
+      ],
+      "connectors": [],
+      "description": "Bim Extractor capability (reused from the block store)",
+      "id": "bim_extractor",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "boq_processor"
+      ],
+      "connectors": [],
+      "description": "Boq Processor capability (reused from the block store)",
+      "id": "boq_processor",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "connectors": [],
+      "description": "Code capability (reused from the block store)",
+      "id": "code",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction"
+      ],
+      "connectors": [],
+      "description": "Construction capability (reused from the block store)",
+      "id": "construction",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction_advisor"
+      ],
+      "connectors": [],
+      "description": "Construction Advisor capability (reused from the block store)",
+      "id": "construction_advisor",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction_v2"
+      ],
+      "connectors": [],
+      "description": "Construction V2 capability (reused from the block store)",
+      "id": "construction_v2",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "dashboard"
+      ],
+      "connectors": [],
+      "description": "Dashboard capability (reused from the block store)",
+      "id": "dashboard",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "drawing_qto"
+      ],
+      "connectors": [],
+      "description": "Drawing Qto capability (reused from the block store)",
+      "id": "drawing_qto",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "email"
+      ],
+      "connectors": [],
+      "description": "Email capability (reused from the block store)",
+      "id": "email",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "formula_executor"
+      ],
+      "connectors": [],
+      "description": "Formula Executor capability (reused from the block store)",
+      "id": "formula_executor",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "historical_benchmark"
+      ],
+      "connectors": [],
+      "description": "Historical Benchmark capability (reused from the block store)",
+      "id": "historical_benchmark",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "image"
+      ],
+      "connectors": [],
+      "description": "Image capability (reused from the block store)",
+      "id": "image",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "jetson_gateway"
+      ],
+      "connectors": [],
+      "description": "Jetson Gateway capability (reused from the block store)",
+      "id": "jetson_gateway",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "learning_engine"
+      ],
+      "connectors": [],
+      "description": "Learning Engine capability (reused from the block store)",
+      "id": "learning_engine",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "microsoft_365"
+      ],
+      "connectors": [],
+      "description": "Microsoft 365 capability (reused from the block store)",
+      "id": "microsoft_365",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "ocr"
+      ],
+      "connectors": [],
+      "description": "Ocr capability (reused from the block store)",
+      "id": "ocr",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "pdf"
+      ],
+      "connectors": [],
+      "description": "Pdf capability (reused from the block store)",
+      "id": "pdf",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "primavera_parser"
+      ],
+      "connectors": [],
+      "description": "Primavera Parser capability (reused from the block store)",
+      "id": "primavera_parser",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "project_reasoner"
+      ],
+      "connectors": [],
+      "description": "Project Reasoner capability (reused from the block store)",
+      "id": "project_reasoner",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "recommendation_template"
+      ],
+      "connectors": [],
+      "description": "Recommendation Template capability (reused from the block store)",
+      "id": "recommendation_template",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "smart_orchestrator"
+      ],
+      "connectors": [],
+      "description": "Smart Orchestrator capability (reused from the block store)",
+      "id": "smart_orchestrator",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "spec_analyzer"
+      ],
+      "connectors": [],
+      "description": "Spec Analyzer capability (reused from the block store)",
+      "id": "spec_analyzer",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "sympy_reasoning"
+      ],
+      "connectors": [],
+      "description": "Sympy Reasoning capability (reused from the block store)",
+      "id": "sympy_reasoning",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "team"
+      ],
+      "connectors": [],
+      "description": "Team capability (reused from the block store)",
+      "id": "team",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "local_drive"
+      ],
+      "connectors": [],
+      "description": "Local Drive capability (reused from the block store)",
+      "id": "local_drive",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    }
+  ],
+  "connectors": [],
+  "delivery_format": "zip",
+  "drafting_mode": "architect_llm",
+  "drafting_note": null,
+  "edge_profile": "standard",
+  "factory_scenario": "CREATE_PRODUCT",
+  "golden_suggestion": null,
+  "human_authority": true,
+  "locale": null,
+  "n_required": 34,
+  "product_id": "construction",
+  "product_name": "Melbourne Construction Prototype",
+  "schema_version": "product_blueprint.v1",
+  "serves_verticals": [],
+  "summary": "A minimal construction platform prototype for a small Melbourne site team \u2014 one site supervisor and one project manager, single organisation, a few accounts, one to a few live projects. It does exactly three things: a project and site register with a dashboard of that project's open items; a defects/site QA log (observation or defect with trade, level/grid, priority, assignee, photo, open/in-progress/closed status and close-out note, filterable by project/status/trade and exportable); and docume",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "construction"
+}
