@@ -1,0 +1,391 @@
+{
+  "build_level": "prototype",
+  "canonical_output": null,
+  "capabilities": [
+    {
+      "block_ids": [
+        "database"
+      ],
+      "connectors": [],
+      "description": "Register of live construction jobs: creates and lists projects with client name, site address, contract value in AUD and status, for the project manager/admin role. Money values are held and displayed in AUD only, with a single-company scope (no multi-tenant separation).",
+      "id": "projects_register",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "a projects register listing live jobs with client, site address, contract value in AUD and status",
+        "all money shown in AUD",
+        "Country Australia, currency AUD",
+        "a project manager/admin who creates projects",
+        "small team, a handful of live projects, no multi-company tenancy",
+        "Scope is kept to the smallest useful feature set",
+        "Nothing about payroll, tax rates or invoicing compliance is assumed beyond AUD currency"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Per-project daily site diary / progress log written by the site supervisor: one entry per project per date capturing weather, crew on site, work done and issues raised, listed chronologically against the project register.",
+      "id": "daily_site_diary",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "a daily site diary / progress log per project \u2014 date, weather, crew on site, work done, issues, plus photo or file attachments",
+        "a site supervisor who writes diaries"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Photo and file attachments on a diary entry: images attached to a day's entry are stored on the local filesystem and read back with their basic metadata plus any text visible in the image; other files are held alongside the entry.",
+      "id": "diary_attachments",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "plus photo or file attachments",
+        "the prototype ships standalone with local file storage"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Simple project document store: uploads and keeps contracts, specifications, drawings, BOQs, SWMS/safety plans and subcontractor agreements against a project on local file storage, with a content hash recorded per file so an uploaded document can be identified and read back later.",
+      "id": "document_store",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "a simple document store where the user uploads contracts, specs, drawings, BOQs, SWMS/safety plans and subcontractor agreements",
+        "the prototype ships standalone with local file storage",
+        "any accounting, Procore/Aconex-style document control, Primavera/MS Project scheduling or Xero/MYOB integration is out of scope for this prototype"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Question answering over the stored project documents: PDFs are read from their text layer and scanned pages/drawings fall back to OCR, then a document question returns an answer together with the source passages it was drawn from, so the user sees quotes traced back to the uploaded document.",
+      "id": "document_grounded_qa",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [
+        "can ask questions answered with quotes back to the source document",
+        "a simple document store where the user uploads contracts, specs, drawings, BOQs, SWMS/safety plans and subcontractor agreements"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "audit"
+      ],
+      "connectors": [],
+      "description": "Audit capability (reused from the block store)",
+      "id": "audit",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "bim"
+      ],
+      "connectors": [],
+      "description": "Bim capability (reused from the block store)",
+      "id": "bim",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "bim_extractor"
+      ],
+      "connectors": [],
+      "description": "Bim Extractor capability (reused from the block store)",
+      "id": "bim_extractor",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "boq_processor"
+      ],
+      "connectors": [],
+      "description": "Boq Processor capability (reused from the block store)",
+      "id": "boq_processor",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "code"
+      ],
+      "connectors": [],
+      "description": "Code capability (reused from the block store)",
+      "id": "code",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction"
+      ],
+      "connectors": [],
+      "description": "Construction capability (reused from the block store)",
+      "id": "construction",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction_advisor"
+      ],
+      "connectors": [],
+      "description": "Construction Advisor capability (reused from the block store)",
+      "id": "construction_advisor",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "construction_v2"
+      ],
+      "connectors": [],
+      "description": "Construction V2 capability (reused from the block store)",
+      "id": "construction_v2",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "drawing_qto"
+      ],
+      "connectors": [],
+      "description": "Drawing Qto capability (reused from the block store)",
+      "id": "drawing_qto",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "formula_executor"
+      ],
+      "connectors": [],
+      "description": "Formula Executor capability (reused from the block store)",
+      "id": "formula_executor",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "historical_benchmark"
+      ],
+      "connectors": [],
+      "description": "Historical Benchmark capability (reused from the block store)",
+      "id": "historical_benchmark",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "image"
+      ],
+      "connectors": [],
+      "description": "Image capability (reused from the block store)",
+      "id": "image",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "jetson_gateway"
+      ],
+      "connectors": [],
+      "description": "Jetson Gateway capability (reused from the block store)",
+      "id": "jetson_gateway",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "learning_engine"
+      ],
+      "connectors": [],
+      "description": "Learning Engine capability (reused from the block store)",
+      "id": "learning_engine",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "ocr"
+      ],
+      "connectors": [],
+      "description": "Ocr capability (reused from the block store)",
+      "id": "ocr",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "pdf"
+      ],
+      "connectors": [],
+      "description": "Pdf capability (reused from the block store)",
+      "id": "pdf",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "primavera_parser"
+      ],
+      "connectors": [],
+      "description": "Primavera Parser capability (reused from the block store)",
+      "id": "primavera_parser",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "project_reasoner"
+      ],
+      "connectors": [],
+      "description": "Project Reasoner capability (reused from the block store)",
+      "id": "project_reasoner",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "recommendation_template"
+      ],
+      "connectors": [],
+      "description": "Recommendation Template capability (reused from the block store)",
+      "id": "recommendation_template",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "smart_orchestrator"
+      ],
+      "connectors": [],
+      "description": "Smart Orchestrator capability (reused from the block store)",
+      "id": "smart_orchestrator",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "spec_analyzer"
+      ],
+      "connectors": [],
+      "description": "Spec Analyzer capability (reused from the block store)",
+      "id": "spec_analyzer",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "storage"
+      ],
+      "connectors": [],
+      "description": "Storage capability (reused from the block store)",
+      "id": "storage",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "sympy_reasoning"
+      ],
+      "connectors": [],
+      "description": "Sympy Reasoning capability (reused from the block store)",
+      "id": "sympy_reasoning",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "team"
+      ],
+      "connectors": [],
+      "description": "Team capability (reused from the block store)",
+      "id": "team",
+      "kit_ids": [],
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    }
+  ],
+  "connectors": [],
+  "delivery_format": "zip",
+  "drafting_mode": "architect_llm",
+  "drafting_note": null,
+  "edge_profile": "standard",
+  "factory_scenario": "CREATE_PRODUCT",
+  "golden_suggestion": null,
+  "human_authority": true,
+  "locale": {
+    "country": "AU",
+    "currency": "AUD"
+  },
+  "n_required": 29,
+  "product_id": "construction",
+  "product_name": "Prototype Construction Platform for Australia (AUD)",
+  "schema_version": "product_blueprint.v1",
+  "serves_verticals": [],
+  "summary": "A deliberately minimal construction platform prototype for a small Australian builder, kept to the smallest useful feature set and shipped standalone with local file storage. It serves a small team \u2014 a project manager/admin who creates projects and a site supervisor who writes diaries \u2014 across a handful of live jobs with no multi-company tenancy. Three things only: a projects register of live jobs with client, site address, contract value in AUD and status; a per-project daily site diary / progr",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "construction"
+}
