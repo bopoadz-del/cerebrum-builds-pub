@@ -1,0 +1,57 @@
+{
+  "acceptance": {
+    "passed": 0,
+    "total": 17
+  },
+  "advisory_checks": [],
+  "build_level": {
+    "build_level": "prototype",
+    "stop_gate": "CODE"
+  },
+  "build_state": "failed",
+  "certified": false,
+  "failed": {
+    "check": "unknown",
+    "finding": "vendor/cerebrum/core/plan_executor.py imports the Store's app package outside blocks/core at module level ('from app.schemas.cpm import'); the factory cannot vendor that",
+    "gate": "CLONER"
+  },
+  "failed_label": "FAILED(CLONER, unknown, vendor/cerebrum/core/plan_executor.py imports the Store's app package outside blocks/core at module level ('from app.schemas.cpm import'); the factory cannot vendor that)",
+  "failure_narrative": {
+    "attempts": 0,
+    "cites": [
+      "e7",
+      "e37"
+    ],
+    "mode": "off",
+    "refusals": [],
+    "source": "ledger",
+    "text": "What was tried: the run passed COLLECTOR. Where it stopped: CLONER. Why: CLONER failed: vendor/cerebrum/core/plan_executor.py imports the Store's app package outside blocks/core at module level ('from app.schemas.cpm import'); the factory cannot vendor that"
+  },
+  "next_continue": "Continuing runs this step again; steps that already passed are not repeated.",
+  "platform_id": "plt_2d1b6a72f6534524",
+  "product_id": "construction",
+  "schema": "export_manifest.v1",
+  "stopped": {
+    "outcome": "FAILED_ROLE_ERROR",
+    "state": "FAILED",
+    "step": "CLONER",
+    "stop": {
+      "check_plain": null,
+      "elapsed_s": 19,
+      "fix_rounds": 0,
+      "kind": "nothing_produced",
+      "plain": "A build step could not finish.",
+      "restarted": false,
+      "step": "CLONER",
+      "step_index": 2,
+      "steps_done": 1,
+      "steps_total": 5,
+      "technical": {
+        "code": "FAILED_ROLE_ERROR",
+        "message": "vendor/cerebrum/core/plan_executor.py imports the Store's app package outside blocks/core at module level ('from app.schemas.cpm import'); the factory cannot vendor that",
+        "reason_chain": [],
+        "reference": "dea01ef4b9"
+      }
+    }
+  }
+}
