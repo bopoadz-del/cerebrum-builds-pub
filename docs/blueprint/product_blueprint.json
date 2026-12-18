@@ -1,0 +1,144 @@
+{
+  "build_level": "prototype",
+  "canonical_output": null,
+  "capabilities": [
+    {
+      "block_ids": [
+        "primavera_parser"
+      ],
+      "connectors": [
+        "primavera_p6_cloud_eppm_primavera_cloud_scheduling_api_placeholder_until_built"
+      ],
+      "description": "Ingests a Primavera P6 schedule into the platform: parses XER/XML-style exports into the platform's own schedule model (activities, relationships, dates, float) and pulls the same data from the P6 cloud feed through a placeholder connector. Parsing, activity counting, critical path and milestones co",
+      "id": "p6_schedule_ingest",
+      "kit_ids": [
+        "construction"
+      ],
+      "origin": null,
+      "required": true,
+      "requirements": [
+        "P6 . Planners schedules .. simple . Proceed",
+        "The platform should read schedule data coming out of Primavera P6 \u2014 XER/XML-style exports or the P6 cloud feed \u2014 and turn it into the platform's own schedule view",
+        "Primavera P6 connectivity is the one outside system named; P6 schedules are the authoritative input"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "dashboard"
+      ],
+      "connectors": [],
+      "description": "The platform's own schedule view laid over the ingested P6 schedule, plus the small dashboard surface planners and project managers land on: schedule layout, refresh of the current plan, and widget slots for dates, percent complete and critical path.",
+      "id": "schedule_views",
+      "kit_ids": [],
+      "origin": null,
+      "required": true,
+      "requirements": [
+        "The day-to-day users are planners and project managers (the customer said 'simple' \u2014 keep the surface small and schedule-centric: plan/project register, activity and milestone tracking, schedule views and simple progress reporting)",
+        "turn it into the platform's own schedule view",
+        "schedule views"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [],
+      "connectors": [],
+      "description": "Per-plan tracking of activities and milestones derived from the ingested schedule: activity identity, name, dates, remaining and actual progress, milestone dates and flags, and the link back to the source P6 schedule so changes on re-import are visible. Tracked state is persisted per plan; the track",
+      "id": "activity_and_milestone_tracking",
+      "kit_ids": [],
+      "origin": null,
+      "required": true,
+      "requirements": [
+        "activity and milestone tracking",
+        "keep the surface small and schedule-centric"
+      ],
+      "strategy_hint": "GENERATE"
+    },
+    {
+      "block_ids": [
+        "cpm_engine"
+      ],
+      "connectors": [],
+      "description": "Simple progress reporting over the tracked schedule: forecast and actual dates, percent complete per activity and rolled up to plan, and the critical path with its float, computed from the schedule network when the source does not supply it.",
+      "id": "progress_and_critical_path_reporting",
+      "kit_ids": [],
+      "origin": null,
+      "required": true,
+      "requirements": [
+        "simple progress reporting",
+        "with date/percent-complete/critical-path style reporting"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "database"
+      ],
+      "connectors": [],
+      "description": "The plan/project register: create, read, list and retire plan and project records that each own one or more ingested P6 schedules, with duplicate-id rejection and read-back so the schedule views and reports have a stable parent. Record rules are net-new; persistence is delegated to the database bloc",
+      "id": "plan_project_register",
+      "kit_ids": [],
+      "origin": null,
+      "required": true,
+      "requirements": [
+        "plan/project register",
+        "no multi-tenant estate setup beyond what auth needs"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "auth"
+      ],
+      "connectors": [],
+      "description": "Minimal access control for the prototype: planners and project managers sign in and are authorised to reach the register, schedules and reports. No extra roles or estate/tenant structure beyond what this auth needs; the build level is a prototype that is done when its code passes its tests.",
+      "id": "user_access",
+      "kit_ids": [],
+      "origin": null,
+      "required": true,
+      "requirements": [
+        "No other user roles, document sets (drawings, BOQs, contracts, method statements), site counts or headcounts were specified; the customer declined to add more scope and asked to proceed.",
+        "Scope is a prototype, so no production hardening, no multi-tenant estate setup beyond what auth needs.",
+        "Build level chosen: PROTOTYPE (done when the code passes its tests)"
+      ],
+      "strategy_hint": "REUSE"
+    },
+    {
+      "block_ids": [
+        "primavera_cloud_connector"
+      ],
+      "connectors": [],
+      "description": "Primavera Cloud Connector capability (reused from the block store)",
+      "id": "primavera_cloud_connector",
+      "kit_ids": [],
+      "origin": null,
+      "required": true,
+      "requirements": [],
+      "strategy_hint": "REUSE"
+    }
+  ],
+  "connectors": [
+    "primavera_p6_cloud_eppm_primavera_cloud_scheduling_api_placeholder_until_built",
+    "primavera_p6_on_prem_eppm_direct_access_the_attachable_primavera_cloud_connector_is_an_honest_stub_that_does_not_yet_implement_the_integration_so_it_will_ship_as_a_marked_placeholder_until_built"
+  ],
+  "delivery_format": "zip",
+  "drafting_mode": "architect_llm",
+  "drafting_note": "inventory: 'product' is not on the declared-ready list (construction, finance, finance_ops, hotel_management, insurance, retail); the Store kit for this vertical is unverified \u2014 domain depth not guaranteed",
+  "edge_profile": "standard",
+  "factory_scenario": "CREATE_PRODUCT",
+  "golden_suggestion": null,
+  "human_authority": true,
+  "locale": null,
+  "n_required": 7,
+  "product_id": "construction",
+  "product_name": "A prototype construction platform for planners and project managers (P6 schedules)",
+  "schema_version": "product_blueprint.v1",
+  "serves_verticals": [],
+  "summary": "A simple prototype construction platform for planners and project managers, scoped tightly to Primavera P6 schedules. It reads schedule data coming out of Primavera P6 \u2014 XER/XML-style exports or the P6 cloud feed \u2014 and turns it into the platform's own schedule view, with a plan/project register, activity and milestone tracking, and date/percent-complete/critical-path style progress reporting. The surface is deliberately small and schedule-centric: no additional user roles and no document sets (d",
+  "ui_modules": [
+    "command_center",
+    "operational_chat",
+    "resident_engineer"
+  ],
+  "vertical": "construction"
+}
