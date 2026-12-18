@@ -1,0 +1,58 @@
+{
+  "acceptance": {
+    "passed": 0,
+    "total": 17
+  },
+  "advisory_checks": [],
+  "build_level": {
+    "build_level": "prototype",
+    "stop_gate": "CODE"
+  },
+  "build_state": "failed",
+  "certified": false,
+  "failed": {
+    "check": "unknown",
+    "finding": "run_writer refuses the CodeWhale path: the Writer worker was moved to app.factory.flow.codewhale_worker (engine59 Writer move). Run the Writer through the new engine's step-7 route; the old build-kernel no longer starts the moved worker.",
+    "gate": "WRITER"
+  },
+  "failed_label": "FAILED(WRITER, unknown, run_writer refuses the CodeWhale path: the Writer worker was moved to app.factory.flow.codewhale_worker (engine59 Writer move). Run the Writer through the new engine's step-7 route; the old build-kernel no longer starts the moved worker.)",
+  "failure_narrative": {
+    "attempts": 0,
+    "cites": [
+      "e8",
+      "e24",
+      "e29"
+    ],
+    "mode": "off",
+    "refusals": [],
+    "source": "ledger",
+    "text": "What was tried: the run passed COLLECTOR and CLONER. Where it stopped: WRITER. Why: WRITER failed: run_writer refuses the CodeWhale path: the Writer worker was moved to app.factory.flow.codewhale_worker (engine59 Writer move). Run the Writer through the new engine's step-7 route; the old build-kernel no longer starts the moved worker."
+  },
+  "next_continue": "Continuing runs this step again; steps that already passed are not repeated.",
+  "platform_id": "plt_5f744f049740461f",
+  "product_id": "construction",
+  "schema": "export_manifest.v1",
+  "stopped": {
+    "outcome": "FAILED_ROLE_ERROR",
+    "state": "FAILED",
+    "step": "WRITER",
+    "stop": {
+      "check_plain": null,
+      "elapsed_s": 17,
+      "fix_rounds": 0,
+      "kind": "nothing_produced",
+      "plain": "A build step could not finish.",
+      "restarted": false,
+      "step": "WRITER",
+      "step_index": 3,
+      "steps_done": 2,
+      "steps_total": 5,
+      "technical": {
+        "code": "FAILED_ROLE_ERROR",
+        "message": "run_writer refuses the CodeWhale path: the Writer worker was moved to app.factory.flow.codewhale_worker (engine59 Writer move). Run the Writer through the new engine's step-7 route; the old build-kern",
+        "reason_chain": [],
+        "reference": "a13dc360c0"
+      }
+    }
+  }
+}
