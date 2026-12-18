@@ -1,0 +1,165 @@
+{
+  "blocks": {
+    "auth": {
+      "commit": "9d1c219fe34e551a90260486f2cf8f50dd556db7",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/auth",
+      "source": "cerebrum-blocks"
+    },
+    "cpm_engine": {
+      "commit": "9d1c219fe34e551a90260486f2cf8f50dd556db7",
+      "image_pin": "none",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/cpm_engine",
+      "source": "cerebrum-blocks"
+    },
+    "dashboard": {
+      "commit": "9d1c219fe34e551a90260486f2cf8f50dd556db7",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/dashboard",
+      "source": "cerebrum-blocks"
+    },
+    "database": {
+      "commit": "9d1c219fe34e551a90260486f2cf8f50dd556db7",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/database",
+      "source": "cerebrum-blocks"
+    },
+    "primavera_cloud_connector": {
+      "commit": "9d1c219fe34e551a90260486f2cf8f50dd556db7",
+      "image_pin": "none",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/primavera_cloud_connector",
+      "source": "cerebrum-blocks"
+    },
+    "primavera_parser": {
+      "commit": "9d1c219fe34e551a90260486f2cf8f50dd556db7",
+      "image_pin": "refused_unverified",
+      "integrity": {
+        "absent": [],
+        "bad_signature": [],
+        "files_hashed": 2,
+        "findings": [],
+        "has_digests": true,
+        "mismatched": [],
+        "signature_reason": "verified against cerebrum_platform",
+        "signature_verified": true,
+        "signed_unverified": false,
+        "verified": true
+      },
+      "path": "vendor/blocks/primavera_parser",
+      "source": "cerebrum-blocks"
+    }
+  },
+  "kits": {
+    "construction": {
+      "blocks": [
+        "primavera_parser"
+      ],
+      "drawn_for": [
+        "p6_schedule_ingest"
+      ],
+      "files_copied": 54,
+      "path": "kits/construction",
+      "source": "cerebrum-blocks"
+    },
+    "platform": {
+      "blocks": [
+        "auth",
+        "cpm_engine",
+        "dashboard",
+        "database",
+        "primavera_cloud_connector"
+      ],
+      "files_copied": 0,
+      "path": "kits/platform",
+      "source": "synthesized-from-factory-shelf"
+    }
+  },
+  "runtime": {
+    "commit": "9d1c219fe34e551a90260486f2cf8f50dd556db7",
+    "files": [
+      "vendor/cerebrum/__init__.py",
+      "vendor/cerebrum/blocks/__init__.py",
+      "vendor/cerebrum/blocks/auth.py",
+      "vendor/cerebrum/blocks/cpm_engine.py",
+      "vendor/cerebrum/blocks/dashboard.py",
+      "vendor/cerebrum/blocks/database.py",
+      "vendor/cerebrum/blocks/primavera_cloud_connector.py",
+      "vendor/cerebrum/blocks/primavera_parser.py",
+      "vendor/cerebrum/core/__init__.py",
+      "vendor/cerebrum/core/file_crypto.py",
+      "vendor/cerebrum/core/http_errors.py",
+      "vendor/cerebrum/core/universal_base.py"
+    ],
+    "for_blocks": [
+      "auth",
+      "cpm_engine",
+      "dashboard",
+      "database",
+      "primavera_cloud_connector",
+      "primavera_parser"
+    ],
+    "path": "vendor/cerebrum",
+    "source": "cerebrum-blocks"
+  },
+  "schema": "blocks.lock.v1"
+}

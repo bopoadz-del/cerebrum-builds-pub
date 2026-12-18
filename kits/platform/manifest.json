@@ -1,0 +1,27 @@
+{
+  "blocks": [
+    "auth",
+    "cpm_engine",
+    "dashboard",
+    "database",
+    "primavera_cloud_connector"
+  ],
+  "id": "platform",
+  "name": "Platform",
+  "product_blocks": [
+    "auth",
+    "cpm_engine",
+    "dashboard",
+    "database",
+    "primavera_cloud_connector"
+  ],
+  "source": "synthesized-from-factory-shelf",
+  "vendored_blocks": {
+    "auth": "vendor/blocks/auth",
+    "cpm_engine": "vendor/blocks/cpm_engine",
+    "dashboard": "vendor/blocks/dashboard",
+    "database": "vendor/blocks/database",
+    "primavera_cloud_connector": "vendor/blocks/primavera_cloud_connector"
+  },
+  "version": "1.0.0"
+}
