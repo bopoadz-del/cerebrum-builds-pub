@@ -21,7 +21,7 @@
     "cites": [
       "e8",
       "e24",
-      "e29"
+      "e40"
     ],
     "mode": "off",
     "refusals": [],
@@ -38,7 +38,7 @@
     "step": "WRITER",
     "stop": {
       "check_plain": null,
-      "elapsed_s": 17,
+      "elapsed_s": 48,
       "fix_rounds": 0,
       "kind": "nothing_produced",
       "plain": "A build step could not finish.",
@@ -51,7 +51,7 @@
         "code": "FAILED_ROLE_ERROR",
         "message": "run_writer refuses the CodeWhale path: the Writer worker was moved to app.factory.flow.codewhale_worker (engine59 Writer move). Run the Writer through the new engine's step-7 route; the old build-kern",
         "reason_chain": [],
-        "reference": "a13dc360c0"
+        "reference": "adb577f013"
       }
     }
   }
