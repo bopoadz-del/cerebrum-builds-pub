@@ -106,3 +106,15 @@ def test_answers_formula_is_text(client):
     assert isinstance(body["formula"], str)
     assert "5.00%" in body["formula"]
     assert "22.50" in body["formula"] or "25.00" in body["formula"]
+
+
+def test_page_locks_job_edit_after_close(client):
+    page = client.get("/")
+    assert page.status_code == 200
+    html = page.text
+    # The edit form starts hidden and is only revealed for an open job owned by the customer.
+    assert '<details id="job-edit-details" hidden>' in html
+    assert "function canEditJob(job)" in html
+    assert 'job.status !== "open"' in html
+    assert "(canEditJob(j) ?" in html
+    assert "editDetails.hidden = !editable" in html

@@ -140,6 +140,27 @@
     return profiles[role] || null;
   }
 
+  function canEditJob(job) {
+    if (!job || job.status !== "open") return false;
+    const customerProfile = myProfileId("customer");
+    return !!(customerProfile && job.customer_profile_id === customerProfile);
+  }
+
+  function clearJobEdit() {
+    ["edit-description", "edit-location", "edit-date", "edit-budget"].forEach((id) => {
+      const input = $(id);
+      if (input) input.value = "";
+    });
+  }
+
+  function fillJobEdit(job) {
+    if (!canEditJob(job)) { clearJobEdit(); return; }
+    $("edit-description").value = job.description;
+    $("edit-location").value = job.location_text;
+    $("edit-date").value = job.preferred_date;
+    $("edit-budget").value = job.budget_aed;
+  }
+
   function updateJobActions() {
     const job = state.jobs.find((j) => j.job_id === $("action-job").value);
     const visible = {
@@ -167,6 +188,14 @@
       const button = $(id);
       if (button) button.hidden = !visible[id];
     });
+    const editDetails = $("job-edit-details");
+    const editable = canEditJob(job);
+    if (editDetails) editDetails.hidden = !editable;
+    ["edit-description", "edit-location", "edit-date", "edit-budget"].forEach((id) => {
+      const input = $(id);
+      if (input) input.disabled = !editable;
+    });
+    if (!editable) clearJobEdit();
   }
 
   async function refreshJobs() {
@@ -189,7 +218,7 @@
       money(j.contractor_net_aed), esc(j.customer_name || j.customer_profile_id),
       esc(j.contractor_name || j.contractor_profile_id || "—"),
       '<button class="small secondary" data-use-job="' + esc(j.job_id) + '">Use</button>' +
-      '<button class="small secondary" data-edit-job="' + esc(j.job_id) + '">Edit</button>' +
+      (canEditJob(j) ? '<button class="small secondary" data-edit-job="' + esc(j.job_id) + '">Edit</button>' : '') +
       '<button class="small secondary" data-show-bids="' + esc(j.job_id) + '">Bids</button>',
     ]);
     table($("jobs-list"), cols, rows);
@@ -468,14 +497,13 @@
         notify("Selected job " + t.dataset.useJob + ".", false);
       } else if (t.dataset.editJob) {
         const job = state.jobs.find((j) => j.job_id === t.dataset.editJob);
-        if (job) {
+        if (job && canEditJob(job)) {
           $("action-job").value = job.job_id;
           updateJobActions();
-          $("edit-description").value = job.description;
-          $("edit-location").value = job.location_text;
-          $("edit-date").value = job.preferred_date;
-          $("edit-budget").value = job.budget_aed;
+          fillJobEdit(job);
           notify("Job " + job.job_id + " loaded into the edit form.", false);
+        } else if (job) {
+          notify("Only the customer can edit an open job. Closed and cancelled jobs are locked.", true);
         }
       } else if (t.dataset.showBids) {
         $("action-job").value = t.dataset.showBids;
@@ -489,12 +517,7 @@
       const jobId = $("action-job").value;
       if (!jobId) return;
       const job = state.jobs.find((j) => j.job_id === jobId);
-      if (job) {
-        $("edit-description").value = job.description;
-        $("edit-location").value = job.location_text;
-        $("edit-date").value = job.preferred_date;
-        $("edit-budget").value = job.budget_aed;
-      }
+      fillJobEdit(job);
       showBidsFor(jobId);
     });
 
@@ -572,6 +595,11 @@
     $("job-edit-form").addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const jobId = actionJobId(); if (!jobId) return;
+      const job = state.jobs.find((j) => j.job_id === jobId);
+      if (!canEditJob(job)) {
+        notify("Only the customer can edit an open job. Closed and cancelled jobs are locked.", true);
+        return;
+      }
       const body = { description: $("edit-description").value.trim() };
       if ($("edit-location").value.trim()) body.location_text = $("edit-location").value.trim();
       if ($("edit-date").value) body.preferred_date = $("edit-date").value;
