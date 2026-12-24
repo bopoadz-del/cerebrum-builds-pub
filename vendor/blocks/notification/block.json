@@ -1,0 +1,368 @@
+{
+  "acceptance": [
+    {
+      "check": "errors on an unknown or missing action",
+      "id": "unknown_action",
+      "status": "failed"
+    },
+    {
+      "check": "fails loud when a required credential or key is absent",
+      "id": "missing_credential",
+      "status": "failed"
+    }
+  ],
+  "author": "Cerebrum Team",
+  "capability_class": "messaging",
+  "description": "Send notifications via Email, Webhook, Slack, or MCP",
+  "digests": {
+    "Dockerfile": "905bd5e509638c2df98d8f1039fba18adde147d0d7ffbf70778ca87888cd0da1",
+    "block.json": "3312137f547cf8206b6ef82bb7be43c21238dfaf870c20d080c696f48ce9fe1c",
+    "block.py": "54b89f6527312074e29a1c5504bd0a6cc437dabd7f78b437c38baf4896c4fd4e",
+    "certificate.json": "42899d41c5fa98f2a69d94436295744e885b9dca666dc60c7a27aa430df3757f"
+  },
+  "execution": {
+    "image": "ghcr.io/cerebrum-blocks/notification:latest",
+    "type": "docker"
+  },
+  "id": "notification",
+  "inputs": [
+    {
+      "description": "{\"channel\": \"email\", \"to\": \"ops@example.com\", \"message\": \"Hello\"}",
+      "name": "input",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Channel",
+      "name": "channel",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "description": "Message",
+      "name": "message",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "description": "To",
+      "name": "to",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Subject",
+      "name": "subject",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Html",
+      "name": "html",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Url",
+      "name": "url",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Headers",
+      "name": "headers",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Payload",
+      "name": "payload",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Blocks",
+      "name": "blocks",
+      "required": false,
+      "type": "array"
+    },
+    {
+      "description": "Event",
+      "name": "event",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Source",
+      "name": "source",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "default": "send",
+      "description": "What the block does; one of: send, broadcast, health, outbox; take no input payload: health, outbox",
+      "input_free": [
+        "health",
+        "outbox"
+      ],
+      "name": "action",
+      "options": [
+        "send",
+        "broadcast",
+        "health",
+        "outbox"
+      ],
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "layer": 2,
+  "name": "Notification",
+  "never": [],
+  "outputs": [
+    {
+      "description": "Status",
+      "name": "status",
+      "required": true,
+      "type": "json"
+    },
+    {
+      "description": "Channel",
+      "name": "channel",
+      "required": false,
+      "type": "text"
+    },
+    {
+      "description": "Sent",
+      "name": "sent",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "description": "Message ID",
+      "name": "message_id",
+      "required": false,
+      "type": "text"
+    },
+    {
+      "description": "Http Status",
+      "name": "http_status",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Response Preview",
+      "name": "response_preview",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Delivery",
+      "name": "delivery",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Note",
+      "name": "note",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Error",
+      "name": "error",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Block",
+      "name": "block",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Result",
+      "name": "result",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Results",
+      "name": "results",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Available Channels",
+      "name": "available_channels",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Count",
+      "name": "count",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Entries",
+      "name": "entries",
+      "required": false,
+      "type": "json"
+    }
+  ],
+  "permissions": {
+    "blocks": [],
+    "filesystem": false,
+    "imports": [],
+    "network": true
+  },
+  "publisher_id": "cerebrum_platform",
+  "reads": [
+    {
+      "kind": "caller",
+      "scope": "input"
+    },
+    {
+      "kind": "env",
+      "scope": "process"
+    },
+    {
+      "kind": "config",
+      "scope": "runtime"
+    },
+    {
+      "kind": "network",
+      "scope": "http.outbound"
+    },
+    {
+      "kind": "block",
+      "scope": "peer"
+    },
+    {
+      "kind": "credential",
+      "scope": "env:NOTIFY_WEBHOOK_SECRET"
+    },
+    {
+      "kind": "credential",
+      "scope": "env:NOTIFY_WEBHOOK_URL"
+    },
+    {
+      "kind": "credential",
+      "scope": "env:SENDGRID_API_KEY"
+    },
+    {
+      "kind": "credential",
+      "scope": "env:SLACK_WEBHOOK_URL"
+    },
+    {
+      "kind": "credential",
+      "scope": "env:SMTP_PASS"
+    },
+    {
+      "kind": "credential",
+      "scope": "env:SMTP_URL"
+    }
+  ],
+  "requires": [],
+  "signature": "o+/SXydwQhZM0z2NRvMcp+e1+eb2ycyx8Y8fkR59fsVYPEpz/fUJU2uP8oYUaN5Ra+366NTOwVShZy/dVY/XDQ==",
+  "tags": [
+    "notification",
+    "messaging",
+    "integration",
+    "core"
+  ],
+  "trust_tier": "platform",
+  "ui_schema": [
+    {
+      "label": "{\"channel\": \"email\", \"to\": \"ops@example.com\", \"message\": \"Hello\"}",
+      "name": "input",
+      "widget": "json"
+    },
+    {
+      "label": "Channel",
+      "name": "channel",
+      "widget": "text"
+    },
+    {
+      "label": "Message",
+      "name": "message",
+      "widget": "text"
+    },
+    {
+      "label": "To",
+      "name": "to",
+      "widget": "text"
+    },
+    {
+      "label": "Subject",
+      "name": "subject",
+      "widget": "text"
+    },
+    {
+      "label": "Html",
+      "name": "html",
+      "widget": "text"
+    },
+    {
+      "label": "Url",
+      "name": "url",
+      "widget": "text"
+    },
+    {
+      "label": "Headers",
+      "name": "headers",
+      "widget": "json"
+    },
+    {
+      "label": "Payload",
+      "name": "payload",
+      "widget": "json"
+    },
+    {
+      "label": "Blocks",
+      "name": "blocks",
+      "widget": "json"
+    },
+    {
+      "label": "Event",
+      "name": "event",
+      "widget": "text"
+    },
+    {
+      "label": "Source",
+      "name": "source",
+      "widget": "text"
+    },
+    {
+      "label": "Action",
+      "name": "action",
+      "options": [
+        "send",
+        "broadcast",
+        "health",
+        "outbox"
+      ],
+      "widget": "select"
+    }
+  ],
+  "version": "1.1.0",
+  "writes": [
+    {
+      "kind": "caller",
+      "scope": "output"
+    },
+    {
+      "kind": "network",
+      "scope": "smtp.outbound"
+    },
+    {
+      "kind": "email",
+      "scope": "outbound"
+    },
+    {
+      "kind": "notification",
+      "scope": "outbound"
+    }
+  ]
+}

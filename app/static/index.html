@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handy — Dubai home services</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Handy</h1>
+    <p class="tagline">Dubai home-services marketplace: post jobs, receive bids, verify certificates, hold and release payment in AED.</p>
+  </div>
+  <div id="session-info" class="session"></div>
+</header>
+
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+<main>
+<section id="auth-section">
+  <div class="card grid-two">
+    <div>
+      <h2>Sign in</h2>
+      <form id="signin-form">
+        <label>Email <input id="signin-email" type="email" autocomplete="username" required></label>
+        <label>Password <input id="signin-password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+      </form>
+    </div>
+    <div>
+      <h2>Create account</h2>
+      <form id="signup-form">
+        <label>Full name <input id="signup-name" autocomplete="name" required></label>
+        <label>Email <input id="signup-email" type="email" autocomplete="email" required></label>
+        <label>Password (at least 8 characters) <input id="signup-password" type="password" minlength="8" autocomplete="new-password" required></label>
+        <fieldset>
+          <legend>Roles</legend>
+          <label class="inline"><input type="checkbox" id="role-customer" value="customer" checked> Customer</label>
+          <label class="inline"><input type="checkbox" id="role-contractor" value="contractor"> Contractor</label>
+          <label class="inline"><input type="checkbox" id="role-admin" value="admin"> Platform admin</label>
+        </fieldset>
+        <p class="hint">The first user on an empty store may claim any role, including platform admin. Later admin accounts are created by an existing admin.</p>
+        <button type="submit">Sign up</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="app-section" hidden>
+
+<section class="card" id="account-card">
+  <h2>Account</h2>
+  <div id="account-info"></div>
+  <div class="grid-two">
+    <form id="name-form">
+      <h3>Correct my name</h3>
+      <label>Full name <input id="name-input" required></label>
+      <button type="submit">Update name</button>
+    </form>
+    <form id="password-form">
+      <h3>Change password</h3>
+      <label>Present password <input id="password-current" type="password" autocomplete="current-password" required></label>
+      <label>New password (at least 8 characters) <input id="password-new" type="password" minlength="8" autocomplete="new-password" required></label>
+      <button type="submit">Change password</button>
+    </form>
+  </div>
+  <button id="signout-btn" class="secondary">Sign out</button>
+</section>
+
+<section class="card" id="jobs-card">
+  <h2>Jobs</h2>
+  <form id="job-form" class="form-grid">
+    <label>Trade
+      <select id="job-trade" required>
+        <option value="plumbing">Plumbing</option>
+        <option value="delivery_driving">Delivery driving</option>
+        <option value="painting">Painting</option>
+        <option value="carpentry">Carpentry</option>
+      </select>
+    </label>
+    <label>Description <textarea id="job-description" required></textarea></label>
+    <label>Location in Dubai <input id="job-location" placeholder="e.g. Dubai Marina" required></label>
+    <label>Latitude <input id="job-lat" type="number" step="any" value="25.0805" required></label>
+    <label>Longitude <input id="job-lon" type="number" step="any" value="55.1403" required></label>
+    <label>Preferred date <input id="job-date" type="date" required></label>
+    <label>Budget (AED) <input id="job-budget" type="number" step="0.01" min="0.01" required></label>
+    <label>Currency <select id="job-currency"><option value="AED">AED</option></select></label>
+    <label class="inline"><input type="checkbox" id="job-tax-inclusive"> Price includes VAT</label>
+    <button type="submit">Post job</button>
+  </form>
+
+  <h3>Visible jobs</h3>
+  <div class="filters">
+    <select id="jobs-filter-status">
+      <option value="">Any status</option>
+      <option value="open">open</option><option value="awarded">awarded</option>
+      <option value="in_progress">in_progress</option><option value="marked_done">marked_done</option>
+      <option value="paid">paid</option><option value="closed">closed</option>
+      <option value="cancelled">cancelled</option>
+    </select>
+    <select id="jobs-filter-trade">
+      <option value="">Any trade</option>
+      <option value="plumbing">plumbing</option><option value="delivery_driving">delivery_driving</option>
+      <option value="painting">painting</option><option value="carpentry">carpentry</option>
+    </select>
+    <input id="jobs-filter-keyword" placeholder="keyword">
+    <button id="jobs-refresh" class="secondary">Refresh jobs</button>
+  </div>
+  <div id="jobs-list" class="table-wrap"></div>
+
+  <h3>Job actions</h3>
+  <label>Job (pick by description) <select id="action-job"></select></label>
+  <label>Bid on selected job (pick by contractor and amount) <select id="action-bid"></select></label>
+  <div class="button-row">
+    <button id="btn-award">Award selected bid</button>
+    <button id="btn-start">Start job</button>
+    <button id="btn-mark-done">Mark job done</button>
+    <button id="btn-release">Release payment</button>
+    <button id="btn-load-bids" class="secondary">Show bids for selected job</button>
+  </div>
+  <div class="button-row">
+    <button id="btn-remove" class="danger">Remove open job</button>
+    <button id="btn-cancel" class="danger">Cancel job</button>
+    <button id="btn-close" class="secondary">Close paid job</button>
+  </div>
+  <label>Reason (cancel / close / correction) <input id="action-reason" placeholder="Reason"></label>
+  <label>Completion note <input id="mark-done-note" placeholder="Customer confirms the work is complete"></label>
+  <div id="job-bids" class="table-wrap"></div>
+
+  <details>
+    <summary>Edit an open job</summary>
+    <form id="job-edit-form" class="form-grid">
+      <label>Description <input id="edit-description" required></label>
+      <label>Location <input id="edit-location"></label>
+      <label>Preferred date <input id="edit-date" type="date"></label>
+      <label>Budget (AED) <input id="edit-budget" type="number" step="0.01"></label>
+      <button type="submit">Save edit</button>
+    </form>
+  </details>
+
+  <details>
+    <summary>Admin correction of a job (any stage; old value kept in history)</summary>
+    <form id="job-correct-form" class="form-grid">
+      <label>Field
+        <select id="correct-field">
+          <option value="description">description</option>
+          <option value="location_text">location_text</option>
+          <option value="preferred_date">preferred_date</option>
+          <option value="trade_category">trade_category</option>
+        </select>
+      </label>
+      <label>New value <input id="correct-value" required></label>
+      <label>Reason <input id="correct-reason" required></label>
+      <button type="submit">Correct job</button>
+    </form>
+  </details>
+</section>
+
+<section class="card" id="bids-card">
+  <h2>Contractor bids</h2>
+  <form id="bid-form" class="form-grid">
+    <label>Open job <select id="bid-job" required></select></label>
+    <label>Amount (AED) <input id="bid-amount" type="number" step="0.01" min="0.01" required></label>
+    <label>Currency <select id="bid-currency"><option value="AED">AED</option></select></label>
+    <label>Estimated duration (days) <input id="bid-days" type="number" min="1" max="365" required></label>
+    <label>Note <input id="bid-note"></label>
+    <button type="submit">Place bid</button>
+  </form>
+  <button id="bids-refresh" class="secondary">Refresh my bids</button>
+  <div id="bids-list" class="table-wrap"></div>
+  <h3>Edit or withdraw my bid</h3>
+  <label>My bid <select id="my-bid-select"></select></label>
+  <div class="form-grid">
+    <label>New amount (AED) <input id="bid-edit-amount" type="number" step="0.01"></label>
+    <label>New duration (days) <input id="bid-edit-days" type="number" min="1" max="365"></label>
+    <label>New note <input id="bid-edit-note"></label>
+  </div>
+  <div class="button-row">
+    <button id="bid-edit-btn">Edit bid</button>
+    <button id="bid-withdraw-btn" class="danger">Withdraw bid</button>
+  </div>
+</section>
+
+<section class="card" id="certificates-card">
+  <h2>Certificates</h2>
+  <form id="cert-form" enctype="multipart/form-data" class="form-grid">
+    <label>Trade
+      <select id="cert-trade">
+        <option value="plumbing">plumbing</option><option value="delivery_driving">delivery_driving</option>
+        <option value="painting">painting</option><option value="carpentry">carpentry</option>
+      </select>
+    </label>
+    <label>Certificate type
+      <select id="cert-type">
+        <option value="trade_license">trade_license</option>
+        <option value="driving_licence">driving_licence</option>
+      </select>
+    </label>
+    <label>Certificate number <input id="cert-number" required></label>
+    <label>Expires on <input id="cert-expires" type="date" required></label>
+    <label>Document file <input id="cert-document" type="file" required></label>
+    <button type="submit">Upload certificate</button>
+  </form>
+  <button id="certs-refresh" class="secondary">Refresh certificates</button>
+  <div id="certs-list" class="table-wrap"></div>
+  <h3>Admin review</h3>
+  <label>Certificate <select id="review-cert"></select></label>
+  <input id="review-reason" placeholder="Review or revoke reason">
+  <div class="button-row">
+    <button id="btn-approve">Approve</button>
+    <button id="btn-reject" class="danger">Reject</button>
+    <button id="btn-revoke" class="danger">Revoke approval</button>
+    <button id="btn-cert-detail" class="secondary">Open certificate document</button>
+  </div>
+  <div id="cert-detail"></div>
+  <details>
+    <summary>Resubmit a rejected or revoked certificate under the same reference</summary>
+    <input id="resubmit-file" type="file">
+    <button id="btn-resubmit">Resubmit selected certificate</button>
+  </details>
+</section>
+
+<section class="card" id="invoices-card">
+  <h2>Invoices</h2>
+  <div class="filters">
+    <label>Job <select id="invoice-job"></select></label>
+    <label>Kind
+      <select id="invoice-kind">
+        <option value="award">award</option><option value="completion">completion</option>
+        <option value="correction">correction</option>
+      </select>
+    </label>
+    <button id="btn-generate-invoice">Generate invoice</button>
+    <button id="btn-current-invoice" class="secondary">Show current invoice for job</button>
+    <button id="invoices-refresh" class="secondary">Refresh invoices</button>
+  </div>
+  <div id="invoices-list" class="table-wrap"></div>
+  <div id="invoice-detail"></div>
+  <details>
+    <summary>Admin invoice correction (new version; hold and frozen figures untouched)</summary>
+    <label>Invoice <select id="correct-invoice-select"></select></label>
+    <div class="form-grid">
+      <label>Corrected price (AED) <input id="correct-price" type="number" step="0.01"></label>
+      <label>Correction reason <input id="invoice-correct-reason"></label>
+    </div>
+    <button id="btn-correct-invoice">Correct invoice</button>
+  </details>
+</section>
+
+<section class="card" id="ledger-card">
+  <h2>Ledger &amp; payouts</h2>
+  <div class="button-row">
+    <button id="payouts-refresh">Refresh my payouts</button>
+    <button id="ledger-refresh" class="secondary">Refresh platform ledger (admin)</button>
+  </div>
+  <div id="payouts-list" class="table-wrap"></div>
+  <div id="ledger-list" class="table-wrap"></div>
+</section>
+
+<section class="card" id="exports-card">
+  <h2>Exports</h2>
+  <div class="filters">
+    <label>Records <select id="export-kind"><option value="jobs">jobs</option><option value="bids">bids</option><option value="invoices">invoices</option></select></label>
+    <label>Format <select id="export-format"><option value="csv">csv</option><option value="pdf">pdf</option></select></label>
+    <label>From <input id="export-from" type="date"></label>
+    <label>To <input id="export-to" type="date"></label>
+    <label>Status
+      <select id="export-status">
+        <option value="">Any</option><option value="open">open</option><option value="awarded">awarded</option>
+        <option value="in_progress">in_progress</option><option value="marked_done">marked_done</option>
+        <option value="paid">paid</option><option value="closed">closed</option><option value="cancelled">cancelled</option>
+      </select>
+    </label>
+    <label>Trade
+      <select id="export-trade">
+        <option value="">Any</option><option value="plumbing">plumbing</option><option value="delivery_driving">delivery_driving</option>
+        <option value="painting">painting</option><option value="carpentry">carpentry</option>
+      </select>
+    </label>
+    <label>Contractor email <input id="export-contractor-email" type="email"></label>
+    <button id="export-btn">Export</button>
+  </div>
+  <div id="export-result"></div>
+</section>
+
+<section class="card" id="audit-card">
+  <h2>Audit trail (admin)</h2>
+  <div class="filters">
+    <input id="audit-action" placeholder="Action, e.g. job.created">
+    <input id="audit-from" type="date" aria-label="From date">
+    <input id="audit-to" type="date" aria-label="To date">
+    <button id="audit-refresh">Load audit trail</button>
+    <button id="audit-verify" class="secondary">Verify chain</button>
+  </div>
+  <div id="audit-result"></div>
+  <div id="audit-list" class="table-wrap"></div>
+</section>
+
+<section class="card" id="users-card">
+  <h2>Users (admin)</h2>
+  <button id="users-refresh" class="secondary">Refresh users</button>
+  <div id="users-list" class="table-wrap"></div>
+  <form id="user-create-form" class="form-grid">
+    <label>Full name <input id="new-user-name" required></label>
+    <label>Email <input id="new-user-email" type="email" required></label>
+    <label>Password (at least 8 characters) <input id="new-user-password" type="password" minlength="8" required></label>
+    <fieldset>
+      <legend>Roles</legend>
+      <label class="inline"><input type="checkbox" id="new-role-customer" value="customer"> Customer</label>
+      <label class="inline"><input type="checkbox" id="new-role-contractor" value="contractor"> Contractor</label>
+      <label class="inline"><input type="checkbox" id="new-role-admin" value="admin"> Platform admin</label>
+    </fieldset>
+    <button type="submit">Create user</button>
+  </form>
+</section>
+
+<section class="card" id="notifications-card">
+  <h2>Email notifications (admin)</h2>
+  <p class="hint">Email goes only to addresses the product already holds: pick a stored user by name. The product's own events (bid received, bid awarded, invoice on payment) appear here too, each with its real delivery status.</p>
+  <label>Recipient <select id="notify-user"></select></label>
+  <label>Subject <input id="notify-subject" required></label>
+  <label>Message <textarea id="notify-message" required></textarea></label>
+  <div class="button-row">
+    <button id="notify-send">Send email</button>
+    <button id="notify-refresh" class="secondary">Refresh attempts</button>
+  </div>
+  <div id="notify-result"></div>
+  <div id="notifications-list" class="table-wrap"></div>
+</section>
+
+<section class="card" id="answers-card">
+  <h2>Ask Handy</h2>
+  <label>Question <textarea id="question-input" placeholder="e.g. What are the platform fee and VAT on my plumbing job?"></textarea></label>
+  <button id="ask-btn">Ask</button>
+  <div id="answer-result"></div>
+</section>
+
+</div>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

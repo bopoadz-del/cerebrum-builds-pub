@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+python-multipart
+reportlab
+bcrypt
+pytest
+httpx
+tzdata
