@@ -133,7 +133,7 @@ def correct_building(user: dict[str, Any], building_id: str, data: dict[str, Any
 def correct_work_order(user: dict[str, Any], work_order_id: str, data: dict[str, Any]) -> dict[str, Any]:
     tenant = user["tenant_id"]
     field = text_value(data, "field_name")
-    allowed = ["title", "description", "priority", "reported_on", "work_order_no", "completion_note", "assigned_user_id", "assigned_contractor_id"]
+    allowed = ["title", "description", "priority", "reported_on", "work_order_no", "completion_note", "assigned_user_id", "assigned_contractor_id", "building_id"]
     if field not in allowed:
         raise ApiError(422, f"field_name must be one of: {', '.join(allowed)}", field="field_name")
     reason = _reason(data)
@@ -148,8 +148,10 @@ def correct_work_order(user: dict[str, Any], work_order_id: str, data: dict[str,
         if day > business_today():
             raise ApiError(422, "new_value cannot be in the future in the users' time zone", field="new_value")
         new_value = day.isoformat()
-    elif field in ("assigned_user_id", "assigned_contractor_id"):
+    elif field in ("assigned_user_id", "assigned_contractor_id", "building_id"):
         new_value = None if raw in (None, "", "null") else str(raw).strip()
+        if field == "building_id" and new_value is None:
+            raise ApiError(422, "new_value is required", field="new_value")
     else:
         new_value = str(raw).strip()
         if not new_value and field != "completion_note":
@@ -185,6 +187,13 @@ def correct_work_order(user: dict[str, Any], work_order_id: str, data: dict[str,
                     names = "; ".join(f"{f['kind']}: {f['status']}" for f in failing)
                     raise ApiError(409, f"this contractor cannot hold this order because required cover is not in force: {names}", field="new_value")
                 update_values["assigned_user_id"] = None
+        elif field == "building_id":
+            building = db.first(conn.execute(schema.buildings.select().where(schema.buildings.c.tenant_id == tenant, schema.buildings.c.id == new_value)))
+            if building is None:
+                raise ApiError(404, "building not found")
+            update_values["building_id"] = new_value
+            # The corrected building carries its owner into every total, report and scope the order counts in.
+            update_values["owner_id"] = building["owner_id"]
         now = db.now_iso()
         update_values["updated_at"] = now
         conn.execute(schema.work_orders.update().where(schema.work_orders.c.id == work_order_id).values(**update_values))
@@ -222,13 +231,16 @@ def correct_work_order(user: dict[str, Any], work_order_id: str, data: dict[str,
                 subject=f"Work order {fresh['work_order_no']} assigned to your company after correction",
                 body=f"Your company is now assigned work order {fresh['work_order_no']} ({fresh['title']}): {reason}.",
             )
+    locked = row["status"] == "closed"
     log_event(tenant, user["id"], "work_order.correction", "work_order", work_order_id,
               before={field: old_value}, after={field: new_value, "status": status}, reason=reason, category="correction")
     return {
         "correction_id": correction_id, "work_order_id": work_order_id, "field_name": field,
         "old_value": str(old_value if old_value is not None else ""),
         "new_value": str(new_value if new_value is not None else ""),
-        "status": status, "message": "work order corrected; old version kept",
+        "status": status,
+        "message": ("closed work order corrected by office_manager or reporting_manager; old version and history kept"
+                    if locked else "work order corrected; old version kept"),
     }
 
 

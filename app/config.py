@@ -12,6 +12,7 @@ The settings read by each part of the product:
 - WORKER_INTERVAL_SECONDS: in-process worker
 - LOCAL_DRIVE_ROOT: file hashing scope
 - AUDIT_CHAIN_SECRET: audit chain
+- PUBLIC_BASE_URL: auth_adapter (base address of the one-time password reset link)
 - EMAIL_PROVIDER, SENDGRID_API_KEY, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_URL, AWS_REGION, DEFAULT_FROM_EMAIL: email_adapter
 - KIMI_API_KEY, MOONSHOT_API_KEY: chat_adapter
 """
@@ -96,6 +97,12 @@ def local_drive_root() -> str | None:
 
 def audit_chain_secret() -> str | None:
     return value("AUDIT_CHAIN_SECRET")
+
+
+def public_base_url() -> str:
+    """The public base address of this deployment, used for links the product e-mails."""
+    raw = value("PUBLIC_BASE_URL", "http://localhost:8000") or "http://localhost:8000"
+    return raw.rstrip("/")
 
 
 def email_settings() -> dict[str, str | None]:

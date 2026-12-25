@@ -14,6 +14,44 @@ def is_office_or_reporting(user: dict[str, Any]) -> bool:
     return user.get("role") in ("office_manager", "reporting_manager")
 
 
+def other_office_manager_exists(conn, tenant_id: str, exclude_user_id: str) -> bool:
+    row = db.first(
+        conn.execute(
+            schema.user_profiles.select().where(
+                schema.user_profiles.c.tenant_id == tenant_id,
+                schema.user_profiles.c.role == "office_manager",
+                schema.user_profiles.c.blocked.is_(False),
+                schema.user_profiles.c.id != exclude_user_id,
+            )
+        )
+    )
+    return row is not None
+
+
+def guard_self_approval(conn, tenant_id: str, actor: dict[str, Any], owner_id: str | None, action_label: str) -> dict[str, Any]:
+    """One-and-same-person guard for verifying, closing, issuing and approving.
+
+    Nobody approves what is their own while another office_manager may do it;
+    where there is nobody else the act is done and the audit payload records that
+    it was one and the same person.
+    """
+    if not owner_id or owner_id != actor.get("id"):
+        return {"producer_id": owner_id, "same_person": False}
+    if actor.get("role") != "office_manager":
+        return {"producer_id": owner_id, "same_person": False}
+    if other_office_manager_exists(conn, tenant_id, actor["id"]):
+        raise ApiError(
+            409,
+            f"this record is your own and another office_manager is available to {action_label} it; that person must {action_label} it",
+            field="approved_by",
+        )
+    return {
+        "producer_id": owner_id,
+        "same_person": True,
+        "note": f"one and the same person: no other office_manager is available to {action_label} it",
+    }
+
+
 def owner_codes(conn, tenant_id: str, owner_id: str) -> set[str]:
     rows = db.rows(
         conn.execute(

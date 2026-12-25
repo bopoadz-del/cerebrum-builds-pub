@@ -94,6 +94,11 @@
   function clearSession() {
     state.token = null;
     state.user = null;
+    state.owners = []; state.buildings = []; state.buildingDetails = {}; state.contractors = [];
+    state.workOrders = []; state.parts = []; state.stores = []; state.invoices = []; state.reports = [];
+    state.notifications = []; state.mappings = []; state.users = []; state.tenants = [];
+    state.budgets = []; state.batches = []; state.stockPosition = null; state.currentCovers = null;
+    state.currentContractorForCovers = null; state.currentWorkOrderDetail = null;
     sessionStorage.removeItem("bmp_token");
     sessionStorage.removeItem("bmp_user");
     ["owners-list","buildings-list","assets-list","contractors-list","covers-list","work-orders-list",
@@ -102,6 +107,16 @@
      "budget-vs-actual-result","running-out-list","mappings-list","cost-import-result","budget-import-result",
      "overview-summary","worker-run-result","covers-contractor-select"
     ].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = ""; });
+    // Drop every picker populated from the last person's data (static field lists keep their options).
+    const dynamicSelectors = ["[data-pick]", "[data-entity-pick]", "#batch-select", "#mapping-select",
+      "#mapping-select-budget", "#covers-contractor-select", "#asset-select", "#audit-resource-select",
+      "#bva-building-select", "#withdraw-cover-select", "#correct-cover-select", "#invoice-detail-select",
+      "#work-order-detail-select"].join(",");
+    $$(dynamicSelectors).forEach((sel) => {
+      sel.textContent = "";
+      sel.appendChild(el("option", { value: "", text: "" }));
+    });
+    state.buildingDetails = {};
     const who = $("#who-card"); if (who) who.textContent = "";
     $("#app-area").classList.add("hidden");
     $("#auth-area").classList.remove("hidden");
@@ -191,7 +206,7 @@
     $$('[data-pick="parts"]').forEach((s) => fillSelect(s, state.parts, "id", (p) => `${p.code} — ${p.name}`, true));
     $$('[data-pick="stores"]').forEach((s) => fillSelect(s, state.stores, "id", (s2) => `${s2.code} — ${s2.name}`, true));
     $$('[data-pick="invoices"]').forEach((s) => fillSelect(s, state.invoices, "id", (i) => `${i.invoice_no} — ${i.status} — ${fmtMoney(i.total, i.currency)}`, true));
-    $$('[data-pick="budgets"]').forEach((s) => fillSelect(s, state.budgets, "id", (b) => `${b.source || "budget"} version ${b.version} — ${b.status}`, true));
+    $$('[data-pick="budgets"]').forEach((s) => fillSelect(s, state.budgets, "id", (b) => `${b.source || b.filename || "budget"} — version ${b.version} — ${b.status}`, true));
     $$('[data-pick="users"]').forEach((s) => fillSelect(s, state.users, "id", (u) => `${u.name} — ${u.role} (${u.email})`, true));
     const bva = document.getElementById("bva-building-select");
     if (bva) {
@@ -214,10 +229,23 @@
     if (batchSel) {
       const prev = batchSel.value;
       batchSel.textContent = "";
-      if (!state.batches.length) batchSel.appendChild(el("option", { value: "", text: "No batch imported in this session yet" }));
-      state.batches.forEach((b) => batchSel.appendChild(el("option", { value: b.id, text: b.label })));
+      batchSel.appendChild(el("option", { value: "", text: state.batches.length ? "Select an imported batch" : "No imported batch yet" }));
+      state.batches.forEach((b) => batchSel.appendChild(el("option", { value: b.id, text: `${b.kind === "budget" ? "Budget" : "Cost"} import: ${b.filename || "workbook"} — ${b.accepted_rows} accepted${b.created_at ? " — " + b.created_at : ""}` })));
       if (prev && Array.from(batchSel.options).some((o) => o.value === prev)) batchSel.value = prev;
     }
+    $$("[data-entity-pick]").forEach((sel) => {
+      const kind = sel.dataset.entityPick;
+      const prev = sel.value;
+      sel.textContent = "";
+      sel.appendChild(el("option", { value: "", text: "— or pick by name —" }));
+      let items = [];
+      if (kind === "buildings") items = state.buildings.map((b) => ({ id: b.id, label: `${b.code} — ${b.name}` }));
+      else if (kind === "owners") items = state.owners.map((o) => ({ id: o.id, label: o.name }));
+      else if (kind === "technicians") items = state.users.filter((u) => u.role === "technician").map((u) => ({ id: u.id, label: `${u.name} (${u.email})` }));
+      else if (kind === "contractors") items = state.contractors.map((c) => ({ id: c.id, label: c.name }));
+      items.forEach((it) => sel.appendChild(el("option", { value: it.id, text: it.label })));
+      if (prev && Array.from(sel.options).some((o) => o.value === prev)) sel.value = prev;
+    });
     const assetSel = document.getElementById("asset-select");
     if (assetSel) {
       const prev = assetSel.value;
@@ -402,6 +430,8 @@
       api("GET", "/imports/mappings").then((d) => { state.mappings = d.mappings || []; }).catch(() => {}),
       api("GET", "/users").then((d) => { state.users = d.users || []; }).catch(() => {}),
       api("GET", "/tenants").then((d) => { state.tenants = d.tenants || []; }).catch(() => {}),
+      api("GET", "/budgets").then((d) => { state.budgets = d.budgets || []; }).catch(() => {}),
+      api("GET", "/imports/batches").then((d) => { state.batches = d.batches || []; }).catch(() => {}),
       api("GET", "/stock/position").then((d) => { state.stockPosition = d; }).catch(() => {})
     ];
     await Promise.all(tasks);
@@ -738,7 +768,6 @@
       const fd = formDataWithIdem(form, true);
       if (fd.get("mapping_id") === "") fd.delete("mapping_id");
       const res = await api("POST", "/imports/costs", fd, { form: true });
-      if (res.batch_id) state.batches.push({ id: res.batch_id, label: `Cost batch ${res.batch_id} (${res.accepted_rows} accepted)` });
       renderImportResult("cost-import-result", res);
       await refreshAll();
     },
@@ -746,10 +775,6 @@
       const fd = formDataWithIdem(form, true);
       if (fd.get("mapping_id") === "") fd.delete("mapping_id");
       const res = await api("POST", "/imports/budgets", fd, { form: true });
-      if (res.budget_id) {
-        state.budgets.push({ id: res.budget_id, source: "imported budget", version: res.version, status: "draft" });
-        state.batches.push({ id: res.budget_id, label: `Budget batch ${res.budget_id} v${res.version} (${res.accepted_rows} accepted)` });
-      }
       renderImportResult("budget-import-result", res);
       await refreshAll();
     },
@@ -763,8 +788,7 @@
     },
     async "new-budget-version"(form) {
       const data = jsonFromForm(form); const id = data.budget_id;
-      const res = await api("POST", `/budgets/${id}/new-version`, { note: data.note });
-      state.budgets.push({ id: res.budget_id, source: "budget version", version: res.version, status: res.status });
+      await api("POST", `/budgets/${id}/new-version`, { note: data.note });
       await refreshAll();
     },
     async "create-commitment"(form) {
@@ -943,6 +967,41 @@
     target.appendChild(unalloc);
   }
 
+  function renderInvoiceDetail(detail) {
+    const target = document.getElementById("invoice-detail");
+    if (!target) return;
+    target.textContent = "";
+    const oNames = {}; state.owners.forEach((o) => { oNames[o.id] = o.name; });
+    const bNames = {}; state.buildings.forEach((b) => { bNames[b.id] = `${b.code} — ${b.name}`; });
+    target.appendChild(el("h3", { text: `Invoice ${detail.invoice_no} (${detail.status})` }));
+    target.appendChild(el("div", { className: "grid" }, [
+      el("div", {}, [el("div", { className: "muted", text: "Owner" }), el("strong", { text: oNames[detail.owner_id] || show(detail.owner_id) })]),
+      el("div", {}, [el("div", { className: "muted", text: "Building" }), el("strong", { text: bNames[detail.building_id] || show(detail.building_id) })]),
+      el("div", {}, [el("div", { className: "muted", text: "Subtotal" }), el("strong", { text: fmtMoney(detail.subtotal, detail.currency) })]),
+      el("div", {}, [el("div", { className: "muted", text: "VAT (held apart)" }), el("strong", { text: fmtMoney(detail.vat, detail.currency) })]),
+      el("div", {}, [el("div", { className: "muted", text: "Total" }), el("strong", { text: fmtMoney(detail.total, detail.currency) })]),
+      el("div", {}, [el("div", { className: "muted", text: "Document version" }), el("strong", { text: show(detail.document_version) })])
+    ]));
+    const table = el("div", { className: "table-wrap" });
+    renderTable(table, ["Description", "Amount"],
+      (detail.lines || []).map((l) => [l.line_description, fmtMoney(l.line_amount, detail.currency)]), "No lines on this invoice.");
+    target.appendChild(table);
+    const fileWrap = el("div", { className: "row" });
+    if (detail.latest_pdf_file_id) {
+      const b = el("button", { type: "button", className: "secondary", text: "Open latest PDF" });
+      b.addEventListener("click", () => openFile(detail.latest_pdf_file_id, target));
+      fileWrap.appendChild(b);
+    }
+    if (detail.latest_xlsx_file_id) {
+      const b = el("button", { type: "button", className: "secondary", text: "Open latest Excel" });
+      b.addEventListener("click", () => openFile(detail.latest_xlsx_file_id, target));
+      fileWrap.appendChild(b);
+    }
+    if (!fileWrap.children.length) fileWrap.appendChild(el("span", { className: "muted", text: "No document written yet." }));
+    target.appendChild(fileWrap);
+    target.appendChild(el("p", { className: "muted", text: detail.message || "Recorded only: no money moves." }));
+  }
+
   function renderWorkOrderDetail(detail) {
     const target = document.getElementById("work-order-detail");
     target.textContent = "";
@@ -1036,7 +1095,7 @@
       await handler(form);
       setFormMessage(form, "Saved.", true);
       if (action === "change-password") setFormMessage(form, "Password changed; other sign-ins ended.", true);
-      if (action === "send-notification") setFormMessage(form, "Notice stored and provider state recorded.", true);
+      if (action === "send-notification") setFormMessage(form, "Notice stored first; the worker delivers it to the held recipient.", true);
     } catch (err) {
       setFormMessage(form, (err.message || "that did not work") + (err.field ? ` [${err.field}]` : ""), false);
     } finally {
@@ -1106,14 +1165,15 @@
   $("#reset-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.target;
-    const token = new URLSearchParams(window.location.search).get("reset_token");
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("reset_token") || new URLSearchParams(window.location.hash.replace(/^#/, "")).get("reset_token");
     try {
       const data = jsonFromForm(form); data.token = token;
-      const res = await api("POST", "/auth/forgot-password", data, { allow401: true });
-      setFormMessage(form, res.message || "Password reset.", true);
+      const res = await api("POST", "/auth/reset-password", data, { allow401: true });
+      setFormMessage(form, res.message || "Password reset; every session was ended. Sign in with the new password.", true);
       history.replaceState(null, "", window.location.pathname);
       $("#reset-form").classList.add("hidden");
-    } catch (err) { setFormMessage(form, err.message, false); }
+    } catch (err) { setFormMessage(form, err.message + (err.field ? ` [${err.field}]` : ""), false); }
   });
 
   $("#bootstrap-form").addEventListener("submit", async (event) => {
@@ -1150,6 +1210,26 @@
     } catch (err) {
       document.getElementById("work-order-detail").textContent = err.message;
     }
+  });
+  const invoiceBtn = $("#load-invoice-btn");
+  if (invoiceBtn) invoiceBtn.addEventListener("click", async () => {
+    const id = $("#invoice-detail-select").value;
+    if (!id) return;
+    try {
+      const detail = await api("GET", "/invoices/" + encodeURIComponent(id));
+      renderInvoiceDetail(detail);
+    } catch (err) {
+      const target = document.getElementById("invoice-detail");
+      if (target) target.textContent = err.message;
+    }
+  });
+  document.addEventListener("change", (event) => {
+    const pick = event.target.closest("[data-entity-pick]");
+    if (!pick) return;
+    const form = pick.closest("form");
+    if (!form) return;
+    const valueInput = form.querySelector('input[name="new_value"]');
+    if (valueInput && pick.value) valueInput.value = pick.value;
   });
   const coversBtn = $("#load-covers-btn");
   if (coversBtn) coversBtn.addEventListener("click", () => loadCovers($("#covers-contractor-select").value));

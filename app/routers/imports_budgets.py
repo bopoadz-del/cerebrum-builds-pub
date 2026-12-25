@@ -31,11 +31,21 @@ def list_mappings(request: Request):
     return {"mappings": mappings, "count": len(mappings), "message": "persisted import mappings"}
 
 
+@router.get("/imports/batches")
+def list_batches(request: Request):
+    user = current_user(request)
+    require_role(user, "office_manager", "reporting_manager")
+    with db.connect() as conn:
+        batches = import_service.list_batches(conn, user["tenant_id"])
+    return {"batches": batches, "count": len(batches), "message": "imported batches held for this customer"}
+
+
 async def _read_import_request(request: Request) -> dict:
     data = await read_payload(request, file_fields=("file",))
     require_fields(data, ["file", "source", "idempotency_key"])
-    if not data.get("mapping_id"):
-        require_fields(data, _COST_COLUMNS)
+    # The plan requires every column field on the request; a saved mapping is used
+    # as the fallback source for a column only when the field is still supplied.
+    require_fields(data, _COST_COLUMNS)
     return data
 
 

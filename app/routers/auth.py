@@ -73,14 +73,6 @@ async def change_password(request: Request):
 @router.post("/auth/forgot-password")
 async def forgot_password(request: Request):
     data = await read_payload(request)
-    # Optional completion of a reset link by the page: token + new_password (still one-time).
-    reset_token = data.get("token") or data.get("reset_token")
-    if reset_token and data.get("new_password"):
-        result = auth_adapter.finish_reset(str(reset_token), str(data.get("new_password")))
-        return {
-            "sent": True,
-            "message": "password reset; sign in with the new password",
-        }
     require_fields(data, ["email"])
     email = text_value(data, "email")
     reset = auth_adapter.start_reset(email)
@@ -88,12 +80,13 @@ async def forgot_password(request: Request):
     if token:
         with db.connect() as conn:
             profile = find_profile_by_email(conn, email)
-        link = f"http://localhost:8000/?reset_token={token}"
+        base = config.public_base_url()
+        link = f"{base}/?reset_token={token}"
         subject = "Reset your Building Maintenance Platform password"
         body = (
             f"A one-time password reset link was requested for {email}.\n\n"
             f"Open: {link}\n\n"
-            "The link works once. If you did not ask for it, ignore this message."
+            "The link works once and ends every session of this account. If you did not ask for it, ignore this message."
         )
         email_adapter.send_email(email, subject, body)
         if profile:
@@ -104,4 +97,21 @@ async def forgot_password(request: Request):
     return {
         "sent": True,
         "message": "If an account with that e-mail exists, a one-time reset link has been sent to it. The token is never returned here.",
+    }
+
+
+@router.post("/auth/reset-password")
+async def reset_password(request: Request):
+    """Complete a one-time reset from the token carried by the e-mailed link."""
+    data = await read_payload(request)
+    token = data.get("token") or data.get("reset_token")
+    if not token or not str(token).strip():
+        raise ApiError(422, "token is required", field="token")
+    require_fields(data, ["new_password"])
+    result = auth_adapter.finish_reset(str(token).strip(), data["new_password"])
+    ended = int(result.get("ended") or 0)
+    return {
+        "changed": True,
+        "ended_sessions": ended,
+        "message": "password reset; every session of this account was ended. Sign in with the new password.",
     }

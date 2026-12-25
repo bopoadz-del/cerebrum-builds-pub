@@ -96,10 +96,10 @@ def lock_budget(conn, budget: dict[str, Any], approver_id: str, note: str) -> di
 
 
 def create_new_version(conn, tenant_id: str, old: dict[str, Any], drafter_id: str, note: str) -> dict[str, Any]:
-    if old["status"] != "locked":
-        raise ApiError(409, f"a new version can only be made from a locked budget (this one is {old['status']})")
+    if old["status"] not in ("locked", "draft"):
+        raise ApiError(409, f"a new version can only be made from a locked or draft budget (this one is {old['status']})")
     new_id = db.new_id("budget")
-    version = int(old["version"]) + 1
+    version = max(next_version(conn, tenant_id), int(old["version"]) + 1)
     now = db.now_iso()
     row = {
         "id": new_id,

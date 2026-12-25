@@ -201,6 +201,7 @@ def issue(user: dict[str, Any], invoice_id: str) -> dict[str, Any]:
         else:
             if inv["status"] in ("cancelled", "credit_note"):
                 raise ApiError(409, f"a {inv['status']} invoice cannot be issued")
+            approval = owner_scope.guard_self_approval(conn, tenant, user, inv.get("created_by"), "issue")
             lines = _lines(conn, tenant, invoice_id)
             version = int(inv.get("document_version") or 0) + 1
             files = _make_docs(conn, tenant, inv, lines, status="issued", version=version, uploaded_by=user["id"])
@@ -220,10 +221,11 @@ def issue(user: dict[str, Any], invoice_id: str) -> dict[str, Any]:
                 "invoice_id": invoice_id, "status": "issued",
                 "pdf_file_id": files["pdf_file_id"], "xlsx_file_id": files["xlsx_file_id"],
                 "document_version": version,
-                "message": "invoice issued; the PDF and Excel documents were written. Recorded only: no money was moved.",
+                "message": "invoice issued; the PDF and Excel documents were written. Recorded only: no money was moved."
+                + ("; recorded as one and the same person: no other office_manager was available to issue it" if approval.get("same_person") else ""),
             }
             before = {"status": inv["status"]}
-            after = {"status": "issued", "document_version": version, "total": inv["total"], "vat": inv["vat"]}
+            after = {"status": "issued", "document_version": version, "total": inv["total"], "vat": inv["vat"], "approval": approval}
     assert response is not None
     if not response.pop("_unchanged", False):
         log_event(tenant, user["id"], "invoice.issue", "invoice", invoice_id, before=before, after=after, category="change")
@@ -305,7 +307,7 @@ def correct(user: dict[str, Any], invoice_id: str, data: dict[str, Any]) -> dict
     tenant = user["tenant_id"]
     field = text_value(data, "field_name")
     reason = text_value(data, "reason")
-    allowed = ["invoice_no", "period_start", "period_end", "line_description", "line_amount"]
+    allowed = ["invoice_no", "period_start", "period_end", "line_description", "line_amount", "owner_id", "building_id"]
     if field not in allowed:
         raise ApiError(422, f"field_name must be one of: {', '.join(allowed)}", field="field_name")
     if not reason:
@@ -346,6 +348,31 @@ def correct(user: dict[str, Any], invoice_id: str, data: dict[str, Any]) -> dict
                 raise ApiError(422, "new_value is required", field="new_value")
             old_value = line["line_description"]
             conn.execute(schema.invoice_lines.update().where(schema.invoice_lines.c.id == line["id"]).values(line_description=new_value))
+        elif field == "owner_id":
+            new_value = str(raw).strip()
+            if not new_value:
+                raise ApiError(422, "new_value is required", field="new_value")
+            owner = _owner(conn, tenant, new_value)
+            if owner is None:
+                raise ApiError(404, "owner not found")
+            if inv.get("building_id"):
+                b = _building(conn, tenant, inv["building_id"])
+                if b is not None and b["owner_id"] != new_value:
+                    raise ApiError(422, "this invoice's building belongs to another owner; correct building_id first", field="new_value")
+            old_value = inv["owner_id"]
+            conn.execute(schema.invoices.update().where(schema.invoices.c.id == invoice_id).values(owner_id=new_value, updated_at=now))
+        elif field == "building_id":
+            new_value = str(raw).strip()
+            if not new_value:
+                raise ApiError(422, "new_value is required", field="new_value")
+            building = _building(conn, tenant, new_value)
+            if building is None:
+                raise ApiError(404, "building not found")
+            old_value = inv.get("building_id") or ""
+            # The corrected building carries its owner into every total, report and document the invoice counts in.
+            conn.execute(schema.invoices.update().where(schema.invoices.c.id == invoice_id).values(
+                building_id=new_value, owner_id=building["owner_id"], updated_at=now,
+            ))
         elif field == "line_amount":
             amount = as_decimal(raw, "new_value", places=2, minimum=Decimal("0"))
             old_value = line["line_amount"]
@@ -378,7 +405,8 @@ def correct(user: dict[str, Any], invoice_id: str, data: dict[str, Any]) -> dict
                 linked = db.first(conn.execute(schema.invoices.select().where(schema.invoices.c.tenant_id == tenant, schema.invoices.c.credit_note_for == invoice_id)))
                 if linked:
                     conn.execute(schema.invoices.update().where(schema.invoices.c.id == linked["id"]).values(
-                        subtotal=decimal_text(-subtotal), vat=decimal_text(-vat), total=decimal_text(-total), updated_at=now,
+                        subtotal=decimal_text(-subtotal), vat=decimal_text(-vat), total=decimal_text(-total),
+                        owner_id=fresh["owner_id"], building_id=fresh.get("building_id"), updated_at=now,
                     ))
                     cn_line = db.first(conn.execute(schema.invoice_lines.select().where(schema.invoice_lines.c.tenant_id == tenant, schema.invoice_lines.c.invoice_id == linked["id"])))
                     if cn_line:
@@ -399,7 +427,9 @@ def correct(user: dict[str, Any], invoice_id: str, data: dict[str, Any]) -> dict
             "old_value": str(old_value), "new_value": str(new_value),
             "subtotal": float(subtotal), "vat": float(vat), "total": float(total),
             "document_version": version, "latest_pdf_file_id": latest_pdf,
-            "message": "invoice corrected; totals and latest-version documents were updated",
+            "message": ("issued invoice corrected by office_manager or reporting_manager; totals and latest-version documents were updated; old versions kept"
+                        if fresh["status"] in ("issued", "cancelled", "credit_note")
+                        else "invoice corrected; totals and latest-version documents were updated"),
         }
         before = {"field": field, "old_value": old_value, "subtotal": inv["subtotal"], "vat": inv["vat"], "total": inv["total"]}
         after = {"field": field, "new_value": new_value, "subtotal": float(subtotal), "vat": float(vat), "total": float(total), "document_version": version}

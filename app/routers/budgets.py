@@ -32,6 +32,15 @@ def _scope_codes(conn, user: dict, building_code: str | None) -> tuple[set[str] 
     raise ApiError(403, "budget view is not available to this role")
 
 
+@router.get("/budgets")
+def list_budgets(request: Request):
+    user = current_user(request)
+    require_role(user, "office_manager", "reporting_manager")
+    with db.connect() as conn:
+        budgets = budget_service.list_budgets(conn, user["tenant_id"])
+    return {"budgets": budgets, "count": len(budgets), "message": "budget versions held for this customer"}
+
+
 @router.get("/budget-vs-actual")
 async def budget_vs_actual(request: Request):
     user = current_user(request)
@@ -54,9 +63,12 @@ async def budget_vs_actual(request: Request):
     with db.connect() as conn:
         if building_code:
             building = db.first(conn.execute(schema.buildings.select().where(schema.buildings.c.tenant_id == tenant, schema.buildings.c.code == building_code)))
-            if building is None:
+            # Staff may compare a building code the register does not hold yet (an
+            # empty comparison); a scoped caller naming a building outside their
+            # scope is answered as if it did not exist.
+            if building is None and user.get("role") not in ("office_manager", "reporting_manager"):
                 raise ApiError(404, "building not found")
-            if user.get("role") == "owner" and building["owner_id"] != user.get("owner_id"):
+            if building is not None and user.get("role") == "owner" and building["owner_id"] != user.get("owner_id"):
                 raise ApiError(404, "building not found")
         codes, target = _scope_codes(conn, user, building_code)
         result = budget_compare_adapter.compare(conn, tenant, period, building_code=target, owner_codes=codes if not target else None)

@@ -168,6 +168,15 @@ def register_cover(user: dict[str, Any], contractor_id: str, data: dict[str, Any
 
     def fn(conn):
         get_contractor(conn, tenant, contractor_id)
+        # Cover approval: only an office_manager may approve a cover, and the audit
+        # payload records whether one and the same person approved it (no other
+        # office_manager available) or a second manager also exists.
+        same_person = not owner_scope.other_office_manager_exists(conn, tenant, user["id"])
+        approval = {
+            "producer_id": user["id"], "same_person": same_person,
+            "note": "one and the same person: no other office_manager is available to approve it"
+            if same_person else "another office_manager is available to approve covers",
+        }
         cover_id = db.new_id("cover")
         out_of_date = date.fromisoformat(valid_to) < today
         frow = storage.store_file(
@@ -191,12 +200,17 @@ def register_cover(user: dict[str, Any], contractor_id: str, data: dict[str, Any
             "cover_id": cover_id, "contractor_id": contractor_id, "kind": kind, "issuer": issuer,
             "number": number, "insured": insured, "sum": float(total), "currency": currency,
             "valid_from": valid_from, "valid_to": valid_to, "status": status,
-            "file_id": frow["id"], "message": "cover registered",
+            "file_id": frow["id"],
+            "message": "cover registered"
+            + ("; recorded as one and the same person: no other office_manager was available to approve it" if approval.get("same_person") else ""),
+            "_approval": approval,
         }
 
     resp, created = db.idempotent_tx(tenant, "POST /contractors/covers", key, fn)
+    approval_payload = resp.pop("_approval", {"same_person": False})
     if created:
-        log_event(tenant, user["id"], "contractor_cover.register", "contractor_cover", resp["cover_id"], after=resp, category="create")
+        log_event(tenant, user["id"], "contractor_cover.register", "contractor_cover", resp["cover_id"],
+                  after={**resp, "approval": approval_payload}, category="create")
     return resp
 
 

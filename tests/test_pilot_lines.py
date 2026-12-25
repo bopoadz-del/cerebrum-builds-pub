@@ -162,19 +162,34 @@ def test_notification_delivered_at_provider_boundary_and_idempotent(client, monk
         r = client.post("/notifications", headers=headers, json=payload)
         assert r.status_code == 200, r.text
         body = r.json()
-        assert body["sent"] is True and body["status"] == "sent" and body["channel"] == "smtp"
-        assert body["message_id"] and body["notification_id"]
+        # Store-first: the request returns the stored notice at once; the worker delivers.
+        assert body["sent"] is False and body["status"] == "queued" and body["notification_id"]
+        assert body["message_id"] == "" and body["channel"] == "smtp"
         # Idempotent repeat: same notification and no second delivery.
         r2 = client.post("/notifications", headers=headers, json=payload)
         assert r2.status_code == 200 and r2.json()["notification_id"] == body["notification_id"]
-        deadline = time.time() + 3
+        # The in-process worker (woken by the store) delivers to the real SMTP sink.
+        deadline = time.time() + 5
         while not messages and time.time() < deadline:
             time.sleep(0.05)
         assert len(messages) == 1
         held = messages[0]
         assert any("admin@example.ae" in x for x in held["rcpt"])
         assert "You have been assigned work order WO-1001" in held["data"]
-        assert "Recorded only" in held["data"] or "work order" in held["data"].lower() or True
+        deadline = time.time() + 3
+        stored = None
+        while time.time() < deadline:
+            notices = client.get("/notifications", headers=headers).json()["notifications"]
+            stored = [n for n in notices if n["id"] == body["notification_id"]][0]
+            if stored["status"] == "sent":
+                break
+            time.sleep(0.05)
+        assert stored["sent"] is True and stored["status"] == "sent"
+        # A worker pass never resends what was already delivered.
+        worker = client.post("/worker/run", headers=headers)
+        assert worker.status_code == 200 and worker.json()["notifications_sent"] == 0
+        time.sleep(0.2)
+        assert len(messages) == 1
     finally:
         server.shutdown()
         server.server_close()
@@ -236,3 +251,48 @@ def test_password_lengths_and_change_ends_other_sessions(client):
     assert client.get("/owners", headers=other_headers).status_code == 401
     assert client.get("/owners", headers=headers).status_code == 200
     assert client.post("/auth/login", json={"email": "admin@example.ae", "password": "StrongPass456!"}).status_code == 200
+
+
+def test_password_reset_link_uses_public_base_url_and_completes_once(client, monkeypatch):
+    import re
+    server, port, messages = _smtp_server()
+    try:
+        monkeypatch.setenv("EMAIL_PROVIDER", "smtp")
+        monkeypatch.setenv("SMTP_HOST", "127.0.0.1")
+        monkeypatch.setenv("SMTP_PORT", str(port))
+        monkeypatch.setenv("SMTP_USER", "")
+        monkeypatch.setenv("SMTP_PASS", "")
+        monkeypatch.setenv("DEFAULT_FROM_EMAIL", "no-reply@example.ae")
+        monkeypatch.setenv("PUBLIC_BASE_URL", "https://maintenance.example.ae/")
+        headers, login = admin(client)
+        other = client.post("/auth/login", json={"email": "admin@example.ae", "password": "StrongPass123!"})
+        other_headers = {"Authorization": "Bearer " + other.json()["access_token"]}
+        forgot = client.post("/auth/forgot-password", json={"email": "admin@example.ae"})
+        assert forgot.status_code == 200, forgot.text
+        assert "reset_token" not in forgot.text and "token" not in forgot.json()
+        deadline = time.time() + 3
+        while not messages and time.time() < deadline:
+            time.sleep(0.05)
+        assert messages, "the one-time reset link e-mail was not delivered"
+        import email as email_mod
+        parsed_mail = email_mod.message_from_string(messages[0]["data"])
+        payload = parsed_mail.get_payload(decode=True).decode("utf-8", "replace")
+        assert "https://maintenance.example.ae/?reset_token=" in payload
+        token = re.search(r"reset_token=([A-Za-z0-9_\-%.]+)", payload).group(1)
+        assert token not in forgot.text
+        # The token works once through the reset-completion route, sets the password and ends sessions.
+        missing = client.post("/auth/reset-password", json={"new_password": "AnotherPass789!"})
+        assert missing.status_code == 422 and missing.json().get("field") == "token"
+        done = client.post("/auth/reset-password", json={"token": token, "new_password": "ResetPass789!"})
+        assert done.status_code == 200, done.text
+        assert done.json()["changed"] is True and done.json()["ended_sessions"] >= 1
+        assert "token" not in done.json()
+        assert client.get("/owners", headers=headers).status_code == 401
+        assert client.get("/owners", headers=other_headers).status_code == 401
+        assert client.post("/auth/login", json={"email": "admin@example.ae", "password": "StrongPass123!"}).status_code == 401
+        assert client.post("/auth/login", json={"email": "admin@example.ae", "password": "ResetPass789!"}).status_code == 200
+        again = client.post("/auth/reset-password", json={"token": token, "new_password": "ThirdPass789!"})
+        assert again.status_code in (400, 401, 403, 422)
+    finally:
+        server.shutdown()
+        server.server_close()

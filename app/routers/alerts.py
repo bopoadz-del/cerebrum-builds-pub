@@ -10,6 +10,7 @@ from app.security import current_user
 from app.audit_helpers import log_event
 from app.adapters import database_adapter as db, notification_adapter
 from app.services import alert_service
+from app import worker as worker_module
 
 router = APIRouter()
 
@@ -47,21 +48,22 @@ async def send_notification(request: Request):
             body=str(data.get("message") or ""),
             idempotency_key=key,
         )
-    delivered = notification_adapter.send_one(row["id"], tenant)
-    final = delivered or row
+    # The notice is stored first; the request answers at once with the stored
+    # state. Only the worker attempts delivery (it is woken for a prompt pass).
     response = {
-        "notification_id": final["id"],
-        "status": final["status"],
-        "channel": final.get("channel"),
-        "sent": bool(final.get("sent")),
-        "message_id": final.get("message_id") or "",
-        "message": "stored first; provider state: " + final["status"] + (f" ({final.get('error')})" if final.get("error") and not final.get("sent") else ""),
+        "notification_id": row["id"],
+        "status": row["status"],
+        "channel": row.get("channel"),
+        "sent": False,
+        "message_id": "",
+        "message": "notice stored first; the worker delivers it to the held recipient and records sent, failed or unsure",
     }
     with db.transaction() as conn:
         if db.idempotency_get(conn, tenant, "POST /notifications", key) is None:
             db.idempotency_put(conn, tenant, "POST /notifications", key, response)
+    worker_module.wake_worker()
     log_event(
-        tenant, user["id"], "notification.send", "notification", response["notification_id"],
+        tenant, user["id"], "notification.queued", "notification", response["notification_id"],
         after=response, category="notification",
     )
     return response

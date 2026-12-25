@@ -48,6 +48,27 @@ def list_mappings(conn, tenant_id: str) -> list[dict[str, Any]]:
     ]
 
 
+def list_batches(conn, tenant_id: str) -> list[dict[str, Any]]:
+    rows = db.rows(
+        conn.execute(
+            schema.import_batches.select()
+            .where(schema.import_batches.c.tenant_id == tenant_id)
+            .order_by(schema.import_batches.c.created_at.desc())
+        )
+    )
+    out = []
+    for r in rows:
+        refused = db.json_loads(r.get("refused_rows_json"), []) or []
+        left_out = db.json_loads(r.get("rows_left_out_json"), []) or []
+        out.append({
+            "id": r["id"], "batch_id": r["id"], "kind": r["kind"], "source": r.get("source"),
+            "filename": r.get("filename"), "accepted_rows": int(r.get("accepted_rows") or 0),
+            "refused_rows": refused, "rows_left_out": left_out,
+            "budget_id": r.get("budget_id"), "created_at": r.get("created_at"),
+        })
+    return out
+
+
 def _mapping(conn, tenant_id: str, mapping_id: str) -> dict[str, Any]:
     row = db.first(conn.execute(schema.import_mappings.select().where(schema.import_mappings.c.tenant_id == tenant_id, schema.import_mappings.c.id == mapping_id)))
     if row is None:

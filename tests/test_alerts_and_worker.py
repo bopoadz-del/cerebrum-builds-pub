@@ -199,8 +199,19 @@ def test_outbox_retry_by_worker_without_duplicate_delivery(client, monkeypatch):
         }
         first = client.post("/notifications", headers=headers, json=payload)
         assert first.status_code == 200, first.text
-        assert first.json()["sent"] is False and first.json()["status"] == "failed"
+        # Stored first and answered at once; the worker alone attempts delivery.
+        assert first.json()["sent"] is False and first.json()["status"] == "queued"
         notification_id = first.json()["notification_id"]
+        # Let the woken worker make its first pass while no provider is configured:
+        # the stored notice is marked failed with the real reason and stays open.
+        deadline = time.time() + 3
+        while time.time() < deadline:
+            notices = client.get("/notifications", headers=headers).json()["notifications"]
+            stored = [n for n in notices if n["id"] == notification_id][0]
+            if stored["status"] == "failed":
+                break
+            time.sleep(0.05)
+        assert stored["status"] == "failed" and stored["sent"] is False
 
         # Configure the provider and run one worker cycle: the stored notice is delivered.
         monkeypatch.setenv("EMAIL_PROVIDER", "smtp")
@@ -211,7 +222,6 @@ def test_outbox_retry_by_worker_without_duplicate_delivery(client, monkeypatch):
         monkeypatch.setenv("DEFAULT_FROM_EMAIL", "no-reply@example.ae")
         worker = client.post("/worker/run", headers=headers)
         assert worker.status_code == 200, worker.text
-        assert worker.json()["notifications_sent"] >= 1
         deadline = time.time() + 3
         while not messages and time.time() < deadline:
             time.sleep(0.05)

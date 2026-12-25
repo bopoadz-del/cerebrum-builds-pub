@@ -355,8 +355,11 @@
         <form id="work-order-correction-form" data-action="correct-work-order" data-roles="office_manager,reporting_manager" aria-label="Correct work order">
           <div class="grid">
             <label class="field">Work order <select name="work_order_id" data-pick="workOrders" required></select></label>
-            <label class="field">Field <select name="field_name" required><option>title</option><option>description</option><option>priority</option><option>reported_on</option><option>work_order_no</option><option>completion_note</option><option>assigned_user_id</option><option>assigned_contractor_id</option></select></label>
+            <label class="field">Field <select name="field_name" required><option>title</option><option>description</option><option>priority</option><option>reported_on</option><option>work_order_no</option><option>completion_note</option><option>assigned_user_id</option><option>assigned_contractor_id</option><option>building_id</option></select></label>
             <label class="field">New value <input name="new_value" required></label>
+            <label class="field">Or pick a building/user/contractor by name <select data-entity-pick="buildings" aria-label="Pick building"></select></label>
+            <label class="field">Or pick a technician by name <select data-entity-pick="technicians" aria-label="Pick technician"></select></label>
+            <label class="field">Or pick a contractor by name <select data-entity-pick="contractors" aria-label="Pick contractor"></select></label>
             <label class="field">Reason <input name="reason" required></label>
           </div>
           <div class="form-actions"><button type="submit" class="secondary">Record work-order correction</button><span class="form-error" data-error></span></div>
@@ -502,7 +505,7 @@
         <h3>Correct an imported row</h3>
         <form id="import-correction-form" data-action="correct-import" data-roles="office_manager,reporting_manager" aria-label="Correct imported row">
           <div class="grid">
-            <label class="field">Imported batch (pick by name from this session) <select name="batch_id" id="batch-select" required></select></label>
+            <label class="field">Imported batch (pick by name) <select name="batch_id" id="batch-select" required></select></label>
             <label class="field">Row number <input name="row_number" type="number" min="1" required></label>
             <label class="field">Field <select name="field_name" required><option>building_code</option><option>cost_code</option><option>period</option><option>amount</option><option>currency</option></select></label>
             <label class="field">New value <input name="new_value" required></label>
@@ -604,8 +607,10 @@
         <form id="invoice-correction-form" data-action="correct-invoice" data-roles="office_manager,reporting_manager" aria-label="Correct invoice">
           <div class="grid">
             <label class="field">Invoice <select name="invoice_id" data-pick="invoices" required></select></label>
-            <label class="field">Field <select name="field_name" required><option>invoice_no</option><option>period_start</option><option>period_end</option><option>line_description</option><option>line_amount</option></select></label>
+            <label class="field">Field <select name="field_name" required><option>invoice_no</option><option>period_start</option><option>period_end</option><option>line_description</option><option>line_amount</option><option>owner_id</option><option>building_id</option></select></label>
             <label class="field">New value <input name="new_value" required></label>
+            <label class="field">Or pick an owner by name <select data-entity-pick="owners" aria-label="Pick owner"></select></label>
+            <label class="field">Or pick a building by name <select data-entity-pick="buildings" aria-label="Pick building"></select></label>
             <label class="field">Reason <input name="reason" required></label>
           </div>
           <div class="form-actions"><button type="submit" class="secondary">Record invoice correction</button><span class="form-error" data-error></span></div>

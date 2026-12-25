@@ -55,17 +55,16 @@ def _send_smtp(to_email: str, subject: str, body: str, settings: dict[str, Any],
     use_ssl = False
     starttls = False
     if smtp_url:
-        parsed = urlparse(smtp_url)
+        # SMTP_URL is the single source of truth for the SMTP endpoint when it is set.
+        parsed = urlparse(smtp_url if "://" in smtp_url else "smtp://" + smtp_url)
         scheme = (parsed.scheme or "").lower()
-        host = host or parsed.hostname
+        host = parsed.hostname or host
         if parsed.port:
             port = parsed.port
         else:
             port = 465 if scheme in ("smtps", "smtp+ssl") else 587
-        if parsed.username:
-            user = user or unquote(parsed.username)
-        if parsed.password:
-            password = password or unquote(parsed.password)
+        user = unquote(parsed.username) if parsed.username else None
+        password = unquote(parsed.password) if parsed.password else None
         use_ssl = scheme in ("smtps", "smtp+ssl") or port == 465
         starttls = scheme in ("smtp", "smtp+starttls") and not use_ssl
     else:

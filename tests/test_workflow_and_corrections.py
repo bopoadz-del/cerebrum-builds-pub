@@ -237,3 +237,51 @@ def test_building_and_cover_corrections_keep_history(client):
     assert listed["covers"][0]["number"] == "POL-2025-001A"
     audit = client.get(f"/audit?resource_type=contractor_cover&resource_id={cover['cover_id']}", headers=headers).json()
     assert any(e["action"] == "contractor_cover.correction" for e in audit["events"])
+
+
+def test_self_approval_guard_and_work_order_building_correction(client):
+    headers = admin(client)
+    owner, building, tech1, tech2 = setup_base(client, headers)
+    # A second owner with its own building: correcting the work order's building carries that owner.
+    owner2 = client.post("/owners", headers=headers, json={
+        "name": "Second Owner LLC", "contact_email": "owner2@example.ae", "idempotency_key": "owner-2",
+    }).json()
+    building2 = client.post("/buildings", headers=headers, json={
+        "owner_id": owner2["id"], "name": "Second Building", "code": "BLD-02",
+        "address": "Dubai Marina", "idempotency_key": "bldg-2",
+    }).json()
+    wo = create_wo(client, headers, building["id"], "WO-7001")
+    client.post(f"/work-orders/{wo['id']}/assign-technician", headers=headers, json={"user_id": tech1["id"]})
+    moved = client.post(f"/work-orders/{wo['id']}/corrections", headers=headers, json={
+        "field_name": "building_id", "new_value": building2["id"], "reason": "Wrong building entered",
+    })
+    assert moved.status_code == 200, moved.text
+    detail = client.get(f"/work-orders/{wo['id']}", headers=headers).json()
+    assert detail["building_id"] == building2["id"] and detail["owner_id"] == owner2["id"]
+
+    completed = client.post(f"/work-orders/{wo['id']}/complete", headers=headers,
+        files={"file": ("completion.jpg", b"JPEG completion bytes", "image/jpeg")},
+        data={"completion_note": "Done on site"})
+    assert completed.status_code == 200, completed.text
+    # With only one office_manager the same person may verify and close; the audit records it.
+    verified = client.post(f"/work-orders/{wo['id']}/transition", headers=headers, json={"event": "verify"})
+    assert verified.status_code == 200, verified.text
+    assert "one and the same person" in verified.json()["message"]
+    audit = client.get(f"/audit?resource_type=work_order&resource_id={wo['id']}", headers=headers).json()
+    verify_events = [e for e in audit["events"] if e["action"] == "work_order.verify"]
+    assert verify_events and verify_events[-1]["details"]["after"]["approval"]["same_person"] is True
+
+    # A second office_manager exists: the person who completed the order may not close it.
+    client.post("/admin/users", headers=headers, json={
+        "email": "second.manager@example.ae", "password": "SecondPass123!",
+        "name": "Second Manager", "role": "office_manager", "idempotency_key": "mgr-2",
+    })
+    mgr_login = client.post("/auth/login", json={"email": "second.manager@example.ae", "password": "SecondPass123!"})
+    mgr_headers = {"Authorization": "Bearer " + mgr_login.json()["access_token"]}
+    self_close = client.post(f"/work-orders/{wo['id']}/transition", headers=headers, json={"event": "close"})
+    assert self_close.status_code == 409 and self_close.json().get("field") == "approved_by"
+    closed = client.post(f"/work-orders/{wo['id']}/transition", headers=mgr_headers, json={"event": "close"})
+    assert closed.status_code == 200 and closed.json()["status"] == "closed"
+    audit = client.get(f"/audit?resource_type=work_order&resource_id={wo['id']}", headers=headers).json()
+    close_events = [e for e in audit["events"] if e["action"] == "work_order.close"]
+    assert close_events and close_events[-1]["details"]["after"]["approval"]["same_person"] is False

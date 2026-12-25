@@ -37,6 +37,24 @@ def _level(conn, tenant_id: str, part_id: str, store_id: str) -> dict[str, Any] 
     )
 
 
+def _ensure_level(conn, tenant_id: str, part_id: str, store_id: str) -> dict[str, Any]:
+    """Return the stock level row, opening one at zero when the part has never been stocked in this store."""
+    level = _level(conn, tenant_id, part_id, store_id)
+    if level is not None:
+        return level
+    now = db.now_iso()
+    level_id = db.new_id("slevel")
+    conn.execute(schema.stock_levels.insert().values(
+        id=level_id, tenant_id=tenant_id, part_id=part_id, store_id=store_id,
+        on_hand=0, reorder_point=0, safety_stock=0,
+        last_count=None, current_count=None,
+        last_movement_at=None, low_notified=False, created_at=now, updated_at=now,
+    ))
+    fresh = _level(conn, tenant_id, part_id, store_id)
+    assert fresh is not None
+    return fresh
+
+
 def _low(level: dict[str, Any]) -> bool:
     on_hand = int(level["on_hand"])
     reorder = int(level["reorder_point"])
@@ -253,9 +271,7 @@ def issue(user: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]:
     def fn(conn):
         _part(conn, tenant, part_id)
         _store(conn, tenant, store_id)
-        level = _level(conn, tenant, part_id, store_id)
-        if level is None:
-            raise ApiError(422, "no stock level is set for this part in this store", field="store_id")
+        level = _ensure_level(conn, tenant, part_id, store_id)
         wo = db.first(conn.execute(schema.work_orders.select().where(schema.work_orders.c.tenant_id == tenant, schema.work_orders.c.id == wo_id)))
         if wo is None:
             raise ApiError(404, "work order not found")
@@ -322,9 +338,7 @@ def give_back(user: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]:
         wo = db.first(conn.execute(schema.work_orders.select().where(schema.work_orders.c.tenant_id == tenant, schema.work_orders.c.id == wo_id)))
         if wo is None:
             raise ApiError(404, "work order not found")
-        level = _level(conn, tenant, part_id, store_id)
-        if level is None:
-            raise ApiError(422, "no stock level is set for this part in this store", field="store_id")
+        level = _ensure_level(conn, tenant, part_id, store_id)
         issued, returned = _issued_and_returned(conn, tenant, part_id, store_id, wo_id)
         available = issued - returned
         if quantity > available:
@@ -367,9 +381,7 @@ def adjust(user: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]:
     def fn(conn):
         _part(conn, tenant, part_id)
         _store(conn, tenant, store_id)
-        level = _level(conn, tenant, part_id, store_id)
-        if level is None:
-            raise ApiError(422, "no stock level is set for this part in this store", field="store_id")
+        level = _ensure_level(conn, tenant, part_id, store_id)
         now = db.now_iso()
         new_on_hand = int(level["on_hand"]) + adjustment
         values = {"on_hand": new_on_hand, "last_movement_at": now, "updated_at": now}

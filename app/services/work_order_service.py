@@ -361,6 +361,7 @@ def transition(user: dict[str, Any], work_order_id: str, data: dict[str, Any]) -
     validate_fixed(data, "event", state.EVENTS)
     note = text_value(data, "note")
     reason = text_value(data, "reason")
+    approval: dict[str, Any] = {"same_person": False}
     with db.transaction() as conn:
         wo = _wo_get(conn, tenant, work_order_id)
         state.require_actor(user, wo, event)
@@ -373,6 +374,23 @@ def transition(user: dict[str, Any], work_order_id: str, data: dict[str, Any]) -
             raise
         if event in ("cancel", "resolve_cancel") and not reason:
             raise ApiError(422, "reason is required for this transition", field="reason")
+        if event in ("verify", "close", "resolve_done"):
+            completed = db.first(
+                conn.execute(
+                    schema.work_order_history.select()
+                    .where(
+                        schema.work_order_history.c.tenant_id == tenant,
+                        schema.work_order_history.c.work_order_id == work_order_id,
+                        schema.work_order_history.c.action == "completed",
+                    )
+                    .order_by(schema.work_order_history.c.created_at.desc())
+                )
+            )
+            producer = completed["actor_id"] if completed else wo.get("created_by")
+            approval = owner_scope.guard_self_approval(
+                conn, tenant, user, producer,
+                "verify" if event == "verify" else "close",
+            )
         if event == "no_answer":
             waited = _silence_days_waited(wo)
             allowed_days = config.work_order_silence_days()
@@ -412,11 +430,14 @@ def transition(user: dict[str, Any], work_order_id: str, data: dict[str, Any]) -
             if reason:
                 body += f" Reason: {reason}."
             alert_service.queue_to_owner(conn, tenant, wo["owner_id"], kind="work_order_closed", subject=subject, body=body)
-        response = {"work_order_id": work_order_id, "status": target, "message": f"work order moved to {target}"}
+        message = f"work order moved to {target}"
+        if target in ("verified", "closed") and approval.get("same_person"):
+            message += "; recorded as one and the same person: no other office_manager was available to verify or close it"
+        response = {"work_order_id": work_order_id, "status": target, "message": message}
         before = {"status": current}
     log_event(
         tenant, user["id"], f"work_order.{event}", "work_order", work_order_id,
-        before=before, after={"status": response["status"], "unwound_stock": unwound},
+        before=before, after={"status": response["status"], "unwound_stock": unwound, "approval": approval},
         reason=reason, category="change",
     )
     return response

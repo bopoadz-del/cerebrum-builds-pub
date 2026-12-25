@@ -13,6 +13,27 @@ from app.adapters import budget_adapter, budget_compare_adapter
 from app.services import alert_service
 
 
+def list_budgets(conn, tenant_id: str) -> list[dict[str, Any]]:
+    rows = db.rows(
+        conn.execute(
+            schema.budget_meta.select()
+            .where(schema.budget_meta.c.tenant_id == tenant_id)
+            .order_by(schema.budget_meta.c.created_at.desc())
+        )
+    )
+    return [
+        {
+            "id": r["id"], "budget_id": r["id"], "version": int(r["version"]),
+            "status": r["status"], "source": r.get("source"), "filename": r.get("filename"),
+            "replaces_version": r.get("replaces_version"),
+            "replaces_budget_id": r.get("replaces_budget_id"),
+            "drafter_id": r.get("drafter_id"), "approver_id": r.get("approver_id"),
+            "created_at": r.get("created_at"), "locked_at": r.get("locked_at"),
+        }
+        for r in rows
+    ]
+
+
 def _budget(conn, tenant_id: str, budget_id: str) -> dict[str, Any]:
     row = budget_adapter.get_budget(conn, tenant_id, budget_id)
     if row is None:
@@ -71,7 +92,7 @@ def new_version(user: dict[str, Any], budget_id: str, data: dict[str, Any]) -> d
                 "budget_id": existing["id"], "version": int(existing["version"]),
                 "replaces_version": int(existing["replaces_version"] or old["version"]),
                 "status": existing["status"],
-                "message": "a draft version created from this locked version already stands; the old version stays immutable",
+                "message": "a draft version created from this budget version already stands; the old version stays immutable",
             }
             unchanged = True
             old_snapshot = None
@@ -80,7 +101,7 @@ def new_version(user: dict[str, Any], budget_id: str, data: dict[str, Any]) -> d
             response = {
                 "budget_id": new["id"], "version": int(new["version"]),
                 "replaces_version": int(new["replaces_version"]), "status": "draft",
-                "message": "new budget version created from the locked version; the old version stays immutable",
+                "message": f"new budget version created from version {int(old['version'])}, naming the version it replaces; the old version stays immutable",
             }
             old_snapshot = {"budget_id": old["id"], "version": old["version"], "status": old["status"]}
     if not unchanged:

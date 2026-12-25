@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 from typing import Any
+import threading
 
 from app import schema
 from app.errors import ApiError
 from app.adapters import database_adapter as db, email_adapter
+
+_SEND_LOCK = threading.RLock()
 
 
 def _row(row: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -76,6 +79,11 @@ def get(conn, tenant_id: str, notification_id: str) -> dict[str, Any] | None:
 
 
 def send_one(notification_id: str, tenant_id: str | None = None) -> dict[str, Any] | None:
+    with _SEND_LOCK:
+        return _send_one_locked(notification_id, tenant_id)
+
+
+def _send_one_locked(notification_id: str, tenant_id: str | None = None) -> dict[str, Any] | None:
     with db.connect() as conn:
         stmt = schema.notifications.select().where(schema.notifications.c.id == notification_id)
         if tenant_id:
@@ -88,8 +96,18 @@ def send_one(notification_id: str, tenant_id: str | None = None) -> dict[str, An
     attachments = db.json_loads(row.get("attachments_json"), []) or []
     delivery = email_adapter.send_email(row["recipient_email"], row["subject"], row["body"], attachments=attachments)
     now = db.now_iso()
+    if delivery.get("sent"):
+        status = "sent"
+    else:
+        error_text = str(delivery.get("error") or "").lower()
+        # A timeout or a dropped connection after the message was handed over may
+        # still have been accepted: keep it open as "unsure" so it is tried again.
+        if any(marker in error_text for marker in ("timeout", "timed out", "connection reset", "broken pipe", "remote end closed")):
+            status = "unsure"
+        else:
+            status = "failed"
     values = {
-        "status": "sent" if delivery.get("sent") else "failed",
+        "status": status,
         "sent": bool(delivery.get("sent")),
         "message_id": delivery.get("message_id") or "",
         "error": delivery.get("error") or "",
@@ -118,7 +136,7 @@ def send_one(notification_id: str, tenant_id: str | None = None) -> dict[str, An
 def open_notifications(limit: int = 100, tenant_id: str | None = None) -> list[dict[str, Any]]:
     stmt = schema.notifications.select().where(
         schema.notifications.c.sent.is_(False),
-        schema.notifications.c.status.in_(("queued", "failed")),
+        schema.notifications.c.status.in_(("queued", "failed", "unsure")),
     )
     if tenant_id:
         stmt = stmt.where(schema.notifications.c.tenant_id == tenant_id)
