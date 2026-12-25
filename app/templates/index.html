@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet101 — Fleet Operations</title>
+<style>/* FLEET101_STYLES */</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Fleet101</div>
+  <div id="who" class="who"></div>
+  <button id="signout-btn" class="btn ghost hidden" type="button">Sign out</button>
+</header>
+<main id="app">
+  <section id="setup-notice" class="card hidden">
+    <h2>First administrator setup</h2>
+    <p id="setup-text"></p>
+  </section>
+
+  <section id="auth-screen" class="card">
+    <h2>Sign in</h2>
+    <form id="login-form" class="form">
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required minlength="12"></label>
+      <button type="submit" class="btn">Sign in</button>
+      <div class="msg" data-for="login"></div>
+    </form>
+    <p class="hint">Passwords must be 12 to 128 characters. Payments are only recorded by Fleet101; no money is moved by this product.</p>
+
+    <details id="register-box" class="subcard">
+      <summary>First administrator registration</summary>
+      <form id="register-form" class="form">
+        <label>Email <input name="email" type="email" required></label>
+        <label>Name <input name="name" type="text" required></label>
+        <label>Password (12–128 characters) <input name="password" type="password" required minlength="12" maxlength="128"></label>
+        <button type="submit" class="btn">Create the first owner</button>
+        <div class="msg" data-for="register"></div>
+      </form>
+      <p class="hint">Registration is open only to the email named by FLEET101_FIRST_ADMIN_EMAIL in the deploy environment. While that setting names nobody the product runs with no owner and registration is refused.</p>
+    </details>
+
+    <details id="reset-box" class="subcard">
+      <summary>Forgot password</summary>
+      <form id="start-reset-form" class="form">
+        <label>Email <input name="email" type="email" required></label>
+        <button type="submit" class="btn">Send reset link</button>
+        <div class="msg" data-for="start-reset"></div>
+      </form>
+      <form id="finish-reset-form" class="form">
+        <label>Reset token (from your email) <input name="token" type="text" required></label>
+        <label>New password (12–128 characters) <input name="new_password" type="password" required minlength="12" maxlength="128"></label>
+        <button type="submit" class="btn">Set new password</button>
+        <div class="msg" data-for="finish-reset"></div>
+      </form>
+    </details>
+  </section>
+
+  <section id="app-screen" class="hidden">
+    <nav id="tabs" class="tabs" aria-label="Panels"></nav>
+    <div id="panels"></div>
+  </section>
+</main>
+<script>/* FLEET101_SCRIPT */</script>
+</body>
+</html>

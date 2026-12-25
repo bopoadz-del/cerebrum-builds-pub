@@ -1,0 +1,299 @@
+{
+  "acceptance": [
+    {
+      "check": "fails loud when a required credential or key is absent",
+      "id": "missing_credential",
+      "status": "failed"
+    }
+  ],
+  "author": "Cerebrum Team",
+  "capability_class": "conversation",
+  "description": "AI chat completions \u2014 Kimi (Moonshot) primary, template fallback. With use_rag and a project_id the model reads the project's passages found by meaning and by words, and the answer says which of the two were searched",
+  "digests": {
+    "Dockerfile": "905bd5e509638c2df98d8f1039fba18adde147d0d7ffbf70778ca87888cd0da1",
+    "block.json": "0f77478bf1378c8e9c55dd32cca5dd629718f50f7b1d7ec9b45d89e9be9264b4",
+    "block.py": "4ad716ecf46565771a0554fdbb1ea9e1c90af31b591762f66fcdcfdf0e57b38c",
+    "certificate.json": "dbb3049f5799425901a3b0c4722b273995c09e2f9d0c3b2a52e12918c1f42306"
+  },
+  "execution": {
+    "image": "ghcr.io/cerebrum-blocks/chat:latest",
+    "type": "docker"
+  },
+  "factory_attach": {
+    "cleared": false,
+    "reason": "the generated platform serves its own chat surface; this chat block is not a part the Factory attaches"
+  },
+  "id": "chat",
+  "inputs": [
+    {
+      "description": "Ask anything...",
+      "name": "input",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Text",
+      "name": "text",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Message",
+      "name": "message",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Per-call option read by the block: use_rag",
+      "name": "use_rag",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "description": "Per-call option read by the block: project_id",
+      "name": "project_id",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "The customer the project must belong to; the program says it beside the input",
+      "name": "tenant_id",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Per-call option read by the block: rag_k",
+      "name": "rag_k",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "default": 2048,
+      "description": "Configuration parameter: max_tokens",
+      "name": "max_tokens",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "description": "Per-call option read by the block: model",
+      "name": "model",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Per-call option read by the block: stream",
+      "name": "stream",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "description": "Per-call option read by the block: system_prompt",
+      "name": "system_prompt",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Per-call option read by the block: system_prompt_file",
+      "name": "system_prompt_file",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "default": 0.7,
+      "description": "Configuration parameter: temperature",
+      "name": "temperature",
+      "required": false,
+      "type": "number"
+    }
+  ],
+  "layer": 2,
+  "name": "Chat",
+  "never": [],
+  "outputs": [
+    {
+      "description": "Response",
+      "name": "text",
+      "required": true,
+      "type": "markdown"
+    },
+    {
+      "description": "Provider",
+      "name": "provider",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Model",
+      "name": "model",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Tokens",
+      "name": "tokens",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Status",
+      "name": "status",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "How many passages the model read",
+      "name": "context_passages",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "description": "What was searched: meaning, words, or both",
+      "name": "searched_by",
+      "required": false,
+      "type": "array"
+    },
+    {
+      "description": "What was not searched, or that nothing was found",
+      "name": "search_note",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Words of the question that stand in no passage",
+      "name": "words_in_no_passage",
+      "required": false,
+      "type": "array"
+    },
+    {
+      "description": "Why the project's documents were not read",
+      "name": "warning_context",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "permissions": {
+    "blocks": [],
+    "filesystem": true,
+    "imports": [],
+    "network": true
+  },
+  "publisher_id": "cerebrum_platform",
+  "reads": [
+    {
+      "kind": "caller",
+      "scope": "input"
+    },
+    {
+      "kind": "file",
+      "scope": "local.read"
+    },
+    {
+      "kind": "env",
+      "scope": "process"
+    },
+    {
+      "kind": "config",
+      "scope": "runtime"
+    },
+    {
+      "kind": "network",
+      "scope": "http.outbound"
+    },
+    {
+      "kind": "llm",
+      "scope": "provider"
+    },
+    {
+      "kind": "credential",
+      "scope": "env:KIMI_API_KEY"
+    },
+    {
+      "kind": "credential",
+      "scope": "env:MOONSHOT_API_KEY"
+    }
+  ],
+  "requires": [],
+  "signature": "rgcU1iffwibgSXFJxDQb5nJ1lmoNsplxm3E4F8Gxz1J1RQRqYz1XEgLNf94y/StaTgeZV4kKIR3L33D8ADJvDg==",
+  "tags": [
+    "ai",
+    "core",
+    "llm",
+    "chat",
+    "typed"
+  ],
+  "trust_tier": "platform",
+  "ui_schema": [
+    {
+      "label": "Ask anything...",
+      "name": "input",
+      "widget": "text"
+    },
+    {
+      "label": "Text",
+      "name": "text",
+      "widget": "text"
+    },
+    {
+      "label": "Message",
+      "name": "message",
+      "widget": "text"
+    },
+    {
+      "label": "Use Rag",
+      "name": "use_rag",
+      "widget": "toggle"
+    },
+    {
+      "label": "Project Id",
+      "name": "project_id",
+      "widget": "text"
+    },
+    {
+      "label": "Tenant Id",
+      "name": "tenant_id",
+      "widget": "text"
+    },
+    {
+      "label": "Rag K",
+      "name": "rag_k",
+      "widget": "number"
+    },
+    {
+      "label": "Max Tokens",
+      "name": "max_tokens",
+      "widget": "number"
+    },
+    {
+      "label": "Model",
+      "name": "model",
+      "widget": "text"
+    },
+    {
+      "label": "Stream",
+      "name": "stream",
+      "widget": "toggle"
+    },
+    {
+      "label": "System Prompt",
+      "name": "system_prompt",
+      "widget": "text"
+    },
+    {
+      "label": "System Prompt File",
+      "name": "system_prompt_file",
+      "widget": "text"
+    },
+    {
+      "label": "Temperature",
+      "name": "temperature",
+      "widget": "number"
+    }
+  ],
+  "version": "3.0.0",
+  "writes": [
+    {
+      "kind": "caller",
+      "scope": "output"
+    }
+  ]
+}

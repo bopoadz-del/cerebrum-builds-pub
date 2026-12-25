@@ -1,0 +1,125 @@
+{
+  "acceptance": [
+    {
+      "check": "refuses or errors when a required input is absent",
+      "id": "missing_required_input",
+      "status": "refused"
+    },
+    {
+      "check": "errors on an unknown or missing action",
+      "id": "unknown_action",
+      "status": "failed"
+    }
+  ],
+  "author": "Cerebrum Team",
+  "description": "Similarity search (TF-IDF over word parts) over document collections it keeps in its own file; no external DB needed",
+  "digests": {
+    "Dockerfile": "905bd5e509638c2df98d8f1039fba18adde147d0d7ffbf70778ca87888cd0da1",
+    "block.json": "f083d0eae51a077f21e5714458adcaf1eda2f826c43fd767869acd7acecb74d6",
+    "block.py": "4ff603ae8a4943e86896ec3005f6a14257eecbdb1ae77750e0a545a74a1f9ea7",
+    "certificate.json": "1f6015f041066f987dfcc01b111619183bce99434ae354fe929acd09ce77e692"
+  },
+  "execution": {
+    "image": "ghcr.io/cerebrum-blocks/vector_search:latest",
+    "type": "docker"
+  },
+  "id": "vector_search",
+  "inputs": [
+    {
+      "description": "Search knowledge base...",
+      "name": "input",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "default": "search",
+      "description": "What the block does; one of: search, add, list, create_collection, list_collections, count, delete_collection; take no input payload: list, list_collections, count",
+      "input_free": [
+        "list",
+        "list_collections",
+        "count"
+      ],
+      "name": "operation",
+      "options": [
+        "search",
+        "add",
+        "list",
+        "create_collection",
+        "list_collections",
+        "count",
+        "delete_collection"
+      ],
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "layer": 2,
+  "name": "Vector Search",
+  "never": [],
+  "outputs": [
+    {
+      "description": "Matches",
+      "name": "results",
+      "required": false,
+      "type": "array"
+    }
+  ],
+  "permissions": {
+    "blocks": [],
+    "filesystem": true,
+    "imports": [],
+    "network": false
+  },
+  "publisher_id": "cerebrum_platform",
+  "reads": [
+    {
+      "kind": "caller",
+      "scope": "input"
+    },
+    {
+      "kind": "database",
+      "scope": "vector"
+    }
+  ],
+  "requires": [],
+  "signature": "ZZDg6hGy6CmyuG59D7kgRy+adIrll0g6xLKV9ePjCvxhOjX29XlOXMEaFf/MgAYvVRmD7XzzBxTT6QmqOe7GAQ==",
+  "tags": [
+    "ai",
+    "core",
+    "vector",
+    "search"
+  ],
+  "trust_tier": "platform",
+  "ui_schema": [
+    {
+      "label": "Search knowledge base...",
+      "name": "input",
+      "widget": "text"
+    },
+    {
+      "label": "Operation",
+      "name": "operation",
+      "options": [
+        "search",
+        "add",
+        "list",
+        "create_collection",
+        "list_collections",
+        "count",
+        "delete_collection"
+      ],
+      "widget": "select"
+    }
+  ],
+  "version": "2.0",
+  "writes": [
+    {
+      "kind": "caller",
+      "scope": "output"
+    },
+    {
+      "kind": "database",
+      "scope": "vector"
+    }
+  ]
+}
