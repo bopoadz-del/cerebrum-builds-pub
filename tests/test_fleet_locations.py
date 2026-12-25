@@ -161,3 +161,38 @@ def test_locations_workshop_blocks_booking_and_renter_scoping(app_client, owner,
     bad = app_client.post(f"/machines/{machine['id']}/locations", owner["token"], body={
         "location_type": "moon", "site_name": "X"})
     assert bad.status_code == 422 and bad.json().get("field") == "location_type"
+
+
+def test_current_location_answers_home_yard_before_any_entry_and_stays_scoped(app_client, owner, add_renter):
+    """The plan's sample request for GET /machines/{id}/location (a machine just created) answers its home yard."""
+    renter_a = add_renter("loc.a@example.com", name="Loc A", company_name="Loc A Hire")
+    renter_b = add_renter("loc.b@example.com", name="Loc B", company_name="Loc B Hire")
+    machine = make_machine(app_client, owner["token"], "EX-05-200", "excavator", 5, 1200.5, home_yard="Sydney Yard")
+
+    # no location row has been written yet, yet the owner's current location is the machine's home yard
+    now = app_client.get(f"/machines/{machine['id']}/location", owner["token"])
+    assert now.status_code == 200, now.text
+    body = now.json()
+    assert body["machine_id"] == machine["id"] and body["location_type"] == "yard"
+    assert body["site_name"] == "Sydney Yard" and body["set_by"] and body["recorded_at"]
+    # history is still empty until an entry is written; the default is not a stored row
+    assert app_client.get(f"/machines/{machine['id']}/locations", owner["token"]).json()["count"] == 0
+
+    # a renter on their own open contract sees it too; another renter and a proposed-only renter get 404
+    machine_b = make_machine(app_client, owner["token"], "EX-05-201", "excavator", 5, 100, home_yard="Parramatta Yard")
+    make_rate(app_client, owner["token"], "excavator")
+    contract = propose_contract(app_client, owner["token"], renter_a["id"], machine["id"], "C-LOC-200")
+    proposed_view = app_client.get(f"/machines/{machine['id']}/location", renter_a["token"])
+    assert proposed_view.status_code == 404
+    assert app_client.post(f"/contracts/{contract['id']}/accept", renter_a["token"], body={"seen_version": 1}).status_code == 200
+    mine = app_client.get(f"/machines/{machine['id']}/location", renter_a["token"])
+    assert mine.status_code == 200 and mine.json()["site_name"] == "Sydney Yard"
+    assert app_client.get(f"/machines/{machine['id']}/location", renter_b["token"]).status_code == 404
+    assert app_client.get(f"/machines/{machine_b['id']}/location", renter_a["token"]).status_code == 404
+    assert app_client.get(f"/machines/{machine['id']}/location", renter_a["token"]).json()["location_type"] == "yard"
+
+    # once a site entry exists the current location is that entry
+    site = app_client.post(f"/machines/{machine['id']}/locations", owner["token"], body={
+        "location_type": "site", "site_name": "North Shore Project"})
+    assert site.status_code == 200
+    assert app_client.get(f"/machines/{machine['id']}/location", owner["token"]).json()["site_name"] == "North Shore Project"

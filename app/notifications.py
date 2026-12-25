@@ -16,7 +16,7 @@ import time
 from fastapi import APIRouter, Depends, Request
 
 from . import db, validation
-from .block_runner import run_raw
+from factory_stamped import store_blocks
 from .email_adapter import send_email as email_block_send
 from .errors import ProductError, field_error, not_found, unavailable
 from .scope import Viewer
@@ -41,8 +41,16 @@ def _block_error(out: Any, fallback: str) -> ProductError:
     return unavailable(str(reason))
 
 
+def _notification_block(action: str, payload: dict[str, Any]) -> dict[str, Any]:
+    try:
+        out = store_blocks.run("notification", action=action, input=payload)
+    except Exception as exc:
+        return {"status": "error", "error": str(exc)}
+    return out if isinstance(out, dict) else {"status": "error", "error": "the notification block gave no answer"}
+
+
 def _call(action: str, payload: dict[str, Any]) -> dict[str, Any]:
-    out = run_raw("notification", action=action, input=payload)
+    out = _notification_block(action, payload)
     if not isinstance(out, dict):
         raise unavailable("the notification block gave no answer")
     if out.get("status") == "error":
@@ -127,7 +135,7 @@ def list_notices(tenant_id: str, person_id: str, only: str | None = None) -> dic
 
 
 def list_open_for_tenant(tenant_id: str) -> list[dict[str, Any]]:
-    out = run_raw("notification", action="notices", input={
+    out = _notification_block("notices", {
         "tenant_id": tenant_id, "everyone": True, "only": "open", "limit": 500,
     })
     if not isinstance(out, dict) or out.get("status") == "error":
@@ -136,7 +144,7 @@ def list_open_for_tenant(tenant_id: str) -> list[dict[str, Any]]:
 
 
 def mark_read(tenant_id: str, person_id: str, notice_id: str) -> dict[str, Any]:
-    out = run_raw("notification", action="mark_read", input={
+    out = _notification_block("mark_read", {
         "tenant_id": tenant_id, "person_id": person_id, "notice_id": notice_id,
     })
     if not isinstance(out, dict) or out.get("status") == "error":
@@ -161,15 +169,15 @@ def deliver_notice(tenant_id: str, notice: dict[str, Any]) -> dict[str, Any] | N
         return None
     # The held address is put in the block's address book for this send only and taken
     # away again right after, so a notice raised later is still stored first, never sent inline.
-    run_raw("notification", action="set_preferences", input={
+    _notification_block("set_preferences", {
         "tenant_id": tenant_id, "person_id": person_id, "addresses": {"email": email},
     })
     try:
-        out = run_raw("notification", action="send_open", input={
+        out = _notification_block("send_open", {
             "tenant_id": tenant_id, "notice_id": notice_id,
         })
     finally:
-        run_raw("notification", action="set_preferences", input={
+        _notification_block("set_preferences", {
             "tenant_id": tenant_id, "person_id": person_id, "addresses": {"email": None},
         })
     if not isinstance(out, dict):
@@ -217,7 +225,7 @@ def send_reset_email(email: str, token: str, link: str) -> bool:
         out = email_block_send(email, subject, body)
         if out.get("sent"):
             return True
-        fallback = run_raw("notification", action="send", input={
+        fallback = _notification_block("send", {
             "channel": "email", "to": email, "subject": subject, "message": body,
         })
         if isinstance(fallback, dict) and fallback.get("sent"):

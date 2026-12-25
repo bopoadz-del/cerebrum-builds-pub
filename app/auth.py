@@ -15,12 +15,18 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, Request
 
+from factory_stamped import store_blocks
+
 from . import config, db, rbac, validation
-from .block_runner import load
 from .errors import ProductError, conflict, field_error, forbidden, not_found, unauthorized, unavailable
 from .scope import Viewer
 
-_ua = load("user_auth")
+
+def _user_auth():
+    return store_blocks.load("user_auth")
+
+
+_ua = _user_auth()
 Accounts = _ua.Accounts
 Refused = _ua.Refused
 AccountsError = _ua.AccountsError
@@ -40,7 +46,7 @@ def accounts() -> Any:
     key = (url, secret)
     with _LOCK:
         if _STATE["accounts"] is None or _STATE["key"] != key:
-            _STATE["accounts"] = Accounts(
+            _STATE["accounts"] = _user_auth().Accounts(
                 database=url, secret=secret, customer=_ACCOUNT_CUSTOMER, roles=_ACCOUNT_ROLES,
             )
             _STATE["key"] = key

@@ -17,7 +17,7 @@ from typing import Any
 from fastapi import APIRouter, Depends
 
 from . import auth, db, scope, validation
-from .block_runner import run_raw
+from factory_stamped import store_blocks
 from .errors import unavailable
 from .money import money_str
 from .payments import invoice_balance_summary
@@ -31,6 +31,16 @@ MIN_SCORE = 0.12
 
 def collection_name(tenant_id: str, user_id: str) -> str:
     return f"{tenant_id}:{user_id}"
+
+
+def _vector_block(operation: str, collection: str, payload: dict[str, Any], **extra: Any) -> dict[str, Any]:
+    try:
+        out = store_blocks.run(
+            "vector_search", operation=operation, collection=collection, input=payload, **extra,
+        )
+    except Exception as exc:
+        return {"status": "error", "error": str(exc)}
+    return out if isinstance(out, dict) else {"status": "error", "error": "the search block gave no answer"}
 
 
 def _passage(viewer: Viewer, record_type: str, record_id: Any, reference: str, text: str) -> dict[str, Any]:
@@ -217,15 +227,15 @@ def rebuild(tenant_id: str, viewer: Viewer) -> int:
     tdb = db.tenant_db(tenant_id)
     passages = build_passages(tdb, viewer)
     name = collection_name(tenant_id, viewer.user_id)
-    run_raw("vector_search", operation="delete_collection", collection=name, input={})
-    created = run_raw("vector_search", operation="create_collection", collection=name, input={})
+    _vector_block("delete_collection", name, {})
+    created = _vector_block("create_collection", name, {})
     if not isinstance(created, dict) or created.get("status") != "success":
         raise unavailable(f"the search index could not be created: {(created or {}).get('error')}")
     if passages:
-        out = run_raw("vector_search", operation="add", collection=name, input={"documents": passages})
+        out = _vector_block("add", name, {"documents": passages})
         if not isinstance(out, dict) or out.get("status") != "success":
             raise unavailable(f"the search index could not be filled: {(out or {}).get('error')}")
-    counted = run_raw("vector_search", operation="count", collection=name, input={})
+    counted = _vector_block("count", name, {})
     indexed_count = len(passages)
     if isinstance(counted, dict) and counted.get("status") == "success" and counted.get("count") is not None:
         indexed_count = int(counted["count"])
@@ -249,7 +259,7 @@ def ensure_fresh(tenant_id: str, viewer: Viewer) -> dict[str, Any]:
 def search(tenant_id: str, viewer: Viewer, question: str, k: int = 5) -> list[dict[str, Any]]:
     ensure_fresh(tenant_id, viewer)
     name = collection_name(tenant_id, viewer.user_id)
-    out = run_raw("vector_search", operation="search", collection=name, n_results=k, input={"query": question})
+    out = _vector_block("search", name, {"query": question}, n_results=k)
     if not isinstance(out, dict) or out.get("status") != "success":
         return []
     results = out.get("results") or []

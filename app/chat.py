@@ -19,7 +19,7 @@ from typing import Any
 from fastapi import APIRouter, Depends
 
 from . import auth, chat_index, config, money, scope, validation
-from .block_runner import run_raw
+from factory_stamped import store_blocks
 from .scope import Viewer
 
 router = APIRouter()
@@ -148,10 +148,13 @@ def ask_chat(viewer: Viewer = Depends(auth.require_viewer), body: dict[str, Any]
         if passages:
             note = f"{len(passages)} passage(s) matched, but {note}"
         return {"answer": IDK, "sources": [], "searched_by": ["words"], "search_note": note, "known": False}
-    out = run_raw(
-        "chat", input={"text": prompt}, use_rag=True, project_id=project,
-        tenant_id=viewer.tenant_id, rag_k=5, system_prompt=system_prompt(),
-    )
+    try:
+        out = store_blocks.run(
+            "chat", input={"text": prompt}, use_rag=True, project_id=project,
+            tenant_id=viewer.tenant_id, rag_k=5, system_prompt=system_prompt(),
+        )
+    except Exception as exc:
+        out = {"status": "error", "error": str(exc)}
     if isinstance(out, dict) and out.get("status") == "error":
         search_note = "the chat provider is unavailable (KIMI_API_KEY is not configured or the call failed)"
         if passages:

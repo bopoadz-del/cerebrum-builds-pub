@@ -37,18 +37,23 @@ def rate_reply(row: dict[str, Any], *, with_created: bool = False) -> dict[str, 
     return out
 
 
-def find_rate(tdb: db.TenantDB, machine_class: str, date_s: str) -> dict[str, Any]:
+def find_rate_or_none(tdb: db.TenantDB, machine_class: str, date_s: str) -> dict[str, Any] | None:
     rows = tdb.read("rates", {
         "machine_class": machine_class, "superseded_by": 0,
         "effective_from": {"<=": date_s},
     }, order="-effective_from", limit=1)
-    if not rows:
+    return rows[0] if rows else None
+
+
+def find_rate(tdb: db.TenantDB, machine_class: str, date_s: str) -> dict[str, Any]:
+    row = find_rate_or_none(tdb, machine_class, date_s)
+    if row is None:
         raise ProductError(
             409,
             f"no rental rate is in force for {machine_class} on {date_s}; enter a rate in the catalogue",
             extra={"machine_class": machine_class, "as_of_date": date_s, "code": "rate_missing"},
         )
-    return rows[0]
+    return row
 
 
 @router.post("/rates")
@@ -116,11 +121,21 @@ def current_rate(request: Request, viewer: Viewer = Depends(auth.require_viewer)
         raise field_error("as_of_date", "is required")
     machine_class = validation.fixed_set(machine_class_raw, "machine_class", MACHINE_CLASSES)
     as_of_date = parse_date(date_raw, "as_of_date").isoformat()
-    row = find_rate(db.tenant_db(viewer.tenant_id), machine_class, as_of_date)
+    row = find_rate_or_none(db.tenant_db(viewer.tenant_id), machine_class, as_of_date)
+    if row is None:
+        # The lookup reports the missing rate plainly and never guesses a figure; a hire of this class
+        # stays unpriced on the contract and invoice routes until a rate is entered by hand.
+        return {
+            "rate_id": None, "machine_class": machine_class,
+            "hourly_rate": None, "daily_rate": None, "weekly_rate": None, "effective_from": None,
+            "missing": True,
+            "message": f"no rental rate is in force for {machine_class} on {as_of_date}; enter a rate in the catalogue",
+        }
     return {
         "rate_id": row["id"], "machine_class": row["machine_class"],
         "hourly_rate": num(row["hourly_rate"]), "daily_rate": num(row["daily_rate"]),
         "weekly_rate": num(row["weekly_rate"]), "effective_from": row["effective_from"],
+        "missing": False,
     }
 
 

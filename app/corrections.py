@@ -295,7 +295,8 @@ def correct_booking(id: str, viewer: Viewer = Depends(auth.require_viewer), body
         machine = tdb.get("machines", int(booking["machine_id"]))
         if machine and field_name in ("checkin_hour_meter", "checkout_hour_meter"):
             current_meter = D(machine["hour_meter"]) if machine.get("hour_meter") is not None else None
-            if current_meter is None or current_meter == D(old_value) or D(new_value) > current_meter:
+            old_meter = D(old_value) if old_value is not None else None
+            if current_meter is None or (old_meter is not None and current_meter == old_meter) or D(new_value) > current_meter:
                 tdb.update_id("machines", int(machine["id"]), {"hour_meter": new_value, "updated_at": now})
                 tdb.add_version("machine", int(machine["id"]), "meter_corrected", viewer.user_id, now,
                                 old_value={"hour_meter": _shown(machine.get("hour_meter"))},

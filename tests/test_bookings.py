@@ -229,3 +229,45 @@ def test_disputes_and_decisions_create_linked_credit_and_record_one_person(app_c
     assert closed_dispute.status_code == 409 and closed_dispute.json()["current_state"]["status"] == "closed"
     assert app_client.post(f"/bookings/{b['id']}/corrections", owner["token"], body={
         "field_name": "damage_note", "new_value": "Chipped bucket", "reason": "Damage noted late"}).status_code == 200
+
+
+def test_transaction_state_machine_mirrors_booking_and_contract_lifecycles(app_client, owner, renter, monkeypatch):
+    """B7: booking steps mirror on the order vertical and contract steps on the transaction vertical."""
+    from factory_stamped import store_blocks
+
+    calls: list[dict] = []
+    real_run = store_blocks.run
+
+    def spy(block_id, /, **kwargs):
+        if block_id == "transaction_state_machine":
+            calls.append(dict(kwargs))
+        return real_run(block_id, **kwargs)
+
+    monkeypatch.setattr(store_blocks, "run", spy)
+    machine = make_machine(app_client, owner["token"], "EX-SM-001", "excavator", 5, 100)
+    make_rate(app_client, owner["token"], "excavator", hourly=120, daily=700, weekly=3500)
+    booking = app_client.post("/bookings", owner["token"], body={
+        "machine_id": machine["id"], "renter_id": renter["id"], "site_name": "State Site",
+        "expected_return_at": "2024-03-05T16:00:00+11:00"})
+    assert booking.status_code == 200, booking.text
+    bid = booking.json()["id"]
+    departed = app_client.post(f"/bookings/{bid}/depart", owner["token"], body={
+        "checked_out_at": "2024-03-01T07:00:00+11:00", "checkout_hour_meter": 100})
+    assert departed.status_code == 200, departed.text
+
+    contract = app_client.post("/contracts", owner["token"], body={
+        "contract_number": "C-SM-001", "renter_id": renter["id"], "machine_id": machine["id"],
+        "rate_basis": "daily", "hire_start": "2024-04-01", "hire_end": "2024-04-05",
+        "site_name": "State Contract Site", "terms": "Dry hire."})
+    assert contract.status_code == 200, contract.text
+    accepted = app_client.post(f"/contracts/{contract.json()['id']}/accept", renter["token"], body={"seen_version": 1})
+    assert accepted.status_code == 200, accepted.text
+
+    assert calls
+    assert {c.get("vertical") for c in calls} >= {"order", "transaction"}
+    order_events = {c.get("event") for c in calls if c.get("vertical") == "order"}
+    assert {"accept", "prepare_done", "pickup"} <= order_events
+    transaction_events = {c.get("event") for c in calls if c.get("vertical") == "transaction"}
+    assert {"post_offers", "accept_offer"} <= transaction_events
+    assert all(c.get("transition_id") for c in calls)
+    assert {"provider", "customer"} <= {c.get("actor") for c in calls}

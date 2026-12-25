@@ -16,11 +16,13 @@ import threading
 from contextlib import contextmanager
 from typing import Any, Iterator
 
+from factory_stamped import store_blocks
+
 from . import config
 from .errors import ProductError, conflict, unavailable
 
-_dbm = __import__("factory_stamped.store_blocks", fromlist=["load"])
-_database_module = _dbm.load("database")
+_dbm = store_blocks
+_database_module = store_blocks.load("database")
 Database = _database_module.Database
 DatabaseError = _database_module.DatabaseError
 Refused = _database_module.Refused

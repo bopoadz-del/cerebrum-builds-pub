@@ -14,14 +14,19 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Any
 
+from factory_stamped import store_blocks
 from fastapi import APIRouter, Depends
 
 from . import config
-from .block_runner import load
 from .errors import ProductError, forbidden, unavailable
 from .scope import Viewer, require_owner
 
-_audit = load("audit")
+
+def _audit_module():
+    return store_blocks.load("audit")
+
+
+_audit = _audit_module()
 Trail = _audit.Trail
 
 _LOCK = threading.RLock()
@@ -37,7 +42,7 @@ def _trail() -> Any:
     key = (url, folder, secret)
     with _LOCK:
         if _STATE["trail"] is None or _STATE["key"] != key:
-            _STATE["trail"] = Trail(url, folder=folder, secret=secret)
+            _STATE["trail"] = _audit_module().Trail(url, folder=folder, secret=secret)
             _STATE["key"] = key
         return _STATE["trail"]
 

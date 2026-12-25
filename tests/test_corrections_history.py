@@ -226,3 +226,71 @@ def test_invoice_correction_cannot_drop_total_below_linked_credits(app_client, o
     ok = app_client.post(f"/invoices/{inv['id']}/corrections", owner["token"], body={
         "field_name": "line_quantity", "new_value": "20", "reason": "Hours corrected down"})
     assert ok.status_code == 200 and ok.json()["total_amount"] == 2640.0
+
+
+def test_booking_correction_sample_request_before_return_records_meter_and_history(app_client, owner, add_renter):
+    """POST /bookings/{id}/corrections with the plan's sample body on a freshly booked hire must not crash."""
+    renter = add_renter("corr.sample@example.com", name="Cora Sample", company_name="Cora Sample Hire")
+    machine = make_machine(app_client, owner["token"], "EX-05-150", "excavator", 5, 1200.5)
+    booking = app_client.post("/bookings", owner["token"], body={
+        "machine_id": machine["id"], "renter_id": renter["id"], "site_name": "North Shore Project",
+        "expected_return_at": "2024-02-01T16:00:00+11:00"}).json()
+    assert booking["status"] == "scheduled" and booking["rental_hours"] is None
+
+    corr = app_client.post(f"/bookings/{booking['id']}/corrections", owner["token"], body={
+        "field_name": "checkin_hour_meter", "new_value": "1305.5", "reason": "Closing meter corrected"})
+    assert corr.status_code == 200, corr.text
+    body = corr.json()
+    assert body["booking_id"] == booking["id"] and body["field_name"] == "checkin_hour_meter"
+    assert float(body["new_value"]) == 1305.5 and body["version"] >= 1 and body["rental_hours"] is None
+    # the corrected closing meter is carried into the machine's hour meter and the booking history
+    assert app_client.get(f"/machines/{machine['id']}", owner["token"]).json()["hour_meter"] == 1305.5
+    assert app_client.get(f"/bookings/{booking['id']}", owner["token"]).json()["checkin_hour_meter"] == 1305.5
+    hist = app_client.get(f"/bookings/{booking['id']}/history", owner["token"]).json()["history"]
+    assert any(e.get("action") == "corrected" and e.get("reason") == "Closing meter corrected" for e in hist)
+    # re-entering the same value is not a correction
+    same = app_client.post(f"/bookings/{booking['id']}/corrections", owner["token"], body={
+        "field_name": "checkin_hour_meter", "new_value": "1305.5", "reason": "Same"})
+    assert same.status_code == 422
+
+    # the hire now runs through its real times: rental hours recalculate and a raised invoice is named as affected
+    assert app_client.post(f"/bookings/{booking['id']}/depart", owner["token"], body={
+        "checked_out_at": "2024-01-31T08:00:00+11:00", "checkout_hour_meter": 1300}).status_code == 200
+    checkin = app_client.post(f"/bookings/{booking['id']}/check-in", owner["token"], body={
+        "checked_in_at": "2024-02-01T16:00:00+11:00", "checkin_hour_meter": 1310})
+    assert checkin.status_code == 200 and checkin.json()["rental_hours"] == 32.0
+    make_rate(app_client, owner["token"], "excavator", hourly=120, daily=700, weekly=3500)
+    invoice = app_client.post("/invoices", owner["token"], body={
+        "invoice_number": "INV-CORR-SAMPLE-1", "issue_date": "2024-02-02", "booking_id": booking["id"]}).json()
+    fixed = app_client.post(f"/bookings/{booking['id']}/corrections", owner["token"], body={
+        "field_name": "checked_in_at", "new_value": "2024-02-01T20:00:00+11:00", "reason": "Wrong return time"})
+    assert fixed.status_code == 200, fixed.text
+    assert fixed.json()["rental_hours"] == 36.0
+    assert fixed.json()["affected_invoice_ids"] == [invoice["id"]]
+    # the invoice is marked affected for the owner to correct; it stays as raised until corrected
+    inv_hist = app_client.get(f"/invoices/{invoice['id']}/history", owner["token"]).json()["history"]
+    assert any(e.get("action") == "affected_by_booking_correction" for e in inv_hist)
+    assert app_client.get(f"/invoices/{invoice['id']}", owner["token"]).json()["line_quantity"] == 32.0
+
+
+def test_audit_block_records_reads_and_verifies_the_tamper_evident_chain(app_client, owner, monkeypatch):
+    """B6: every product write is logged, history is queried and the chain is verified by the audit block."""
+    from factory_stamped import store_blocks
+
+    mod = store_blocks.load("audit")
+    calls: dict[str, int] = {}
+    for name in ("record", "read", "verify"):
+        original = getattr(mod.Trail, name)
+
+        def wrapped(self, *args, _name=name, _original=original, **kwargs):
+            calls[_name] = calls.get(_name, 0) + 1
+            return _original(self, *args, **kwargs)
+
+        monkeypatch.setattr(mod.Trail, name, wrapped)
+
+    machine = make_machine(app_client, owner["token"], "EX-AUD-001", "excavator", 5, 100)
+    history = app_client.get(f"/machines/{machine['id']}/history", owner["token"])
+    assert history.status_code == 200 and history.json()["count"] >= 1
+    verify = app_client.get("/audit/verify", owner["token"])
+    assert verify.status_code == 200 and verify.json()["verified"] is True
+    assert calls.get("record", 0) >= 1 and calls.get("read", 0) >= 1 and calls.get("verify", 0) >= 1

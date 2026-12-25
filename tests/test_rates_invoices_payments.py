@@ -39,12 +39,17 @@ def test_rates_catalogue_unique_supersede_lookup_and_validation(app_client, owne
     make_rate(app_client, owner["token"], "bobcat", effective_from="2024-01-01", hourly=80, daily=450, weekly=2000)
     later = make_rate(app_client, owner["token"], "excavator", effective_from="2024-06-01", hourly=135, daily=760, weekly=3800)
 
-    # lookup: in force on or before the date; before any rate refused naming class and date
+    # lookup: in force on or before the date; when none applies it answers plainly with no figure and names class and date
     missing = app_client.get("/rates/current?machine_class=excavator&as_of_date=2023-12-31", owner["token"])
-    assert missing.status_code == 409 and "excavator" in missing.text and "2023-12-31" in missing.text
+    assert missing.status_code == 200, missing.text
+    mbody = missing.json()
+    assert mbody["missing"] is True and mbody["rate_id"] is None and mbody["hourly_rate"] is None
+    assert mbody["daily_rate"] is None and mbody["weekly_rate"] is None and mbody["effective_from"] is None
+    assert "excavator" in mbody["message"] and "2023-12-31" in mbody["message"]
     need = app_client.get("/rates/current?machine_class=excavator", owner["token"])
     assert need.status_code == 422 and need.json().get("field") == "as_of_date"
     jan = app_client.get("/rates/current?machine_class=excavator&as_of_date=2024-03-01", owner["token"]).json()
+    assert jan["missing"] is False and jan["rate_id"]
     assert jan["hourly_rate"] == 120.0 and jan["daily_rate"] == 700.0 and jan["effective_from"] == "2024-01-01"
     jun = app_client.get("/rates/current?machine_class=excavator&as_of_date=2024-06-01", owner["token"]).json()
     assert jun["hourly_rate"] == 135.0 and jun["effective_from"] == "2024-06-01"
@@ -391,3 +396,80 @@ def test_invoice_pdf_opens_other_side_contacts_only_once_contract_accepted(app_c
     for shown in ("Harbour Hire Pty Ltd", "77 Harbour Rd, Sydney NSW 2000", "accounts@harbourhire.example",
                   "+61290002222", "Rita Earthworks", "42 Quarry Rd, Parramatta NSW 2150", "+61290003333"):
         assert shown in text, shown
+
+
+def test_formula_executor_block_produces_line_credit_and_part_payment_figures(app_client, owner, renter, monkeypatch):
+    """B8: invoice line totals, GST, credit notes and part payments are computed by formula_executor."""
+    from factory_stamped import store_blocks
+
+    calls: list[dict] = []
+    real_run = store_blocks.run
+
+    def spy(block_id, /, **kwargs):
+        if block_id == "formula_executor":
+            calls.append(dict(kwargs))
+        return real_run(block_id, **kwargs)
+
+    monkeypatch.setattr(store_blocks, "run", spy)
+    machine = make_machine(app_client, owner["token"], "EX-FM-001", "excavator", 5, 100)
+    make_rate(app_client, owner["token"], "excavator", effective_from="2024-01-01", hourly=120.05, daily=700, weekly=3500)
+    booking = _returned_booking(app_client, owner["token"], machine["id"], renter["id"], "Formula Site",
+                                "2024-01-10T08:00:00+11:00", "2024-01-10T12:20:00+11:00", 100, 120)
+    invoice = app_client.post("/invoices", owner["token"], body={
+        "invoice_number": "INV-F-001", "issue_date": "2024-01-11", "booking_id": booking["id"]})
+    assert invoice.status_code == 200, invoice.text
+    body = invoice.json()
+    assert body["hire_subtotal"] == 519.82 and body["gst_amount"] == 51.98 and body["total_amount"] == 571.80
+
+    credit = app_client.post(f"/invoices/{body['id']}/credit", owner["token"], body={
+        "credit_number": "CN-F-001", "credit_subtotal": 100.0, "reason": "Formula credit"})
+    assert credit.status_code == 200, credit.text
+    assert credit.json()["gst_amount"] == 10.0 and credit.json()["total_amount"] == 110.0
+
+    payment = app_client.post(f"/invoices/{body['id']}/payments", owner["token"], body={
+        "payment_date": "2024-01-12", "amount": 100.01, "method": "cash", "reference": "PAY-F-1"})
+    assert payment.status_code == 200, payment.text
+
+    keys = [c.get("formula_key") for c in calls]
+    assert "unit_cost_total" in keys and "cost_plus_additions" in keys and "interim_payment" in keys
+    assert all(isinstance(c.get("input_values"), dict) for c in calls)
+
+
+def test_document_writer_block_produces_the_readable_invoice_pdf(app_client, owner, renter, monkeypatch):
+    """B9: the invoice PDF is written by document_writer with the hire line, GST apart and recorded-not-moved notice."""
+    import json
+
+    from factory_stamped import store_blocks
+
+    captured: list[dict] = []
+    real_run = store_blocks.run
+
+    def spy(block_id, /, **kwargs):
+        if block_id == "document_writer":
+            captured.append(dict(kwargs))
+        return real_run(block_id, **kwargs)
+
+    monkeypatch.setattr(store_blocks, "run", spy)
+    machine = make_machine(app_client, owner["token"], "EX-DW-001", "excavator", 5, 100)
+    make_rate(app_client, owner["token"], "excavator", hourly=120, daily=700, weekly=3500)
+    booking = _returned_booking(app_client, owner["token"], machine["id"], renter["id"], "Document Site",
+                                "2024-02-01T08:00:00+11:00", "2024-02-01T16:00:00+11:00", 100, 110)
+    invoice = app_client.post("/invoices", owner["token"], body={
+        "invoice_number": "INV-DW-001", "issue_date": "2024-02-02", "booking_id": booking["id"]})
+    assert invoice.status_code == 200, invoice.text
+    pdf = app_client.get(f"/invoices/{invoice.json()['id']}/pdf", owner["token"])
+    assert pdf.status_code == 200, pdf.text
+    payload = pdf.json()
+    raw = base64.b64decode(payload["content_base64"])
+    assert raw.startswith(b"%PDF") and len(raw) > 1000
+
+    assert captured, "document_writer was not called"
+    form = captured[-1].get("input") or {}
+    assert form.get("format") == "pdf" and str(form.get("title", "")).startswith("Tax Invoice")
+    form_text = json.dumps(form)
+    assert "GST" in form_text and "Payment is only recorded" in form_text
+
+    document = pymupdf.open(stream=raw, filetype="pdf")
+    text = "\n".join(page.get_text() for page in document)
+    assert "Tax Invoice INV-DW-001" in text
+    assert "GST" in text and "Payment is only recorded by Fleet101" in text

@@ -343,3 +343,88 @@ def test_page_carries_role_controls_assets_and_clears_session(app_client):
     assert "overdue" in html.lower() and "FLEET101_FIRST_ADMIN_EMAIL" in html
     # no record is embedded in the served page: no customer id or record data is present
     assert not re.search(r"fleet_[0-9a-f]{16}", html)
+
+
+def test_user_auth_block_backs_registration_sign_in_password_reset_and_closure(app_client, monkeypatch):
+    """B2: sign-in, password change, reset link and account closure are done by the user_auth block."""
+    from factory_stamped import store_blocks
+
+    ua = store_blocks.load("user_auth")
+    calls: dict[str, int] = {}
+    for name in ("register", "sign_in", "who", "change_password", "start_reset", "finish_reset", "block"):
+        original = getattr(ua.Accounts, name)
+
+        def wrapped(self, *args, _name=name, _original=original, **kwargs):
+            calls[_name] = calls.get(_name, 0) + 1
+            return _original(self, *args, **kwargs)
+
+        monkeypatch.setattr(ua.Accounts, name, wrapped)
+
+    registered = app_client.post("/auth/register", body={
+        "email": OWNER_EMAIL, "password": OWNER_PASSWORD, "name": "Owner One"})
+    assert registered.status_code == 200, registered.text
+    login = app_client.post("/auth/login", body={"email": OWNER_EMAIL, "password": OWNER_PASSWORD})
+    assert login.status_code == 200, login.text
+    token = login.json()["access_token"]
+    assert app_client.get("/auth/me", token).status_code == 200
+
+    changed = app_client.post("/auth/change-password", token, body={
+        "old_password": OWNER_PASSWORD, "new_password": "NewStr0ngPass!24"})
+    assert changed.status_code == 200, changed.text
+
+    created = app_client.post("/renters", token, body={
+        "email": "closed@example.com", "password": "RenterPass!23", "name": "To Close",
+        "company_name": "Close Co", "phone": "+61290000000", "address": "1 George St"})
+    assert created.status_code == 200, created.text
+    closed = app_client.post("/auth/close-account", token, body={"user_id": created.json()["id"]})
+    assert closed.status_code == 200 and closed.json()["blocked"] is True
+
+    SINK.mailbox.clear()
+    started = app_client.post("/auth/start-reset", body={"email": OWNER_EMAIL})
+    assert started.status_code == 200 and started.json()["sent"] is True
+    message = wait_for_mail(lambda m: "Reset your Fleet101 password" in m["raw"] and OWNER_EMAIL in ",".join(m["to"]))
+    assert message is not None
+    match = re.search(r"token=([A-Za-z0-9_\-]+)", mail_text(message))
+    assert match
+    finished = app_client.post("/auth/finish-reset", body={
+        "token": match.group(1), "new_password": "ResetStr0ng!23"})
+    assert finished.status_code == 200 and finished.json()["changed"] is True
+
+    for needed in ("register", "sign_in", "who", "change_password", "start_reset", "finish_reset", "block"):
+        assert calls.get(needed, 0) >= 1, f"the user_auth block {needed} was not called"
+
+
+def test_multi_tenant_rbac_block_owns_tenant_members_and_permission_checks(app_client, monkeypatch):
+    """B3: first owner tenant, renter members and every permission check come from multi_tenant_rbac."""
+    from factory_stamped import store_blocks
+
+    mod = store_blocks.load("multi_tenant_rbac")
+    calls: dict[str, int] = {}
+    for name in ("create_customer", "add_member", "check"):
+        original = getattr(mod.Access, name)
+
+        def wrapped(self, *args, _name=name, _original=original, **kwargs):
+            calls[_name] = calls.get(_name, 0) + 1
+            return _original(self, *args, **kwargs)
+
+        monkeypatch.setattr(mod.Access, name, wrapped)
+
+    registered = app_client.post("/auth/register", body={
+        "email": OWNER_EMAIL, "password": OWNER_PASSWORD, "name": "Owner One"})
+    assert registered.status_code == 200, registered.text
+    login = app_client.post("/auth/login", body={"email": OWNER_EMAIL, "password": OWNER_PASSWORD})
+    token = login.json()["access_token"]
+    created = app_client.post("/renters", token, body={
+        "email": "member@example.com", "password": "RenterPass!23", "name": "Member One",
+        "company_name": "Member Co", "phone": "+61290000000", "address": "2 George St"})
+    assert created.status_code == 200, created.text
+    machine = app_client.post("/machines", token, body={
+        "fleet_ref": "EX-RBAC-001", "machine_class": "excavator", "size_tonnes": 5,
+        "hour_meter": 100, "home_yard": "Sydney Yard"})
+    assert machine.status_code == 200, machine.text
+    renter_login = app_client.post("/auth/login", body={"email": "member@example.com", "password": "RenterPass!23"})
+    assert renter_login.status_code == 200, renter_login.text
+    assert app_client.get("/machines", renter_login.json()["access_token"]).status_code == 200
+
+    for needed in ("create_customer", "add_member", "check"):
+        assert calls.get(needed, 0) >= 1, f"the multi_tenant_rbac block {needed} was not called"

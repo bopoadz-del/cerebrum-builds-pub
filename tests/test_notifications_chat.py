@@ -349,3 +349,95 @@ def test_corrections_to_a_bookings_and_payment_notify_the_renter(app_client, own
     assert "INV-CNF-001" in mail_text(msg2) or str(inv["id"]) in mail_text(msg2)
     kinds = {n["kind"] for n in app_client.get("/notifications", renter["token"]).json()["notices"]}
     assert {"payment_corrected", "booking_corrected"} <= kinds
+
+
+def test_notification_block_backs_notice_store_list_and_read(app_client, owner, monkeypatch):
+    """B4: notices are stored, listed and marked read through the notification block."""
+    from factory_stamped import store_blocks
+
+    actions: list[str] = []
+    real_run = store_blocks.run
+
+    def spy(block_id, /, **kwargs):
+        if block_id == "notification":
+            actions.append(str(kwargs.get("action")))
+        return real_run(block_id, **kwargs)
+
+    monkeypatch.setattr(store_blocks, "run", spy)
+    posted = app_client.post("/notifications/test", owner["token"], body={
+        "subject": "Block test", "message": "Stored by the notification block."})
+    assert posted.status_code == 200, posted.text
+    notice_id = posted.json()["id"]
+    assert notice_id
+    listed = app_client.get("/notifications", owner["token"])
+    assert listed.status_code == 200 and any(n["id"] == notice_id for n in listed.json()["notices"])
+    read = app_client.post(f"/notifications/{notice_id}/read", owner["token"])
+    assert read.status_code == 200 and read.json()["read"] is True
+    assert "notify" in actions and "notices" in actions and "mark_read" in actions
+
+
+def test_chat_block_receives_viewer_collection_prompt_and_failure_is_i_do_not_know(app_client, owner, monkeypatch):
+    """B10: the chat block is called with use_rag, the viewer's own collection, tenant and prompt; an error is I do not know."""
+    from factory_stamped import store_blocks
+
+    calls: list[dict] = []
+    real_run = store_blocks.run
+
+    def spy(block_id, /, **kwargs):
+        if block_id == "chat":
+            calls.append(dict(kwargs))
+            return {"status": "error", "error": "provider unavailable"}
+        return real_run(block_id, **kwargs)
+
+    monkeypatch.setattr(store_blocks, "run", spy)
+    monkeypatch.setenv("KIMI_API_KEY", "test-kimi-key")
+    answered = app_client.post("/chat/ask", owner["token"], body={"question": "Where is my machine?"})
+    assert answered.status_code == 200, answered.text
+    body = answered.json()
+    assert body["known"] is False and body["answer"].startswith("I do not know")
+    assert calls, "the chat block was not called"
+    call = calls[-1]
+    assert call.get("use_rag") is True
+    assert call.get("tenant_id") == owner["tenant"]
+    assert call.get("project_id") == f"{owner['tenant']}:{owner['user_id']}"
+    prompt = call.get("system_prompt") or ""
+    assert "I do not know" in prompt and "GST = subtotal" in prompt and "rental_hours" in prompt
+
+
+def test_vector_search_block_rebuilds_searches_and_counts_viewer_collections(app_client, owner, monkeypatch):
+    """B11: vector_search collections are per viewer, carry citation metadata and are rebuilt when stale."""
+    from factory_stamped import store_blocks
+
+    calls: list[tuple[str, str, dict]] = []
+    real_run = store_blocks.run
+
+    def spy(block_id, /, **kwargs):
+        if block_id == "vector_search":
+            calls.append((str(kwargs.get("operation")), str(kwargs.get("collection")), dict(kwargs.get("input") or {})))
+        return real_run(block_id, **kwargs)
+
+    monkeypatch.setattr(store_blocks, "run", spy)
+    make_machine(app_client, owner["token"], "EX-VS-001", "excavator", 5, 100)
+    collection = f"{owner['tenant']}:{owner['user_id']}"
+    reindexed = app_client.post("/chat/reindex", owner["token"])
+    assert reindexed.status_code == 200, reindexed.text
+    assert reindexed.json()["indexed_count"] >= 1
+    operations = [op for op, _, _ in calls]
+    assert {"delete_collection", "create_collection", "add", "count"} <= set(operations)
+    assert all(coll == collection for _, coll, _ in calls if coll)
+    add_input = next(payload for op, _, payload in calls if op == "add")
+    documents = add_input["documents"]
+    assert documents and all(
+        d["metadata"]["tenant_id"] == owner["tenant"] and d["metadata"]["viewer_key"] == owner["user_id"]
+        for d in documents
+    )
+
+    make_machine(app_client, owner["token"], "EX-VS-002", "excavator", 5, 200)
+    calls.clear()
+    asked = app_client.post("/chat/ask", owner["token"], body={"question": "Where is machine EX-VS-002?"})
+    assert asked.status_code == 200, asked.text
+    operations = [op for op, _, _ in calls]
+    assert {"create_collection", "add", "count", "search"} <= set(operations)
+    search_input = next(payload for op, _, payload in calls if op == "search")
+    assert "EX-VS-002" in search_input["query"]
+    assert all(coll == collection for _, coll, _ in calls)

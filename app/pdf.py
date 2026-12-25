@@ -14,7 +14,7 @@ from typing import Any
 from fastapi import APIRouter, Depends
 
 from . import auth, config, db, money, scope, validation
-from .block_runner import run_raw
+from factory_stamped import store_blocks
 from .errors import unavailable
 from .payments import invoice_balance_summary
 from .scope import Viewer
@@ -150,10 +150,13 @@ def build_invoice_pdf(tdb: db.TenantDB, invoice: dict[str, Any]) -> dict[str, An
     content.append({"type": "paragraph", "text": "Balance is total less recorded payments (net of refunds) and credits. A negative balance is owed back to the renter."})
     content.append({"type": "paragraph", "text": PAYMENT_NOTICE})
 
-    out = run_raw("document_writer", input={
-        "title": title, "content": content, "format": "pdf",
-        "file_name": f"invoice-{invoice['invoice_number']}",
-    })
+    try:
+        out = store_blocks.run("document_writer", input={
+            "title": title, "content": content, "format": "pdf",
+            "file_name": f"invoice-{invoice['invoice_number']}",
+        })
+    except Exception as exc:
+        out = {"status": "error", "error": str(exc)}
     if not isinstance(out, dict) or out.get("status") != "success":
         reason = (out or {}).get("error") if isinstance(out, dict) else "no answer"
         raise unavailable(f"the invoice PDF could not be written: {reason}")

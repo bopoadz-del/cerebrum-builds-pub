@@ -11,13 +11,22 @@ from __future__ import annotations
 
 from typing import Any
 
-from .block_runner import run_raw
+from factory_stamped import store_blocks
+
 from .timeutil import now_iso
 
 
+def _state_block(**kwargs: Any) -> dict[str, Any] | None:
+    try:
+        out = store_blocks.run("transaction_state_machine", **kwargs)
+    except Exception as exc:
+        return {"status": "error", "error": str(exc)}
+    return out if isinstance(out, dict) else None
+
+
 def _transition(entity_id: str, vertical: str, event: str, actor: str, transition_id: str) -> dict[str, Any] | None:
-    out = run_raw(
-        "transaction_state_machine", operation="transition", entity_id=entity_id, vertical=vertical,
+    out = _state_block(
+        operation="transition", entity_id=entity_id, vertical=vertical,
         event=event, actor=actor, transition_id=transition_id, timestamp=now_iso(),
     )
     if isinstance(out, dict) and out.get("status") == "success":

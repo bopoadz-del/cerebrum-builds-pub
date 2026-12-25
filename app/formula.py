@@ -10,13 +10,22 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
+from factory_stamped import store_blocks
+
 from . import money
-from .block_runner import run_raw
 from .errors import unavailable
 
 
+def _call_formula(**kwargs: Any) -> dict[str, Any]:
+    try:
+        out = store_blocks.run("formula_executor", **kwargs)
+    except Exception as exc:
+        return {"status": "error", "error": str(exc)}
+    return out if isinstance(out, dict) else {"status": "error", "error": "the formula block gave no answer"}
+
+
 def _run(formula_key: str, values: dict[str, Any]) -> dict[str, Any]:
-    out = run_raw("formula_executor", formula_key=formula_key, input_values=values)
+    out = _call_formula(formula_key=formula_key, input_values=values)
     if not isinstance(out, dict):
         raise unavailable("the formula block gave no answer")
     if out.get("status") != "success":

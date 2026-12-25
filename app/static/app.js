@@ -681,7 +681,11 @@ function renderRates(panel) {
   }, 'inline');
   if (state.selectedRateCurrent) {
     const r = state.selectedRateCurrent;
-    lookup.appendChild(el('p', null, `In force: ${esc(r.machine_class)} from ${esc(r.effective_from)} — hourly ${fmt(r.hourly_rate)}, daily ${fmt(r.daily_rate)}, weekly ${fmt(r.weekly_rate)} AUD`));
+    if (r.missing) {
+      lookup.appendChild(el('p', { class: 'hint' }, esc(r.message || 'No rate is in force for that class on that date. Enter a rate in the catalogue.')));
+    } else {
+      lookup.appendChild(el('p', null, `In force: ${esc(r.machine_class)} from ${esc(r.effective_from)} — hourly ${fmt(r.hourly_rate)}, daily ${fmt(r.daily_rate)}, weekly ${fmt(r.weekly_rate)} AUD`));
+    }
   }
   panel.appendChild(lookup);
 

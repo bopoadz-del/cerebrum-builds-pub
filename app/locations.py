@@ -99,10 +99,15 @@ def list_locations(id: str, viewer: Viewer = Depends(auth.require_viewer)) -> di
 def current_location(id: str, viewer: Viewer = Depends(auth.require_viewer)) -> dict[str, Any]:
     machine_id = validation.parse_id(id, "id")
     tdb = db.tenant_db(viewer.tenant_id)
-    scope.require_machine_for_location(tdb, viewer, machine_id)
+    machine = scope.require_machine_for_location(tdb, viewer, machine_id)
     rows = tdb.read("locations", {"machine_id": machine_id}, order="-id", limit=1)
     if not rows:
-        raise not_found("no location is recorded for this machine")
+        # A machine with no location entry yet stands in its home yard, set when the register entry was made.
+        return {
+            "machine_id": machine["id"], "location_type": "yard",
+            "site_name": machine["home_yard"], "set_by": machine.get("created_by") or "",
+            "recorded_at": machine.get("created_at"),
+        }
     row = rows[0]
     return {
         "machine_id": row["machine_id"], "location_type": row["location_type"],

@@ -10,8 +10,17 @@ from __future__ import annotations
 
 from typing import Any
 
+from factory_stamped import store_blocks
+
 from . import config
-from .block_runner import run_raw
+
+
+def _call_email(payload: dict[str, Any]) -> dict[str, Any]:
+    try:
+        out = store_blocks.run("email", action="send", input=payload)
+    except Exception as exc:
+        return {"status": "error", "error": str(exc)}
+    return out if isinstance(out, dict) else {"status": "error", "error": "the email block gave no answer"}
 
 
 def send_email(to: str, subject: str, body: str, html: str | None = None) -> dict[str, Any]:
@@ -22,7 +31,7 @@ def send_email(to: str, subject: str, body: str, html: str | None = None) -> dic
     payload: dict[str, Any] = {"to": to.strip(), "subject": subject, "body": body}
     if html:
         payload["html"] = html
-    out = run_raw("email", action="send", input=payload)
+    out = _call_email(payload)
     if not isinstance(out, dict):
         return {"sent": False, "error": "the email block gave no answer"}
     if out.get("sent") is True or out.get("status") == "success":

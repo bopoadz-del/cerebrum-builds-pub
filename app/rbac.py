@@ -6,11 +6,17 @@ import threading
 import uuid
 from typing import Any
 
+from factory_stamped import store_blocks
+
 from . import config
 from .errors import ProductError, forbidden
-from .block_runner import load
 
-_rbac = load("multi_tenant_rbac")
+
+def _rbac_module():
+    return store_blocks.load("multi_tenant_rbac")
+
+
+_rbac = _rbac_module()
 Access = _rbac.Access
 
 OWNER_ROLE = "owner"
@@ -36,7 +42,7 @@ def _access() -> Access:
     url = config.database_url()
     with _LOCK:
         if _STATE["access"] is None or _STATE["url"] != url:
-            _STATE["access"] = Access(url)
+            _STATE["access"] = _rbac_module().Access(url)
             _STATE["url"] = url
         return _STATE["access"]
 
