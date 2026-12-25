@@ -1,0 +1,40 @@
+services:
+  maintenance-platform:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: building-maintenance-platform:latest
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - "${DATA_DIR:-./data}:/app/data"
+    environment:
+      DATA_DIR: /app/data
+      DATABASE_URL: ${DATABASE_URL:-}
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      FIRST_ADMIN_EMAIL: ${FIRST_ADMIN_EMAIL:-}
+      FIRST_ADMIN_PASSWORD: ${FIRST_ADMIN_PASSWORD:-}
+      FIRST_ADMIN_NAME: ${FIRST_ADMIN_NAME:-}
+      OFFICE_ALERT_EMAIL: ${OFFICE_ALERT_EMAIL:-}
+      PLATFORM_COUNTRY: ${PLATFORM_COUNTRY:-AE}
+      PLATFORM_CURRENCY: ${PLATFORM_CURRENCY:-AED}
+      PLATFORM_TAX_RATE: ${PLATFORM_TAX_RATE:-0.05}
+      PLATFORM_TIME_ZONE: ${PLATFORM_TIME_ZONE:-Asia/Dubai}
+      STOCK_COVER_LOW_DAYS: ${STOCK_COVER_LOW_DAYS:-30}
+      STOCK_COUNT_DIFF_PERCENT: ${STOCK_COUNT_DIFF_PERCENT:-10}
+      WORK_ORDER_SILENCE_DAYS: ${WORK_ORDER_SILENCE_DAYS:-3}
+      WORKER_INTERVAL_SECONDS: ${WORKER_INTERVAL_SECONDS:-60}
+      LOCAL_DRIVE_ROOT: ${LOCAL_DRIVE_ROOT:-}
+      AUDIT_CHAIN_SECRET: ${AUDIT_CHAIN_SECRET:-}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-}
+      SENDGRID_API_KEY: ${SENDGRID_API_KEY:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_URL: ${SMTP_URL:-}
+      AWS_REGION: ${AWS_REGION:-}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-}
+      KIMI_API_KEY: ${KIMI_API_KEY:-}
+      MOONSHOT_API_KEY: ${MOONSHOT_API_KEY:-}
+    restart: unless-stopped

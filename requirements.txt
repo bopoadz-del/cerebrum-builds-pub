@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pydantic
+python-multipart
+sqlalchemy
+psycopg[binary]
+bcrypt
+cryptography
+openpyxl
+requests
+pytest
+httpx

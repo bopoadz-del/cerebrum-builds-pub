@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building Maintenance Platform — Dubai</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Building Maintenance Platform — Dubai</div>
+  <div class="authority" id="authority-label">Recorded records only — no payment or money is moved by this product</div>
+  <div class="lang-toggle">
+    <button type="button" id="btn-en" class="secondary">English</button>
+    <button type="button" id="btn-ar" class="secondary">العربية</button>
+  </div>
+  <button type="button" id="btn-signout" class="secondary hidden">Sign out</button>
+</header>
+
+<main>
+  <section id="auth-area" class="card">
+    <h1>Sign in</h1>
+    <p class="hint">People sign in with their e-mail and password. The first administrator is named only by the deploy settings FIRST_ADMIN_EMAIL, FIRST_ADMIN_PASSWORD and FIRST_ADMIN_NAME.</p>
+    <form id="login-form" aria-label="Sign in">
+      <div class="grid">
+        <label class="field">E-mail <input name="email" type="email" autocomplete="username" required></label>
+        <label class="field">Password <input name="password" type="password" autocomplete="current-password" required></label>
+      </div>
+      <div class="form-actions">
+        <button type="submit">Sign in</button>
+        <span class="form-error" data-error></span>
+      </div>
+    </form>
+    <hr>
+    <h3>Forgot your password?</h3>
+    <form id="forgot-form" aria-label="Forgot password">
+      <div class="grid">
+        <label class="field">E-mail <input name="email" type="email" required></label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="secondary">Send one-time reset link</button>
+        <span class="form-error" data-error></span>
+      </div>
+    </form>
+    <form id="reset-form" class="card reset-box hidden" aria-label="Set a new password">
+      <h3>Set a new password from your reset link</h3>
+      <div class="grid">
+        <label class="field">New password (8 to 72 bytes) <input name="new_password" type="password" minlength="8" maxlength="72" required></label>
+      </div>
+      <div class="form-actions">
+        <button type="submit">Save new password</button>
+        <span class="form-error" data-error></span>
+      </div>
+    </form>
+    <hr>
+    <h3>First administrator setup</h3>
+    <p class="hint">Only when no person exists yet and the request matches the deploy settings.</p>
+    <form id="bootstrap-form" aria-label="First administrator bootstrap">
+      <div class="grid">
+        <label class="field">Name <input name="name" required></label>
+        <label class="field">E-mail <input name="email" type="email" required></label>
+        <label class="field">Password <input name="password" type="password" minlength="8" maxlength="72" required></label>
+        <label class="field">Role <select name="role"><option value="office_manager">office_manager</option></select></label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="secondary">Create first administrator</button>
+        <span class="form-error" data-error></span>
+      </div>
+    </form>
+  </section>
+
+  <section id="app-area" class="hidden">
+    <div class="card" id="who-card"></div>
+    <nav class="tabs" id="tabs" aria-label="Work areas">
+      <button type="button" data-tab="overview" class="active">Overview</button>
+      <button type="button" data-tab="owners">Owners</button>
+      <button type="button" data-tab="buildings">Buildings &amp; assets</button>
+      <button type="button" data-tab="contractors">Contractors &amp; covers</button>
+      <button type="button" data-tab="work-orders">Work orders</button>
+      <button type="button" data-tab="stock">Stock</button>
+      <button type="button" data-tab="imports">Imports &amp; budgets</button>
+      <button type="button" data-tab="invoices">Invoices</button>
+      <button type="button" data-tab="reports">Reports</button>
+      <button type="button" data-tab="alerts">Alerts</button>
+      <button type="button" data-tab="qa">Ask records</button>
+      <button type="button" data-tab="audit">Audit</button>
+      <button type="button" data-tab="users">People</button>
+      <button type="button" data-tab="account">Account</button>
+    </nav>
+
+    <section data-panel="overview" class="active">
+      <div class="card">
+        <h2>Overview</h2>
+        <p class="hint">Everything you do is done here: pick people and records by name from the lists, every action shows its result and any refusal right beside the button, and the records refresh after each action. A figure not sent by the product is shown as a dash (—).</p>
+        <div id="overview-summary" class="grid"></div>
+      </div>
+    </section>
+
+    <section data-panel="owners">
+      <div class="card">
+        <h2>Owner companies</h2>
+        <form id="owner-form" class="create-form" data-action="create-owner" data-roles="office_manager" aria-label="Create owner company">
+          <div class="grid">
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">Contact e-mail (the held address the product writes to) <input name="contact_email" type="email" required></label>
+            <label class="field">Phone <input name="phone"></label>
+            <label class="field">TRN <input name="trn"></label>
+            <label class="field">Billing address <textarea name="billing_address"></textarea></label>
+          </div>
+          <div class="form-actions"><button type="submit">Create owner</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="owners-list" class="table-wrap"></div>
+        <h3>Change an owner</h3>
+        <form id="owner-update-form" data-action="update-owner" data-roles="office_manager" aria-label="Change owner company">
+          <div class="grid">
+            <label class="field">Owner <select name="owner_id" data-pick="owners" required></select></label>
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">Contact e-mail <input name="contact_email" type="email" required></label>
+            <label class="field">Phone <input name="phone"></label>
+            <label class="field">TRN <input name="trn"></label>
+            <label class="field">Billing address <textarea name="billing_address"></textarea></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Change owner</button><button type="button" class="danger" data-close-owner>Close owner</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Correct an owner value (keeps history)</h3>
+        <form id="owner-correction-form" data-action="correct-owner" data-roles="office_manager,reporting_manager" aria-label="Correct owner">
+          <div class="grid">
+            <label class="field">Owner <select name="owner_id" data-pick="owners" required></select></label>
+            <label class="field">Field <select name="field_name" required><option>name</option><option>contact_email</option><option>phone</option><option>trn</option><option>billing_address</option></select></label>
+            <label class="field">New value <input name="new_value" required></label>
+            <label class="field">Reason <input name="reason" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Record correction</button><span class="form-error" data-error></span></div>
+        </form>
+      </div>
+    </section>
+
+    <section data-panel="buildings">
+      <div class="card">
+        <h2>Buildings</h2>
+        <form id="building-form" data-action="create-building" data-roles="office_manager" aria-label="Create building">
+          <div class="grid">
+            <label class="field">Owner (picked by name) <select name="owner_id" data-pick="owners" required></select></label>
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">Owner's building code <input name="code" required></label>
+            <label class="field">Address <textarea name="address" required></textarea></label>
+            <label class="field">Units <input name="units" type="number" min="0"></label>
+            <label class="field">Floors <input name="floors" type="number" min="0"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Create building</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="buildings-list" class="table-wrap"></div>
+        <h3>Change a building</h3>
+        <form id="building-update-form" data-action="update-building" data-roles="office_manager" aria-label="Change building">
+          <div class="grid">
+            <label class="field">Building <select name="building_id" data-pick="buildings" required></select></label>
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">Code <input name="code" required></label>
+            <label class="field">Address <textarea name="address" required></textarea></label>
+            <label class="field">Units <input name="units" type="number" min="0"></label>
+            <label class="field">Floors <input name="floors" type="number" min="0"></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Change building</button><button type="button" class="danger" data-close-building>Close building</button><span class="form-error" data-error></span></div>
+        </form>
+        <form id="building-correction-form" data-action="correct-building" data-roles="office_manager,reporting_manager" aria-label="Correct building">
+          <div class="grid">
+            <label class="field">Building <select name="building_id" data-pick="buildings" required></select></label>
+            <label class="field">Field <select name="field_name" required><option>name</option><option>code</option><option>address</option><option>units</option><option>floors</option></select></label>
+            <label class="field">New value <input name="new_value" required></label>
+            <label class="field">Reason <input name="reason" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Record correction</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Assets kept at a building</h3>
+        <form id="asset-form" data-action="create-asset" data-roles="office_manager" aria-label="Create asset">
+          <div class="grid">
+            <label class="field">Building <select name="building_id" data-pick="buildings" required></select></label>
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">Kind <input name="kind" required></label>
+            <label class="field">Serial <input name="serial"></label>
+            <label class="field">Installed on <input name="installed_on" type="date"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Add asset</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="assets-list" class="table-wrap"></div>
+        <h3>Change an asset</h3>
+        <form id="asset-update-form" data-action="update-asset" data-roles="office_manager" aria-label="Change asset">
+          <div class="grid">
+            <label class="field">Asset <select name="asset_id" id="asset-select" required></select></label>
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">Kind <input name="kind" required></label>
+            <label class="field">Serial <input name="serial"></label>
+            <label class="field">Installed on <input name="installed_on" type="date"></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Change asset</button><button type="button" class="danger" data-close-asset>Close asset</button><span class="form-error" data-error></span></div>
+        </form>
+      </div>
+    </section>
+
+    <section data-panel="contractors">
+      <div class="card">
+        <h2>Contractors, licences and insurance</h2>
+        <form id="contractor-form" data-action="create-contractor" data-roles="office_manager" aria-label="Create contractor">
+          <div class="grid">
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">Contact e-mail (held) <input name="contact_email" type="email" required></label>
+            <label class="field">Phone <input name="phone"></label>
+            <label class="field">Trade licence no. <input name="trade_licence_no" required></label>
+          </div>
+          <div class="form-actions"><button type="submit">Create contractor</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="contractors-list" class="table-wrap"></div>
+        <h3>Change a contractor</h3>
+        <form id="contractor-update-form" data-action="update-contractor" data-roles="office_manager" aria-label="Change contractor">
+          <div class="grid">
+            <label class="field">Contractor <select name="contractor_id" data-pick="contractors" required></select></label>
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">Contact e-mail <input name="contact_email" type="email" required></label>
+            <label class="field">Phone <input name="phone"></label>
+            <label class="field">Trade licence no. <input name="trade_licence_no" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Change contractor</button><button type="button" class="danger" data-close-contractor>Close contractor</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Register a cover (licence, insurance or permit)</h3>
+        <form id="cover-form" data-action="create-cover" data-roles="office_manager" enctype="multipart/form-data" aria-label="Register contractor cover">
+          <div class="grid">
+            <label class="field">Contractor <select name="contractor_id" data-pick="contractors" required></select></label>
+            <label class="field">Kind <input name="kind" required placeholder="Public Liability Insurance"></label>
+            <label class="field">Issuer <input name="issuer" required></label>
+            <label class="field">Number <input name="number" required></label>
+            <label class="field">Insured party <input name="insured" required></label>
+            <label class="field">Sum <input name="sum" type="number" step="0.01" min="0" required></label>
+            <label class="field">Currency <input name="currency" maxlength="3" required></label>
+            <label class="field">Valid from <input name="valid_from" type="date" required></label>
+            <label class="field">Valid to <input name="valid_to" type="date" required></label>
+            <label class="field">Scanned certificate (original kept) <input name="file" type="file" required></label>
+          </div>
+          <div class="form-actions"><button type="submit">Register cover</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Set the company's own required cover for a contractor</h3>
+        <form id="required-cover-form" data-action="create-required-cover" data-roles="office_manager" aria-label="Set required cover">
+          <div class="grid">
+            <label class="field">Contractor <select name="contractor_id" data-pick="contractors" required></select></label>
+            <label class="field">Kind <input name="kind" required></label>
+            <label class="field">Minimum sum <input name="min_sum" type="number" step="0.01" min="0" required></label>
+            <label class="field">Currency <input name="currency" maxlength="3" required></label>
+            <label class="field">Insured name <input name="insured_name"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Save required cover</button><span class="form-error" data-error></span></div>
+        </form>
+        <div class="row">
+          <button type="button" id="load-covers-btn" class="secondary">Show covers and decision flags for selected contractor</button>
+          <select id="covers-contractor-select" data-pick="contractors" aria-label="Contractor for covers"></select>
+        </div>
+        <div id="covers-list" class="stack"></div>
+        <h3>Withdraw a cover</h3>
+        <form id="withdraw-cover-form" data-action="withdraw-cover" data-roles="office_manager" aria-label="Withdraw cover">
+          <div class="grid">
+            <label class="field">Contractor <select name="contractor_id" data-pick="contractors" required></select></label>
+            <label class="field">Cover (picked from the contractor's covers) <select name="cover_id" id="withdraw-cover-select" required></select></label>
+            <label class="field">From day <input name="from_day" type="date" required></label>
+            <label class="field">Reason <input name="reason" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="danger">Withdraw cover</button><span class="form-error" data-error></span></div>
+        </form>
+        <form id="cover-correction-form" data-action="correct-cover" data-roles="office_manager,reporting_manager" enctype="multipart/form-data" aria-label="Correct cover">
+          <div class="grid">
+            <label class="field">Contractor <select name="contractor_id" data-pick="contractors" required></select></label>
+            <label class="field">Cover id from the covers list <select name="cover_id" id="correct-cover-select" required></select></label>
+            <label class="field">Field <select name="field_name" required><option>kind</option><option>issuer</option><option>number</option><option>insured</option><option>sum</option><option>currency</option><option>valid_from</option><option>valid_to</option><option>file</option></select></label>
+            <label class="field">New value <input name="new_value"></label>
+            <label class="field">New scan (when field is file) <input name="file" type="file"></label>
+            <label class="field">Reason <input name="reason" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Record cover correction</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Covers running out</h3>
+        <form id="running-out-form" data-action="running-out" aria-label="Covers running out within days">
+          <div class="grid"><label class="field">Within days <input name="within_days" type="number" min="0" value="30" required></label></div>
+          <div class="form-actions"><button type="submit" class="secondary">Show covers running out</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="running-out-list" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <section data-panel="work-orders">
+      <div class="card">
+        <h2>Work orders</h2>
+        <form id="work-order-form" data-action="create-work-order" data-roles="office_manager" aria-label="Open work order">
+          <div class="grid">
+            <label class="field">Building (picked by name) <select name="building_id" data-pick="buildings" required></select></label>
+            <label class="field">Work order number <input name="work_order_no" required></label>
+            <label class="field">Title <input name="title" required></label>
+            <label class="field">Fault description <textarea name="description" required></textarea></label>
+            <label class="field">Priority <select name="priority" required><option value="low">low</option><option value="medium">medium</option><option value="high">high</option><option value="urgent">urgent</option></select></label>
+            <label class="field">Reported on <input name="reported_on" type="date" required></label>
+          </div>
+          <div class="form-actions"><button type="submit">Open work order</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="work-orders-list" class="table-wrap"></div>
+        <div class="row">
+          <label class="field">Work order <select id="work-order-detail-select" data-pick="workOrders" aria-label="Work order to read"></select></label>
+          <button type="button" id="load-work-order-btn" class="secondary">Read work order, files and history</button>
+        </div>
+        <div id="work-order-detail" class="card"></div>
+        <h3>Assign to a technician (picked by name)</h3>
+        <form id="assign-tech-form" data-action="assign-tech" data-roles="office_manager" aria-label="Assign technician">
+          <div class="grid">
+            <label class="field">Work order <select name="work_order_id" data-pick="workOrders" required></select></label>
+            <label class="field">Technician <select name="user_id" data-pick="technicians" required></select></label>
+            <label class="field">Note <input name="note"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Assign technician</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Assign to a contractor (picked by name; required covers checked)</h3>
+        <form id="assign-contractor-form" data-action="assign-contractor" data-roles="office_manager" aria-label="Assign contractor">
+          <div class="grid">
+            <label class="field">Work order <select name="work_order_id" data-pick="workOrders" required></select></label>
+            <label class="field">Contractor <select name="contractor_id" data-pick="contractors" required></select></label>
+            <label class="field">Note <input name="note"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Assign contractor</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Attach a photo or file</h3>
+        <form id="photo-form" data-action="upload-photo" data-roles="office_manager,technician,contractor" enctype="multipart/form-data" aria-label="Upload work order photo">
+          <div class="grid">
+            <label class="field">Work order <select name="work_order_id" data-pick="workOrders" required></select></label>
+            <label class="field">Kind <select name="kind" required><option value="fault">fault</option><option value="completion">completion</option><option value="job_sheet">job_sheet</option><option value="other">other</option></select></label>
+            <label class="field">Photo or file <input name="file" type="file" required></label>
+            <label class="field">Note <input name="note"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Upload original file</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Complete the work (completion note and photo are required)</h3>
+        <form id="complete-form" data-action="complete-work-order" data-roles="office_manager,technician,contractor" enctype="multipart/form-data" aria-label="Complete work order">
+          <div class="grid">
+            <label class="field">Work order <select name="work_order_id" data-pick="workOrders" required></select></label>
+            <label class="field">Completion note <textarea name="completion_note" required></textarea></label>
+            <label class="field">Completion photo <input name="file" type="file" required></label>
+            <label class="field">Note <input name="note"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Mark completed</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Move the work order</h3>
+        <form id="transition-form" data-action="transition-work-order" data-roles="office_manager,technician,contractor" aria-label="Move work order">
+          <div class="grid">
+            <label class="field">Work order <select name="work_order_id" data-pick="workOrders" required></select></label>
+            <label class="field">Event <select name="event" required><option value="start">start</option><option value="hold">hold</option><option value="resume">resume</option><option value="verify">verify</option><option value="close">close</option><option value="cancel">cancel</option><option value="refuse">refuse</option><option value="dispute">dispute</option><option value="resolve_done">resolve_done</option><option value="resolve_cancel">resolve_cancel</option><option value="no_answer">no_answer</option></select></label>
+            <label class="field">Note <input name="note"></label>
+            <label class="field">Reason (for cancel / refusal) <input name="reason"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Move work order</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Correct a work order value (any stage, including closed)</h3>
+        <form id="work-order-correction-form" data-action="correct-work-order" data-roles="office_manager,reporting_manager" aria-label="Correct work order">
+          <div class="grid">
+            <label class="field">Work order <select name="work_order_id" data-pick="workOrders" required></select></label>
+            <label class="field">Field <select name="field_name" required><option>title</option><option>description</option><option>priority</option><option>reported_on</option><option>work_order_no</option><option>completion_note</option><option>assigned_user_id</option><option>assigned_contractor_id</option></select></label>
+            <label class="field">New value <input name="new_value" required></label>
+            <label class="field">Reason <input name="reason" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Record work-order correction</button><span class="form-error" data-error></span></div>
+        </form>
+      </div>
+    </section>
+
+    <section data-panel="stock">
+      <div class="card">
+        <h2>Spare parts in the stores</h2>
+        <form id="part-form" data-action="create-part" data-roles="office_manager" aria-label="Create spare part">
+          <div class="grid">
+            <label class="field">Code <input name="code" required></label>
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">Unit <input name="unit" required></label>
+          </div>
+          <div class="form-actions"><button type="submit">Add part</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="parts-list" class="table-wrap"></div>
+        <h3>Change a part</h3>
+        <form id="part-update-form" data-action="update-part" data-roles="office_manager" aria-label="Change part">
+          <div class="grid">
+            <label class="field">Part <select name="part_id" data-pick="parts" required></select></label>
+            <label class="field">Code <input name="code" required></label>
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">Unit <input name="unit" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Change part</button><button type="button" class="danger" data-close-part>Close part</button><span class="form-error" data-error></span></div>
+        </form>
+        <form id="store-form" data-action="create-store" data-roles="office_manager" aria-label="Create stock store">
+          <div class="grid">
+            <label class="field">Store name <input name="name" required></label>
+            <label class="field">Store code <input name="code" required></label>
+          </div>
+          <div class="form-actions"><button type="submit">Add store</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="stores-list" class="table-wrap"></div>
+        <h3>Change a store</h3>
+        <form id="store-update-form" data-action="update-store" data-roles="office_manager" aria-label="Change store">
+          <div class="grid">
+            <label class="field">Store <select name="store_id" data-pick="stores" required></select></label>
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">Code <input name="code" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Change store</button><button type="button" class="danger" data-close-store>Close store</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Set stock level, reorder point and safety stock</h3>
+        <form id="stock-level-form" data-action="set-stock-level" data-roles="office_manager" aria-label="Set stock level">
+          <div class="grid">
+            <label class="field">Part <select name="part_id" data-pick="parts" required></select></label>
+            <label class="field">Store <select name="store_id" data-pick="stores" required></select></label>
+            <label class="field">On hand <input name="on_hand" type="number" required></label>
+            <label class="field">Reorder point <input name="reorder_point" type="number" required></label>
+            <label class="field">Safety stock <input name="safety_stock" type="number" required></label>
+            <label class="field">Last count <input name="last_count" type="number"></label>
+            <label class="field">Current count <input name="current_count" type="number"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Save stock level</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Issue stock to a work order</h3>
+        <form id="stock-issue-form" data-action="issue-stock" data-roles="office_manager" aria-label="Issue stock">
+          <div class="grid">
+            <label class="field">Part <select name="part_id" data-pick="parts" required></select></label>
+            <label class="field">Store <select name="store_id" data-pick="stores" required></select></label>
+            <label class="field">Work order <select name="work_order_id" data-pick="workOrders" required></select></label>
+            <label class="field">Quantity <input name="quantity" type="number" min="1" required></label>
+            <label class="field">Reason <input name="reason"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Issue stock</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Return unused stock</h3>
+        <form id="stock-return-form" data-action="return-stock" data-roles="office_manager" aria-label="Return stock">
+          <div class="grid">
+            <label class="field">Part <select name="part_id" data-pick="parts" required></select></label>
+            <label class="field">Store <select name="store_id" data-pick="stores" required></select></label>
+            <label class="field">Work order <select name="work_order_id" data-pick="workOrders" required></select></label>
+            <label class="field">Quantity <input name="quantity" type="number" min="1" required></label>
+            <label class="field">Reason <input name="reason"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Return stock</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Adjust stock (reason required)</h3>
+        <form id="stock-adjust-form" data-action="adjust-stock" data-roles="office_manager" aria-label="Adjust stock">
+          <div class="grid">
+            <label class="field">Part <select name="part_id" data-pick="parts" required></select></label>
+            <label class="field">Store <select name="store_id" data-pick="stores" required></select></label>
+            <label class="field">Adjustment (negative or positive) <input name="adjustment" type="number" required></label>
+            <label class="field">Reason <input name="reason" required></label>
+          </div>
+          <div class="form-actions"><button type="submit">Adjust stock</button><span class="form-error" data-error></span></div>
+        </form>
+        <button type="button" id="load-stock-position-btn" class="secondary">Show stock position, low stock and count differences</button>
+        <div id="stock-position" class="stack"></div>
+      </div>
+    </section>
+
+    <section data-panel="imports">
+      <div class="card">
+        <h2>Costs, budgets and imports</h2>
+        <form id="mapping-form" data-action="create-mapping" data-roles="office_manager" aria-label="Save import mapping">
+          <div class="grid">
+            <label class="field">Mapping name <input name="name" required></label>
+            <label class="field">Source <input name="source" required></label>
+            <label class="field">Building column <input name="building_column" value="building_code" required></label>
+            <label class="field">Cost code column <input name="cost_code_column" value="cost_code" required></label>
+            <label class="field">Period column <input name="period_column" value="period" required></label>
+            <label class="field">Amount column <input name="amount_column" value="amount" required></label>
+            <label class="field">Currency column <input name="currency_column" value="currency" required></label>
+          </div>
+          <div class="form-actions"><button type="submit">Save mapping</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="mappings-list" class="table-wrap"></div>
+        <h3>Upload cost ledger (CSV or XLSX)</h3>
+        <form id="cost-import-form" data-action="import-costs" data-roles="office_manager" enctype="multipart/form-data" aria-label="Import costs">
+          <div class="grid">
+            <label class="field">File <input name="file" type="file" accept=".csv,.xlsx" required></label>
+            <label class="field">Source <input name="source" required></label>
+            <label class="field">Saved mapping (optional) <select name="mapping_id" id="mapping-select"></select></label>
+            <label class="field">Building column <input name="building_column" value="building_code"></label>
+            <label class="field">Cost code column <input name="cost_code_column" value="cost_code"></label>
+            <label class="field">Period column <input name="period_column" value="period"></label>
+            <label class="field">Amount column <input name="amount_column" value="amount"></label>
+            <label class="field">Currency column <input name="currency_column" value="currency"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Import costs</button><span class="form-error" data-error></span></div>
+          <div id="cost-import-result" class="stack"></div>
+        </form>
+        <h3>Upload budget workbook (CSV or XLSX)</h3>
+        <form id="budget-import-form" data-action="import-budgets" data-roles="office_manager" enctype="multipart/form-data" aria-label="Import budgets">
+          <div class="grid">
+            <label class="field">File <input name="file" type="file" accept=".csv,.xlsx" required></label>
+            <label class="field">Source <input name="source" required></label>
+            <label class="field">Saved mapping (optional) <select name="mapping_id" id="mapping-select-budget"></select></label>
+            <label class="field">Building column <input name="building_column" value="building_code"></label>
+            <label class="field">Cost code column <input name="cost_code_column" value="cost_code"></label>
+            <label class="field">Period column <input name="period_column" value="period"></label>
+            <label class="field">Amount column <input name="amount_column" value="amount"></label>
+            <label class="field">Currency column <input name="currency_column" value="currency"></label>
+          </div>
+          <div class="form-actions"><button type="submit">Import budget</button><span class="form-error" data-error></span></div>
+          <div id="budget-import-result" class="stack"></div>
+        </form>
+        <h3>Correct an imported row</h3>
+        <form id="import-correction-form" data-action="correct-import" data-roles="office_manager,reporting_manager" aria-label="Correct imported row">
+          <div class="grid">
+            <label class="field">Imported batch (pick by name from this session) <select name="batch_id" id="batch-select" required></select></label>
+            <label class="field">Row number <input name="row_number" type="number" min="1" required></label>
+            <label class="field">Field <select name="field_name" required><option>building_code</option><option>cost_code</option><option>period</option><option>amount</option><option>currency</option></select></label>
+            <label class="field">New value <input name="new_value" required></label>
+            <label class="field">Reason <input name="reason" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Correct imported row</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Lock a budget (must be somebody other than the drafter)</h3>
+        <form id="budget-lock-form" data-action="lock-budget" data-roles="office_manager,reporting_manager" aria-label="Lock budget">
+          <div class="grid">
+            <label class="field">Budget <select name="budget_id" data-pick="budgets" required></select></label>
+            <label class="field">Approval note <input name="note" required></label>
+          </div>
+          <div class="form-actions"><button type="submit">Lock budget</button><span class="form-error" data-error></span></div>
+        </form>
+        <form id="budget-new-version-form" data-action="new-budget-version" data-roles="office_manager" aria-label="New budget version">
+          <div class="grid">
+            <label class="field">Locked budget <select name="budget_id" data-pick="budgets" required></select></label>
+            <label class="field">Note <input name="note" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Create new budget version</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Record committed spend</h3>
+        <form id="commitment-form" data-action="create-commitment" data-roles="office_manager" aria-label="Record commitment">
+          <div class="grid">
+            <label class="field">Building <select name="building_id" data-pick="buildings" required></select></label>
+            <label class="field">Cost code <input name="cost_code" required></label>
+            <label class="field">Period <input name="period" placeholder="2025-01" required></label>
+            <label class="field">Amount <input name="amount" type="number" step="0.01" min="0" required></label>
+            <label class="field">Currency <input name="currency" maxlength="3" required></label>
+            <label class="field">Commitment reference <input name="commitment_ref" required></label>
+          </div>
+          <div class="form-actions"><button type="submit">Record commitment</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Budget position for a period</h3>
+        <form id="budget-position-form" data-action="budget-position" aria-label="Budget position">
+          <div class="grid">
+            <label class="field">Budget <select name="budget_id" data-pick="budgets" required></select></label>
+            <label class="field">Period <input name="period" placeholder="2025-01" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Show budget position</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="budget-position-result" class="stack"></div>
+        <h3>Budget versus actual by building</h3>
+        <form id="budget-vs-actual-form" data-action="budget-vs-actual" aria-label="Budget versus actual">
+          <div class="grid">
+            <label class="field">Period <input name="period" placeholder="2025-01" required></label>
+            <label class="field">Building (optional, picked by name) <select name="building_code" id="bva-building-select"></select></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Compare budget and actual</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="budget-vs-actual-result" class="stack"></div>
+        <form id="budget-alert-form" data-action="budget-alert-check" data-roles="office_manager,reporting_manager" aria-label="Check budget overruns">
+          <div class="grid">
+            <label class="field">Period <input name="period" placeholder="2025-01" required></label>
+            <label class="field">Threshold percent <input name="threshold_percent" type="number" step="0.01" min="0" value="10" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Raise over-budget alerts</button><span class="form-error" data-error></span></div>
+        </form>
+      </div>
+    </section>
+
+    <section data-panel="invoices">
+      <div class="card">
+        <h2>Owner invoices with VAT</h2>
+        <p class="hint">The VAT rate is read from PLATFORM_TAX_RATE and charged on the whole price on top of it. VAT is held apart and owed to the government. This product records the amount due and does not move money.</p>
+        <form id="invoice-form" data-action="create-invoice" data-roles="office_manager" aria-label="Create invoice">
+          <div class="grid">
+            <label class="field">Owner <select name="owner_id" data-pick="owners" required></select></label>
+            <label class="field">Building <select name="building_id" data-pick="buildings" required></select></label>
+            <label class="field">Invoice number <input name="invoice_no" required></label>
+            <label class="field">Period start <input name="period_start" type="date" required></label>
+            <label class="field">Period end <input name="period_end" type="date" required></label>
+            <label class="field">Line description <input name="line_description" required></label>
+            <label class="field">Line amount before VAT <input name="line_amount" type="number" step="0.01" min="0" required></label>
+          </div>
+          <div class="form-actions"><button type="submit">Create draft invoice</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="invoices-list" class="table-wrap"></div>
+        <div class="row">
+          <label class="field">Invoice <select id="invoice-detail-select" data-pick="invoices" aria-label="Invoice to read"></select></label>
+          <button type="button" id="load-invoice-btn" class="secondary">Read invoice lines, VAT and documents</button>
+        </div>
+        <div id="invoice-detail" class="card"></div>
+        <h3>Issue an invoice (writes the PDF and Excel with VAT apart)</h3>
+        <form id="invoice-issue-form" data-action="issue-invoice" data-roles="office_manager" aria-label="Issue invoice">
+          <div class="grid"><label class="field">Invoice <select name="invoice_id" data-pick="invoices" required></select></label></div>
+          <div class="form-actions"><button type="submit">Issue invoice</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Cancel an invoice and create a credit note</h3>
+        <form id="invoice-cancel-form" data-action="cancel-invoice" data-roles="office_manager" aria-label="Cancel invoice">
+          <div class="grid">
+            <label class="field">Invoice <select name="invoice_id" data-pick="invoices" required></select></label>
+            <label class="field">Reason <input name="reason" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="danger">Cancel invoice and credit VAT</button><span class="form-error" data-error></span></div>
+        </form>
+        <h3>Correct an invoice value (keeps old version and regenerates documents)</h3>
+        <form id="invoice-correction-form" data-action="correct-invoice" data-roles="office_manager,reporting_manager" aria-label="Correct invoice">
+          <div class="grid">
+            <label class="field">Invoice <select name="invoice_id" data-pick="invoices" required></select></label>
+            <label class="field">Field <select name="field_name" required><option>invoice_no</option><option>period_start</option><option>period_end</option><option>line_description</option><option>line_amount</option></select></label>
+            <label class="field">New value <input name="new_value" required></label>
+            <label class="field">Reason <input name="reason" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Record invoice correction</button><span class="form-error" data-error></span></div>
+        </form>
+      </div>
+    </section>
+
+    <section data-panel="reports">
+      <div class="card">
+        <h2>Monthly owner reports</h2>
+        <form id="report-form" data-action="create-report" data-roles="office_manager,reporting_manager" aria-label="Create monthly report">
+          <div class="grid">
+            <label class="field">Owner <select name="owner_id" data-pick="owners" required></select></label>
+            <label class="field">Period <input name="period" placeholder="2025-01" required></label>
+          </div>
+          <div class="form-actions"><button type="submit">Create PDF and Excel report</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="reports-list" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <section data-panel="alerts">
+      <div class="card">
+        <h2>Alerts and notifications</h2>
+        <form id="notification-form" data-action="send-notification" data-roles="office_manager" aria-label="Send notification to held person">
+          <div class="grid">
+            <label class="field">Recipient (picked by name from held people) <select name="recipient_user_id" data-pick="users" required></select></label>
+            <label class="field">Kind <select name="kind" required><option>work_order_assigned</option><option>work_order_completed</option><option>work_order_closed</option><option>contractor_cover_registered</option><option>contractor_cover_expiring</option><option>contractor_cover_withdrawn</option><option>low_stock</option><option>budget_version_locked</option><option>budget_overrun</option><option>invoice_issued</option><option>invoice_cancelled</option><option>correction_recorded</option><option>monthly_report_ready</option></select></label>
+            <label class="field">Subject <input name="subject" required></label>
+            <label class="field">Message <textarea name="message" required></textarea></label>
+          </div>
+          <div class="form-actions"><button type="submit">Send to held recipient</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="notifications-list" class="table-wrap"></div>
+        <h3>Evaluate due alerts</h3>
+        <form id="alerts-run-form" data-action="run-alerts" data-roles="office_manager,reporting_manager" aria-label="Run alert checks">
+          <div class="grid">
+            <label class="field">Covers running out within days <input name="within_days" type="number" min="0" value="30" required></label>
+            <label class="field">Budget period <input name="period" placeholder="2025-01" required></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Run alert checks</button><span class="form-error" data-error></span></div>
+        </form>
+        <div class="row">
+          <button type="button" id="worker-run-btn" class="secondary" data-roles="office_manager,reporting_manager">Run one worker cycle (alerts and retry open notices)</button>
+          <span id="worker-run-result" class="form-ok"></span>
+        </div>
+      </div>
+    </section>
+
+    <section data-panel="qa">
+      <div class="card">
+        <h2>Ask the company records</h2>
+        <p class="hint">Managers ask in plain words. Answers come from this customer's own records with sources cited; when the records do not hold the answer the product says I do not know and lists what can be asked.</p>
+        <form id="qa-form" data-action="ask-qa" data-roles="office_manager,reporting_manager" aria-label="Ask records">
+          <div class="grid"><label class="field">Question <textarea name="question" required placeholder="Which buildings are over budget for period 2025-01?"></textarea></label></div>
+          <div class="form-actions"><button type="submit">Ask</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="qa-answer" class="card hidden"></div>
+      </div>
+    </section>
+
+    <section data-panel="audit">
+      <div class="card">
+        <h2>Who changed what</h2>
+        <form id="audit-form" data-action="read-audit" aria-label="Read audit history">
+          <div class="grid">
+            <label class="field">Resource type <select name="resource_type"><option value="">any</option><option>work_order</option><option>building</option><option>owner</option><option>asset</option><option>invoice</option><option>contractor</option><option>contractor_cover</option><option>budget</option><option>cost_import</option><option>budget_import</option><option>stock</option><option>part</option><option>store</option><option>notification</option><option>qa</option><option>report</option><option>user</option><option>tenant</option></select></label>
+            <label class="field">Record (optional, picked by name) <select name="resource_id" id="audit-resource-select"><option value="">any</option></select></label>
+            <label class="field">Person (optional, picked by name) <select name="principal_id" data-pick="users"><option value="">any</option></select></label>
+            <label class="field">Since <input name="since" type="datetime-local"></label>
+            <label class="field">Until <input name="until" type="datetime-local"></label>
+            <label class="field">Limit <input name="limit" type="number" min="1" max="1000" value="100"></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Read history</button><button type="button" id="audit-verify-btn" class="secondary">Verify hash chain</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="audit-verify-result" class="form-ok"></div>
+        <div id="audit-list" class="stack"></div>
+      </div>
+    </section>
+
+    <section data-panel="users">
+      <div class="card">
+        <h2>People and roles</h2>
+        <form id="admin-user-form" data-action="create-admin-user" data-roles="office_manager" aria-label="Create staff user">
+          <div class="grid">
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">E-mail <input name="email" type="email" required></label>
+            <label class="field">Password (8 to 72 bytes) <input name="password" type="password" minlength="8" maxlength="72" required></label>
+            <label class="field">Role <select name="role" required><option value="technician">technician</option><option value="office_manager">office_manager</option><option value="reporting_manager">reporting_manager</option></select></label>
+          </div>
+          <div class="form-actions"><button type="submit">Create staff user</button><span class="form-error" data-error></span></div>
+        </form>
+        <form id="owner-user-form" data-action="create-owner-user" data-roles="office_manager" aria-label="Create owner user">
+          <div class="grid">
+            <label class="field">Owner company <select name="owner_id" data-pick="owners" required></select></label>
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">E-mail <input name="email" type="email" required></label>
+            <label class="field">Password <input name="password" type="password" minlength="8" maxlength="72" required></label>
+            <label class="field">Role <select name="role"><option value="owner">owner</option></select></label>
+          </div>
+          <div class="form-actions"><button type="submit">Create owner sign-in</button><span class="form-error" data-error></span></div>
+        </form>
+        <form id="contractor-user-form" data-action="create-contractor-user" data-roles="office_manager" aria-label="Create contractor user">
+          <div class="grid">
+            <label class="field">Contractor company <select name="contractor_id" data-pick="contractors" required></select></label>
+            <label class="field">Name <input name="name" required></label>
+            <label class="field">E-mail <input name="email" type="email" required></label>
+            <label class="field">Password <input name="password" type="password" minlength="8" maxlength="72" required></label>
+            <label class="field">Role <select name="role"><option value="contractor">contractor</option></select></label>
+          </div>
+          <div class="form-actions"><button type="submit">Create contractor sign-in</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="users-list" class="table-wrap"></div>
+        <h3>Create another customer tenant and its first office manager</h3>
+        <form id="tenant-form" data-action="create-tenant" data-roles="office_manager" aria-label="Create customer tenant">
+          <div class="grid">
+            <label class="field">Tenant name <input name="tenant_name" required></label>
+            <label class="field">First manager name <input name="owner_name" required></label>
+            <label class="field">First manager e-mail <input name="owner_email" type="email" required></label>
+            <label class="field">First manager password <input name="owner_password" type="password" minlength="8" maxlength="72" required></label>
+            <label class="field">Role <select name="owner_role"><option value="office_manager">office_manager</option></select></label>
+          </div>
+          <div class="form-actions"><button type="submit" class="secondary">Create tenant</button><span class="form-error" data-error></span></div>
+        </form>
+        <div id="tenants-list" class="table-wrap"></div>
+        <form id="close-user-form" data-action="close-user" data-roles="office_manager" aria-label="Close user account">
+          <div class="grid"><label class="field">Person (picked by name) <select name="user_id" data-pick="users" required></select></label></div>
+          <div class="form-actions"><button type="submit" class="danger">Close account (records kept)</button><span class="form-error" data-error></span></div>
+        </form>
+      </div>
+    </section>
+
+    <section data-panel="account">
+      <div class="card">
+        <h2>Your account</h2>
+        <p class="hint">Passwords must be at least 8 characters and no more than 72 bytes; one that is too long is refused in words like one that is too short. Changing your password ends every other sign-in of yours.</p>
+        <form id="change-password-form" data-action="change-password" aria-label="Change password">
+          <div class="grid">
+            <label class="field">Present password <input name="old_password" type="password" autocomplete="current-password" required></label>
+            <label class="field">New password <input name="new_password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label>
+          </div>
+          <div class="form-actions"><button type="submit">Change password</button><span class="form-error" data-error></span></div>
+        </form>
+        <button type="button" id="signout-btn-2" class="secondary">Sign out and clear this screen</button>
+      </div>
+    </section>
+  </section>
+</main>
+<footer class="foot">Recorded records only — the product records work orders, budgets, invoices and notices; it does not move money or make payments. Figures not sent are shown as a dash (—).</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
