@@ -1,0 +1,207 @@
+{
+  "acceptance": [
+    {
+      "check": "refuses or errors when a required input is absent",
+      "id": "missing_required_input",
+      "status": "refused"
+    }
+  ],
+  "author": "Cerebrum Team",
+  "description": "Extract the whole text of a PDF, Word or Excel file, tables included; a cut file is refused, and pages without text are named",
+  "digests": {
+    "Dockerfile": "905bd5e509638c2df98d8f1039fba18adde147d0d7ffbf70778ca87888cd0da1",
+    "block.json": "cb39f9572d163a8347c71a47ca7ee46f489524a0b07d8e10a96deaa6062485b8",
+    "block.py": "8fcd5aab23db85e34e9beadcf65a0dfd5c8ff0d29fa79bc04aacdd8b0268a537",
+    "certificate.json": "c00c5d7c7d102d845041fb9899a32ec2f9a2b62afedc02e03b9c07617f91058b"
+  },
+  "execution": {
+    "image": "ghcr.io/cerebrum-blocks/pdf:latest",
+    "type": "docker"
+  },
+  "id": "pdf",
+  "inputs": [
+    {
+      "description": "Upload PDF...",
+      "name": "input",
+      "required": false,
+      "type": "file"
+    },
+    {
+      "description": "File Path",
+      "name": "file_path",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "description": "Path",
+      "name": "path",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Url",
+      "name": "url",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "Said beside the input: read what is there of a cut PDF",
+      "name": "allow_partial",
+      "required": false,
+      "type": "boolean"
+    },
+    {
+      "description": "Per-call option read by the block: max_chars",
+      "name": "max_chars",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Per-call option read by the block: use_marker",
+      "name": "use_marker",
+      "required": false,
+      "type": "boolean"
+    }
+  ],
+  "layer": 3,
+  "name": "Pdf",
+  "never": [],
+  "outputs": [
+    {
+      "description": "Text",
+      "name": "text",
+      "required": true,
+      "type": "text"
+    },
+    {
+      "description": "Pages",
+      "name": "pages",
+      "required": false,
+      "type": "number"
+    },
+    {
+      "description": "Filename",
+      "name": "filename",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Status",
+      "name": "status",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Total Chars",
+      "name": "total_chars",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Incomplete",
+      "name": "incomplete",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "Pages Without Text",
+      "name": "pages_without_text",
+      "required": false,
+      "type": "json"
+    }
+  ],
+  "permissions": {
+    "blocks": [],
+    "filesystem": true,
+    "imports": [],
+    "network": true
+  },
+  "publisher_id": "cerebrum_platform",
+  "reads": [
+    {
+      "kind": "caller",
+      "scope": "input"
+    },
+    {
+      "kind": "file",
+      "scope": "local.read"
+    },
+    {
+      "kind": "file",
+      "scope": "input_document"
+    },
+    {
+      "kind": "file",
+      "scope": "input_image"
+    },
+    {
+      "kind": "config",
+      "scope": "runtime"
+    },
+    {
+      "kind": "network",
+      "scope": "http.outbound"
+    }
+  ],
+  "requires": [],
+  "signature": "Q2sdeERCLDxlnjJ7tnagdXyL1/eT+T/U28OweSaUKb3p4ioUqQ6AUu2S4xrvTs97bG+UOJTC0OclQQ9IRfKjAA==",
+  "tags": [
+    "domain",
+    "documents",
+    "pdf",
+    "typed"
+  ],
+  "trust_tier": "platform",
+  "ui_schema": [
+    {
+      "label": "Upload PDF...",
+      "name": "input",
+      "widget": "file"
+    },
+    {
+      "label": "File Path",
+      "name": "file_path",
+      "widget": "text"
+    },
+    {
+      "label": "Path",
+      "name": "path",
+      "widget": "text"
+    },
+    {
+      "label": "Url",
+      "name": "url",
+      "widget": "text"
+    },
+    {
+      "label": "Allow partial",
+      "name": "allow_partial",
+      "widget": "toggle"
+    },
+    {
+      "label": "Max Chars",
+      "name": "max_chars",
+      "widget": "json"
+    },
+    {
+      "label": "Use Marker",
+      "name": "use_marker",
+      "widget": "toggle"
+    }
+  ],
+  "version": "2.0.0",
+  "writes": [
+    {
+      "kind": "caller",
+      "scope": "output"
+    },
+    {
+      "kind": "file",
+      "scope": "local.write"
+    },
+    {
+      "kind": "file",
+      "scope": "temp"
+    }
+  ]
+}

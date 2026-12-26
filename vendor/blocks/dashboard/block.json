@@ -1,0 +1,167 @@
+{
+  "acceptance": [
+    {
+      "check": "errors on an unknown or missing action",
+      "id": "unknown_action",
+      "status": "failed"
+    }
+  ],
+  "author": "Cerebrum Team",
+  "capability_class": "layout",
+  "description": "Widgets and a layout for each user, kept in one file under DATA_DIR, and their data on demand. Data comes from the monitoring block; a widget with another source gets the answer no_data. There is no live stream: the page asks again. The user (user_id) said beside the input is the product's and a request cannot take another's place. Widgets added without a user are everybody's to see, and only a call without a user changes them.",
+  "digests": {
+    "Dockerfile": "905bd5e509638c2df98d8f1039fba18adde147d0d7ffbf70778ca87888cd0da1",
+    "block.json": "c7d10447ededde69af7a4f5252f60c432b5b2db8da9326e094db058159ef55b5",
+    "block.py": "0ce849faca61cb5c9bb12fa1a3250f73ce0ccc19c53a2fe67f0e54ec27784349",
+    "certificate.json": "f031ed594cc7ed35c0fd30d6e08f7248465eabe3d9f87fc14adf87f3b9a5d336"
+  },
+  "execution": {
+    "image": "ghcr.io/cerebrum-blocks/dashboard:latest",
+    "type": "docker"
+  },
+  "id": "dashboard",
+  "inputs": [
+    {
+      "description": "JSON payload for the selected action",
+      "name": "input",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "default": "render",
+      "description": "Action",
+      "name": "action",
+      "options": [
+        "render",
+        "add_widget",
+        "remove_widget",
+        "update_widget",
+        "get_metrics",
+        "list_widgets",
+        "save_layout",
+        "get_layout",
+        "subscribe_stream",
+        "get_snapshot"
+      ],
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "whose widgets and layout; said beside the input it is the product's",
+      "name": "user_id",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "add_widget (made where not said), remove_widget, update_widget",
+      "name": "widget_id",
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "save_layout: {widgets: [ids], columns, ...}",
+      "name": "layout",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "update_widget: what changes",
+      "name": "updates",
+      "required": false,
+      "type": "json"
+    }
+  ],
+  "layer": 3,
+  "name": "Dashboard",
+  "never": [],
+  "outputs": [
+    {
+      "description": "Result",
+      "name": "result",
+      "type": "json"
+    }
+  ],
+  "permissions": {
+    "blocks": [
+      "auth",
+      "monitoring"
+    ],
+    "filesystem": true,
+    "imports": [],
+    "network": false
+  },
+  "publisher_id": "cerebrum_platform",
+  "reads": [
+    {
+      "kind": "caller",
+      "scope": "input"
+    },
+    {
+      "kind": "config",
+      "scope": "runtime"
+    }
+  ],
+  "requires": [
+    "auth",
+    "monitoring"
+  ],
+  "signature": "0kEofPlm2t9YJDWBnp1p2b/8WqvNWOHflS1+b8ktg40zpaZ5WDHdvozJSADSSdrIW6KEtRAYNDsz9xTFfsMYCQ==",
+  "tags": [
+    "ui",
+    "platform",
+    "dashboard",
+    "domain"
+  ],
+  "trust_tier": "platform",
+  "ui_schema": [
+    {
+      "label": "JSON payload for the selected action",
+      "name": "input",
+      "widget": "json"
+    },
+    {
+      "label": "Action",
+      "name": "action",
+      "options": [
+        "render",
+        "add_widget",
+        "remove_widget",
+        "update_widget",
+        "get_metrics",
+        "list_widgets",
+        "save_layout",
+        "get_layout",
+        "subscribe_stream",
+        "get_snapshot"
+      ],
+      "widget": "select"
+    },
+    {
+      "label": "User Id",
+      "name": "user_id",
+      "widget": "text"
+    },
+    {
+      "label": "Widget Id",
+      "name": "widget_id",
+      "widget": "text"
+    },
+    {
+      "label": "Layout",
+      "name": "layout",
+      "widget": "json"
+    },
+    {
+      "label": "Updates",
+      "name": "updates",
+      "widget": "json"
+    }
+  ],
+  "version": "1.0.0",
+  "writes": [
+    {
+      "kind": "caller",
+      "scope": "output"
+    }
+  ]
+}

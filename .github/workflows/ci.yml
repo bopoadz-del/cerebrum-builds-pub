@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install constrained requirements
+        run: python -m pip install -c factory_stamped/constraints.txt -r requirements.txt -r requirements-dev.txt
+      - name: Run the whole test suite
+        run: python -m pytest
+      - name: Dependency audit
+        run: pip-audit -r requirements.txt
+      - name: Static security scan
+        run: bandit -r app -q

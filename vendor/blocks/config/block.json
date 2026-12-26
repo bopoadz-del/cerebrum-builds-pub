@@ -1,0 +1,124 @@
+{
+  "acceptance": [
+    {
+      "check": "errors on an unknown or missing action",
+      "id": "unknown_action",
+      "status": "failed"
+    }
+  ],
+  "author": "Cerebrum Team",
+  "description": "A small store of settings per block: built-in defaults, and what is set over them, kept under DATA_DIR. Other blocks do not read it by themselves: the product passes the values on. A value is stored as it is given, so it is no place for a secret",
+  "digests": {
+    "Dockerfile": "905bd5e509638c2df98d8f1039fba18adde147d0d7ffbf70778ca87888cd0da1",
+    "block.json": "cbc04c77b5d100e07c9433fa5d42a1f623d680aac44110e380e840c422b151b5",
+    "block.py": "d8cf6be4f0d340e69a4ef55c6065c572931b821dd233800235e2093b54e6ed73",
+    "certificate.json": "20bd48e19ee639ebba269d1437ceb67f8cc360fbf3d5a597f94309200dc420b9"
+  },
+  "execution": {
+    "image": "ghcr.io/cerebrum-blocks/config:latest",
+    "type": "docker"
+  },
+  "id": "config",
+  "inputs": [
+    {
+      "description": "Config key/value payload",
+      "name": "input",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "default": "get",
+      "description": "What the block does; one of: get, get_all, set; take no input payload: get_all",
+      "input_free": [
+        "get_all"
+      ],
+      "name": "action",
+      "options": [
+        "get",
+        "get_all",
+        "set"
+      ],
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "layer": 0,
+  "name": "Config",
+  "never": [],
+  "outputs": [
+    {
+      "description": "Result",
+      "name": "result",
+      "required": false,
+      "type": "json"
+    }
+  ],
+  "permissions": {
+    "blocks": [
+      "hal"
+    ],
+    "filesystem": true,
+    "imports": [],
+    "network": false
+  },
+  "publisher_id": "cerebrum_platform",
+  "reads": [
+    {
+      "kind": "caller",
+      "scope": "input"
+    },
+    {
+      "kind": "env",
+      "scope": "process"
+    },
+    {
+      "kind": "config",
+      "scope": "runtime"
+    },
+    {
+      "kind": "llm",
+      "scope": "provider"
+    },
+    {
+      "kind": "file",
+      "scope": "local.read"
+    }
+  ],
+  "requires": [
+    "hal"
+  ],
+  "signature": "zA8Vm2GMWdPZlTvXfd0Wmh1TwWzI6dKj6ZvvBxIOInNgd7fl02nilQyRsYAHF9t2WnEWBlv10iRNQzQaedAvDA==",
+  "tags": [
+    "infrastructure",
+    "core"
+  ],
+  "trust_tier": "platform",
+  "ui_schema": [
+    {
+      "label": "Config key/value payload",
+      "name": "input",
+      "widget": "json"
+    },
+    {
+      "label": "Action",
+      "name": "action",
+      "options": [
+        "get",
+        "get_all",
+        "set"
+      ],
+      "widget": "select"
+    }
+  ],
+  "version": "1.0.0",
+  "writes": [
+    {
+      "kind": "caller",
+      "scope": "output"
+    },
+    {
+      "kind": "file",
+      "scope": "local.write"
+    }
+  ]
+}

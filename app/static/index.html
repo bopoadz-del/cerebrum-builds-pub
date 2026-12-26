@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concrete Pour Management Platform</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <h1>Concrete Pour Management Platform</h1>
+  <div id="session-bar" class="session-bar" aria-live="polite">
+    <span id="signed-in-as">Not signed in</span>
+    <button type="button" id="btn-refresh-session" class="secondary">Refresh my data</button>
+    <button type="button" id="btn-logout" class="secondary" hidden>Sign out</button>
+  </div>
+</header>
+<main id="main">
+<section aria-labelledby="h-auth">
+  <h2 id="h-auth">Account and sign-in</h2>
+  <div class="grid">
+    <form id="form-register" class="card" data-action="register">
+      <h3>Create an account</h3>
+      <label>Name <input name="name" required autocomplete="name"></label>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Password (12 to 128 characters) <input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+      <button type="submit">Register</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-login" class="card" data-action="login">
+      <h3>Sign in</h3>
+      <label>Email <input name="email" type="email" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <label>Authenticator code (if enabled) <input name="mfa_code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"></label>
+      <button type="submit">Sign in</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-forgot-password" class="card" data-action="forgot-password">
+      <h3>Forgot password</h3>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <button type="submit">Send reset link</button><p class="error" role="alert" data-error></p>
+      <p class="hint">The one-time link is delivered as a notice to the address the product holds for the account.</p>
+    </form>
+    <form id="form-reset-password" class="card" data-action="reset-password">
+      <h3>Reset password</h3>
+      <label>Reset token <input name="token" required autocomplete="off"></label>
+      <label>New password (12 to 128 characters) <input name="new_password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+      <button type="submit">Set new password</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-confirm-start" class="card" data-action="confirm-email-start">
+      <h3>Resend e-mail confirmation</h3>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <button type="submit">Send confirmation link</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-confirm" class="card" data-action="confirm-email-confirm">
+      <h3>Confirm e-mail</h3>
+      <label>Confirmation token <input name="token" required autocomplete="off"></label>
+      <button type="submit">Confirm e-mail</button><p class="error" role="alert" data-error></p>
+    </form>
+  </div>
+  <div class="grid signed-only">
+    <form id="form-change-password" class="card" data-action="change-password">
+      <h3>Change my password</h3>
+      <label>Present password <input name="old_password" type="password" required autocomplete="current-password"></label>
+      <label>New password (12 to 128 characters) <input name="new_password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+      <button type="submit">Change password</button><p class="error" role="alert" data-error></p>
+      <p class="hint">Changing your password ends every other signed-in session of yours.</p>
+    </form>
+    <div class="card">
+      <h3>Authenticator app</h3>
+      <button type="button" id="btn-totp-setup">Start authenticator setup</button>
+      <p id="totp-setup-output" class="hint" aria-live="polite"></p>
+      <form id="form-totp-confirm" data-action="totp-confirm">
+        <label>Six-digit code <input name="code" inputmode="numeric" pattern="[0-9]{6}" required></label>
+        <button type="submit">Confirm authenticator</button><p class="error" role="alert" data-error></p>
+      </form>
+      <form id="form-totp-stop" data-action="totp-stop">
+        <label>Present password <input name="password" type="password" required autocomplete="current-password"></label>
+        <label>Current code (if codes are on) <input name="mfa_code" inputmode="numeric" pattern="[0-9]{6}"></label>
+        <button type="submit">Turn authenticator off</button><p class="error" role="alert" data-error></p>
+      </form>
+    </div>
+    <div class="card">
+      <h3>My open sessions</h3>
+      <button type="button" id="btn-load-sessions">Show my sessions</button>
+      <ul id="sessions-list" class="record-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-organisation" class="signed-only">
+  <h2 id="h-organisation">Organisation and projects</h2>
+  <div class="grid">
+    <form id="form-onboarding" class="card" data-action="onboarding">
+      <h3>Set up organisation and first project</h3>
+      <label>Organisation name <input name="organization_name" required></label>
+      <label>First project name <input name="project_name" required></label>
+      <label>Time zone <input name="timezone" required value="UTC"></label>
+      <label>Confirm your account e-mail <input name="confirm_email" type="email" required></label>
+      <button type="submit">Create organisation</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-create-project" class="card" data-action="create-project" data-roles="admin">
+      <h3>Create project</h3>
+      <label>Name <input name="name" required></label>
+      <label>Site name <input name="site_name" required></label>
+      <label>Time zone <input name="timezone" required value="Europe/London"></label>
+      <label>Specification reference <input name="spec_reference"></label>
+      <button type="submit">Create project</button><p class="error" role="alert" data-error></p>
+    </form>
+    <div class="card">
+      <h3>Projects</h3>
+      <button type="button" id="btn-load-projects">Refresh projects</button>
+      <ul id="projects-list" class="record-list"></ul>
+      <label>Project <select id="select-project-detail" data-source="projects"></select></label>
+      <button type="button" id="btn-read-project">Show project</button>
+      <pre id="project-detail-output" class="output"></pre>
+    </div>
+    <form id="form-project-settings" class="card" data-action="project-settings" data-roles="admin">
+      <h3>Project specification override</h3>
+      <label>Project <select name="project_id" data-source="projects" required></select></label>
+      <label>Setting
+        <select name="key" data-source="setting-keys" required></select>
+      </label>
+      <label>Value <input name="value" required></label>
+      <label>Source clause <input name="source" required></label>
+      <button type="submit">Save project override</button><p class="error" role="alert" data-error></p>
+      <button type="button" id="btn-load-project-settings" class="secondary">Show project settings</button>
+      <pre id="project-settings-output" class="output"></pre>
+    </form>
+    <form id="form-exceedance-authority" class="card" data-action="exceedance-authority" data-roles="admin">
+      <h3>Temperature exceedance authority (from project documents)</h3>
+      <label>Project <select name="project_id" data-source="projects" required></select></label>
+      <label>Authorised role
+        <select name="authorised_role" required>
+          <option value="contractor">Contractor</option><option value="supervising_engineer">Supervising engineer</option>
+          <option value="quality_manager">Quality manager</option><option value="client_representative">Client representative</option>
+          <option value="admin">Administrator</option>
+        </select>
+      </label>
+      <label>Document clause <input name="source_document" required></label>
+      <button type="submit">Record authority</button><p class="error" role="alert" data-error></p>
+    </form>
+  </div>
+</section>
+
+<section aria-labelledby="h-admin" class="signed-only" data-roles="admin">
+  <h2 id="h-admin">Administration</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Members</h3>
+      <button type="button" id="btn-load-members">Refresh members</button>
+      <ul id="members-list" class="record-list"></ul>
+    </div>
+    <form id="form-grant-role" class="card" data-action="grant-role">
+      <h3>Grant project role</h3>
+      <label>Person <select name="user_id" data-source="members" required></select></label>
+      <label>Project <select name="project_id" data-source="projects" required></select></label>
+      <label>Role
+        <select name="project_role" required>
+          <option value="contractor">Contractor</option><option value="supervising_engineer">Supervising engineer</option>
+          <option value="quality_manager">Quality manager</option><option value="client_representative">Client representative</option>
+          <option value="admin">Administrator</option>
+        </select>
+      </label>
+      <button type="submit">Grant role</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-close-member" class="card" data-action="close-member">
+      <h3>Close a leaving person's account</h3>
+      <label>Person <select name="user_id" data-source="members" required></select></label>
+      <button type="submit">Close account (records are kept)</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-clear-totp" class="card" data-action="clear-totp">
+      <h3>Clear a member's lost authenticator</h3>
+      <label>Person <select name="user_id" data-source="members" required></select></label>
+      <button type="submit">Clear authenticator so they enrol again</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-admin-limits" class="card" data-action="admin-limits">
+      <h3>Reference settings (dated versions)</h3>
+      <label>Setting <select name="key" data-source="setting-keys" required></select></label>
+      <label>Value <input name="value" required></label>
+      <label>Source <input name="source" required></label>
+      <label>Effective from <input name="effective_from" type="date"></label>
+      <button type="submit">Publish dated setting</button><p class="error" role="alert" data-error></p>
+      <button type="button" id="btn-load-limits" class="secondary">Show current settings and versions</button>
+      <pre id="limits-output" class="output"></pre>
+    </form>
+    <form id="form-defect-table" class="card" data-action="defect-table">
+      <h3>Concrete defect table</h3>
+      <label>Defect name <input name="defect_name" required></label>
+      <label>Severity <select name="severity" required><option>Critical</option><option>Major</option><option>Minor</option></select></label>
+      <label>Required action <input name="action" required></label>
+      <label>Source <input name="source" required value="document:2_ENCODED_DATA_CONCRETE_POURS.md"></label>
+      <button type="submit">Add defect table version</button><p class="error" role="alert" data-error></p>
+    </form>
+    <div class="card">
+      <h3>AI model connection</h3>
+      <button type="button" id="btn-ai-status">Check AI status</button>
+      <p id="ai-status-output" class="hint" aria-live="polite"></p>
+      <form id="form-ai-test" data-action="ai-test">
+        <label>Probe <input name="probe" required value="Reply with OK."></label>
+        <button type="submit">Try the configured model</button><p class="error" role="alert" data-error></p>
+        <p id="ai-test-output" class="hint" aria-live="polite"></p>
+      </form>
+      <p class="hint">The model address and key are deploy settings and are never shown, stored or logged here.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-pours" class="signed-only">
+  <h2 id="h-pours">Pours</h2>
+  <div class="grid">
+    <form id="form-plan-pour" class="card" data-action="plan-pour" data-roles="contractor,supervising_engineer,admin">
+      <h3>Plan a pour (formula 1)</h3>
+      <label>Project <select name="project_id" data-source="projects" required></select></label>
+      <label>Element name <input name="element_name" required></label>
+      <label>Exact location <input name="location" required></label>
+      <label>Drawing reference <input name="drawing_ref" required></label>
+      <label>Specification reference <input name="spec_ref" required></label>
+      <label>Concrete grade <select name="concrete_grade" data-source="grades" required></select></label>
+      <label>Shape <select name="shape" required><option value="rectangular">Rectangular</option><option value="cylindrical">Cylindrical</option></select></label>
+      <label>Length m <input name="length_m" type="number" step="any"></label>
+      <label>Width m <input name="width_m" type="number" step="any"></label>
+      <label>Thickness m <input name="thickness_m" type="number" step="any"></label>
+      <label>Diameter m <input name="diameter_m" type="number" step="any"></label>
+      <label>Height m <input name="height_m" type="number" step="any"></label>
+      <label>Number of elements <input name="element_count" type="number" min="1" placeholder="1 when not given"></label>
+      <label>Waste percent <input name="waste_percent" type="number" step="any" placeholder="never assumed when blank"></label>
+      <label><input type="checkbox" name="mass_concrete"> Mass concrete</label>
+      <button type="submit">Plan pour</button><p class="error" role="alert" data-error></p>
+      <p class="hint">Waste is never assumed. With none given the net volume is shown and the answer says waste is not given.</p>
+    </form>
+    <div class="card">
+      <h3>Pours</h3>
+      <button type="button" id="btn-load-pours">Refresh pours</button>
+      <ul id="pours-list" class="record-list"></ul>
+    </div>
+    <div class="card">
+      <h3>Pour details, holds and closeout</h3>
+      <label>Pour <select id="select-pour-detail" data-source="pours"></select></label>
+      <button type="button" id="btn-read-pour">Show pour</button>
+      <button type="button" id="btn-closeout-readiness">Show closeout readiness</button>
+      <pre id="pour-output" class="output"></pre>
+    </div>
+    <form id="form-start-pour" class="card" data-action="start-pour" data-roles="contractor,supervising_engineer,admin">
+      <h3>Start pour</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Started at <input name="started_at" type="datetime-local" required></label>
+      <button type="submit">Start pour</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-finish-pour" class="card" data-action="finish-pour" data-roles="contractor,supervising_engineer,admin">
+      <h3>Finish pour and reconcile volume (formula 2)</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Finished at <input name="finished_at" type="datetime-local" required></label>
+      <label>Volume poured m3 <input name="volume_poured_m3" type="number" step="any" required></label>
+      <label>Deviation reason (asked for minor deviations) <input name="deviation_reason"></label>
+      <button type="submit">Finish and reconcile</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-correct-pour" class="card" data-action="correct-pour">
+      <h3>Correct a pour value</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Field <input name="field_name" required value="location"></label>
+      <label>Corrected value <input name="corrected_value" required></label>
+      <label>Reason <input name="reason" required></label>
+      <button type="submit">Save correction (old value kept)</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-close-pour" class="card" data-action="close-pour" data-roles="supervising_engineer,admin">
+      <h3>Close pour</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Note <input name="note" required></label>
+      <button type="submit">Close pour</button><p class="error" role="alert" data-error></p>
+      <p class="hint">Closeout needs accepted inspection, accepted 28-day strength and every non-conformance closed.</p>
+    </form>
+    <form id="form-reopen-pour" class="card" data-action="reopen-pour" data-roles="supervising_engineer,admin">
+      <h3>Reopen a closed pour</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Reason <input name="reason" required></label>
+      <button type="submit">Reopen pour</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-pour-evidence" class="card" data-action="upload-evidence" data-record-type="pour">
+      <h3>Evidence on a pour</h3>
+      <label>Pour <select name="record_id" data-source="pours" required></select></label>
+      <label>File <input name="file" type="file" required></label>
+      <label>Description <input name="description" required></label>
+      <label>Expires on <input name="expires_on" type="date"></label>
+      <button type="submit">Upload encrypted original</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-pour-export" class="card" data-action="export-pour">
+      <h3>Export pour summary</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Format <select name="format" required><option value="pdf">PDF</option><option value="docx">Word</option><option value="xlsx">Excel</option></select></label>
+      <button type="submit">Export whole file</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-striking-export" class="card" data-action="export-striking">
+      <h3>Export striking assessment</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Format <select name="format" required><option value="pdf">PDF</option><option value="docx">Word</option><option value="xlsx">Excel</option></select></label>
+      <button type="submit">Export striking file</button><p class="error" role="alert" data-error></p>
+    </form>
+  </div>
+</section>
+
+<section aria-labelledby="h-inspections" class="signed-only">
+  <h2 id="h-inspections">Inspection requests and hold release</h2>
+  <div class="grid">
+    <form id="form-create-ir" class="card" data-action="create-ir" data-roles="contractor,supervising_engineer,admin">
+      <h3>Send inspection request</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Activity <input name="activity" required></label>
+      <label>Exact location <input name="location" required></label>
+      <label>Drawing reference <input name="drawing_ref" required></label>
+      <label>Specification reference <input name="spec_ref" required></label>
+      <label>Date and time asked for <input name="requested_at" type="datetime-local" required></label>
+      <label>Checks (one per line) <textarea name="checks" rows="3" required></textarea></label>
+      <label>Signatory <input name="signatory" required></label>
+      <label><input type="checkbox" name="structural_hold_point"> Structural hold point (needs 48 hours notice)</label>
+      <label>Points (JSON list of description, point_type, criterion) <textarea name="points" rows="4" required>[{"description":"Reinforcement cover before pour","point_type":"hold","criterion":"Cover to BS EN 1992: 40 mm plus or minus 5 mm"}]</textarea></label>
+      <button type="submit">Send inspection request</button><p class="error" role="alert" data-error></p>
+    </form>
+    <div class="card">
+      <h3>Inspection requests</h3>
+      <label>Inspection request <select id="select-ir" data-source="inspection_requests"></select></label>
+      <button type="button" id="btn-load-irs">Refresh inspection requests</button>
+      <button type="button" id="btn-read-ir">Show inspection request</button>
+      <pre id="ir-output" class="output"></pre>
+    </div>
+    <form id="form-ir-result" class="card" data-action="ir-result" data-roles="supervising_engineer,admin">
+      <h3>Record inspection result</h3>
+      <label>Inspection request <select name="ir_id" data-source="inspection_requests" required></select></label>
+      <label>Result <select name="result" required><option value="ACCEPTED">ACCEPTED</option><option value="CONDITIONAL">CONDITIONAL</option><option value="REJECTED">REJECTED</option></select></label>
+      <label>Condition note (required for CONDITIONAL) <input name="condition_note"></label>
+      <label>Reason <input name="reason"></label>
+      <button type="submit">Record result</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-correct-ir-result" class="card" data-action="correct-ir-result" data-roles="supervising_engineer,admin">
+      <h3>Correct a recorded inspection result</h3>
+      <label>Inspection request <select name="ir_id" data-source="inspection_requests" required></select></label>
+      <label>Corrected result <select name="result" required><option value="ACCEPTED">ACCEPTED</option><option value="CONDITIONAL">CONDITIONAL</option><option value="REJECTED">REJECTED</option></select></label>
+      <label>Condition note <input name="condition_note"></label>
+      <label>Reason <input name="reason" required></label>
+      <button type="submit">Save corrected result (old kept)</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-correct-ir" class="card" data-action="correct-ir" data-roles="contractor,supervising_engineer,admin">
+      <h3>Correct inspection request values</h3>
+      <label>Inspection request <select name="ir_id" data-source="inspection_requests" required></select></label>
+      <label>Field <input name="field_name" required value="location"></label>
+      <label>Corrected value <input name="corrected_value" required></label>
+      <label>Reason <input name="reason" required></label>
+      <button type="submit">Save request correction</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-ir-evidence" class="card" data-action="upload-evidence" data-record-type="inspection_request">
+      <h3>Evidence on an inspection request</h3>
+      <label>Inspection request <select name="record_id" data-source="inspection_requests" required></select></label>
+      <label>File <input name="file" type="file" required></label>
+      <label>Description <input name="description" required></label>
+      <label>Expires on <input name="expires_on" type="date"></label>
+      <button type="submit">Upload encrypted original</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-ir-export" class="card" data-action="export-ir">
+      <h3>Export inspection request</h3>
+      <label>Inspection request <select name="ir_id" data-source="inspection_requests" required></select></label>
+      <label>Format <select name="format" required><option value="pdf">PDF</option><option value="docx">Word</option><option value="xlsx">Excel</option></select></label>
+      <button type="submit">Export whole file</button><p class="error" role="alert" data-error></p>
+    </form>
+  </div>
+</section>
+
+<section aria-labelledby="h-temperatures" class="signed-only">
+  <h2 id="h-temperatures">Temperatures, early strength, striking and over-temperature holds</h2>
+  <div class="grid">
+    <form id="form-temperatures" class="card" data-action="temperature-readings" data-roles="contractor,supervising_engineer,admin">
+      <h3>Record temperature readings</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Temperatures degC (comma separated) <input name="temperatures_c" required placeholder="28, 34, 31"></label>
+      <label>Hours each stands for (comma separated) <input name="duration_hours" required placeholder="12, 12, 12"></label>
+      <label>Core temperatures degC for mass concrete (comma separated) <input name="core_temperatures_c"></label>
+      <label>Surface temperatures degC for mass concrete (comma separated) <input name="surface_temperatures_c"></label>
+      <label>Recorded at <input name="recorded_at" type="datetime-local" required></label>
+      <button type="submit">Record readings</button><p class="error" role="alert" data-error></p>
+      <p class="hint">A missing figure is shown as missing, never filled in. Core &gt; 70 or difference &gt; 20 is flagged exactly.</p>
+    </form>
+    <form id="form-correct-reading" class="card" data-action="correct-reading">
+      <h3>Correct a temperature reading</h3>
+      <label>Reading id (from the pour view) <input name="reading_id" required></label>
+      <label>Field <input name="field_name" required value="temperature_c"></label>
+      <label>Corrected value <input name="corrected_value" required></label>
+      <label>Reason <input name="reason" required></label>
+      <button type="submit">Save correction (old reading kept)</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-early-strength" class="card" data-action="early-strength">
+      <h3>Early strength from temperatures (formula 3)</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <button type="submit">Work out early strength</button><p class="error" role="alert" data-error></p>
+      <p class="hint">Formwork support only; never an acceptance result.</p>
+    </form>
+    <form id="form-curing-time" class="card" data-action="curing-time">
+      <h3>Curing time to a share of strength (formula 8)</h3>
+      <label>Target share (above 0 and not above 1) <input name="target_share" type="number" step="any" value="0.70" required></label>
+      <label>Pour (optional; if it has temperatures the product points to early strength) <select name="pour_id" data-source="pours"></select></label>
+      <button type="submit">Work out curing days</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-striking" class="card" data-action="formwork-striking">
+      <h3>Formwork striking decision (formula 4)</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Proposed hours <input name="proposed_hours" type="number" step="any" required></label>
+      <label>Strength source <select name="strength_source" required><option value="early_strength">Early strength result</option><option value="recorded_result">Recorded result</option><option value="none">None</option></select></label>
+      <label>Recorded strength at striking N/mm2 <input name="strength_at_striking_nmm2" type="number" step="any"></label>
+      <label>Designer required N/mm2 <input name="designer_required_nmm2" type="number" step="any"></label>
+      <label>Project minimum hours <input name="project_min_hours" type="number" step="any"></label>
+      <button type="submit">Assess striking</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-approval-request" class="card" data-action="approval-request">
+      <h3>Request special approval to strike at 8 hours</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Reason <input name="reason" required></label>
+      <label>Expires in hours <input name="expires_in_hours" type="number" step="any" value="24"></label>
+      <button type="submit">Request Engineer approval</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-approval-decide" class="card" data-action="approval-decide" data-roles="supervising_engineer,admin">
+      <h3>Decide special approval request</h3>
+      <label>Approval request id (from request reply) <input name="approval_request_id" required></label>
+      <label>Decision <select name="decision" required><option value="APPROVED">APPROVED</option><option value="REJECTED">REJECTED</option></select></label>
+      <label>Reference <input name="reference" required></label>
+      <label>Note <input name="note"></label>
+      <button type="submit">Record decision</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-approval-withdraw" class="card" data-action="approval-withdraw">
+      <h3>Withdraw an active approval</h3>
+      <label>Approval id (from decision reply) <input name="approval_id" required></label>
+      <label>Reason <input name="reason" required></label>
+      <button type="submit">Withdraw approval</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-exceedance" class="card" data-action="temperature-exceedance">
+      <h3>Record concrete arriving above the limit</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Arrival temperature degC <input name="arrival_temperature_c" type="number" step="any" required></label>
+      <label>Limit temperature degC <input name="limit_temperature_c" type="number" step="any" required></label>
+      <label>Limit source <input name="limit_source" required></label>
+      <button type="submit">Record hold</button><p class="error" role="alert" data-error></p>
+      <p class="hint">The product holds the pour and states who the project's documents name as authorised; it does not grant a release.</p>
+    </form>
+    <form id="form-exceedance-decision" class="card" data-action="exceedance-decision">
+      <h3>Decide an over-temperature hold</h3>
+      <label>Exceedance id (from hold reply) <input name="exceedance_id" required></label>
+      <label>Decision <select name="decision" required><option value="RELEASE">RELEASE</option><option value="REFUSE">REFUSE</option></select></label>
+      <label>Decider role <select name="decider_role" required><option value="client_representative">Client representative</option><option value="supervising_engineer">Supervising engineer</option><option value="quality_manager">Quality manager</option><option value="contractor">Contractor</option><option value="admin">Administrator</option></select></label>
+      <label>Reason <input name="reason" required></label>
+      <label>Reference <input name="reference" required></label>
+      <button type="submit">Record named decision</button><p class="error" role="alert" data-error></p>
+    </form>
+  </div>
+</section>
+
+<section aria-labelledby="h-cylinders" class="signed-only">
+  <h2 id="h-cylinders">Cylinder tests and 28-day acceptance</h2>
+  <div class="grid">
+    <form id="form-export-cylinder-tests" class="card" data-action="export-cylinder-tests">
+      <h3>Export cylinder test register</h3>
+      <label>Project <select name="project_id" data-source="projects" required></select></label>
+      <label>Format <select name="format" required><option value="xlsx">Excel</option><option value="pdf">PDF</option><option value="docx">Word</option></select></label>
+      <button type="submit">Export whole test register</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-cylinder-tests" class="card" data-action="cylinder-tests">
+      <h3>Record cylinder strength tests (formula 5)</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Grade <select name="grade" data-source="grades" required></select></label>
+      <label>Specimen type <select name="specimen_type" required><option value="cylinder">Cylinder only</option></select></label>
+      <label>Samples JSON (each sampling_date, age_days, specimens [failure_load_kn, diameter_mm, height_mm])
+        <textarea name="samples" rows="5" required>[{"sampling_date":"2025-01-01","age_days":28,"specimens":[{"failure_load_kn":560,"diameter_mm":150,"height_mm":300},{"failure_load_kn":548,"diameter_mm":150,"height_mm":300}]}]</textarea>
+      </label>
+      <button type="submit">Record tests</button><p class="error" role="alert" data-error></p>
+    </form>
+    <div class="card">
+      <h3>Cylinder tests</h3>
+      <label>Test <select id="select-test" data-source="cylinder_tests"></select></label>
+      <button type="button" id="btn-load-tests">Refresh tests</button>
+      <button type="button" id="btn-read-test">Show test</button>
+      <pre id="test-output" class="output"></pre>
+    </div>
+    <form id="form-correct-test" class="card" data-action="correct-test">
+      <h3>Correct a cylinder test</h3>
+      <label>Test <select name="test_id" data-source="cylinder_tests" required></select></label>
+      <label>Field <input name="field_name" required value="failure_load_kn_1"></label>
+      <label>Corrected value <input name="corrected_value" required></label>
+      <label>Reason <input name="reason" required></label>
+      <button type="submit">Save test correction (old version kept)</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-acceptance" class="card" data-action="strength-acceptance">
+      <h3>28-day strength acceptance (formula 6)</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <button type="submit">Run acceptance</button><p class="error" role="alert" data-error></p>
+    </form>
+  </div>
+</section>
+
+<section aria-labelledby="h-ncrs" class="signed-only">
+  <h2 id="h-ncrs">Non-conformances</h2>
+  <div class="grid">
+    <form id="form-create-ncr" class="card" data-action="create-ncr" data-roles="supervising_engineer,admin">
+      <h3>Raise a non-conformance</h3>
+      <label>Pour <select name="pour_id" data-source="pours" required></select></label>
+      <label>Location <input name="location" required></label>
+      <label>Requirement quoted <input name="requirement_quoted" required></label>
+      <label>Observation date <input name="observation_date" type="date" required></label>
+      <label>Observation <textarea name="observation_text" rows="2" required></textarea></label>
+      <label>Defect type <input name="defect_type" required placeholder="Honeycombing"></label>
+      <label>Work type <input name="work_type" required value="Wall"></label>
+      <label>Supplier <input name="supplier_name" required></label>
+      <button type="submit">Raise NCR</button><p class="error" role="alert" data-error></p>
+    </form>
+    <div class="card">
+      <h3>Non-conformances</h3>
+      <button type="button" id="btn-load-ncrs">Refresh NCRs</button>
+      <ul id="ncrs-list" class="record-list"></ul>
+      <label>NCR <select id="select-ncr" data-source="nonconformances"></select></label>
+      <button type="button" id="btn-read-ncr">Show NCR</button>
+      <pre id="ncr-output" class="output"></pre>
+    </div>
+    <form id="form-ncr-transition" class="card" data-action="ncr-transition">
+      <h3>Move an NCR one status step</h3>
+      <label>NCR <select name="ncr_id" data-source="nonconformances" required></select></label>
+      <label>Next status
+        <select name="target_status" required>
+          <option value="ACKNOWLEDGED">ACKNOWLEDGED</option><option value="DISPOSITION PROPOSED">DISPOSITION PROPOSED</option>
+          <option value="DISPOSITION REVIEWED">DISPOSITION REVIEWED</option><option value="APPROVED">APPROVED</option>
+          <option value="IMPLEMENTING">IMPLEMENTING</option><option value="VERIFYING">VERIFYING</option><option value="CLOSED">CLOSED</option>
+        </select>
+      </label>
+      <label>Note <input name="note" required></label>
+      <label>Disposition (needed when proposing)
+        <select name="disposition"><option value="">(not this step)</option><option value="USE_AS_IS">USE AS IS</option><option value="REPAIR">REPAIR</option><option value="REJECT">REJECT</option><option value="CONCESSION">CONCESSION</option></select>
+      </label>
+      <label>Client waiver reference (CONCESSION) <input name="client_waiver_reference"></label>
+      <label>Verification record (required to close) <input name="verification_record"></label>
+      <label>Possible cause (hypothesis only) <input name="possible_cause"></label>
+      <button type="submit">Record transition</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-correct-ncr" class="card" data-action="correct-ncr">
+      <h3>Correct an NCR value at any stage</h3>
+      <label>NCR <select name="ncr_id" data-source="nonconformances" required></select></label>
+      <label>Field <input name="field_name" required value="observation_text"></label>
+      <label>Corrected value <input name="corrected_value" required></label>
+      <label>Reason <input name="reason" required></label>
+      <button type="submit">Save NCR correction</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-ncr-evidence" class="card" data-action="upload-evidence" data-record-type="nonconformance">
+      <h3>Evidence on a non-conformance</h3>
+      <label>NCR <select name="record_id" data-source="nonconformances" required></select></label>
+      <label>File <input name="file" type="file" required></label>
+      <label>Description <input name="description" required></label>
+      <label>Expires on <input name="expires_on" type="date"></label>
+      <button type="submit">Upload encrypted original</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-ncr-export" class="card" data-action="export-ncr">
+      <h3>Export non-conformance</h3>
+      <label>NCR <select name="ncr_id" data-source="nonconformances" required></select></label>
+      <label>Format <select name="format" required><option value="pdf">PDF</option><option value="docx">Word</option><option value="xlsx">Excel</option></select></label>
+      <button type="submit">Export whole file</button><p class="error" role="alert" data-error></p>
+    </form>
+  </div>
+</section>
+
+<section aria-labelledby="h-diaries" class="signed-only">
+  <h2 id="h-diaries">Daily pour diary</h2>
+  <div class="grid">
+    <form id="form-create-diary" class="card" data-action="create-diary">
+      <h3>Write the daily diary</h3>
+      <label>Project <select name="project_id" data-source="projects" required></select></label>
+      <label>Site name <input name="site_name" required></label>
+      <label>Diary date <input name="diary_date" type="date" required></label>
+      <label>Weather <input name="weather" required></label>
+      <label>Labour and plant <input name="labour_and_plant" required></label>
+      <label>Activities <textarea name="activities" rows="2" required></textarea></label>
+      <label>Deliveries <input name="deliveries"></label>
+      <label>Instructions <input name="instructions"></label>
+      <label>Visitors <input name="visitors"></label>
+      <label>Incidents <input name="incidents"></label>
+      <label>Delays (JSON list of description, reported_by) <textarea name="delays" rows="2">[]</textarea></label>
+      <label>Things to confirm (JSON list of text) <textarea name="things_to_confirm" rows="2">[]</textarea></label>
+      <button type="submit">Save diary</button><p class="error" role="alert" data-error></p>
+    </form>
+    <div class="card">
+      <h3>Diaries</h3>
+      <button type="button" id="btn-load-diaries">Refresh diaries</button>
+      <ul id="diaries-list" class="record-list"></ul>
+      <label>Diary <select id="select-diary" data-source="diaries"></select></label>
+      <button type="button" id="btn-read-diary">Show diary</button>
+      <pre id="diary-output" class="output"></pre>
+    </div>
+    <form id="form-diary-confirm" class="card" data-action="diary-confirm">
+      <h3>Answer an open item to confirm</h3>
+      <label>Diary <select name="diary_id" data-source="diaries" required></select></label>
+      <label>Item <input name="item" required></label>
+      <label>Answer <input name="answer" required></label>
+      <label>Answered on <input name="answered_on" type="date" required></label>
+      <button type="submit">Save answer (original item kept)</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-diary-close" class="card" data-action="diary-close">
+      <h3>Close the diary day</h3>
+      <label>Diary <select name="diary_id" data-source="diaries" required></select></label>
+      <label>Note <input name="note" required></label>
+      <button type="submit">Close day (open items stay visible)</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-diary-correct" class="card" data-action="diary-correct">
+      <h3>Correct a diary value</h3>
+      <label>Diary <select name="diary_id" data-source="diaries" required></select></label>
+      <label>Field <input name="field_name" required value="weather"></label>
+      <label>Corrected value <input name="corrected_value" required></label>
+      <label>Reason <input name="reason" required></label>
+      <button type="submit">Save diary correction</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-diary-evidence" class="card" data-action="upload-evidence" data-record-type="diary">
+      <h3>Evidence on a diary</h3>
+      <label>Diary <select name="record_id" data-source="diaries" required></select></label>
+      <label>File <input name="file" type="file" required></label>
+      <label>Description <input name="description" required></label>
+      <label>Expires on <input name="expires_on" type="date"></label>
+      <button type="submit">Upload encrypted original</button><p class="error" role="alert" data-error></p>
+    </form>
+    <form id="form-diary-export" class="card" data-action="export-diary">
+      <h3>Export daily diary</h3>
+      <label>Diary <select name="diary_id" data-source="diaries" required></select></label>
+      <label>Format <select name="format" required><option value="pdf">PDF</option><option value="docx">Word</option><option value="xlsx">Excel</option></select></label>
+      <button type="submit">Export whole diary</button><p class="error" role="alert" data-error></p>
+    </form>
+  </div>
+</section>
+
+<section aria-labelledby="h-evidence" class="signed-only">
+  <h2 id="h-evidence">Evidence files</h2>
+  <div class="grid">
+    <form id="form-evidence-get" class="card" data-action="evidence-get">
+      <h3>Open evidence metadata and original</h3>
+      <label>Evidence id (from the record view) <input name="evidence_id" required></label>
+      <button type="submit">Show ownership, digest, expiry and oddities</button><p class="error" role="alert" data-error></p>
+      <pre id="evidence-output" class="output"></pre>
+      <button type="button" id="btn-evidence-file">Open original file as uploaded</button>
+    </form>
+    <form id="form-evidence-replace" class="card" data-action="evidence-replace">
+      <h3>Replace evidence (new file; original stays visible)</h3>
+      <label>Evidence id <input name="evidence_id" required></label>
+      <label>Replacement file <input name="file" type="file" required></label>
+      <label>Reason <input name="reason" required></label>
+      <button type="submit">Add replacement</button><p class="error" role="alert" data-error></p>
+    </form>
+  </div>
+</section>
+
+<section aria-labelledby="h-documents" class="signed-only">
+  <h2 id="h-documents">Project documents and search</h2>
+  <div class="grid">
+    <form id="form-upload-document" class="card" data-action="upload-document">
+      <h3>Upload a project document</h3>
+      <label>Project <select name="project_id" data-source="projects" required></select></label>
+      <label>Title <input name="title" required></label>
+      <label>Document type
+        <select name="document_type" required>
+          <option value="manual">Manual</option><option value="specification">Specification</option>
+          <option value="inspection_test_plan">Inspection and test plan</option><option value="procedure">Procedure</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>File <input name="file" type="file" required></label>
+      <button type="submit">Upload original and index passages</button><p class="error" role="alert" data-error></p>
+    </form>
+    <div class="card">
+      <h3>Project documents</h3>
+      <label>Project <select id="select-doc-project" data-source="projects"></select></label>
+      <button type="button" id="btn-load-docs">Refresh documents</button>
+      <ul id="documents-list" class="record-list"></ul>
+      <label>Document <select id="select-document" data-source="documents"></select></label>
+      <button type="button" id="btn-read-doc">Show document</button>
+      <button type="button" id="btn-download-doc">Open original document</button>
+      <pre id="document-output" class="output"></pre>
+    </div>
+    <form id="form-search-documents" class="card" data-action="search-documents">
+      <h3>Search document passages (works without an AI model)</h3>
+      <label>Project <select name="project_id" data-source="projects" required></select></label>
+      <label>Search words <input name="q" required placeholder="striking time"></label>
+      <label>Limit <input name="limit" type="number" value="10" min="1" max="100"></label>
+      <button type="submit">Search passages</button><p class="error" role="alert" data-error></p>
+      <pre id="search-output" class="output"></pre>
+    </form>
+  </div>
+</section>
+
+<section aria-labelledby="h-assistant" class="signed-only">
+  <h2 id="h-assistant">Assistant</h2>
+  <div class="grid">
+    <form id="form-ask" class="card" data-action="assistant-ask">
+      <h3>Ask from the project's documents, formulas and records</h3>
+      <label>Project <select name="project_id" data-source="projects" required></select></label>
+      <label>Question <textarea name="question" rows="2" required placeholder="What is the least time before striking wall formwork without special approval?"></textarea></label>
+      <button type="submit">Ask</button><p class="error" role="alert" data-error></p>
+      <pre id="assistant-output" class="output"></pre>
+      <p class="hint">With no AI model connected the route still answers and says so. Unsupported figures are removed and shown.</p>
+    </form>
+    <div class="card">
+      <h3>Assistant turns</h3>
+      <label>Project <select id="select-turn-project" data-source="projects"></select></label>
+      <button type="button" id="btn-load-turns">Refresh turns</button>
+      <ul id="turns-list" class="record-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-notifications" class="signed-only">
+  <h2 id="h-notifications">Notices and escalations</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>My notices</h3>
+      <button type="button" id="btn-load-notices">Refresh my notices</button>
+      <ul id="notices-list" class="record-list"></ul>
+      <label>Notice <select id="select-notice" data-source="notices"></select></label>
+      <button type="button" id="btn-mark-read">Mark notice read</button>
+      <p class="error" role="alert" id="notice-error"></p>
+    </div>
+    <form id="form-notify" class="card" data-action="notify">
+      <h3>Send a notice to a held person</h3>
+      <label>Person <select name="recipient_user_id" data-source="members" required></select></label>
+      <label>Kind
+        <select name="kind" required>
+          <option value="system">System</option><option value="inspection_request">Inspection request</option>
+          <option value="inspection_result">Inspection result</option><option value="ncr_action">NCR action</option><option value="ncr_escalation">NCR escalation</option>
+        </select>
+      </label>
+      <label>Subject <input name="subject" required></label>
+      <label>Message <textarea name="message" rows="2" required></textarea></label>
+      <button type="submit">Store and queue notice</button><p class="error" role="alert" data-error></p>
+      <p class="hint">Only people the product already holds are accepted; no free address is taken.</p>
+    </form>
+    <div class="card">
+      <h3>Delivery</h3>
+      <button type="button" id="btn-send-open">Try open notices now</button>
+      <button type="button" id="btn-run-escalations">Run escalation scan</button>
+      <pre id="delivery-output" class="output"></pre>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-reports" class="signed-only">
+  <h2 id="h-reports">Registers, dashboard and audit</h2>
+  <div class="grid">
+    <form id="form-register-report" class="card" data-action="register">
+      <h3>Site register</h3>
+      <label>Register
+        <select name="register" required>
+          <option value="pours_awaiting_inspection">Pours awaiting inspection</option>
+          <option value="inspection_requests_by_age">Inspection requests by age</option>
+          <option value="tests_due_28d">Tests due at 28 days</option>
+          <option value="striking_due">Striking due</option>
+          <option value="open_nonconformances">Open non-conformances</option>
+          <option value="strength_not_accepted">Strength not accepted</option>
+          <option value="volume_deviations">Volume deviations</option>
+          <option value="recurring_defects">Recurring defects</option>
+        </select>
+      </label>
+      <label>Project (optional) <select name="project_id" data-source="projects"></select></label>
+      <label>Limit <input name="limit" type="number" value="50" min="1" max="1000"></label>
+      <button type="submit">Show register</button><p class="error" role="alert" data-error></p>
+      <pre id="register-output" class="output"></pre>
+    </form>
+    <form id="form-audit" class="card" data-action="audit">
+      <h3>Audit ledger</h3>
+      <label>Limit <input name="limit" type="number" value="50" min="1"></label>
+      <label><input type="checkbox" name="verify" checked> Verify chain and name violations</label>
+      <label>Since <input name="since" type="datetime-local"></label>
+      <button type="submit">Query audit</button><p class="error" role="alert" data-error></p>
+      <pre id="audit-output" class="output"></pre>
+    </form>
+    <div class="card">
+      <h3>Dashboard</h3>
+      <button type="button" id="btn-load-dashboard">Refresh summary and layout</button>
+      <pre id="dashboard-output" class="output"></pre>
+      <form id="form-dashboard-layout" data-action="dashboard-layout">
+        <label>Widgets (one per line) <textarea name="widget_ids" rows="3">pours_awaiting_inspection
+open_nonconformances
+tests_due_28d
+striking_due
+recurring_defects
+holds</textarea></label>
+        <label>Columns <input name="columns" type="number" min="1" max="12" value="2" required></label>
+        <button type="submit">Save my layout</button><p class="error" role="alert" data-error></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
