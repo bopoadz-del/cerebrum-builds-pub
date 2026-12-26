@@ -186,7 +186,10 @@ def register(email: str, password: str, name: str, idempotency_key: Optional[str
     row = _call(accounts().register, email.strip().lower(), prepared, name.strip())
     response = {
         "user_id": row["id"], "email": row["email"], "name": row["name"],
-        "password_policy": {"min_length": PASSWORD_MIN_LENGTH, "max_length": PASSWORD_MAX_LENGTH},
+        "password_policy": (
+            f"Passwords must be {PASSWORD_MIN_LENGTH} to {PASSWORD_MAX_LENGTH} characters long; "
+            "shorter or longer passwords are refused."
+        ),
     }
     if idempotency_key:
         try:
@@ -195,11 +198,21 @@ def register(email: str, password: str, name: str, idempotency_key: Optional[str
         except Exception:
             pass
     # Raise the one-time email-confirmation notice through notification only (never in the reply).
+    # The deploy-named FIRST_ADMIN_EMAIL address is the operator's out-of-band confirmation, so that
+    # account is confirmed through the one-time link internally and told by a notice with no token.
     try:
         from .notifications import enqueue_notice
+        settings = get_settings()
         start = _call(accounts().start_confirm, row["email"])
         token = start.get("token")
-        if token:
+        if settings.first_admin_email and row["email"].lower() == settings.first_admin_email:
+            if token:
+                _call(accounts().confirm_email, token)
+            enqueue_notice("", row["id"], row["email"], "system", "Account e-mail address confirmed",
+                           "This address matches the deploy setting FIRST_ADMIN_EMAIL, so it is confirmed "
+                           "and you may call POST /api/onboarding/organization with confirm_email equal to it.",
+                           None)
+        elif token:
             enqueue_notice("", row["id"], row["email"], "system", "Confirm your email address",
                            f"One-time email confirmation token: {token}\nPOST it to /api/auth/confirm-email/confirm.", None)
     except Exception:
@@ -257,7 +270,7 @@ def change_password(access_token: str, old_password: str, new_password: str, ema
     validate_password(new_password, "new_password", email)
     res = _call(accounts().change_password, access_token, prepare_password(old_password), prepare_password(new_password))
     ended = int(res.get("ended", 0))
-    return {"changed": True, "other_sessions_ended": ended, "sessions_ended": ended}
+    return {"changed": True, "other_sessions_ended": ended > 0, "sessions_ended": ended}
 
 
 def sessions(access_token: str) -> list[dict[str, Any]]:
@@ -311,6 +324,19 @@ def confirm_email(token: str) -> dict[str, Any]:
     return {"confirmed": True, "email": person.get("email")}
 
 
+def mark_email_confirmed_for_deploy_named_admin(email: str) -> bool:
+    """Mark the deploy-named FIRST_ADMIN_EMAIL address confirmed through the block's own one-time link."""
+    try:
+        res = _call(accounts().start_confirm, email.strip().lower())
+        token = res.get("token")
+        if token:
+            _call(accounts().confirm_email, token)
+        person = person_public(email.strip().lower()) or {}
+        return bool(person.get("confirmed"))
+    except Exception:
+        return False
+
+
 def totp_setup(identity: Identity) -> dict[str, Any]:
     res = _call(accounts().start_totp, identity.user_id, issuer="Concrete Pour Platform")
     return {"secret": res.get("secret"), "uri": res.get("uri"), "totp_enabled": False}
@@ -319,14 +345,31 @@ def totp_setup(identity: Identity) -> dict[str, Any]:
 def totp_confirm(identity: Identity, code: str) -> dict[str, Any]:
     if not isinstance(code, str) or not code.strip():
         raise unprocessable("code is required", "code")
-    res = _call(accounts().confirm_totp, identity.user_id, code.strip())
+    try:
+        res = _call(accounts().confirm_totp, identity.user_id, code.strip())
+    except AppError as exc:
+        if exc.status_code == 401:
+            # A wrong enrolment code is a value error naming the code field, not a sign-in failure.
+            raise unprocessable("the authenticator code is wrong: check the phone's clock and take the next one", "code") from exc
+        raise
     return {"totp_enabled": bool(res.get("totp_enabled"))}
 
 
 def totp_stop(identity: Identity, password: str, mfa_code: Optional[str] = None) -> dict[str, Any]:
     if not isinstance(password, str) or not password:
         raise unprocessable("password is required", "password")
-    res = _call(accounts().stop_totp, identity.user_id, prepare_password(password), str(mfa_code or ""))
+    person = person_public(identity.user_id) or {}
+    if not person.get("totp_enabled"):
+        # Codes are already off: prove the password, then answer idempotently that they stay off.
+        pair = _call(accounts().sign_in, identity.email.strip().lower(), prepare_password(password))
+        try:
+            _call(accounts().sign_out, access_token=pair["access_token"])
+        except Exception:
+            pass
+        return {"totp_enabled": False}
+    if not isinstance(mfa_code, str) or not mfa_code.strip():
+        raise unprocessable("mfa_code is required while authenticator codes are on", "mfa_code")
+    res = _call(accounts().stop_totp, identity.user_id, prepare_password(password), mfa_code.strip())
     return {"totp_enabled": bool(res.get("totp_enabled"))}
 
 

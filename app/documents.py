@@ -6,6 +6,7 @@ import re
 import uuid
 from pathlib import Path
 from typing import Any, Optional
+from urllib.parse import quote
 
 from factory_stamped.store_blocks import run
 
@@ -41,7 +42,9 @@ def extract_text(filename: str, raw: bytes) -> dict[str, Any]:
             pass
     path = temp_file(raw, Path(filename or "upload.bin").suffix or ".bin")
     try:
-        res = run("pdf", input={"file_path": str(path), "filename": filename or "upload"})
+        # allow_partial lets a cut PDF yield what text it has, with the cut named in "incomplete";
+        # without it the block refuses the file and the cut would be hidden in an error string.
+        res = run("pdf", input={"file_path": str(path), "filename": filename or "upload", "allow_partial": True})
     except Exception as exc:
         return {"text": "", "pages": 1, "pages_without_text": [1], "engine": "error", "error": str(exc)}
     finally:
@@ -50,12 +53,15 @@ def extract_text(filename: str, raw: bytes) -> dict[str, Any]:
         except OSError:
             pass
     if res.get("status") == "error":
-        return {"text": "", "pages": 1, "pages_without_text": [1], "engine": "error", "error": res.get("error")}
+        err = str(res.get("error") or "the document could not be read")
+        return {"text": "", "pages": 1, "pages_without_text": [1], "engine": "error", "error": err,
+                **({"incomplete": err} if "cut" in err.lower() else {})}
+    incomplete = res.get("incomplete")
     return {
         "text": res.get("text") or "", "pages": int(res.get("pages") or 1),
         "pages_without_text": list(res.get("pages_without_text") or []),
         "engine": res.get("engine") or "pdf-block",
-        **({"incomplete": res.get("incomplete")} if res.get("incomplete") else {}),
+        **({"incomplete": incomplete} if incomplete else {}),
     }
 
 
@@ -166,6 +172,15 @@ def citation_for(title: str, authority_name: Optional[str], page: int, section: 
     return f"{base} ({loc})"
 
 
+def citation_open_url(document_id: str, page: int, section: str = "") -> str:
+    """URL that opens the original at the cited page (and carries the section for highlighting)."""
+    page = max(1, int(page or 1))
+    qs = f"inline=1&page={page}"
+    if section:
+        qs += f"&section={quote(str(section), safe='')}"
+    return f"/api/documents/{document_id}/file?{qs}#page={page}"
+
+
 def create_document(customer_id: str, project_id: str, title: str, document_type: str, filename: str,
                     raw: bytes, uploaded_by: str, *, is_authority_file: bool = False,
                     authority_name: Optional[str] = None) -> dict[str, Any]:
@@ -184,14 +199,23 @@ def create_document(customer_id: str, project_id: str, title: str, document_type
     pages = int(extracted.get("pages") or 1)
     pages_without = extracted.get("pages_without_text") or []
     passages = split_passages(extracted.get("text") or "", pages)
+    incomplete_note = extracted.get("incomplete") or extracted.get("error") if (
+        extracted.get("incomplete") or (extracted.get("engine") == "error" and "cut" in str(extracted.get("error") or "").lower())
+    ) else None
+    if incomplete_note:
+        # A cut file must leave a searchable marker rather than vanishing into zero passages.
+        passages.append({
+            "page": pages or 1, "section": "cut text",
+            "text": f"CUT TEXT: {incomplete_note}", "passage_index": len(passages),
+        })
     indexed = _index_passages(customer_id, project_id, doc_id, title, document_type, authority_name, passages)
     row = {
         "id": doc_id, "customer_id": customer_id, "project_id": project_id, "title": title.strip(),
         "document_type": document_type, "original_filename": filename or "document",
         "storage_file_id": stored["file_id"], "sha256": sha, "size_bytes": len(raw), "page_count": pages,
         "pages_without_text_json": json.dumps(pages_without), "indexed_passages": indexed,
-        "is_authority_file": bool(is_authority_file), "authority_name": authority_name,
-        "uploaded_by": uploaded_by, "uploaded_at": now_utc().isoformat(),
+        "incomplete_note": incomplete_note, "is_authority_file": bool(is_authority_file),
+        "authority_name": authority_name, "uploaded_by": uploaded_by, "uploaded_at": now_utc().isoformat(),
     }
     store().insert("documents", row)
     return row
@@ -234,11 +258,13 @@ def document_view(row: dict[str, Any]) -> dict[str, Any]:
         pages_without = json.loads(row.get("pages_without_text_json") or "[]")
     except Exception:
         pages_without = []
+    incomplete = row.get("incomplete_note")
     return {
         "document_id": row["id"], "title": row["title"], "document_type": row["document_type"],
         "page_count": row.get("page_count", 0), "pages_without_text": pages_without,
         "indexed_passages": row.get("indexed_passages", 0), "sha256": row["sha256"],
         "uploaded_at": row.get("uploaded_at"),
+        "text_incomplete": bool(incomplete), "incomplete": incomplete,
     }
 
 
@@ -273,6 +299,8 @@ def search_passages(customer_id: str, project_id: str, query: str, limit: int = 
                 "text": item.get("text") or "", "score": round(score, 4),
                 "citation": meta.get("citation") or citation_for(meta.get("title") or "", meta.get("authority_name"),
                                                                   int(meta.get("page") or 1), meta.get("section") or ""),
+                "open_url": citation_open_url(str(meta.get("document_id") or ""), int(meta.get("page") or 1),
+                                              meta.get("section") or ""),
             })
     except Exception:
         results = []
@@ -297,5 +325,7 @@ def search_passages(customer_id: str, project_id: str, query: str, limit: int = 
                 "text": row.get("text") or "", "score": float(score),
                 "citation": citation_for(doc.get("title") or "", doc.get("authority_name"),
                                          int(row.get("page") or 1), row.get("section") or ""),
+                "open_url": citation_open_url(str(row["document_id"]), int(row.get("page") or 1),
+                                              row.get("section") or ""),
             })
     return results[:limit]

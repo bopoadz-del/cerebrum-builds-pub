@@ -25,8 +25,11 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Missing or too-short required secrets raise here and stop startup; they are never replaced
+    # by random process-local values.
+    settings = get_settings()
     try:
-        get_settings().ensure_dirs()
+        settings.ensure_dirs()
     except Exception:
         log.warning("DATA_DIR could not be created")
     try:

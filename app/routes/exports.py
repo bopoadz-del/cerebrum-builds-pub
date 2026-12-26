@@ -39,11 +39,11 @@ async def export_striking(pour_id: str, request: Request) -> dict[str, Any]:
     fmt = await _format(request)
     pour = store().require_one("pours", pour_id, identity.customer_id, "pour")
     rbac.require_project_access(identity, pour["project_id"])
-    title, content = exports.build_striking_document(identity.customer_id, pour)
+    title, content, sections = exports.build_striking_document(identity.customer_id, pour)
     result = exports.write_document(title, content, fmt, f"striking-assessment-{pour.get('element_name') or pour_id}")
     audit.log(identity, "export.striking", resource_type="pour", resource_id=pour_id, project_id=pour["project_id"],
               category="export", details={"format": fmt, "sha256": result["sha256"]})
-    return result
+    return {**result, "included_sections": sections}
 
 
 @router.post("/api/inspection-requests/{ir_id}/export")
@@ -52,11 +52,11 @@ async def export_inspection(ir_id: str, request: Request) -> dict[str, Any]:
     fmt = await _format(request)
     ir = store().require_one("inspection_requests", ir_id, identity.customer_id, "inspection request")
     rbac.require_project_access(identity, ir["project_id"])
-    title, content = exports.build_inspection_document(identity.customer_id, ir)
+    title, content, sections = exports.build_inspection_document(identity.customer_id, ir)
     result = exports.write_document(title, content, fmt, f"inspection-{ir.get('ir_number') or ir_id}")
     audit.log(identity, "export.inspection", resource_type="inspection_request", resource_id=ir_id,
               project_id=ir["project_id"], category="export", details={"format": fmt, "sha256": result["sha256"]})
-    return result
+    return {**result, "included_sections": sections}
 
 
 @router.post("/api/nonconformances/{ncr_id}/export")
@@ -65,11 +65,11 @@ async def export_ncr(ncr_id: str, request: Request) -> dict[str, Any]:
     fmt = await _format(request)
     ncr = store().require_one("nonconformances", ncr_id, identity.customer_id, "non-conformance")
     rbac.require_project_access(identity, ncr["project_id"])
-    title, content = exports.build_ncr_document(identity.customer_id, ncr)
+    title, content, sections = exports.build_ncr_document(identity.customer_id, ncr)
     result = exports.write_document(title, content, fmt, f"ncr-{ncr.get('ncr_number') or ncr_id}")
     audit.log(identity, "export.nonconformance", resource_type="nonconformance", resource_id=ncr_id,
               project_id=ncr["project_id"], category="export", details={"format": fmt, "sha256": result["sha256"]})
-    return result
+    return {**result, "included_sections": sections}
 
 
 @router.post("/api/diaries/{diary_id}/export")
@@ -91,8 +91,8 @@ async def export_cylinder_register(project_id: str, request: Request) -> dict[st
     fmt = await _format(request)
     project = rbac.require_project(identity, project_id)
     rbac.require_project_access(identity, project_id)
-    title, content = exports.build_cylinder_register_document(identity.customer_id, project)
+    title, content, sections = exports.build_cylinder_register_document(identity.customer_id, project)
     result = exports.write_document(title, content, fmt, f"cylinder-test-register-{project.get('name') or project_id}")
     audit.log(identity, "export.cylinder_register", resource_type="project", resource_id=project_id,
               project_id=project_id, category="export", details={"format": fmt, "sha256": result["sha256"]})
-    return result
+    return {**result, "included_sections": sections}

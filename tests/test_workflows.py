@@ -983,11 +983,29 @@ def test_document_library_upload_search_download_blank_pdf_and_no_model_assistan
     hit = [r for r in search["results"] if r["document_id"] == doc_id][0]
     assert "300 millimetres" in hit["text"]
     assert hit["citation"] and hit["page"] >= 1 and "title" in hit
+    # Citation can be opened at the cited page: the passage carries an anchor URL, and the file
+    # route answers inline with the page/section headers for citation opening.
+    assert "#page=" in hit["open_url"] and f"page={hit['page']}" in hit["open_url"]
+    opened = world.get(f"/api/documents/{doc_id}/file?inline=1&page={hit['page']}&section={hit.get('section') or ''}",
+                       who="contractor")
+    assert opened.status_code == 200 and opened.content == content
+    assert opened.headers.get("x-citation-page") == str(hit["page"])
     missing_q = world.get(f"/api/projects/{p2}/documents/search", who="contractor")
     assert missing_q.status_code == 422
     authority_search = world.ok(world.get(f"/api/projects/{p2}/documents/search", who="contractor",
                                           params={"q": "mass concrete core temperature"}))
     assert authority_search["count"] >= 1
+    auth_hits = authority_search["results"]
+    assert all("#page=" in h["open_url"] for h in auth_hits)
+    # Assistant sources are enriched with their product document, page and a citation open URL.
+    from app import ai as ai_module
+    teaching = [d for d in docs["documents"] if d.get("authority_name") == "1_TEACHING_CONCRETE_POURS.md"][0]
+    enriched = ai_module._enrich_sources(world.customer_id, p2, [{
+        "kind": "file", "pointer": f"{teaching['document_id']}@abcdef12:p:0-80#1",
+        "path": "1_TEACHING_CONCRETE_POURS.md", "version": "abcdef12"}])
+    assert enriched[0]["document_id"] == teaching["document_id"]
+    assert enriched[0]["citation"].startswith("document:1_TEACHING_CONCRETE_POURS.md")
+    assert "#page=" in enriched[0]["open_url"] and "inline=1" in enriched[0]["open_url"]
 
     # A blank PDF page is kept and its page without text is named, never filled in.
     from pypdf import PdfWriter
@@ -1002,6 +1020,27 @@ def test_document_library_upload_search_download_blank_pdf_and_no_model_assistan
     assert blank["page_count"] >= 1
     assert 1 in blank["pages_without_text"]
     assert world.get(f"/api/documents/{blank['document_id']}/file", who="contractor").content == blank_bytes
+
+    # A cut PDF is read as far as it goes, its cut text is named and leaves a searchable
+    # "cut text" marker instead of vanishing into zero passages.
+    import fitz
+    cut_doc = fitz.open()
+    page_obj = cut_doc.new_page()
+    page_obj.insert_text((72, 72), "Cut specification page: cover 40 mm and striking 12 hours.")
+    full_pdf = cut_doc.tobytes()
+    cut_doc.close()
+    cut_bytes = full_pdf[: max(1, len(full_pdf) - 40)]  # removes the %%EOF mark
+    assert b"%%EOF" not in cut_bytes[-2048:]
+    cut_upload = world.ok(world.post(f"/api/projects/{p2}/documents", who="contractor",
+                                     files={"file": ("cut-spec.pdf", cut_bytes, "application/pdf")},
+                                     data={"title": "Cut specification", "document_type": "specification"}))
+    assert cut_upload["text_incomplete"] is True and cut_upload["incomplete"]
+    cut_detail = world.ok(world.get(f"/api/documents/{cut_upload['document_id']}", who="contractor"))
+    assert cut_detail["text_incomplete"] is True and "cut" in cut_detail["incomplete"].lower()
+    cut_search = world.ok(world.get(f"/api/projects/{p2}/documents/search", who="contractor",
+                                    params={"q": "CUT TEXT"}))
+    markers = [r for r in cut_search["results"] if r["document_id"] == cut_upload["document_id"]]
+    assert markers and "cut text" in markers[0]["text"].lower()
 
     # Assistant with no AI model connected: question route still answers a signed-in person and says so.
     question = world.post(f"/api/projects/{p2}/assistant/questions", who="contractor",
@@ -1373,16 +1412,22 @@ def test_exports_all_routes_readable_whole_included_sections_and_injection_safe(
     striking = world.ok(world.post(f"/api/pours/{pour_id}/exports/striking-assessment", who="admin",
                                    json={"format": "pdf"}))
     _parse_export(striking, "pdf")
+    assert set(striking["included_sections"]) >= {"striking_assessments", "approval_requests",
+                                                  "approvals_and_withdrawals"}
 
     # Inspection request, non-conformance and diary exports.
     ir_export = world.ok(world.post(f"/api/inspection-requests/{ir['ir_id']}/export", who="admin",
                                     json={"format": "docx"}))
     raw_ir, doc_ir = _parse_export(ir_export, "docx")
     assert ir["ir_number"] in _docx_text(doc_ir)
+    assert set(ir_export["included_sections"]) >= {"overview", "checks", "points_and_criteria",
+                                                   "result_history", "evidence"}
 
     ncr_export = world.ok(world.post(f"/api/nonconformances/{ncr['ncr_id']}/export", who="admin",
                                      json={"format": "xlsx"}))
     _raw, wb_ncr = _parse_export(ncr_export, "xlsx")
+    assert set(ncr_export["included_sections"]) >= {"overview", "status_history", "approvals_and_dispositions",
+                                                    "recurrence_risk", "corrections", "evidence"}
     ncr_values = []
     for ws in wb_ncr.worksheets:
         for row in ws.iter_rows(values_only=True):
@@ -1401,3 +1446,4 @@ def test_exports_all_routes_readable_whole_included_sections_and_injection_safe(
                                           json={"format": "xlsx"}))
     _raw_r, wb_reg = _parse_export(register_export, "xlsx")
     assert wb_reg.sheetnames
+    assert set(register_export["included_sections"]) >= {"cylinder_tests", "acceptance_status"}

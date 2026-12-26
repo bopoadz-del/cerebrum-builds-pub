@@ -27,16 +27,18 @@ instance. It never starts a server.
 
 ## Deploy settings (environment only)
 
-No secret is written into code or files. Unset required secrets fall back to random process-local
-values so the product still starts; set real values in the deployment environment (see
-`.env.example`).
+No secret is written into code or files. `AUTH_SECRET` (32 characters or more) and
+`DATA_ENCRYPTION_KEY` are required deploy secrets: the product refuses to start when either is
+missing, instead of inventing a random process-local value that would end sessions and make stored
+encrypted originals unreadable after a restart. Set real values in the deployment environment (see
+`.env.example`); `scripts/deploy.sh` also checks them before starting the image.
 
 | Setting | Purpose |
 |---|---|
 | `DATA_DIR` | Folder for the SQLite database (when `DATABASE_URL` is empty), encrypted originals, audit waiting files, notification outbox and assistant state. |
 | `DATABASE_URL` | Empty uses `DATA_DIR/app.db` (SQLite); or a PostgreSQL address such as `postgresql+psycopg://user:pass@host/db`. |
-| `AUTH_SECRET` | Random text, 32 characters or more. Signs access tokens, refresh tokens and the audit chain. Required in production. |
-| `DATA_ENCRYPTION_KEY` | Secret used to derive the AES-256-GCM key. Evidence and document originals are encrypted at rest with AES-256-GCM using this key and decrypted only on an authorised download. |
+| `AUTH_SECRET` | Required. Random text, 32 characters or more. Signs access tokens, refresh tokens and the audit chain. Startup is refused when it is missing or shorter than 32 characters. |
+| `DATA_ENCRYPTION_KEY` | Required. Secret used to derive the AES-256-GCM key. Evidence and document originals are encrypted at rest with AES-256-GCM using this key and decrypted only on an authorised download. Startup is refused when it is missing. |
 | `TIME_ZONE` | Deploy time zone for date-dependent rules. Default: **UTC**. Every date-dependent rule reads today from one place (`app/clock.py`) using the project's zone, else this setting. |
 | `FIRST_ADMIN_EMAIL` | The one account e-mail that onboarding may make the first administrator. Empty means no first administrator is granted. |
 | `MAX_UPLOAD_MB` | Upload limit per file in MiB. Default 25. |
@@ -48,11 +50,13 @@ values so the product still starts; set real values in the deployment environmen
 
 ### First administrator
 
-Set `FIRST_ADMIN_EMAIL` to the person's e-mail **before** onboarding. That person registers,
-confirms their e-mail address through the one-time notice delivered by the product, then calls
-`POST /api/onboarding/organization` with `confirm_email` equal to the signed-in e-mail. Only then
-is the account granted administrator plus the four project roles. Whoever signs up first is never
-made administrator; while `FIRST_ADMIN_EMAIL` names nobody, onboarding creates no administrator.
+Set `FIRST_ADMIN_EMAIL` to the person's e-mail **before** onboarding. That person registers, then
+confirms their e-mail address through the one-time notice delivered by the product (the
+deploy-named `FIRST_ADMIN_EMAIL` address is also treated as confirmed by the operator's setting),
+then calls `POST /api/onboarding/organization` with `confirm_email` equal to the signed-in e-mail.
+Only then is the account granted administrator plus the four project roles. Whoever signs up first
+is never made administrator; while `FIRST_ADMIN_EMAIL` names nobody, onboarding creates no
+administrator.
 
 ## Identity, password policy and TOTP
 
@@ -229,8 +233,9 @@ previous image reads the same store.
 ### Uptime monitoring
 
 - Liveness/readiness: `GET /health` (container `HEALTHCHECK` every 30 s for production).
-- Metrics: `GET /metrics` serves request count, error count, status counts and measured latency
-  percentiles (p50/p95/p99) plus Prometheus text when `Accept: text/plain`.
+- Metrics: `GET /metrics` serves Prometheus text (in the JSON reply field `metrics`, or as
+  `text/plain` when asked) carrying the request count, error count and measured latency percentiles
+  (p50/p95/p99).
 - Target uptime: 99.9% monthly on operational routes; p95 answer time target 1.0 s.
 - Alert on `/health` non-200 for two consecutive probes, error rate > 1%, or p95 > 1.0 s.
 

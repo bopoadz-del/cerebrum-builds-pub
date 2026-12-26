@@ -272,8 +272,11 @@ def test_measured_p95_latency_at_the_stated_size_is_reported_not_estimated(world
     assert all(ms > 0 for ms in latencies)
     # The stated target is 1.0 s; the measured (never estimated) 95th percentile is held to it.
     assert measured_p95 <= 1000.0, f"measured p95 {measured_p95:.1f} ms exceeds the 1.0 s target"
-    # The metrics endpoint reports the measured percentiles from requests it actually served.
-    metrics = world.ok(world.get("/metrics", who="admin"))["metrics"]
-    assert metrics["request_count"] > 100
-    assert metrics["latency_ms"]["count"] > 0 and metrics["latency_ms"]["p95"] >= 0
-    assert "pour_requests_total" in metrics["prometheus"]
+    # The metrics endpoint reports the measured percentiles from requests it actually served,
+    # as Prometheus-compatible text in the plan's "metrics" field.
+    metrics_body = world.ok(world.get("/metrics", who="admin"))
+    assert isinstance(metrics_body["metrics"], str)
+    assert "pour_requests_total" in metrics_body["metrics"]
+    total_line = [l for l in metrics_body["metrics"].splitlines() if l.startswith("pour_requests_total ")][0]
+    assert int(total_line.split()[-1]) > 100
+    assert 'pour_request_latency_ms{quantile="0.95"}' in metrics_body["metrics"]

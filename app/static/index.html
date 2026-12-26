@@ -112,7 +112,7 @@
       <ul id="projects-list" class="record-list"></ul>
       <label>Project <select id="select-project-detail" data-source="projects"></select></label>
       <button type="button" id="btn-read-project">Show project</button>
-      <pre id="project-detail-output" class="output"></pre>
+      <div id="project-detail-output" class="output" role="region" aria-live="polite"></div>
     </div>
     <form id="form-project-settings" class="card" data-action="project-settings" data-roles="admin">
       <h3>Project specification override</h3>
@@ -124,7 +124,7 @@
       <label>Source clause <input name="source" required></label>
       <button type="submit">Save project override</button><p class="error" role="alert" data-error></p>
       <button type="button" id="btn-load-project-settings" class="secondary">Show project settings</button>
-      <pre id="project-settings-output" class="output"></pre>
+      <div id="project-settings-output" class="output" role="region" aria-live="polite"></div>
     </form>
     <form id="form-exceedance-authority" class="card" data-action="exceedance-authority" data-roles="admin">
       <h3>Temperature exceedance authority (from project documents)</h3>
@@ -181,7 +181,7 @@
       <label>Effective from <input name="effective_from" type="date"></label>
       <button type="submit">Publish dated setting</button><p class="error" role="alert" data-error></p>
       <button type="button" id="btn-load-limits" class="secondary">Show current settings and versions</button>
-      <pre id="limits-output" class="output"></pre>
+      <div id="limits-output" class="output" role="region" aria-live="polite"></div>
     </form>
     <form id="form-defect-table" class="card" data-action="defect-table">
       <h3>Concrete defect table</h3>
@@ -238,7 +238,7 @@
       <label>Pour <select id="select-pour-detail" data-source="pours"></select></label>
       <button type="button" id="btn-read-pour">Show pour</button>
       <button type="button" id="btn-closeout-readiness">Show closeout readiness</button>
-      <pre id="pour-output" class="output"></pre>
+      <div id="pour-output" class="output" role="region" aria-live="polite"></div>
     </div>
     <form id="form-start-pour" class="card" data-action="start-pour" data-roles="contractor,supervising_engineer,admin">
       <h3>Start pour</h3>
@@ -320,7 +320,7 @@
       <label>Inspection request <select id="select-ir" data-source="inspection_requests"></select></label>
       <button type="button" id="btn-load-irs">Refresh inspection requests</button>
       <button type="button" id="btn-read-ir">Show inspection request</button>
-      <pre id="ir-output" class="output"></pre>
+      <div id="ir-output" class="output" role="region" aria-live="polite"></div>
     </div>
     <form id="form-ir-result" class="card" data-action="ir-result" data-roles="supervising_engineer,admin">
       <h3>Record inspection result</h3>
@@ -379,7 +379,7 @@
     </form>
     <form id="form-correct-reading" class="card" data-action="correct-reading">
       <h3>Correct a temperature reading</h3>
-      <label>Reading id (from the pour view) <input name="reading_id" required></label>
+      <label>Reading <select name="reading_id" data-source="readings" required></select></label>
       <label>Field <input name="field_name" required value="temperature_c"></label>
       <label>Corrected value <input name="corrected_value" required></label>
       <label>Reason <input name="reason" required></label>
@@ -416,7 +416,7 @@
     </form>
     <form id="form-approval-decide" class="card" data-action="approval-decide" data-roles="supervising_engineer,admin">
       <h3>Decide special approval request</h3>
-      <label>Approval request id (from request reply) <input name="approval_request_id" required></label>
+      <label>Approval request <select name="approval_request_id" data-source="approval_requests" required></select></label>
       <label>Decision <select name="decision" required><option value="APPROVED">APPROVED</option><option value="REJECTED">REJECTED</option></select></label>
       <label>Reference <input name="reference" required></label>
       <label>Note <input name="note"></label>
@@ -424,7 +424,7 @@
     </form>
     <form id="form-approval-withdraw" class="card" data-action="approval-withdraw">
       <h3>Withdraw an active approval</h3>
-      <label>Approval id (from decision reply) <input name="approval_id" required></label>
+      <label>Approval <select name="approval_id" data-source="approvals" required></select></label>
       <label>Reason <input name="reason" required></label>
       <button type="submit">Withdraw approval</button><p class="error" role="alert" data-error></p>
     </form>
@@ -439,7 +439,7 @@
     </form>
     <form id="form-exceedance-decision" class="card" data-action="exceedance-decision">
       <h3>Decide an over-temperature hold</h3>
-      <label>Exceedance id (from hold reply) <input name="exceedance_id" required></label>
+      <label>Exceedance (over-temperature hold) <select name="exceedance_id" data-source="exceedances" required></select></label>
       <label>Decision <select name="decision" required><option value="RELEASE">RELEASE</option><option value="REFUSE">REFUSE</option></select></label>
       <label>Decider role <select name="decider_role" required><option value="client_representative">Client representative</option><option value="supervising_engineer">Supervising engineer</option><option value="quality_manager">Quality manager</option><option value="contractor">Contractor</option><option value="admin">Administrator</option></select></label>
       <label>Reason <input name="reason" required></label>
@@ -473,7 +473,7 @@
       <label>Test <select id="select-test" data-source="cylinder_tests"></select></label>
       <button type="button" id="btn-load-tests">Refresh tests</button>
       <button type="button" id="btn-read-test">Show test</button>
-      <pre id="test-output" class="output"></pre>
+      <div id="test-output" class="output" role="region" aria-live="polite"></div>
     </div>
     <form id="form-correct-test" class="card" data-action="correct-test">
       <h3>Correct a cylinder test</h3>
@@ -512,7 +512,7 @@
       <ul id="ncrs-list" class="record-list"></ul>
       <label>NCR <select id="select-ncr" data-source="nonconformances"></select></label>
       <button type="button" id="btn-read-ncr">Show NCR</button>
-      <pre id="ncr-output" class="output"></pre>
+      <div id="ncr-output" class="output" role="region" aria-live="polite"></div>
     </div>
     <form id="form-ncr-transition" class="card" data-action="ncr-transition">
       <h3>Move an NCR one status step</h3>
@@ -583,7 +583,7 @@
       <ul id="diaries-list" class="record-list"></ul>
       <label>Diary <select id="select-diary" data-source="diaries"></select></label>
       <button type="button" id="btn-read-diary">Show diary</button>
-      <pre id="diary-output" class="output"></pre>
+      <div id="diary-output" class="output" role="region" aria-live="polite"></div>
     </div>
     <form id="form-diary-confirm" class="card" data-action="diary-confirm">
       <h3>Answer an open item to confirm</h3>
@@ -629,14 +629,14 @@
   <div class="grid">
     <form id="form-evidence-get" class="card" data-action="evidence-get">
       <h3>Open evidence metadata and original</h3>
-      <label>Evidence id (from the record view) <input name="evidence_id" required></label>
+      <label>Evidence <select name="evidence_id" data-source="evidence" required></select></label>
       <button type="submit">Show ownership, digest, expiry and oddities</button><p class="error" role="alert" data-error></p>
-      <pre id="evidence-output" class="output"></pre>
+      <div id="evidence-output" class="output" role="region" aria-live="polite"></div>
       <button type="button" id="btn-evidence-file">Open original file as uploaded</button>
     </form>
     <form id="form-evidence-replace" class="card" data-action="evidence-replace">
       <h3>Replace evidence (new file; original stays visible)</h3>
-      <label>Evidence id <input name="evidence_id" required></label>
+      <label>Evidence <select name="evidence_id" data-source="evidence" required></select></label>
       <label>Replacement file <input name="file" type="file" required></label>
       <label>Reason <input name="reason" required></label>
       <button type="submit">Add replacement</button><p class="error" role="alert" data-error></p>
@@ -669,7 +669,7 @@
       <label>Document <select id="select-document" data-source="documents"></select></label>
       <button type="button" id="btn-read-doc">Show document</button>
       <button type="button" id="btn-download-doc">Open original document</button>
-      <pre id="document-output" class="output"></pre>
+      <div id="document-output" class="output" role="region" aria-live="polite"></div>
     </div>
     <form id="form-search-documents" class="card" data-action="search-documents">
       <h3>Search document passages (works without an AI model)</h3>
@@ -677,7 +677,7 @@
       <label>Search words <input name="q" required placeholder="striking time"></label>
       <label>Limit <input name="limit" type="number" value="10" min="1" max="100"></label>
       <button type="submit">Search passages</button><p class="error" role="alert" data-error></p>
-      <pre id="search-output" class="output"></pre>
+      <div id="search-output" class="output" role="region" aria-live="polite"></div>
     </form>
   </div>
 </section>
@@ -690,7 +690,7 @@
       <label>Project <select name="project_id" data-source="projects" required></select></label>
       <label>Question <textarea name="question" rows="2" required placeholder="What is the least time before striking wall formwork without special approval?"></textarea></label>
       <button type="submit">Ask</button><p class="error" role="alert" data-error></p>
-      <pre id="assistant-output" class="output"></pre>
+      <div id="assistant-output" class="output" role="region" aria-live="polite"></div>
       <p class="hint">With no AI model connected the route still answers and says so. Unsupported figures are removed and shown.</p>
     </form>
     <div class="card">
@@ -731,7 +731,7 @@
       <h3>Delivery</h3>
       <button type="button" id="btn-send-open">Try open notices now</button>
       <button type="button" id="btn-run-escalations">Run escalation scan</button>
-      <pre id="delivery-output" class="output"></pre>
+      <div id="delivery-output" class="output" role="region" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -756,7 +756,7 @@
       <label>Project (optional) <select name="project_id" data-source="projects"></select></label>
       <label>Limit <input name="limit" type="number" value="50" min="1" max="1000"></label>
       <button type="submit">Show register</button><p class="error" role="alert" data-error></p>
-      <pre id="register-output" class="output"></pre>
+      <div id="register-output" class="output" role="region" aria-live="polite"></div>
     </form>
     <form id="form-audit" class="card" data-action="audit">
       <h3>Audit ledger</h3>
@@ -764,12 +764,12 @@
       <label><input type="checkbox" name="verify" checked> Verify chain and name violations</label>
       <label>Since <input name="since" type="datetime-local"></label>
       <button type="submit">Query audit</button><p class="error" role="alert" data-error></p>
-      <pre id="audit-output" class="output"></pre>
+      <div id="audit-output" class="output" role="region" aria-live="polite"></div>
     </form>
     <div class="card">
       <h3>Dashboard</h3>
       <button type="button" id="btn-load-dashboard">Refresh summary and layout</button>
-      <pre id="dashboard-output" class="output"></pre>
+      <div id="dashboard-output" class="output" role="region" aria-live="polite"></div>
       <form id="form-dashboard-layout" data-action="dashboard-layout">
         <label>Widgets (one per line) <textarea name="widget_ids" rows="3">pours_awaiting_inspection
 open_nonconformances

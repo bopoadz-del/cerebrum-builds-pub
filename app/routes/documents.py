@@ -47,6 +47,7 @@ async def upload_document(project_id: str, request: Request, file: UploadFile = 
         "document_id": row["id"], "title": row["title"], "document_type": row["document_type"],
         "page_count": row["page_count"], "pages_without_text": __import__("json").loads(row.get("pages_without_text_json") or "[]"),
         "indexed_passages": row["indexed_passages"], "sha256": row["sha256"], "storage_file_id": row["storage_file_id"],
+        "text_incomplete": bool(row.get("incomplete_note")), "incomplete": row.get("incomplete_note"),
     }
     if idempotency_key:
         try:
@@ -78,17 +79,25 @@ async def read_document(document_id: str, request: Request) -> dict[str, Any]:
 
 
 @router.get("/api/documents/{document_id}/file")
-async def download_document(document_id: str, request: Request):
+async def download_document(document_id: str, request: Request, inline: bool = Query(False),
+                            page: Optional[int] = Query(None), section: Optional[str] = Query(None)):
     identity = get_identity(request)
     row = store().require_one("documents", document_id, identity.customer_id, "document")
     rbac.require_project_access(identity, row["project_id"])
     raw = retrieve_bytes(identity.customer_id, "documents", row["storage_file_id"])
     filename = row.get("original_filename") or "document.bin"
     media = mimetypes.guess_type(filename)[0] or "application/octet-stream"
-    return Response(content=raw, media_type=media, headers={
-        "Content-Disposition": f"attachment; filename*=UTF-8''{quote(filename)}",
+    # inline lets a browser open the original at the cited page (#page=N) instead of downloading it.
+    disposition = "inline" if (inline and media == "application/pdf") else "attachment"
+    headers = {
+        "Content-Disposition": f"{disposition}; filename*=UTF-8''{quote(filename)}",
         "X-Document-Sha256": row["sha256"],
-    })
+    }
+    if page is not None:
+        headers["X-Citation-Page"] = str(max(1, int(page)))
+    if section:
+        headers["X-Citation-Section"] = section
+    return Response(content=raw, media_type=media, headers=headers)
 
 
 @router.get("/api/projects/{project_id}/documents/search")

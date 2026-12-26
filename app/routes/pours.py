@@ -99,11 +99,24 @@ def _temperature_monitoring(customer_id: str, pour: dict[str, Any]) -> dict[str,
     complete = bool(readings and total_hours >= Decimal(168) and not missing)
     if complete and len(diffs) >= 2:
         complete = diffs[-1] <= diffs[-2]
+    reading_views = [{
+        "reading_id": r["id"], "reading_order": r.get("reading_order"),
+        "temperature_c": _num_from_str(r.get("temperature_c")),
+        "duration_hours": _num_from_str(r.get("duration_hours")),
+        "core_temperature_c": _num_from_str(r.get("core_temperature_c")),
+        "surface_temperature_c": _num_from_str(r.get("surface_temperature_c")),
+        "difference_c": _num_from_str(r.get("difference_c")),
+        "recorded_at": r.get("recorded_at"), "risk": bool(r.get("risk")),
+        "risk_reason": r.get("risk_reason"), "label": (
+            f"Reading {int(r.get('reading_order') or 0) + 1} — {r.get('temperature_c')} degC for {r.get('duration_hours')} h"
+            + (f" — core {r.get('core_temperature_c')} / surface {r.get('surface_temperature_c')}" if r.get("core_temperature_c") is not None else "")
+        ),
+    } for r in readings]
     return {
         "readings_count": len(readings), "total_hours": num(total_hours, 3),
         "max_difference_c": num(max(diffs), 3) if diffs else None,
         "any_risk": any_risk, "monitoring_complete": complete, "missing_values": missing,
-        "red_hours": 168,
+        "red_hours": 168, "readings": reading_views,
     }
 
 
@@ -241,6 +254,9 @@ async def read_pour(pour_id: str, request: Request) -> dict[str, Any]:
     rec = _latest_reconciliation(identity.customer_id, pour_id)
     cond = _closing_conditions(identity.customer_id, pour)
     excs = store().read("temperature_exceedances", {"customer_id": identity.customer_id, "pour_id": pour_id}, order="created_at")
+    approval_requests = store().read("approval_requests", {"customer_id": identity.customer_id, "pour_id": pour_id}, order="created_at")
+    approvals = store().read("approvals", {"customer_id": identity.customer_id, "pour_id": pour_id}, order="created_at")
+    from ..auth import person_name
     return {
         "pour_id": pour["id"], "project_id": pour["project_id"], "element_name": pour.get("element_name"),
         "location": pour.get("location"), "drawing_ref": pour.get("drawing_ref"), "spec_ref": pour.get("spec_ref"),
@@ -260,6 +276,22 @@ async def read_pour(pour_id: str, request: Request) -> dict[str, Any]:
         "closing_conditions": cond,
         "evidence": evidence_list(identity.customer_id, "pour", pour_id, tz),
         "temperature_holds": [_exceedance_view(e) for e in excs],
+        "approval_requests": [{
+            "approval_request_id": r["id"], "status": r.get("status"), "reason": r.get("reason"),
+            "requester_name": person_name(r.get("requester_id") or ""), "requester_id": r.get("requester_id"),
+            "expires_at": r.get("expires_at"), "reference": r.get("reference"), "note": r.get("note"),
+            "decided_by_name": person_name(r.get("decided_by")) if r.get("decided_by") else None,
+            "same_person": bool(r.get("same_person")), "created_at": r.get("created_at"),
+            "label": f"Pour {pour.get('element_name')} — approval request ({r.get('status')}) — {r.get('reason') or ''}",
+        } for r in approval_requests],
+        "approvals": [{
+            "approval_id": r["id"], "status": r.get("status"), "reference": r.get("reference"),
+            "approved_by_name": person_name(r.get("approved_by") or ""), "approved_by": r.get("approved_by"),
+            "same_person": bool(r.get("same_person")), "withdrawn_by_name": person_name(r.get("withdrawn_by")) if r.get("withdrawn_by") else None,
+            "withdraw_reason": r.get("withdraw_reason"), "expires_at": r.get("expires_at"),
+            "created_at": r.get("created_at"),
+            "label": f"Pour {pour.get('element_name')} — approval {r.get('reference') or r['id']} ({r.get('status')})",
+        } for r in approvals],
     }
 
 

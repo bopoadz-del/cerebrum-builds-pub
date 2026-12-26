@@ -198,6 +198,87 @@ def ensure_assistant_ready(customer_id: str, project_id: str, asker_id: str) -> 
     return assistant
 
 
+def _enrich_sources(customer_id: str, project_id: str, sources: Any) -> list[Any]:
+    """Give every assistant source its product document id, page, section and a citation open URL."""
+    from . import documents
+    from .files import retrieve_bytes
+    try:
+        docs = store().read("documents", {"customer_id": customer_id, "project_id": project_id})
+    except Exception:
+        docs = []
+    by_id = {d["id"]: d for d in docs}
+    by_authority = {d.get("authority_name"): d for d in docs if d.get("authority_name")}
+    enriched: list[Any] = []
+    for item in sources or []:
+        if not isinstance(item, dict):
+            enriched.append(item)
+            continue
+        src = dict(item)
+        if src.get("kind") == "file":
+            path = str(src.get("path") or "")
+            base = Path(path).name if path else ""
+            pointer = str(src.get("pointer") or "")
+            token = pointer.split("@", 1)[0] if "@" in pointer else base
+            doc = by_authority.get(base) or by_id.get(token)
+            if doc is None:
+                m = re.match(r"^(doc_[0-9a-f]+)_", base)
+                if m:
+                    doc = by_id.get(m.group(1))
+            if doc is None and base:
+                for d in docs:
+                    if d["id"] in base or d["id"] in pointer:
+                        doc = d
+                        break
+            page = 1
+            mp = re.search(r":page(\d+):", pointer) or re.search(r"(?:#|page[=:])(\d+)", pointer)
+            if mp:
+                try:
+                    page = max(1, int(mp.group(1)))
+                except Exception:
+                    page = 1
+            section = str(src.get("section") or "")
+            if doc is not None:
+                # xlsx pointers name the sheet; markdown pointers carry text offsets we can match to a passage.
+                mt = re.search(r":table:([^:#]+)", pointer)
+                if mt:
+                    section = mt.group(1)
+                else:
+                    rows = [r for r in store().read("document_passages", {"customer_id": customer_id,
+                                                                           "document_id": doc["id"]})]
+                    page_rows = [r for r in rows if int(r.get("page") or 1) == page]
+                    off = re.search(r":p:(\d+)-(\d+)", pointer)
+                    if off:
+                        try:
+                            raw = retrieve_bytes(customer_id, "documents", doc["storage_file_id"]).decode(
+                                "utf-8", "ignore")
+                            snippet = raw[int(off.group(1)):int(off.group(2))].strip()
+                            snippet = re.sub(r"^#+\s*", "", snippet).strip()
+                            if snippet:
+                                for r in rows:
+                                    if snippet[:40] and snippet[:40] in (r.get("text") or ""):
+                                        section = r.get("section") or ""
+                                        page = int(r.get("page") or page)
+                                        break
+                        except Exception:
+                            pass
+                    if not section:
+                        distinct = sorted({r.get("section") for r in page_rows if r.get("section")})
+                        if len(distinct) == 1:
+                            section = distinct[0]
+                src["document_id"] = doc["id"]
+                src["document_title"] = doc.get("title")
+                src["document_type"] = doc.get("document_type")
+                src["authority_name"] = doc.get("authority_name")
+                src["page"] = page
+                src["section"] = section
+                src["citation"] = documents.citation_for(doc.get("title") or "", doc.get("authority_name"), page, section)
+                src["open_url"] = documents.citation_open_url(doc["id"], page, section)
+            elif base:
+                src["filename"] = base
+        enriched.append(src)
+    return enriched
+
+
 def ask(customer_id: str, project_id: str, user_id: str, user_name: str, question: str) -> dict[str, Any]:
     if not isinstance(question, str) or not question.strip():
         raise unprocessable("question is required", "question")
@@ -209,7 +290,8 @@ def ask(customer_id: str, project_id: str, user_id: str, user_name: str, questio
                 "status": "refused", "reason": f"{type(exc).__name__}: {exc}"}
     status = res.get("status")
     if status == "ok":
-        return {"answer": res.get("answer") or "", "sources": res.get("sources") or [],
+        return {"answer": res.get("answer") or "",
+                "sources": _enrich_sources(customer_id, project_id, res.get("sources") or []),
                 "removed": res.get("removed") or [], "ai_connected": True, "status": "ok", "reason": None}
     if status == "unavailable":
         reason = res.get("reason") or "no AI model is connected"

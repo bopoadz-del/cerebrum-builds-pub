@@ -106,9 +106,158 @@ function setSuccess(form, msg) {
 function clearErrors() {
   document.querySelectorAll("[data-error]").forEach(p => { p.textContent = ""; p.classList.remove("hint"); p.classList.add("error"); });
 }
+function labelText(key) {
+  return String(key || "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+}
+function formatCell(value) {
+  if (value === null || value === undefined) return "—";
+  if (typeof value === "boolean") return value ? "yes" : "no";
+  if (typeof value === "number") return String(value);
+  if (Array.isArray(value)) {
+    if (value.every(v => v === null || typeof v !== "object")) return value.join(", ") || "—";
+    return value.map(v => formatCell(v)).join("; ");
+  }
+  if (typeof value === "object") {
+    const keys = Object.keys(value).slice(0, 4);
+    return keys.map(k => labelText(k) + ": " + formatCell(value[k])).join("; ");
+  }
+  const text = String(value);
+  return text.length > 800 ? text.slice(0, 800) + "…" : text;
+}
+function isSimpleArray(value) {
+  return Array.isArray(value) && value.every(v => v === null || typeof v !== "object" || Array.isArray(v));
+}
+function escapeHtml(text) {
+  return String(text == null ? "" : text).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function openCitationUrl(url) {
+  const raw = String(url || "");
+  const [pathPart, fragment] = raw.split("#");
+  let page = "1", section = "";
+  try {
+    const parsed = new URL(pathPart, window.location.origin);
+    page = parsed.searchParams.get("page") || "1";
+    section = parsed.searchParams.get("section") || "";
+  } catch (_) {
+    const m = String(fragment || "").match(/page=(\d+)/);
+    if (m) page = m[1];
+  }
+  return apiBlob(pathPart).then(blob => {
+    if ((blob.type || "").includes("pdf")) {
+      // Open the original PDF at the cited page (and search the cited section text).
+      let objUrl = URL.createObjectURL(blob) + "#page=" + encodeURIComponent(page);
+      if (section) objUrl += "&search=" + encodeURIComponent(section);
+      window.open(objUrl, "_blank", "noopener");
+      setTimeout(() => URL.revokeObjectURL(objUrl), 60000);
+      return;
+    }
+    if ((blob.type || "").startsWith("text/") || /\.(md|txt|csv|json)$/i.test(pathPart)) {
+      // Section anchor in a rendered copy of the original text, so a text citation opens at the quoted place.
+      return blob.text().then(text => {
+        let marked = escapeHtml(text);
+        const secEsc = escapeHtml(section);
+        if (secEsc) {
+          const idx = marked.toLowerCase().indexOf(secEsc.toLowerCase());
+          if (idx >= 0) {
+            marked = marked.slice(0, idx) + '<a id="cited-place"></a><mark>' + marked.slice(idx, idx + secEsc.length)
+              + "</mark>" + marked.slice(idx + secEsc.length);
+          }
+        }
+        const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cited place</title>' +
+          '<style>body{font-family:system-ui,Arial,sans-serif;margin:1rem;line-height:1.5;color:#111827;background:#fff}' +
+          'pre{white-space:pre-wrap;word-break:break-word}mark{background:#fde68a;color:#111827}</style></head><body>' +
+          '<p>Cited place: page ' + escapeHtml(page) + (secEsc ? " — " + secEsc : "") + '</p>' +
+          '<pre>' + marked + '</pre></body></html>';
+        const objUrl = URL.createObjectURL(new Blob([html], { type: "text/html" })) + "#cited-place";
+        window.open(objUrl, "_blank", "noopener");
+        setTimeout(() => URL.revokeObjectURL(objUrl), 60000);
+      });
+    }
+    const objUrl = URL.createObjectURL(blob);
+    window.open(objUrl, "_blank", "noopener");
+    setTimeout(() => URL.revokeObjectURL(objUrl), 60000);
+  }).catch(e => alert(e.message || String(e)));
+}
+function citationButton(url) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "secondary"; b.textContent = "Open at cited place";
+  b.addEventListener("click", () => openCitationUrl(url));
+  return b;
+}
+function buildTableView(rows) {
+  const table = document.createElement("table");
+  table.className = "data-view";
+  const keys = [];
+  for (const row of rows) {
+    if (row && typeof row === "object" && !Array.isArray(row)) {
+      for (const k of Object.keys(row)) if (!keys.includes(k)) keys.push(k);
+    }
+  }
+  const thead = document.createElement("thead");
+  const tr = document.createElement("tr");
+  for (const k of keys) {
+    const th = document.createElement("th"); th.scope = "col"; th.textContent = labelText(k); tr.appendChild(th);
+  }
+  thead.appendChild(tr); table.appendChild(thead);
+  const tbody = document.createElement("tbody");
+  for (const row of rows) {
+    const trb = document.createElement("tr");
+    for (const k of keys) {
+      const td = document.createElement("td");
+      const v = row && typeof row === "object" ? row[k] : null;
+      if (typeof v === "string" && (k.endsWith("_url") || k === "open_url")) td.appendChild(citationButton(v));
+      else if (v && typeof v === "object") td.appendChild(buildView(v));
+      else td.textContent = formatCell(v);
+      trb.appendChild(td);
+    }
+    tbody.appendChild(trb);
+  }
+  table.appendChild(tbody);
+  return table;
+}
+function buildView(value) {
+  if (value === null || value === undefined) {
+    const span = document.createElement("span"); span.textContent = "—"; return span;
+  }
+  if (Array.isArray(value)) {
+    if (!value.length) { const p = document.createElement("span"); p.textContent = "None"; return p; }
+    if (isSimpleArray(value)) {
+      const ul = document.createElement("ul"); ul.className = "record-list";
+      for (const item of value) { const li = document.createElement("li"); li.textContent = formatCell(item); ul.appendChild(li); }
+      return ul;
+    }
+    return buildTableView(value);
+  }
+  if (typeof value === "object") {
+    const wrap = document.createElement("div"); wrap.className = "structured-view";
+    const dl = document.createElement("dl"); dl.className = "view-grid";
+    for (const [k, v] of Object.entries(value)) {
+      if (v === undefined) continue;
+      const dt = document.createElement("dt"); dt.textContent = labelText(k);
+      const dd = document.createElement("dd");
+      if (typeof v === "string" && (k.endsWith("_url") || k === "open_url")) dd.appendChild(citationButton(v));
+      else if (typeof v === "string" && k === "citation") { const span = document.createElement("span"); span.textContent = v; dd.appendChild(span); }
+      else if (v && typeof v === "object") dd.appendChild(buildView(v));
+      else dd.textContent = formatCell(v);
+      dl.appendChild(dt); dl.appendChild(dd);
+    }
+    wrap.appendChild(dl);
+    return wrap;
+  }
+  const span = document.createElement("span");
+  span.textContent = formatCell(value);
+  return span;
+}
 function showOutput(id, data) {
   const el = document.getElementById(id);
-  if (el) el.textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);
+  if (!el) return;
+  el.innerHTML = "";
+  if (typeof data === "string") {
+    const p = document.createElement("p"); p.textContent = data; el.appendChild(p);
+  } else {
+    el.appendChild(buildView(data));
+  }
 }
 function lines(text) {
   return String(text || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
@@ -212,12 +361,18 @@ async function loadSession() {
 async function clearSessionAndPage() {
   saveTokens(null);
   sessionInfo = null;
+  lookupCache = {};
   applyRoleVisibility();
-  // Clear everything the last person saw.
-  document.querySelectorAll(".record-list").forEach(ul => ul.innerHTML = "");
-  document.querySelectorAll("pre.output").forEach(pre => pre.textContent = "");
-  document.querySelectorAll("p.hint[id$='-output'], p.hint[id^='ai-']").forEach(p => p.textContent = "");
+  // Clear everything the last person saw, including rendered records and pick-lists.
+  document.querySelectorAll(".record-list").forEach(ul => { ul.innerHTML = ""; });
+  document.querySelectorAll(".output").forEach(div => { div.innerHTML = ""; });
+  document.querySelectorAll("p.hint[id$='-output'], p.hint[id^='ai-']").forEach(p => { p.textContent = ""; });
+  document.querySelectorAll("select").forEach(sel => {
+    if (["setting-keys", "grades"].includes(sel.dataset.source || "")) return;
+    sel.innerHTML = "";
+  });
   document.querySelectorAll("form").forEach(f => { if (!["form-login", "form-register"].includes(f.id)) f.reset(); });
+  document.querySelectorAll("[data-state-note]").forEach(p => { p.textContent = ""; });
   clearErrors();
 }
 async function logout() {
@@ -247,7 +402,7 @@ async function refreshLookups() {
     let irs = [];
     for (const p of (lookupCache.projects || [])) {
       const reg = await apiJson("/api/registers?register=inspection_requests_by_age&project_id=" + encodeURIComponent(p.project_id || p.id) + "&limit=500", "GET").catch(() => null);
-      if (reg && reg.rows) irs = irs.concat(reg.rows.map(r => ({ id: r.ir_id, label: r.ir_number + " — " + (r.status || "") })));
+      if (reg && reg.rows) irs = irs.concat(reg.rows.map(r => ({ ...r, id: r.ir_id, ir_id: r.ir_id, label: r.ir_number + " — " + (r.status || "") + (r.pour_id ? "" : "") })));
     }
     lookupCache.inspection_requests = irs;
     document.querySelectorAll('select[data-source="inspection_requests"]').forEach(s => setOptions(s, lookupCache.inspection_requests, r => r.label));
@@ -286,15 +441,254 @@ async function refreshLookups() {
     const selTest = document.getElementById("select-test");
     if (selTest) setOptions(selTest, lookupCache.cylinder_tests, r => r.label);
   } catch (_) {}
+  // Detail-backed pick-lists: readings, approvals, exceedances and evidence are chosen by name,
+  // never by typing an internal id. Records are read from the product's own pour views.
+  const readings = [], approvalRequests = [], approvals = [], exceedances = [];
+  const evidence = (lookupCache.evidence || []).slice();
+  lookupCache.pourDetails = {};
+  lookupCache.irDetails = {};
+  for (const p of (lookupCache.pours || [])) {
+    try {
+      const d = await apiJson("/api/pours/" + encodeURIComponent(p.pour_id), "GET");
+      lookupCache.pourDetails[p.pour_id] = d;
+      for (const r of ((d.temperature_monitoring || {}).readings || [])) {
+        readings.push({ id: r.reading_id, label: p.element_name + " — " + (r.label || ("reading " + r.reading_order)) });
+      }
+      for (const a of (d.approval_requests || [])) approvalRequests.push({ id: a.approval_request_id, label: a.label || ("Approval request — " + a.status) });
+      for (const a of (d.approvals || [])) approvals.push({ id: a.approval_id, label: a.label || ("Approval — " + a.status) });
+      for (const e of (d.temperature_holds || [])) {
+        exceedances.push({ id: e.exceedance_id, label: p.element_name + " — arrival " + e.arrival_temperature_c + " C / limit " + e.limit_temperature_c + " C — " + (e.decision || e.status || "hold"), status: e.status, requires_decision: e.requires_decision });
+      }
+      for (const ev of (d.evidence || [])) {
+        if (!evidence.some(x => x.id === ev.evidence_id)) {
+          evidence.push({ ...ev, id: ev.evidence_id, label: ev.original_filename + " — " + (ev.description || "") + " (" + ev.record_type + ")" + (ev.is_current ? "" : " [replaced]") });
+        }
+      }
+    } catch (_) {}
+  }
+  lookupCache.readings = readings;
+  lookupCache.approval_requests = approvalRequests;
+  lookupCache.approvals = approvals;
+  lookupCache.exceedances = exceedances;
+  lookupCache.evidence = evidence;
+  document.querySelectorAll('select[data-source="readings"]').forEach(s => setOptions(s, readings, r => r.label));
+  document.querySelectorAll('select[data-source="approval_requests"]').forEach(s => setOptions(s, approvalRequests, r => r.label));
+  document.querySelectorAll('select[data-source="approvals"]').forEach(s => setOptions(s, approvals, r => r.label));
+  document.querySelectorAll('select[data-source="exceedances"]').forEach(s => setOptions(s, exceedances, r => r.label));
+  document.querySelectorAll('select[data-source="evidence"]').forEach(s => setOptions(s, evidence, r => r.label));
+  lookupCache.documents = [];
   for (const project of (lookupCache.projects || [])) {
     try {
       const d = await apiJson("/api/projects/" + encodeURIComponent(project.project_id || project.id) + "/documents", "GET");
-      lookupCache.documents = (lookupCache.documents || []).concat((d.documents || []).map(x => ({ ...x, id: x.document_id, label: x.title + " — " + x.document_type })));
+      lookupCache.documents = lookupCache.documents.concat((d.documents || []).map(x => ({ ...x, id: x.document_id, label: x.title + " — " + x.document_type + (x.text_incomplete ? " (text cut)" : "") })));
     } catch (_) {}
   }
   document.querySelectorAll('select[data-source="documents"]').forEach(s => setOptions(s, lookupCache.documents || [], r => r.label));
+  await applyStateRules();
 }
 
+/* ---------- state-aware controls ---------- */
+const NCR_STATUS_ORDER = ["RAISED", "ACKNOWLEDGED", "DISPOSITION PROPOSED", "DISPOSITION REVIEWED",
+  "APPROVED", "IMPLEMENTING", "VERIFYING", "CLOSED"];
+
+function stateNoteEl(form) {
+  let el = form.querySelector("[data-state-note]");
+  if (!el) {
+    el = document.createElement("p");
+    el.className = "state-note";
+    el.setAttribute("role", "status");
+    el.setAttribute("data-state-note", "");
+    const submit = form.querySelector('button[type="submit"]');
+    if (submit && submit.parentNode === form) submit.insertAdjacentElement("afterend", el);
+    else form.appendChild(el);
+  }
+  return el;
+}
+function setFormAllowed(form, allowed, reason) {
+  if (!form) return;
+  form.querySelectorAll("input, select, textarea, button").forEach(c => {
+    // Keep the record picker itself usable so the user can choose another record.
+    const isPicker = !!(c.matches && c.matches("select[data-source]") && (c.name || "").endsWith("_id"));
+    c.disabled = !allowed && !isPicker;
+  });
+  stateNoteEl(form).textContent = allowed ? "" : (reason || "This record cannot take this action now.");
+  form.dataset.stateBlocked = allowed ? "false" : "true";
+}
+function fieldVal(form, name) {
+  const el = form.querySelector(`[name="${name}"]`);
+  return el ? String(el.value || "") : "";
+}
+function pourOf(pid) {
+  return (lookupCache.pourDetails && lookupCache.pourDetails[pid]) ||
+    (lookupCache.pours || []).find(p => p.pour_id === pid) || null;
+}
+async function irDetail(id) {
+  if (!id) return null;
+  lookupCache.irDetails = lookupCache.irDetails || {};
+  if (lookupCache.irDetails[id]) return lookupCache.irDetails[id];
+  try {
+    const d = await apiJson("/api/inspection-requests/" + encodeURIComponent(id), "GET");
+    lookupCache.irDetails[id] = d;
+    registerEvidence(d.evidence || []);
+    return d;
+  } catch (_) { return null; }
+}
+function registerEvidence(items) {
+  lookupCache.evidence = lookupCache.evidence || [];
+  let changed = false;
+  for (const ev of items || []) {
+    if (!lookupCache.evidence.some(x => x.id === ev.evidence_id)) {
+      lookupCache.evidence.push({ ...ev, id: ev.evidence_id, label: ev.original_filename + " — " + (ev.description || "") + " (" + ev.record_type + ")" + (ev.is_current ? "" : " [replaced]") });
+      changed = true;
+    }
+  }
+  if (changed) {
+    document.querySelectorAll('select[data-source="evidence"]').forEach(s => setOptions(s, lookupCache.evidence, r => r.label));
+  }
+}
+function itemOf(cacheName, id, idField) {
+  const rows = lookupCache[cacheName] || [];
+  return rows.find(r => (r[idField] || r.id) === id) || null;
+}
+async function applyStateRules() {
+  if (!sessionInfo) return;
+  const pourClosed = (pid) => {
+    const p = pourOf(pid);
+    return !!(p && p.status === "closed");
+  };
+  const closedReason = "A closed pour takes no new work. Raise a new non-conformance or reopen the pour with a reason.";
+  for (const form of document.querySelectorAll("form")) {
+    const fid = form.id;
+    // Pour-state controlled forms
+    const pourControlled = {
+      "form-start-pour": "start", "form-finish-pour": "finish", "form-close-pour": "close",
+      "form-reopen-pour": "reopen", "form-create-ir": "newwork", "form-temperatures": "newwork",
+      "form-early-strength": "newwork", "form-striking": "newwork", "form-approval-request": "newwork",
+      "form-exceedance": "newwork", "form-cylinder-tests": "newwork", "form-acceptance": "newwork",
+      "form-curing-time": "newwork",
+    }[fid];
+    if (pourControlled) {
+      const pid = fieldVal(form, "pour_id");
+      if (!pid) { setFormAllowed(form, true, ""); continue; }
+      const p = pourOf(pid);
+      if (!p) continue;
+      if (fid === "form-curing-time") continue; // reading calculation, no pour state lock
+      if (p.status === "closed") { setFormAllowed(form, false, closedReason); continue; }
+      if (pourControlled === "start") {
+        const cond = p.closing_conditions || {};
+        if (p.status === "in_progress" || p.status === "finished") setFormAllowed(form, false, "The pour has already been started (" + p.status + ").");
+        else if (!("closing_conditions" in p) || cond.inspection_accepted) setFormAllowed(form, true, "");
+        else setFormAllowed(form, false, "Pour is held: no ACCEPTED inspection result exists yet.");
+      } else if (pourControlled === "finish") {
+        if (p.status === "in_progress") setFormAllowed(form, true, "");
+        else setFormAllowed(form, false, "The pour can be finished only while it is in progress; it is " + p.status + ".");
+      } else if (pourControlled === "close") {
+        const cond = p.closing_conditions || {};
+        const missing = [];
+        if (!cond.inspection_accepted) missing.push("inspection not accepted");
+        if (!cond.strength_accepted) missing.push("28-day strength not accepted");
+        if (!cond.all_ncrs_closed) missing.push("non-conformances not all closed");
+        setFormAllowed(form, missing.length === 0, missing.length ? "Cannot close: " + missing.join("; ") + "." : "");
+      } else if (pourControlled === "reopen") {
+        if (p.status === "closed") setFormAllowed(form, true, "");
+        else setFormAllowed(form, false, "Only a closed pour can be reopened; it is " + p.status + ".");
+      } else {
+        setFormAllowed(form, true, "");
+      }
+      continue;
+    }
+    // Correction and export forms stay available at every stage.
+    if (["form-correct-pour", "form-pour-export", "form-striking-export", "form-correct-reading",
+         "form-correct-test", "form-correct-ir", "form-correct-ir-result", "form-ir-export",
+         "form-ir-evidence", "form-pour-evidence", "form-correct-ncr", "form-ncr-evidence",
+         "form-ncr-export", "form-diary-correct", "form-diary-evidence", "form-diary-export",
+         "form-export-cylinder-tests", "form-plan-pour", "form-create-ncr", "form-create-diary"].includes(fid)) {
+      setFormAllowed(form, true, "");
+      continue;
+    }
+    if (fid === "form-ir-result") {
+      const irId = fieldVal(form, "ir_id");
+      if (!irId) { setFormAllowed(form, true, ""); continue; }
+      const d = await irDetail(irId);
+      if (!d) continue;
+      const irRow = (lookupCache.inspection_requests || []).find(x => x.ir_id === irId);
+      const pour = irRow && irRow.pour_id ? pourOf(irRow.pour_id) : null;
+      if (pour && pour.status === "closed") setFormAllowed(form, false, closedReason);
+      else if (d.result) setFormAllowed(form, false, "A result is already recorded for this request; use correct-result with a reason.");
+      else setFormAllowed(form, true, "");
+      continue;
+    }
+    if (fid === "form-approval-decide") {
+      const rid = fieldVal(form, "approval_request_id");
+      if (!rid) { setFormAllowed(form, true, ""); continue; }
+      const req = itemOf("approval_requests", rid, "approval_request_id");
+      if (!req) continue;
+      if (req.status === "pending") setFormAllowed(form, true, "");
+      else setFormAllowed(form, false, "Only a pending approval request can be decided; it is " + req.status + ".");
+      continue;
+    }
+    if (fid === "form-approval-withdraw") {
+      const aid = fieldVal(form, "approval_id");
+      if (!aid) { setFormAllowed(form, true, ""); continue; }
+      const appr = itemOf("approvals", aid, "approval_id");
+      if (!appr) continue;
+      if (appr.status === "active") setFormAllowed(form, true, "");
+      else setFormAllowed(form, false, "Only an active approval can be withdrawn; it is " + appr.status + ".");
+      continue;
+    }
+    if (fid === "form-exceedance-decision") {
+      const eid = fieldVal(form, "exceedance_id");
+      if (!eid) { setFormAllowed(form, true, ""); continue; }
+      const ex = itemOf("exceedances", eid, "exceedance_id");
+      if (!ex) continue;
+      if (ex.status === "hold") setFormAllowed(form, true, "");
+      else setFormAllowed(form, false, "This exceedance has already been decided (" + ex.status + "); a second decision is refused.");
+      continue;
+    }
+    if (fid === "form-ncr-transition") {
+      const nid = fieldVal(form, "ncr_id");
+      if (!nid) { setFormAllowed(form, true, ""); continue; }
+      const ncr = (lookupCache.nonconformances || []).find(n => n.ncr_id === nid);
+      if (!ncr) continue;
+      const idx = NCR_STATUS_ORDER.indexOf(ncr.status);
+      if (idx < 0 || idx >= NCR_STATUS_ORDER.length - 1) {
+        setFormAllowed(form, false, "The non-conformance is CLOSED; it cannot move to another status.");
+      } else {
+        const next = NCR_STATUS_ORDER[idx + 1];
+        const targetSel = form.querySelector('[name="target_status"]');
+        if (targetSel) {
+          let found = false;
+          for (const opt of targetSel.options) {
+            opt.disabled = opt.value !== next;
+            if (opt.value === next) found = true;
+          }
+          if (found) targetSel.value = next;
+        }
+        setFormAllowed(form, true, "");
+        stateNoteEl(form).textContent = "Current status " + ncr.status + "; the only permitted next step is " + next + ".";
+      }
+      continue;
+    }
+    if (fid === "form-diary-confirm" || fid === "form-diary-close") {
+      const did = fieldVal(form, "diary_id");
+      if (!did) { setFormAllowed(form, true, ""); continue; }
+      const diary = (lookupCache.diaries || []).find(d => d.diary_id === did);
+      if (!diary) continue;
+      if (diary.status === "closed") setFormAllowed(form, false, "This diary is closed and takes no new work.");
+      else setFormAllowed(form, true, "");
+      continue;
+    }
+    if (fid === "form-evidence-replace") {
+      const eid = fieldVal(form, "evidence_id");
+      if (!eid) { setFormAllowed(form, true, ""); continue; }
+      const ev = itemOf("evidence", eid, "evidence_id");
+      if (!ev) continue;
+      if (ev.is_current === false) setFormAllowed(form, false, "This original was already replaced; add a replacement against the current file.");
+      else setFormAllowed(form, true, "");
+      continue;
+    }
+  }
+}
 /* ---------- renderers ---------- */
 function renderProjectsList() {
   const ul = document.getElementById("projects-list");
@@ -375,31 +769,60 @@ function renderNoticesList(data) {
 async function readPour() {
   const id = document.getElementById("select-pour-detail").value;
   if (!id) return;
-  try { showOutput("pour-output", await apiJson("/api/pours/" + encodeURIComponent(id), "GET")); }
+  try {
+    const data = await apiJson("/api/pours/" + encodeURIComponent(id), "GET");
+    lookupCache.pourDetails = lookupCache.pourDetails || {};
+    lookupCache.pourDetails[id] = data;
+    registerEvidence(data.evidence || []);
+    showOutput("pour-output", data);
+    await applyStateRules();
+  }
   catch (e) { showOutput("pour-output", "Error: " + e.message); }
 }
 async function closeoutReadiness() {
   const id = document.getElementById("select-pour-detail").value;
   if (!id) return;
-  try { showOutput("pour-output", await apiJson("/api/pours/" + encodeURIComponent(id) + "/closeout-readiness", "GET")); }
+  try {
+    const data = await apiJson("/api/pours/" + encodeURIComponent(id) + "/closeout-readiness", "GET");
+    showOutput("pour-output", data);
+    const closeForm = document.getElementById("form-close-pour");
+    if (closeForm && fieldVal(closeForm, "pour_id") === id) {
+      setFormAllowed(closeForm, !!data.can_close, data.button_disabled_reason || "Closeout conditions are not met.");
+    }
+  }
   catch (e) { showOutput("pour-output", "Error: " + e.message); }
 }
 async function readIr() {
   const id = document.getElementById("select-ir").value;
   if (!id) return;
-  try { showOutput("ir-output", await apiJson("/api/inspection-requests/" + encodeURIComponent(id), "GET")); }
+  try {
+    const data = await apiJson("/api/inspection-requests/" + encodeURIComponent(id), "GET");
+    lookupCache.irDetails = lookupCache.irDetails || {};
+    lookupCache.irDetails[id] = data;
+    registerEvidence(data.evidence || []);
+    showOutput("ir-output", data);
+    await applyStateRules();
+  }
   catch (e) { showOutput("ir-output", "Error: " + e.message); }
 }
 async function readNcr() {
   const id = document.getElementById("select-ncr").value;
   if (!id) return;
-  try { showOutput("ncr-output", await apiJson("/api/nonconformances/" + encodeURIComponent(id), "GET")); }
+  try {
+    const data = await apiJson("/api/nonconformances/" + encodeURIComponent(id), "GET");
+    registerEvidence(data.evidence || []);
+    showOutput("ncr-output", data);
+  }
   catch (e) { showOutput("ncr-output", "Error: " + e.message); }
 }
 async function readDiary() {
   const id = document.getElementById("select-diary").value;
   if (!id) return;
-  try { showOutput("diary-output", await apiJson("/api/diaries/" + encodeURIComponent(id), "GET")); }
+  try {
+    const data = await apiJson("/api/diaries/" + encodeURIComponent(id), "GET");
+    registerEvidence(data.evidence || []);
+    showOutput("diary-output", data);
+  }
   catch (e) { showOutput("diary-output", "Error: " + e.message); }
 }
 async function readTest() {
@@ -419,7 +842,9 @@ async function loadDocuments() {
     if (ul) {
       for (const d of data.documents || []) {
         const li = document.createElement("li");
-        li.textContent = d.title + " — " + d.document_type + " — pages " + d.page_count + " — passages " + d.indexed_passages + (d.authority_name ? " — authority file" : "");
+        li.textContent = d.title + " — " + d.document_type + " — pages " + d.page_count + " — passages " + d.indexed_passages
+          + (d.authority_name ? " — authority file" : "")
+          + (d.text_incomplete ? " — TEXT CUT: " + (d.incomplete || "part of the text was cut") : "");
         ul.appendChild(li);
       }
     }
@@ -443,8 +868,18 @@ async function loadTurns() {
     const data = await apiJson("/api/projects/" + encodeURIComponent(projectId) + "/assistant/turns?limit=20", "GET");
     for (const t of data.turns || []) {
       const li = document.createElement("li");
-      li.textContent = "Q: " + t.question + " | A: " + t.answer + " | model connected: " + (t.ai_connected ? "yes" : "no")
+      const head = document.createElement("p");
+      head.textContent = "Q: " + t.question + " | A: " + t.answer + " | model connected: " + (t.ai_connected ? "yes" : "no")
         + " | sources: " + (t.sources || []).length + " | removed: " + (t.removed || []).length;
+      li.appendChild(head);
+      for (const src of (t.sources || [])) {
+        const sourceLine = document.createElement("p");
+        const label = document.createElement("span");
+        label.textContent = (src.citation || src.path || src.pointer || "source") + " ";
+        sourceLine.appendChild(label);
+        if (src.open_url) sourceLine.appendChild(citationButton(src.open_url));
+        li.appendChild(sourceLine);
+      }
       ul.appendChild(li);
     }
   } catch (e) { ul.textContent = "Error: " + e.message; }
@@ -709,6 +1144,7 @@ async function performAction(form) {
     result = await apiJson("/api/evidence/" + encodeURIComponent(v.evidence_id), "GET");
     showOutput("evidence-output", result);
     window._lastEvidenceId = v.evidence_id;
+    registerEvidence([result]);
   } else if (id === "form-upload-document") {
     const fd = new FormData();
     fd.append("file", v.file); fd.append("title", v.title); fd.append("document_type", v.document_type); fd.append("idempotency_key", key);
@@ -751,8 +1187,24 @@ async function performAction(form) {
   } else {
     throw new Error("This form has no action.");
   }
-  if (sessionInfo) await refreshLookups();
-  if (["form-close-pour","form-reopen-pour","form-finish-pour","form-start-pour"].includes(id)) { /* lists refreshed */ }
+  if (sessionInfo) {
+    await refreshLookups();
+    // Keep an open record detail in step with the lists after each action.
+    const detailRefreshers = [
+      ["select-pour-detail", "pour-output", readPour],
+      ["select-ir", "ir-output", readIr],
+      ["select-ncr", "ncr-output", readNcr],
+      ["select-diary", "diary-output", readDiary],
+      ["select-test", "test-output", readTest],
+    ];
+    for (const [selId, outId, fn] of detailRefreshers) {
+      const sel = document.getElementById(selId);
+      const out = document.getElementById(outId);
+      if (sel && sel.value && out && out.innerHTML.trim()) {
+        try { await fn(); } catch (_) {}
+      }
+    }
+  }
   return result;
 }
 
@@ -856,6 +1308,11 @@ function wire() {
       if (sel.id === "select-turn-project") loadTurns();
     });
   });
+  // State-aware controls: re-evaluate whenever a record picker changes.
+  document.querySelectorAll('select[name="pour_id"], select[name="ir_id"], select[name="ncr_id"], ' +
+    'select[name="diary_id"], select[name="reading_id"], select[name="approval_request_id"], ' +
+    'select[name="approval_id"], select[name="exceedance_id"], select[name="evidence_id"], select[name="test_id"]')
+    .forEach(sel => sel.addEventListener("change", () => { applyStateRules().catch(() => {}); }));
 }
 async function boot() {
   wire();

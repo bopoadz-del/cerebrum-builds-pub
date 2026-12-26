@@ -109,6 +109,15 @@ def test_page_route_html_controls_accessibility_and_client_refresh_resend(client
     assert 'name="pour_id" data-source="pours"' in html
     # No control asks a user to type an internal numeric id for a known list.
     assert 'placeholder="user id"' not in html.lower()
+    # Readings, approval requests, approvals, exceedances and evidence are picked by name, not typed.
+    for source in ("readings", "approval_requests", "approvals", "exceedances", "evidence"):
+        assert source in selector_sources
+    for old_typed in ('<input name="reading_id"', '<input name="approval_request_id"',
+                      '<input name="approval_id"', '<input name="exceedance_id"', '<input name="evidence_id"'):
+        assert old_typed not in html
+    # Records are rendered as structured tables/fields, not raw JSON in <pre> blocks.
+    assert "<pre" not in html.lower()
+    assert 'class="output"' in html
 
     script = (ROOT / "app" / "static" / "app.js").read_text(encoding="utf-8")
     # 401 triggers refresh then re-sends the same request with the same idempotency key and values.
@@ -122,6 +131,10 @@ def test_page_route_html_controls_accessibility_and_client_refresh_resend(client
     # TOTP setup/confirm/stop controls and fresh idempotency key per press
     assert "newKey()" in script and "/api/auth/totp/setup" in script and "/api/auth/totp/confirm" in script
     assert "/api/auth/totp/stop" in script
+    # Records render structurally and controls are gated by the record's state, not only by role.
+    assert "function buildTableView" in script and "function showOutput" in script
+    assert "applyStateRules" in script and "state-note" in script
+    assert "Open at cited place" in script and "openCitationUrl" in script and "URL.createObjectURL(blob)" in script
 
     styles = (ROOT / "app" / "static" / "styles.css").read_text(encoding="utf-8")
     assert "viewport" in html
@@ -306,7 +319,8 @@ def test_registration_password_policy_and_duplicate_email(world, client):
     body = created.json()
     assert set(body) == {"user_id", "email", "name", "password_policy"}
     assert "token" not in json.dumps(body).lower()
-    assert body["password_policy"] == {"min_length": 12, "max_length": 128}
+    assert isinstance(body["password_policy"], str)
+    assert "12" in body["password_policy"] and "128" in body["password_policy"]
     duplicate = client.post("/api/auth/register", json={"email": email, "password": PASSWORD, "name": "Again"})
     assert duplicate.status_code == 409
     repeat = client.post("/api/auth/register", json={"email": email, "password": PASSWORD, "name": "Policy User",
@@ -363,6 +377,85 @@ def test_refresh_rotation_single_use_logout_and_sessions(world, client):
     assert client.get("/api/auth/session", headers=fresh_headers).status_code == 401
 
 
+def test_metrics_field_is_text_and_new_account_and_password_fields_have_planned_types(world, client):
+    metrics_body = world.ok(client.get("/metrics"))
+    assert isinstance(metrics_body["metrics"], str) and "pour_requests_total" in metrics_body["metrics"]
+    email = f"types-{uuid.uuid4().hex[:6]}@example.com"
+    registered = world.ok(client.post("/api/auth/register", json={
+        "email": email, "password": PASSWORD, "name": "Types User"}))
+    assert isinstance(registered["password_policy"], str)
+    signed_in = world.login(email, PASSWORD)
+    headers = {"Authorization": "Bearer " + signed_in["access_token"]}
+    changed = world.ok(client.post("/api/auth/change-password", headers=headers,
+                                   json={"old_password": PASSWORD, "new_password": "Another-Horse-77"}))
+    assert isinstance(changed["other_sessions_ended"], bool)
+    # The plan's totp/stop sample gives only the password; when codes are not on it answers idempotently.
+    stopped = world.ok(client.post("/api/auth/totp/stop", headers=headers,
+                                   json={"password": "Another-Horse-77"}))
+    assert stopped["totp_enabled"] is False
+
+
+def test_required_secrets_stop_startup_when_missing(tmp_path):
+    code = (
+        "import json\n"
+        "try:\n"
+        "    from fastapi.testclient import TestClient\n"
+        "    from app.main import app\n"
+        "    with TestClient(app):\n"
+        "        pass\n"
+        "    print('RESULT ' + json.dumps({'started': True}))\n"
+        "except Exception as exc:\n"
+        "    print('RESULT ' + json.dumps({'started': False, 'error': str(exc)}))\n"
+    )
+    env = os.environ.copy()
+    env["DATA_DIR"] = str(tmp_path)
+    env.pop("AUTH_SECRET", None)
+    env.pop("DATA_ENCRYPTION_KEY", None)
+    proc = subprocess.run([sys.executable, "-c", code], env=env, cwd=str(ROOT),
+                          capture_output=True, text=True, timeout=60)
+    assert proc.returncode == 0, proc.stderr[-500:]
+    payload = json.loads([l for l in proc.stdout.splitlines() if l.startswith("RESULT ")][-1][len("RESULT "):])
+    assert payload["started"] is False and "AUTH_SECRET" in payload["error"]
+    env["AUTH_SECRET"] = "s" * 40
+    proc2 = subprocess.run([sys.executable, "-c", code], env=env, cwd=str(ROOT),
+                           capture_output=True, text=True, timeout=60)
+    payload2 = json.loads([l for l in proc2.stdout.splitlines() if l.startswith("RESULT ")][-1][len("RESULT "):])
+    assert payload2["started"] is False and "DATA_ENCRYPTION_KEY" in payload2["error"]
+
+
+def test_deploy_named_first_admin_registration_is_confirmed_and_onboards(world, client):
+    from app import config
+    email = f"deployadmin-{uuid.uuid4().hex[:6]}@example.com"
+    original = os.environ.get("FIRST_ADMIN_EMAIL", "")
+    os.environ["FIRST_ADMIN_EMAIL"] = email
+    config.reset_settings()
+    try:
+        registered = world.ok(client.post("/api/auth/register", json={
+            "email": email, "password": PASSWORD, "name": "Deploy Admin"}))
+        signed_in = world.login(email, PASSWORD)
+        headers = {"Authorization": "Bearer " + signed_in["access_token"]}
+        session = world.ok(client.get("/api/auth/session", headers=headers))
+        assert session["email_confirmed"] is True
+        org = world.ok(client.post("/api/onboarding/organization", headers=headers, json={
+            "organization_name": "Deploy Admin Co", "project_name": "Deploy Project",
+            "timezone": "UTC", "confirm_email": email}))
+        assert org["first_admin"] is True and "admin" in org["roles"]
+        assert registered["user_id"] == signed_in["user_id"]
+        # Admin routes now answer for the onboarded first administrator.
+        assert world.ok(client.get("/api/admin/members", headers=headers))["count"] >= 1
+        assert world.ok(client.get("/api/admin/settings/limits", headers=headers))["settings"]
+        assert world.ok(client.get("/api/admin/ai/status", headers=headers))["ai_connected"] is False
+        notice = world.ok(client.post("/api/notifications/notify", headers=headers, json={
+            "recipient_user_id": registered["user_id"], "kind": "system",
+            "subject": "Site notice", "message": "Please review the open inspection requests."}))
+        assert notice["notice_id"]
+        assert world.ok(client.post("/api/escalations/run", headers=headers, json={}))["checked_at"]
+        assert "events" in world.ok(client.get("/api/audit", headers=headers, params={"limit": 10, "verify": "true"}))
+    finally:
+        os.environ["FIRST_ADMIN_EMAIL"] = original
+        config.reset_settings()
+
+
 def test_change_password_ends_other_sessions_and_requires_current_password(world, client):
     email = f"change-{uuid.uuid4().hex[:6]}@example.com"
     world.register_user(email, "Change User", confirm=True)
@@ -385,7 +478,8 @@ def test_change_password_ends_other_sessions_and_requires_current_password(world
     assert changed.status_code == 200
     result = changed.json()
     assert result["changed"] is True
-    assert result["other_sessions_ended"] >= 1 and result["sessions_ended"] == result["other_sessions_ended"]
+    assert isinstance(result["other_sessions_ended"], bool) and result["other_sessions_ended"] is True
+    assert isinstance(result["sessions_ended"], int) and result["sessions_ended"] >= 1
     # The current session remains; the other session is over and its refresh token is ended.
     assert client.get("/api/auth/session", headers=headers_a).status_code == 200
     assert client.get("/api/auth/session", headers=headers_b).status_code == 401
@@ -493,7 +587,7 @@ def test_totp_setup_confirm_login_stop_and_administrator_clear(world, client):
     assert secret not in json.dumps(client.get("/api/notifications", headers=headers).json())
 
     bad_confirm = client.post("/api/auth/totp/confirm", headers=headers, json={"code": "000000"})
-    assert bad_confirm.status_code == 401
+    assert bad_confirm.status_code == 422 and bad_confirm.json()["field"] == "code"
     # Confirm with the code from the previous half minute so the next (current) code can sign in.
     now = time.time()
     previous_code = _totp(secret, now - 30)

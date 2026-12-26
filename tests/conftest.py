@@ -127,8 +127,10 @@ class ApiWorld:
         signed_in = self.login(email, password)
         headers = {"Authorization": "Bearer " + signed_in["access_token"]}
         if confirm:
-            token = self.find_token(headers, "confirm")
-            self.ok(self.client.post("/api/auth/confirm-email/confirm", json={"token": token}))
+            info = self.ok(self.client.get("/api/auth/session", headers=headers))
+            if not info.get("email_confirmed"):
+                token = self.find_token(headers, "confirm")
+                self.ok(self.client.post("/api/auth/confirm-email/confirm", json={"token": token}))
         record = {
             "email": email, "password": password, "name": name, "user_id": registered["user_id"],
             "access_token": signed_in["access_token"], "refresh_token": signed_in["refresh_token"],

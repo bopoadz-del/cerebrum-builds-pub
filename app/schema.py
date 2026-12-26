@@ -140,8 +140,8 @@ TABLES: dict[str, tuple[dict[str, Any], list[list[str]]]] = {
                         "replaced_by": T, "replacement_reason": T}, []),
     "documents": ({"id": KEY, "customer_id": T, "project_id": T, "title": T, "document_type": T,
                    "original_filename": T, "storage_file_id": T, "sha256": T, "size_bytes": I, "page_count": I,
-                   "pages_without_text_json": T, "indexed_passages": I, "is_authority_file": B,
-                   "authority_name": T, "uploaded_by": T, "uploaded_at": T}, []),
+                   "pages_without_text_json": T, "indexed_passages": I, "incomplete_note": T,
+                   "is_authority_file": B, "authority_name": T, "uploaded_by": T, "uploaded_at": T}, []),
     "document_passages": ({"id": KEY, "customer_id": T, "project_id": T, "document_id": T, "page": I,
                            "section": T, "text": T, "passage_index": I, "vector_id": T}, []),
     "notices": ({"id": KEY, "customer_id": T, "recipient_user_id": T, "recipient_email": T, "kind": T,
@@ -156,9 +156,28 @@ TABLES: dict[str, tuple[dict[str, Any], list[list[str]]]] = {
 }
 
 
+def _add_new_columns(db: Any) -> None:
+    """Additive migration for installations created before a column was introduced."""
+    engine = getattr(db, "engine", None)
+    if engine is None:
+        return
+    try:
+        from sqlalchemy import inspect, text
+        insp = inspect(engine)
+        if "documents" not in set(insp.get_table_names()):
+            return
+        names = {c["name"] for c in insp.get_columns("documents")}
+        if "incomplete_note" not in names:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE documents ADD COLUMN incomplete_note TEXT"))
+    except Exception:
+        pass
+
+
 def ensure_schema(db: Any) -> list[str]:
     created = []
     for name, (columns, unique) in TABLES.items():
         if db.create_table(name, columns, unique or None):
             created.append(name)
+    _add_new_columns(db)
     return created

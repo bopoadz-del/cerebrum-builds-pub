@@ -87,15 +87,36 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .error { color: var(--danger); font-weight: 700; min-height: 1.2em; margin: 0.25rem 0; }
 .hint { color: var(--muted); font-size: 0.9rem; }
 .output {
-  background: #111827;
-  color: #f9fafb;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
   padding: 0.6rem;
   border-radius: 0.3rem;
   overflow-x: auto;
-  white-space: pre-wrap;
   word-break: break-word;
-  max-height: 24rem;
+  max-height: 32rem;
 }
+.output:empty { display: none; }
+.output .structured-view { min-width: 0; }
+.view-grid {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  margin: 0.25rem 0;
+}
+.view-grid dt { font-weight: 700; color: var(--muted); }
+.view-grid dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+table.data-view { width: 100%; border-collapse: collapse; margin: 0.4rem 0; font-size: 0.92rem; }
+table.data-view th, table.data-view td {
+  border: 1px solid var(--line);
+  padding: 0.3rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+table.data-view th { background: #e5e7eb; color: var(--ink); }
+.state-note { color: var(--danger); font-weight: 600; margin: 0.35rem 0; }
+.state-note:empty { display: none; }
 .record-list { list-style: none; padding: 0; margin: 0.5rem 0; }
 .record-list li {
   border: 1px solid var(--line);

@@ -1,14 +1,14 @@
 """Deploy settings, read from the environment only.
 
-No secret is written into code or files. When a required secret is not set, a random
-process-local value is used so the product still starts; operators set the real values
-(see README and .env.example). Values are never logged.
+No secret is written into code or files. AUTH_SECRET (32 characters or more) and
+DATA_ENCRYPTION_KEY are required: when either is missing or too short the product refuses
+to start rather than inventing a process-local value that would break sessions and make
+stored encrypted originals unreadable after a restart. Values are never logged.
 """
 from __future__ import annotations
 
 import base64
 import os
-import secrets
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -44,8 +44,6 @@ class Settings:
     notify_webhook_secret: str = ""
     openai_base_url: str = ""
     ai_model: str = ""
-    generated_auth_secret: bool = False
-    generated_encryption_key: bool = False
 
     @property
     def database_setting(self) -> str:
@@ -72,16 +70,15 @@ class Settings:
 def get_settings() -> Settings:
     data_dir = Path(_env("DATA_DIR", "./data")).expanduser().resolve()
     auth_secret = _env("AUTH_SECRET")
-    generated_auth = False
     if len(auth_secret) < 32:
-        # A random secret for this process only. Operators set AUTH_SECRET for stable sessions.
-        auth_secret = secrets.token_urlsafe(48)
-        generated_auth = True
+        raise RuntimeError(
+            "AUTH_SECRET is required and must be 32 characters or more; refusing to start "
+            "without a stable signing secret")
     enc = _env("DATA_ENCRYPTION_KEY")
-    generated_enc = False
     if not enc:
-        enc = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode("ascii")
-        generated_enc = True
+        raise RuntimeError(
+            "DATA_ENCRYPTION_KEY is required; refusing to start because stored encrypted "
+            "originals must stay readable across restarts")
     try:
         max_mb = int(_env("MAX_UPLOAD_MB", "25") or "25")
     except ValueError:
@@ -111,8 +108,6 @@ def get_settings() -> Settings:
         notify_webhook_secret=_env("NOTIFY_WEBHOOK_SECRET"),
         openai_base_url=_env("OPENAI_BASE_URL"),
         ai_model=_env("AI_MODEL"),
-        generated_auth_secret=generated_auth,
-        generated_encryption_key=generated_enc,
     )
 
 

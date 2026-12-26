@@ -214,9 +214,10 @@ def _closing_conditions(customer_id: str, pour: dict[str, Any]) -> dict[str, boo
             "all_ncrs_closed": all_ncrs_closed}
 
 
-def build_striking_document(customer_id: str, pour: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
+def build_striking_document(customer_id: str, pour: dict[str, Any]) -> tuple[str, list[dict[str, Any]], list[str]]:
     tz = _project_tz(pour.get("project_id"))
     content: list[dict[str, Any]] = []
+    sections = ["striking_assessments", "approval_requests", "approvals_and_withdrawals"]
     assessments = store().read("striking_assessments", {"customer_id": customer_id, "pour_id": pour["id"]}, order="created_at")
     content.append({"type": "heading", "text": "Striking assessments", "level": 1})
     rows = []
@@ -249,12 +250,13 @@ def build_striking_document(customer_id: str, pour: dict[str, Any]) -> tuple[str
                                            for a in apprs]), "source": "approvals"})
     if not reqs and not apprs:
         content.append({"type": "paragraph", "text": "No approval requested."})
-    return f"Pour {pour.get('element_name')} striking assessment", content
+    return f"Pour {pour.get('element_name')} striking assessment", content, sections
 
 
-def build_inspection_document(customer_id: str, ir: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
+def build_inspection_document(customer_id: str, ir: dict[str, Any]) -> tuple[str, list[dict[str, Any]], list[str]]:
     tz = _project_tz(ir.get("project_id"))
     content: list[dict[str, Any]] = []
+    sections = ["overview", "checks", "points_and_criteria", "result_history", "evidence"]
     content.append({"type": "heading", "text": f"Inspection request {ir.get('ir_number')}", "level": 1})
     content.append({"type": "table", "headers": ["Field", "Value"], "rows": _safe_row([
         ["Activity", ir.get("activity")], ["Location", ir.get("location")], ["Drawing", ir.get("drawing_ref")],
@@ -282,12 +284,14 @@ def build_inspection_document(customer_id: str, ir: dict[str, Any]) -> tuple[str
         content.append({"type": "paragraph", "text": "No result recorded."})
     content.append({"type": "heading", "text": "Evidence", "level": 2})
     content.append({"type": "bullets", "items": _evidence_bullets(customer_id, "inspection_request", ir["id"])})
-    return f"Inspection request {ir.get('ir_number')}", content
+    return f"Inspection request {ir.get('ir_number')}", content, sections
 
 
-def build_ncr_document(customer_id: str, ncr: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
+def build_ncr_document(customer_id: str, ncr: dict[str, Any]) -> tuple[str, list[dict[str, Any]], list[str]]:
     tz = _project_tz(ncr.get("project_id"))
     content: list[dict[str, Any]] = []
+    sections = ["overview", "status_history", "approvals_and_dispositions", "recurrence_risk",
+                "corrections", "evidence"]
     content.append({"type": "heading", "text": f"Non-conformance {ncr.get('ncr_number')}", "level": 1})
     content.append({"type": "table", "headers": ["Field", "Value"], "rows": _safe_row([
         ["Location", ncr.get("location")], ["Requirement quoted", ncr.get("requirement_quoted")],
@@ -337,7 +341,7 @@ def build_ncr_document(customer_id: str, ncr: dict[str, Any]) -> tuple[str, list
         content.append({"type": "paragraph", "text": "No corrections recorded."})
     content.append({"type": "heading", "text": "Evidence", "level": 2})
     content.append({"type": "bullets", "items": _evidence_bullets(customer_id, "nonconformance", ncr["id"])})
-    return f"Non-conformance {ncr.get('ncr_number')}", content
+    return f"Non-conformance {ncr.get('ncr_number')}", content, sections
 
 
 def build_diary_document(customer_id: str, diary: dict[str, Any]) -> tuple[str, list[dict[str, Any]], list[str]]:
@@ -398,9 +402,10 @@ def _latest_acceptance_status(customer_id: str, pour_id: Optional[str]) -> Optio
     return rows[-1].get("status") if rows else None
 
 
-def build_cylinder_register_document(customer_id: str, project: dict[str, Any]) -> tuple[str, list[dict[str, Any]]]:
+def build_cylinder_register_document(customer_id: str, project: dict[str, Any]) -> tuple[str, list[dict[str, Any]], list[str]]:
     tz = (project or {}).get("timezone") or ""
     content: list[dict[str, Any]] = []
+    sections = ["cylinder_tests", "acceptance_status"]
     tests = [t for t in store().read("cylinder_tests", {"customer_id": customer_id, "project_id": project["id"]})
              if not t.get("is_superseded")]
     tests.sort(key=lambda t: (str(t.get("sampling_date") or ""), t.get("created_at") or ""))
@@ -419,4 +424,4 @@ def build_cylinder_register_document(customer_id: str, project: dict[str, Any]) 
                         "rows": _safe_row(rows), "source": "cylinder tests (formula 5/6)"})
     else:
         content.append({"type": "paragraph", "text": "No cylinder tests recorded for this project."})
-    return f"Cylinder test register - {project.get('name')}", content
+    return f"Cylinder test register - {project.get('name')}", content, sections

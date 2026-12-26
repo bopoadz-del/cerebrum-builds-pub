@@ -184,14 +184,19 @@ def _membership_id() -> str:
 
 def create_organization(identity: Identity, organization_name: str, project_name: str, timezone: str,
                         confirm_email: str) -> dict[str, Any]:
-    if not identity.confirmed:
-        raise forbidden("the account email is not confirmed yet: confirm it before setting up an organisation")
     if not isinstance(confirm_email, str) or confirm_email.strip().lower() != identity.email.lower():
         raise unprocessable("confirm_email must equal the signed-in account email", "confirm_email")
-    if identity.customer_id or membership(identity):
-        raise AppError(409, "this account already belongs to an organisation")
     settings = get_settings()
     first_admin = bool(settings.first_admin_email and settings.first_admin_email == identity.email.lower())
+    confirmed = identity.confirmed
+    if not confirmed and first_admin:
+        # FIRST_ADMIN_EMAIL is the operator's out-of-band confirmation of that one address.
+        from .auth import mark_email_confirmed_for_deploy_named_admin
+        confirmed = mark_email_confirmed_for_deploy_named_admin(identity.email)
+    if not confirmed:
+        raise forbidden("the account email is not confirmed yet: confirm it before setting up an organisation")
+    if identity.customer_id or membership(identity):
+        raise AppError(409, "this account already belongs to an organisation")
     customer_id = "cust_" + uuid.uuid4().hex[:16]
     project_id = "proj_" + uuid.uuid4().hex[:16]
     now = now_iso()

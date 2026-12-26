@@ -53,4 +53,4 @@ async def metrics_route(request: Request):
     accept = request.headers.get("accept") or ""
     if "text/plain" in accept.lower() and "application/json" not in accept.lower():
         return PlainTextResponse(snap["prometheus"], media_type="text/plain; version=0.0.4")
-    return {"metrics": snap}
+    return {"metrics": snap["prometheus"]}
