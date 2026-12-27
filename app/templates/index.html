@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CON101 — Concrete pours</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">CON101</div>
+    <div class="topbar-right">
+      <span id="who" class="who"></span>
+      <button type="button" id="sign-out-btn" class="secondary" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main id="auth-view" class="auth-view">
+    <section class="card auth-card" id="reset-panel" hidden>
+      <h2>Choose a new password</h2>
+      <p class="hint">Your new password must be 12 to 128 characters long.</p>
+      <form id="reset-form" class="stack">
+        <label for="reset-new-password">New password</label>
+        <input id="reset-new-password" name="new_password" type="password" autocomplete="new-password" required>
+        <button type="submit">Reset password</button>
+        <div class="error" data-error-for="reset-form"></div>
+      </form>
+    </section>
+
+    <section class="card auth-card">
+      <h2>Sign in</h2>
+      <form id="sign-in-form" class="stack">
+        <label for="sign-in-email">Sign-in email</label>
+        <input id="sign-in-email" name="email" type="email" autocomplete="username" required>
+        <label for="sign-in-password">Sign-in password</label>
+        <input id="sign-in-password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Sign in</button>
+        <div class="status" data-status-for="sign-in-form"></div>
+        <div class="error" data-error-for="sign-in-form"></div>
+      </form>
+    </section>
+
+    <section class="card auth-card">
+      <h2>Forgot password</h2>
+      <form id="forgot-form" class="stack">
+        <label for="forgot-email">Account email</label>
+        <input id="forgot-email" name="email" type="email" autocomplete="username" required>
+        <button type="submit">Send reset link</button>
+        <div class="status" data-status-for="forgot-form"></div>
+        <div class="error" data-error-for="forgot-form"></div>
+      </form>
+    </section>
+
+    <section class="card auth-card">
+      <h2>First administrator setup</h2>
+      <p class="hint">Only the e-mail named by the deployment's PLATFORM_ADMIN_EMAIL can create the installation's first administrator.</p>
+      <form id="bootstrap-form" class="stack">
+        <label for="bootstrap-email">Administrator email</label>
+        <input id="bootstrap-email" name="email" type="email" required>
+        <label for="bootstrap-name">Administrator name</label>
+        <input id="bootstrap-name" name="name" type="text" required>
+        <label for="bootstrap-password">Administrator password</label>
+        <input id="bootstrap-password" name="password" type="password" autocomplete="new-password" required>
+        <label for="bootstrap-tenant">Customer name</label>
+        <input id="bootstrap-tenant" name="tenant_name" type="text" required>
+        <button type="submit">Create first administrator</button>
+        <div class="error" data-error-for="bootstrap-form"></div>
+      </form>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-view" hidden>
+    <section class="panel" id="section-mywork">
+      <h2>My work</h2>
+      <div id="mywork-lists"></div>
+    </section>
+
+    <section class="panel" id="section-pours" data-roles="owner site_engineer inspector quality_manager">
+      <h2>Pours</h2>
+      <form id="pour-form" class="form-grid action-box" data-roles="owner site_engineer">
+        <div class="field">
+          <label for="pour-reference">Pour reference</label>
+          <input id="pour-reference" name="reference" type="text" required>
+        </div>
+        <div class="field">
+          <label for="pour-element">Pour element</label>
+          <input id="pour-element" name="element" type="text" required>
+        </div>
+        <div class="field">
+          <label for="pour-location">Pour location</label>
+          <input id="pour-location" name="location" type="text" required>
+        </div>
+        <div class="field">
+          <label for="pour-mix">Pour mix</label>
+          <input id="pour-mix" name="mix" type="text" required>
+        </div>
+        <div class="field">
+          <label for="pour-planned-date">Pour planned date</label>
+          <input id="pour-planned-date" name="planned_date" type="date" required>
+        </div>
+        <div class="field actions">
+          <button type="submit">Open pour</button>
+        </div>
+        <div class="error full" data-error-for="pour-form"></div>
+      </form>
+
+      <form id="pour-filter" class="form-grid filter-grid">
+        <div class="field">
+          <label for="filter-pour-reference">Filter reference</label>
+          <input id="filter-pour-reference" type="text">
+        </div>
+        <div class="field">
+          <label for="filter-pour-element">Filter element</label>
+          <input id="filter-pour-element" type="text">
+        </div>
+        <div class="field">
+          <label for="filter-pour-state">Filter state</label>
+          <select id="filter-pour-state">
+            <option value="">Any state</option>
+            <option value="planned">planned</option>
+            <option value="inspection_requested">inspection_requested</option>
+            <option value="inspection_passed">inspection_passed</option>
+            <option value="placed">placed</option>
+            <option value="curing">curing</option>
+            <option value="formwork_removed">formwork_removed</option>
+            <option value="closed">closed</option>
+            <option value="called_off">called_off</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-pour-from">Planned from</label>
+          <input id="filter-pour-from" type="date">
+        </div>
+        <div class="field">
+          <label for="filter-pour-to">Planned to</label>
+          <input id="filter-pour-to" type="date">
+        </div>
+        <div class="field actions">
+          <button type="submit">Filter pours</button>
+          <button type="button" id="clear-pour-filter" class="secondary">Clear filters</button>
+        </div>
+      </form>
+      <div id="pours-list" class="record-list"></div>
+    </section>
+
+    <section class="panel" id="section-inspections" data-roles="owner site_engineer inspector quality_manager">
+      <h2>Inspection requests</h2>
+      <form id="inspection-form" class="form-grid action-box" data-roles="owner site_engineer">
+        <div class="field">
+          <label for="inspection-pour">Raise inspection pour</label>
+          <select id="inspection-pour" name="pour_id" class="pour-select" required></select>
+        </div>
+        <div class="field">
+          <label for="inspection-element">Raise inspection element</label>
+          <input id="inspection-element" name="element" type="text" required>
+        </div>
+        <div class="field">
+          <label for="inspection-stage">Raise inspection stage</label>
+          <input id="inspection-stage" name="stage" type="text" required>
+        </div>
+        <div class="field actions">
+          <button type="submit">Raise inspection</button>
+        </div>
+        <div class="error full" data-error-for="inspection-form"></div>
+      </form>
+
+      <form id="inspection-filter" class="form-grid filter-grid">
+        <div class="field">
+          <label for="filter-inspection-pour">Inspection pour</label>
+          <select id="filter-inspection-pour" class="pour-select"><option value="">Any pour</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-inspection-element">Inspection element</label>
+          <input id="filter-inspection-element" type="text">
+        </div>
+        <div class="field">
+          <label for="filter-inspection-status">Inspection status</label>
+          <select id="filter-inspection-status">
+            <option value="">Any status</option>
+            <option value="open">open</option>
+            <option value="passed">passed</option>
+            <option value="refused">refused</option>
+            <option value="not_required">not_required</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-inspection-from">Raised from</label>
+          <input id="filter-inspection-from" type="date">
+        </div>
+        <div class="field">
+          <label for="filter-inspection-to">Raised to</label>
+          <input id="filter-inspection-to" type="date">
+        </div>
+        <div class="field actions">
+          <button type="submit">Filter inspections</button>
+          <button type="button" id="clear-inspection-filter" class="secondary">Clear filters</button>
+        </div>
+      </form>
+      <div id="inspections-list" class="record-list"></div>
+    </section>
+
+    <section class="panel" id="section-readings" data-roles="owner site_engineer inspector quality_manager">
+      <h2>Temperature readings</h2>
+      <form id="reading-form" class="form-grid action-box" data-roles="owner site_engineer">
+        <div class="field">
+          <label for="reading-pour">Reading pour</label>
+          <select id="reading-pour" class="pour-select" required></select>
+        </div>
+        <div class="field">
+          <label for="reading-taken-at">Taken at</label>
+          <input id="reading-taken-at" type="datetime-local" required>
+        </div>
+        <div class="field">
+          <label for="reading-point">Point in element</label>
+          <input id="reading-point" type="text" required>
+        </div>
+        <div class="field">
+          <label for="reading-concrete">Concrete temperature C</label>
+          <input id="reading-concrete" type="number" step="0.1" required>
+        </div>
+        <div class="field">
+          <label for="reading-ambient">Ambient temperature C</label>
+          <input id="reading-ambient" type="number" step="0.1" required>
+        </div>
+        <div class="field actions">
+          <button type="submit">Record reading</button>
+        </div>
+        <div class="error full" data-error-for="reading-form"></div>
+      </form>
+      <div class="field inline-field">
+        <label for="readings-pour">Readings for pour</label>
+        <select id="readings-pour" class="pour-select"></select>
+      </div>
+      <div id="readings-list" class="record-list"></div>
+    </section>
+
+    <section class="panel" id="section-removals" data-roles="owner site_engineer inspector quality_manager">
+      <h2>Formwork removal</h2>
+      <form id="removal-form" class="form-grid action-box" data-roles="owner site_engineer">
+        <div class="field">
+          <label for="removal-pour">Removal pour</label>
+          <select id="removal-pour" class="pour-select" required></select>
+        </div>
+        <div class="field">
+          <label for="removal-element">Removal element</label>
+          <input id="removal-element" type="text" required>
+        </div>
+        <div class="field">
+          <label for="removal-reason">Removal reason</label>
+          <input id="removal-reason" type="text" required>
+        </div>
+        <div class="field actions">
+          <button type="submit">Request removal</button>
+        </div>
+        <div class="error full" data-error-for="removal-form"></div>
+      </form>
+      <div class="field inline-field">
+        <label for="removals-pour">Removals for pour</label>
+        <select id="removals-pour" class="pour-select"></select>
+      </div>
+      <div id="removals-list" class="record-list"></div>
+    </section>
+
+    <section class="panel" id="section-cylinders" data-roles="owner site_engineer inspector quality_manager">
+      <h2>Cylinder tests</h2>
+      <form id="cylinder-set-form" class="form-grid action-box" data-roles="owner site_engineer">
+        <div class="field">
+          <label for="cylinder-pour">Cylinder pour</label>
+          <select id="cylinder-pour" class="pour-select" required></select>
+        </div>
+        <div class="field">
+          <label for="cylinder-count">Cylinder count</label>
+          <input id="cylinder-count" type="number" min="1" step="1" required>
+        </div>
+        <div class="field">
+          <label for="cylinder-cast-date">Cast date</label>
+          <input id="cylinder-cast-date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="cylinder-strength">Required strength MPa</label>
+          <input id="cylinder-strength" type="number" min="0" step="0.1" required>
+        </div>
+        <div class="field">
+          <label for="cylinder-age">Break age days</label>
+          <div class="row">
+            <input id="cylinder-age" type="number" min="1" step="1">
+            <button type="button" id="add-break-age" class="secondary">Add age</button>
+          </div>
+          <div id="break-ages-chips" class="chips"></div>
+        </div>
+        <div class="field actions">
+          <button type="submit">Cast cylinder set</button>
+        </div>
+        <div class="error full" data-error-for="cylinder-set-form"></div>
+      </form>
+      <div class="field inline-field">
+        <label for="cylinder-sets-pour">Cylinder sets for pour</label>
+        <select id="cylinder-sets-pour" class="pour-select"></select>
+      </div>
+      <div id="cylinder-sets-list" class="record-list"></div>
+    </section>
+
+    <section class="panel" id="section-ncrs" data-roles="owner site_engineer inspector quality_manager">
+      <h2>Non-conformances</h2>
+      <form id="ncr-form" class="form-grid action-box">
+        <div class="field">
+          <label for="ncr-pour">Non-conformance pour</label>
+          <select id="ncr-pour" class="pour-select" required></select>
+        </div>
+        <div class="field">
+          <label for="ncr-requirement">Non-conformance requirement</label>
+          <input id="ncr-requirement" type="text" required>
+        </div>
+        <div class="field">
+          <label for="ncr-kind">Non-conformance kind</label>
+          <select id="ncr-kind" required>
+            <option value="inspection">inspection</option>
+            <option value="strength">strength</option>
+            <option value="workmanship">workmanship</option>
+            <option value="other">other</option>
+          </select>
+        </div>
+        <div class="field actions">
+          <button type="submit">Raise non-conformance</button>
+        </div>
+        <div class="error full" data-error-for="ncr-form"></div>
+      </form>
+      <div class="field inline-field">
+        <label for="ncrs-pour">Non-conformances for pour</label>
+        <select id="ncrs-pour" class="pour-select"></select>
+      </div>
+      <div id="ncrs-list" class="record-list"></div>
+    </section>
+
+    <section class="panel" id="section-notifications">
+      <h2>Notifications</h2>
+      <form id="preferences-form" class="form-grid action-box">
+        <div class="field checkbox-field">
+          <label><input type="checkbox" id="pref-smtp"> Notify by smtp</label>
+          <label><input type="checkbox" id="pref-email"> Notify by email</label>
+          <label><input type="checkbox" id="pref-webhook"> Notify by webhook</label>
+          <label><input type="checkbox" id="pref-slack"> Notify by slack</label>
+        </div>
+        <div class="field actions">
+          <button type="submit">Save notification preferences</button>
+          <button type="button" id="send-open-btn" class="secondary">Retry open notices</button>
+          <button type="button" id="refresh-notices-btn" class="secondary">Refresh notices</button>
+        </div>
+        <div class="error full" data-error-for="preferences-form"></div>
+        <div class="status full" id="send-open-status"></div>
+      </form>
+      <form id="admin-notice-form" class="form-grid action-box" data-roles="owner">
+        <div class="field">
+          <label for="notice-recipient">Recipient</label>
+          <select id="notice-recipient" required></select>
+        </div>
+        <div class="field">
+          <label for="notice-kind">Notice kind</label>
+          <select id="notice-kind" required>
+            <option value="admin_message">admin_message</option>
+            <option value="inspection_refused">inspection_refused</option>
+            <option value="removal_waiting">removal_waiting</option>
+            <option value="break_below_strength">break_below_strength</option>
+            <option value="ncr_raised">ncr_raised</option>
+            <option value="ncr_closed">ncr_closed</option>
+            <option value="password_reset">password_reset</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="notice-subject">Subject</label>
+          <input id="notice-subject" type="text" required>
+        </div>
+        <div class="field">
+          <label for="notice-message">Message</label>
+          <input id="notice-message" type="text" required>
+        </div>
+        <div class="field actions">
+          <button type="submit">Send notice</button>
+        </div>
+        <div class="error full" data-error-for="admin-notice-form"></div>
+      </form>
+      <div id="notices-list" class="record-list"></div>
+    </section>
+
+    <section class="panel" id="section-users" data-roles="owner">
+      <h2>Users and customers</h2>
+      <form id="user-form" class="form-grid action-box">
+        <div class="field">
+          <label for="user-email">User email</label>
+          <input id="user-email" type="email" required>
+        </div>
+        <div class="field">
+          <label for="user-name">User name</label>
+          <input id="user-name" type="text" required>
+        </div>
+        <div class="field">
+          <label for="user-password">User password</label>
+          <input id="user-password" type="password" autocomplete="new-password" required>
+        </div>
+        <div class="field">
+          <label for="user-role">Role</label>
+          <select id="user-role" required>
+            <option value="site_engineer">site_engineer</option>
+            <option value="inspector">inspector</option>
+            <option value="quality_manager">quality_manager</option>
+            <option value="owner">owner</option>
+          </select>
+        </div>
+        <div class="field actions">
+          <button type="submit">Create user</button>
+        </div>
+        <div class="error full" data-error-for="user-form"></div>
+      </form>
+      <div id="users-list" class="record-list"></div>
+
+      <form id="customer-form" class="form-grid action-box">
+        <div class="field">
+          <label for="customer-name">Customer name</label>
+          <input id="customer-name" type="text" required>
+        </div>
+        <div class="field">
+          <label for="customer-admin-email">Administrator email</label>
+          <input id="customer-admin-email" type="email" required>
+        </div>
+        <div class="field">
+          <label for="customer-admin-name">Administrator name</label>
+          <input id="customer-admin-name" type="text" required>
+        </div>
+        <div class="field">
+          <label for="customer-admin-password">Administrator password</label>
+          <input id="customer-admin-password" type="password" autocomplete="new-password" required>
+        </div>
+        <div class="field actions">
+          <button type="submit">Open customer</button>
+        </div>
+        <div class="error full" data-error-for="customer-form"></div>
+      </form>
+    </section>
+
+    <section class="panel" id="section-account">
+      <h2>Account</h2>
+      <form id="change-password-form" class="form-grid action-box">
+        <div class="field">
+          <label for="change-current-password">Current password</label>
+          <input id="change-current-password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="field">
+          <label for="change-new-password">New password</label>
+          <input id="change-new-password" type="password" autocomplete="new-password" required>
+        </div>
+        <div class="field actions">
+          <button type="submit">Change password</button>
+        </div>
+        <div class="status full" data-status-for="change-password-form"></div>
+        <div class="error full" data-error-for="change-password-form"></div>
+      </form>
+    </section>
+
+    <section class="panel" id="section-ask">
+      <h2>Ask CON101</h2>
+      <form id="ask-form" class="form-grid action-box">
+        <div class="field full">
+          <label for="ask-question">Question</label>
+          <input id="ask-question" type="text" required>
+        </div>
+        <div class="field actions">
+          <button type="submit">Ask</button>
+        </div>
+        <div class="error full" data-error-for="ask-form"></div>
+      </form>
+      <div id="ask-answer" class="answer-box"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
