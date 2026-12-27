@@ -118,8 +118,27 @@
     if (refresh) localStorage.setItem("con101_refresh", refresh); else localStorage.removeItem("con101_refresh");
   }
 
+  function saveMe(me) {
+    if (me) {
+      try { localStorage.setItem("con101_me", JSON.stringify(me)); } catch (_e) { /* storage unavailable */ }
+    } else {
+      localStorage.removeItem("con101_me");
+    }
+  }
+
+  function storedMe() {
+    try {
+      const raw = localStorage.getItem("con101_me");
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed && parsed.user_id && parsed.role ? parsed : null;
+    } catch (_e) {
+      return null;
+    }
+  }
+
   function clearSession() {
     saveTokens(null, null);
+    saveMe(null);
     state.me = null;
     state.allPours = [];
     state.pours = [];
@@ -373,7 +392,7 @@
         if (stage === "inspection_passed") {
           actions.push(
             `<form class="action-box" data-action="placement" data-id="${id}">`
-            + `<div class="field"><label>Placed at</label><input name="placed_at" type="datetime-local" required></div>`
+            + `<div class="field"><label for="pour-placed-at-${id}">Placed at</label><input id="pour-placed-at-${id}" name="placed_at" type="datetime-local" required></div>`
             + `<div class="field actions"><button type="submit">Save placement</button></div></form>`
           );
         }
@@ -383,7 +402,7 @@
         if (PRE_PLACEMENT_STAGES.includes(stage)) {
           actions.push(
             `<form class="action-box" data-action="call-off" data-id="${id}">`
-            + `<div class="field"><label>Call-off reason</label><input name="reason" type="text" required></div>`
+            + `<div class="field"><label for="pour-call-off-reason-${id}">Call-off reason</label><input id="pour-call-off-reason-${id}" name="reason" type="text" required></div>`
             + `<div class="field actions"><button type="submit" class="danger">Call off pour</button></div></form>`
           );
         }
@@ -402,13 +421,13 @@
           actions.push(
             `<details class="action-box"><summary>Correct pour</summary>`
             + `<form data-action="correct-pour" data-id="${id}" class="stack">`
-            + `<label>Pour correction field</label><select name="field" required>`
+            + `<label for="pour-corr-field-${id}">Pour correction field</label><select id="pour-corr-field-${id}" name="field" required>`
             + `<option value="reference">reference</option><option value="element">element</option>`
             + `<option value="location">location</option><option value="mix">mix</option>`
             + `<option value="planned_date">planned_date</option><option value="placed_at">placed_at</option>`
             + `<option value="called_off_reason">called_off_reason</option></select>`
-            + `<label>Pour correction new value</label><input name="new_value" type="text" required>`
-            + `<label>Pour correction reason</label><input name="reason" type="text" required>`
+            + `<label for="pour-corr-new-${id}">Pour correction new value</label><input id="pour-corr-new-${id}" name="new_value" type="text" required>`
+            + `<label for="pour-corr-reason-${id}">Pour correction reason</label><input id="pour-corr-reason-${id}" name="reason" type="text" required>`
             + `<button type="submit">Save pour correction</button></form></details>`
           );
         }
@@ -443,16 +462,16 @@
       if (insp.status === "open" && hasRole(INSPECTION_DECIDERS)) {
         actions.push(
           `<form class="action-box" data-action="decide-inspection" data-id="${id}">`
-          + `<div class="field"><label>Inspection decision</label><select name="decision" required>`
+          + `<div class="field"><label for="insp-decision-${id}">Inspection decision</label><select id="insp-decision-${id}" name="decision" required>`
           + `<option value="passed">passed</option><option value="refused">refused</option></select></div>`
-          + `<div class="field"><label>Decision reason</label><input name="reason" type="text" required></div>`
+          + `<div class="field"><label for="insp-reason-${id}">Decision reason</label><input id="insp-reason-${id}" name="reason" type="text" required></div>`
           + `<div class="field actions"><button type="submit">Decide inspection</button></div></form>`
         );
       }
       if (insp.status === "passed" && insp.approval_valid && hasRole(INSPECTION_DECIDERS)) {
         actions.push(
           `<form class="action-box" data-action="take-back-inspection" data-id="${id}">`
-          + `<div class="field"><label>Take-back reason</label><input name="reason" type="text" required></div>`
+          + `<div class="field"><label for="insp-takeback-${id}">Take-back reason</label><input id="insp-takeback-${id}" name="reason" type="text" required></div>`
           + `<div class="field actions"><button type="submit" class="danger">Take back inspection</button></div></form>`
         );
       }
@@ -460,10 +479,10 @@
         actions.push(
           `<details class="action-box"><summary>Correct inspection</summary>`
           + `<form data-action="correct-inspection" data-id="${id}" class="stack">`
-          + `<label>Inspection correction field</label><select name="field" required>`
+          + `<label for="insp-corr-field-${id}">Inspection correction field</label><select id="insp-corr-field-${id}" name="field" required>`
           + `<option value="element">element</option><option value="stage">stage</option></select>`
-          + `<label>Inspection correction new value</label><input name="new_value" type="text" required>`
-          + `<label>Inspection correction reason</label><input name="reason" type="text" required>`
+          + `<label for="insp-corr-new-${id}">Inspection correction new value</label><input id="insp-corr-new-${id}" name="new_value" type="text" required>`
+          + `<label for="insp-corr-reason-${id}">Inspection correction reason</label><input id="insp-corr-reason-${id}" name="reason" type="text" required>`
           + `<button type="submit">Save inspection correction</button></form></details>`
         );
       }
@@ -471,8 +490,8 @@
         actions.push(
           `<details class="action-box"><summary>Raise NCR from inspection</summary>`
           + `<form data-action="raise-ncr-from-inspection" data-id="${id}" class="stack">`
-          + `<label>NCR requirement</label><input name="requirement" type="text" required>`
-          + `<label>NCR kind</label><select name="kind" required>`
+          + `<label for="insp-ncr-req-${id}">NCR requirement</label><input id="insp-ncr-req-${id}" name="requirement" type="text" required>`
+          + `<label for="insp-ncr-kind-${id}">NCR kind</label><select id="insp-ncr-kind-${id}" name="kind" required>`
           + `<option value="inspection">inspection</option><option value="strength">strength</option>`
           + `<option value="workmanship">workmanship</option><option value="other">other</option></select>`
           + `<button type="submit">Raise NCR from inspection</button></form></details>`
@@ -509,11 +528,11 @@
         actions.push(
           `<details class="action-box"><summary>Correct reading</summary>`
           + `<form data-action="correct-reading" data-id="${id}" class="stack">`
-          + `<label>Reading correction field</label><select name="field" required>`
+          + `<label for="reading-corr-field-${id}">Reading correction field</label><select id="reading-corr-field-${id}" name="field" required>`
           + `<option value="taken_at">taken_at</option><option value="point">point</option>`
           + `<option value="concrete_temp_c">concrete_temp_c</option><option value="ambient_temp_c">ambient_temp_c</option></select>`
-          + `<label>Reading correction new value</label><input name="new_value" type="text" required>`
-          + `<label>Reading correction reason</label><input name="reason" type="text" required>`
+          + `<label for="reading-corr-new-${id}">Reading correction new value</label><input id="reading-corr-new-${id}" name="new_value" type="text" required>`
+          + `<label for="reading-corr-reason-${id}">Reading correction reason</label><input id="reading-corr-reason-${id}" name="reason" type="text" required>`
           + `<button type="submit">Save reading correction</button></form></details>`
         );
       }
@@ -540,23 +559,23 @@
       if (removal.status === "pending" && hasRole(REMOVAL_DECIDERS)) {
         actions.push(
           `<form class="action-box" data-action="decide-removal" data-id="${id}" data-element="${esc(removal.element)}">`
-          + `<div class="field"><label>Removal decision</label><select name="decision" required>`
+          + `<div class="field"><label for="removal-decision-${id}">Removal decision</label><select id="removal-decision-${id}" name="decision" required>`
           + `<option value="approved">approved</option><option value="refused">refused</option></select></div>`
-          + `<div class="field"><label>Removal decision reason</label><input name="reason" type="text" required></div>`
+          + `<div class="field"><label for="removal-reason-${id}">Removal decision reason</label><input id="removal-reason-${id}" name="reason" type="text" required></div>`
           + `<div class="field actions"><button type="submit">Decide removal</button></div></form>`
         );
       }
       if (removal.status === "approved" && hasRole(REMOVAL_DECIDERS)) {
         actions.push(
           `<form class="action-box" data-action="take-back-removal" data-id="${id}">`
-          + `<div class="field"><label>Removal take-back reason</label><input name="reason" type="text" required></div>`
+          + `<div class="field"><label for="removal-takeback-${id}">Removal take-back reason</label><input id="removal-takeback-${id}" name="reason" type="text" required></div>`
           + `<div class="field actions"><button type="submit" class="danger">Take back removal</button></div></form>`
         );
       }
       if (removal.status === "approved" && pstage === "curing" && hasRole(ENGINEER_ROLES)) {
         actions.push(
           `<form class="action-box" data-action="complete-removal" data-id="${id}">`
-          + `<div class="field"><label>Removed at</label><input name="removed_at" type="datetime-local" required></div>`
+          + `<div class="field"><label for="removal-removed-at-${id}">Removed at</label><input id="removal-removed-at-${id}" name="removed_at" type="datetime-local" required></div>`
           + `<div class="field actions"><button type="submit">Complete removal</button></div></form>`
         );
       }
@@ -565,8 +584,8 @@
         actions.push(
           `<details class="action-box"><summary>Correct removal request</summary>`
           + `<form data-action="correct-removal" data-id="${id}" class="stack">`
-          + `<label>Removal correction new value</label><input name="new_value" type="text" required>`
-          + `<label>Removal correction reason</label><input name="reason" type="text" required>`
+          + `<label for="removal-corr-new-${id}">Removal correction new value</label><input id="removal-corr-new-${id}" name="new_value" type="text" required>`
+          + `<label for="removal-corr-reason-${id}">Removal correction reason</label><input id="removal-corr-reason-${id}" name="reason" type="text" required>`
           + `<button type="submit">Save removal correction</button></form></details>`
         );
       }
@@ -606,16 +625,16 @@
         actions.push(
           `<div class="action-box"><h3>Record break</h3>`
           + `<form data-action="record-break" data-id="${id}" class="stack">`
-          + `<label>Break cylinder</label><select name="cylinder_number" required>${options}</select>`
-          + `<label>Break strength MPa</label><input name="strength_mpa" type="number" step="0.1" min="0" required>`
-          + `<label>Break date</label><input name="break_date" type="date" required>`
+          + `<label for="cyl-break-cylinder-${id}">Break cylinder</label><select id="cyl-break-cylinder-${id}" name="cylinder_number" required>${options}</select>`
+          + `<label for="cyl-break-strength-${id}">Break strength MPa</label><input id="cyl-break-strength-${id}" name="strength_mpa" type="number" step="0.1" min="0" required>`
+          + `<label for="cyl-break-date-${id}">Break date</label><input id="cyl-break-date-${id}" name="break_date" type="date" required>`
           + `<button type="submit">Save break</button></form></div>`
         );
         actions.push(
           `<details class="action-box"><summary>Mark not tested</summary>`
           + `<form data-action="mark-not-tested" data-id="${id}" class="stack">`
-          + `<label>Not-tested cylinder</label><select name="cylinder_number" required>${options}</select>`
-          + `<label>Not tested reason</label><input name="reason" type="text" required>`
+          + `<label for="cyl-not-tested-${id}">Not-tested cylinder</label><select id="cyl-not-tested-${id}" name="cylinder_number" required>${options}</select>`
+          + `<label for="cyl-not-tested-reason-${id}">Not tested reason</label><input id="cyl-not-tested-reason-${id}" name="reason" type="text" required>`
           + `<button type="submit">Mark not tested</button></form></details>`
         );
       }
@@ -627,13 +646,13 @@
         actions.push(
           `<details class="action-box"><summary>Correct cylinder set</summary>`
           + `<form data-action="correct-set" data-id="${id}" class="stack">`
-          + `<label>Cylinder set correction field</label><select name="field" required>`
+          + `<label for="cyl-set-corr-field-${id}">Cylinder set correction field</label><select id="cyl-set-corr-field-${id}" name="field" required>`
           + `<option value="cylinder_count">cylinder_count</option><option value="cast_date">cast_date</option>`
           + `<option value="required_strength_mpa">required_strength_mpa</option><option value="break_ages_days">break_ages_days</option>`
           + `<option value="not_tested_reason">not_tested_reason</option></select>`
-          + `<label>Cylinder set correction new value</label><input name="new_value" type="text" required>`
-          + `<label>Correction cylinder (only for not_tested_reason)</label><select name="cylinder_number">${cylinderOptions}</select>`
-          + `<label>Cylinder set correction reason</label><input name="reason" type="text" required>`
+          + `<label for="cyl-set-corr-new-${id}">Cylinder set correction new value</label><input id="cyl-set-corr-new-${id}" name="new_value" type="text" required>`
+          + `<label for="cyl-set-corr-cylinder-${id}">Correction cylinder (only for not_tested_reason)</label><select id="cyl-set-corr-cylinder-${id}" name="cylinder_number">${cylinderOptions}</select>`
+          + `<label for="cyl-set-corr-reason-${id}">Cylinder set correction reason</label><input id="cyl-set-corr-reason-${id}" name="reason" type="text" required>`
           + `<button type="submit">Save cylinder set correction</button></form></details>`
         );
       }
@@ -650,8 +669,8 @@
           breakActions.push(
             `<details class="action-box"><summary>Raise NCR from break</summary>`
             + `<form data-action="raise-ncr-from-break" data-id="${bid}" class="stack">`
-            + `<label>Break NCR requirement</label><input name="requirement" type="text" required>`
-            + `<label>Break NCR kind</label><select name="kind" required>`
+            + `<label for="break-ncr-req-${bid}">Break NCR requirement</label><input id="break-ncr-req-${bid}" name="requirement" type="text" required>`
+            + `<label for="break-ncr-kind-${bid}">Break NCR kind</label><select id="break-ncr-kind-${bid}" name="kind" required>`
             + `<option value="strength">strength</option><option value="inspection">inspection</option>`
             + `<option value="workmanship">workmanship</option><option value="other">other</option></select>`
             + `<button type="submit">Raise NCR from break</button></form></details>`
@@ -661,10 +680,10 @@
           breakActions.push(
             `<details class="action-box"><summary>Correct break</summary>`
             + `<form data-action="correct-break" data-id="${bid}" class="stack">`
-            + `<label>Break correction field</label><select name="field" required>`
+            + `<label for="break-corr-field-${bid}">Break correction field</label><select id="break-corr-field-${bid}" name="field" required>`
             + `<option value="strength_mpa">strength_mpa</option><option value="break_date">break_date</option></select>`
-            + `<label>Break correction new value</label><input name="new_value" type="text" required>`
-            + `<label>Break correction reason</label><input name="reason" type="text" required>`
+            + `<label for="break-corr-new-${bid}">Break correction new value</label><input id="break-corr-new-${bid}" name="new_value" type="text" required>`
+            + `<label for="break-corr-reason-${bid}">Break correction reason</label><input id="break-corr-reason-${bid}" name="reason" type="text" required>`
             + `<button type="submit">Save break correction</button></form></details>`
           );
         }
@@ -701,7 +720,7 @@
         if (!ended) {
           actions.push(
             `<form class="action-box" data-action="upload-photo" data-id="${id}" enctype="multipart/form-data">`
-            + `<div class="field"><label>Upload photo</label><input name="photo" type="file" required></div>`
+            + `<div class="field"><label for="ncr-photo-${id}">Upload photo</label><input id="ncr-photo-${id}" name="photo" type="file" required></div>`
             + `<div class="field actions"><button type="submit">Upload photo</button></div></form>`
           );
         }
@@ -719,14 +738,14 @@
       if (["open", "reapproval_required"].includes(ncr.status) && hasRole([ROLE_OWNER, ROLE_QM])) {
         actions.push(
           `<form class="action-box" data-action="close-out" data-id="${id}">`
-          + `<div class="field"><label>Corrective action</label><input name="corrective_action" type="text" required></div>`
+          + `<div class="field"><label for="ncr-corrective-action-${id}">Corrective action</label><input id="ncr-corrective-action-${id}" name="corrective_action" type="text" required></div>`
           + `<div class="field actions"><button type="submit">Close out non-conformance</button></div></form>`
         );
       }
       if (ncr.status === "closed" && hasRole([ROLE_OWNER, ROLE_QM])) {
         actions.push(
           `<form class="action-box" data-action="take-back-closeout" data-id="${id}">`
-          + `<div class="field"><label>Close-out take-back reason</label><input name="reason" type="text" required></div>`
+          + `<div class="field"><label for="ncr-closeout-takeback-${id}">Close-out take-back reason</label><input id="ncr-closeout-takeback-${id}" name="reason" type="text" required></div>`
           + `<div class="field actions"><button type="submit" class="danger">Take back close-out</button></div></form>`
         );
       }
@@ -734,7 +753,7 @@
         actions.push(
           `<details class="action-box"><summary>Decide not a non-conformance</summary>`
           + `<form data-action="not-a-ncr" data-id="${id}" class="stack">`
-          + `<label>Not-a-non-conformance reason</label><input name="reason" type="text" required>`
+          + `<label for="ncr-not-a-ncr-reason-${id}">Not-a-non-conformance reason</label><input id="ncr-not-a-ncr-reason-${id}" name="reason" type="text" required>`
           + `<button type="submit" class="secondary">Not a non-conformance</button></form></details>`
         );
       }
@@ -743,11 +762,11 @@
         actions.push(
           `<div class="action-box"><h3>Correct non-conformance</h3>`
           + `<form data-action="correct-ncr" data-id="${id}" class="stack">`
-          + `<label>Non-conformance correction field</label><select name="field" required>`
+          + `<label for="ncr-corr-field-${id}">Non-conformance correction field</label><select id="ncr-corr-field-${id}" name="field" required>`
           + `<option value="requirement">requirement</option><option value="corrective_action">corrective_action</option>`
           + `<option value="kind">kind</option></select>`
-          + `<label>Non-conformance correction new value</label><input name="new_value" type="text" required>`
-          + `<label>Non-conformance correction reason</label><input name="reason" type="text" required>`
+          + `<label for="ncr-corr-new-${id}">Non-conformance correction new value</label><input id="ncr-corr-new-${id}" name="new_value" type="text" required>`
+          + `<label for="ncr-corr-reason-${id}">Non-conformance correction reason</label><input id="ncr-corr-reason-${id}" name="reason" type="text" required>`
           + `<button type="submit">Save non-conformance correction</button></form></div>`
         );
       }
@@ -793,7 +812,7 @@
         + `<div class="meta">Role: ${esc(user.role)} · User id: ${esc(user.user_id)}</div>`
         + `<div class="record-actions">`
         + `<form class="action-box" data-action="change-role" data-id="${id}">`
-        + `<div class="field"><label>Change role</label><select name="role" required>`
+        + `<div class="field"><label for="user-role-${id}">Change role</label><select id="user-role-${id}" name="role" required>`
         + `<option value="owner"${user.role === "owner" ? " selected" : ""}>owner</option>`
         + `<option value="site_engineer"${user.role === "site_engineer" ? " selected" : ""}>site_engineer</option>`
         + `<option value="inspector"${user.role === "inspector" ? " selected" : ""}>inspector</option>`
@@ -943,17 +962,22 @@
     }
   }
 
-  async function enterApp(me) {
+  function showSignedIn(me) {
     state.me = me;
     const authView = $("#auth-view");
     const appView = $("#app-view");
     if (authView) authView.hidden = true;
     if (appView) appView.hidden = false;
     const who = $("#who");
-    if (who) who.textContent = `${me.name} (${me.email}) — ${me.role}`;
+    if (who) who.textContent = `${me.name || me.email} (${me.email}) — ${me.role}`;
     const signOut = $("#sign-out-btn");
     if (signOut) signOut.hidden = false;
     applyRoleVisibility();
+  }
+
+  async function enterApp(me) {
+    showSignedIn(me);
+    saveMe(me);
     restoreFilters();
     renderPreferences();
     try {
@@ -969,6 +993,8 @@
 
   async function maybeResumeSession() {
     if (!state.accessToken && !state.refreshToken) return;
+    const cached = storedMe();
+    if (cached) showSignedIn(cached);
     try {
       const me = await api("/api/auth/me");
       await enterApp(me);
@@ -1138,11 +1164,21 @@
     try {
       if (id === "sign-in-form") {
         showErrorFor(id, "");
-        const data = await api("/api/auth/sign-in", { method: "POST", body: { email: values.email, password: values.password }, auth: false });
-        saveTokens(data.access_token, data.refresh_token);
-        const me = await api("/api/auth/me");
-        await enterApp(me);
-        form.reset();
+        const authView = $("#auth-view");
+        const appView = $("#app-view");
+        if (authView) authView.hidden = true;
+        if (appView) appView.hidden = false;
+        try {
+          const data = await api("/api/auth/sign-in", { method: "POST", body: { email: values.email, password: values.password }, auth: false });
+          saveTokens(data.access_token, data.refresh_token);
+          const me = await api("/api/auth/me");
+          await enterApp(me);
+          form.reset();
+        } catch (err) {
+          if (authView) authView.hidden = false;
+          if (appView) appView.hidden = true;
+          throw err;
+        }
       } else if (id === "forgot-form") {
         showErrorFor(id, "");
         showStatusFor(id, "");

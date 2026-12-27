@@ -65,8 +65,10 @@ def check() -> list[str]:
             problems.append("PUBLIC_BASE_URL must be a valid http:// or https:// address")
 
     platform_admin = _raw("PLATFORM_ADMIN_EMAIL")
-    if platform_admin and not _EMAIL.match(platform_admin.lower()):
-        problems.append("PLATFORM_ADMIN_EMAIL must be a valid e-mail address or empty")
+    if not platform_admin:
+        problems.append("PLATFORM_ADMIN_EMAIL must name the installation's first administrator e-mail")
+    elif not _EMAIL.match(platform_admin.lower()):
+        problems.append("PLATFORM_ADMIN_EMAIL must be a valid e-mail address")
 
     channel = _raw("NOTIFY_CHANNEL").lower() or "smtp"
     if channel not in policy.NOTIFICATION_CHANNELS:

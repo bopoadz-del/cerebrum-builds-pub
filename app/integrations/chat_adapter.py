@@ -4,24 +4,22 @@ from __future__ import annotations
 
 import concurrent.futures
 import json
-import os
 from typing import Any
 
 from factory_stamped.store_blocks import run
 
 from app.config import settings
-
-
-def _has_provider() -> bool:
-    return bool((os.getenv("KIMI_API_KEY") or os.getenv("MOONSHOT_API_KEY") or "").strip())
+from app.core.errors import unavailable
 
 
 def phrase(question: str, rows: list[dict[str, Any]], fallback: str) -> dict[str, Any]:
     """Call the chat block only with rows the product already fetched and allowed; never on an empty match."""
+    try:
+        timeout = max(0.1, float(settings.chat_timeout_seconds()))
+    except ValueError as exc:
+        raise unavailable(str(exc)) from exc
     if not rows:
         return {"text": fallback, "provider": "product"}
-    if not _has_provider():
-        return {"text": fallback, "provider": "own_wording"}
     context = json.dumps(rows, ensure_ascii=False, default=str)[:12000]
     system_prompt = (
         "You phrase an answer for CON101 using only the records supplied as context. "
@@ -29,7 +27,6 @@ def phrase(question: str, rows: list[dict[str, Any]], fallback: str) -> dict[str
         "for every fact you state. If the context is insufficient, say so plainly."
     )
     message = f"Question: {question}\n\nPermitted records (JSON):\n{context}\n\nDraft from the product:\n{fallback}"
-    timeout = max(0.1, float(settings.chat_timeout_seconds()))
 
     def call() -> dict[str, Any]:
         return run(

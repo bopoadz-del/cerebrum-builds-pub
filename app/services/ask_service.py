@@ -6,8 +6,10 @@ import json
 import re
 from typing import Any
 
+from app.config import settings
 from app.core import roles
 from app.core.auth import Principal, require_permission
+from app.core.errors import unavailable
 from app.db import repo
 from app.integrations import chat_adapter, formula_adapter
 from app.services import corrections_service
@@ -452,6 +454,10 @@ def _no_answer(question: str) -> dict[str, Any]:
 
 def ask(principal: Principal, question: str) -> dict[str, Any]:
     require_permission(principal, roles.ASK)
+    try:
+        settings.chat_timeout_seconds()
+    except ValueError as exc:
+        raise unavailable(str(exc)) from exc
     clean_question = repo.require_text(question, "question")
     repo.ensure_ready()
     data = _rows(principal)

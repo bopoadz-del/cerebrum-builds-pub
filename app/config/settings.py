@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import os
 from pathlib import Path
 from urllib.parse import quote
@@ -124,6 +125,8 @@ def chat_timeout_seconds() -> float:
         return 5.0
     try:
         number = float(value)
-    except ValueError:
-        return 5.0
-    return number if number > 0 else 5.0
+    except ValueError as exc:
+        raise ValueError(f"CHAT_TIMEOUT_SECONDS must be a positive number, not {value!r}") from exc
+    if not math.isfinite(number) or number <= 0:
+        raise ValueError(f"CHAT_TIMEOUT_SECONDS must be a positive number, not {value!r}")
+    return number

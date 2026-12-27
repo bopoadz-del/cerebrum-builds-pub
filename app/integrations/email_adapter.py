@@ -15,7 +15,13 @@ SUPPORTED_PROVIDERS = ("sendgrid", "ses", "smtp")
 
 def provider_selected() -> str | None:
     provider = settings.email_provider()
-    return provider if provider in SUPPORTED_PROVIDERS else None
+    if not provider:
+        return None
+    if provider not in SUPPORTED_PROVIDERS:
+        raise ValueError(
+            f"EMAIL_PROVIDER must be one of {', '.join(SUPPORTED_PROVIDERS)} when set, not {provider!r}"
+        )
+    return provider
 
 
 def _sync_environment() -> None:
@@ -23,6 +29,10 @@ def _sync_environment() -> None:
         "EMAIL_PROVIDER": settings.email_provider(),
         "SENDGRID_API_KEY": settings.sendgrid_api_key(),
         "AWS_REGION": settings.aws_region(),
+        "SMTP_HOST": settings.smtp_host(),
+        "SMTP_PORT": str(settings.smtp_port()),
+        "SMTP_USER": settings.smtp_user(),
+        "SMTP_PASS": settings.smtp_pass(),
         "DEFAULT_FROM_EMAIL": settings.default_from_email(),
     }
     for name, value in mapping.items():

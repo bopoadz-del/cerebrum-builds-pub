@@ -204,23 +204,23 @@
       <form id="reading-form" class="form-grid action-box" data-roles="owner site_engineer">
         <div class="field">
           <label for="reading-pour">Reading pour</label>
-          <select id="reading-pour" class="pour-select" required></select>
+          <select id="reading-pour" name="pour_id" class="pour-select" required></select>
         </div>
         <div class="field">
           <label for="reading-taken-at">Taken at</label>
-          <input id="reading-taken-at" type="datetime-local" required>
+          <input id="reading-taken-at" name="taken_at" type="datetime-local" required>
         </div>
         <div class="field">
           <label for="reading-point">Point in element</label>
-          <input id="reading-point" type="text" required>
+          <input id="reading-point" name="point" type="text" required>
         </div>
         <div class="field">
           <label for="reading-concrete">Concrete temperature C</label>
-          <input id="reading-concrete" type="number" step="0.1" required>
+          <input id="reading-concrete" name="concrete_temp_c" type="number" step="0.1" required>
         </div>
         <div class="field">
           <label for="reading-ambient">Ambient temperature C</label>
-          <input id="reading-ambient" type="number" step="0.1" required>
+          <input id="reading-ambient" name="ambient_temp_c" type="number" step="0.1" required>
         </div>
         <div class="field actions">
           <button type="submit">Record reading</button>
@@ -239,15 +239,15 @@
       <form id="removal-form" class="form-grid action-box" data-roles="owner site_engineer">
         <div class="field">
           <label for="removal-pour">Removal pour</label>
-          <select id="removal-pour" class="pour-select" required></select>
+          <select id="removal-pour" name="pour_id" class="pour-select" required></select>
         </div>
         <div class="field">
           <label for="removal-element">Removal element</label>
-          <input id="removal-element" type="text" required>
+          <input id="removal-element" name="element" type="text" required>
         </div>
         <div class="field">
           <label for="removal-reason">Removal reason</label>
-          <input id="removal-reason" type="text" required>
+          <input id="removal-reason" name="reason" type="text" required>
         </div>
         <div class="field actions">
           <button type="submit">Request removal</button>
@@ -266,19 +266,19 @@
       <form id="cylinder-set-form" class="form-grid action-box" data-roles="owner site_engineer">
         <div class="field">
           <label for="cylinder-pour">Cylinder pour</label>
-          <select id="cylinder-pour" class="pour-select" required></select>
+          <select id="cylinder-pour" name="pour_id" class="pour-select" required></select>
         </div>
         <div class="field">
           <label for="cylinder-count">Cylinder count</label>
-          <input id="cylinder-count" type="number" min="1" step="1" required>
+          <input id="cylinder-count" name="cylinder_count" type="number" min="1" step="1" required>
         </div>
         <div class="field">
           <label for="cylinder-cast-date">Cast date</label>
-          <input id="cylinder-cast-date" type="date" required>
+          <input id="cylinder-cast-date" name="cast_date" type="date" required>
         </div>
         <div class="field">
           <label for="cylinder-strength">Required strength MPa</label>
-          <input id="cylinder-strength" type="number" min="0" step="0.1" required>
+          <input id="cylinder-strength" name="required_strength_mpa" type="number" min="0" step="0.1" required>
         </div>
         <div class="field">
           <label for="cylinder-age">Break age days</label>
@@ -305,15 +305,15 @@
       <form id="ncr-form" class="form-grid action-box">
         <div class="field">
           <label for="ncr-pour">Non-conformance pour</label>
-          <select id="ncr-pour" class="pour-select" required></select>
+          <select id="ncr-pour" name="pour_id" class="pour-select" required></select>
         </div>
         <div class="field">
           <label for="ncr-requirement">Non-conformance requirement</label>
-          <input id="ncr-requirement" type="text" required>
+          <input id="ncr-requirement" name="requirement" type="text" required>
         </div>
         <div class="field">
           <label for="ncr-kind">Non-conformance kind</label>
-          <select id="ncr-kind" required>
+          <select id="ncr-kind" name="kind" required>
             <option value="inspection">inspection</option>
             <option value="strength">strength</option>
             <option value="workmanship">workmanship</option>
@@ -352,11 +352,11 @@
       <form id="admin-notice-form" class="form-grid action-box" data-roles="owner">
         <div class="field">
           <label for="notice-recipient">Recipient</label>
-          <select id="notice-recipient" required></select>
+          <select id="notice-recipient" name="recipient_id" required></select>
         </div>
         <div class="field">
           <label for="notice-kind">Notice kind</label>
-          <select id="notice-kind" required>
+          <select id="notice-kind" name="kind" required>
             <option value="admin_message">admin_message</option>
             <option value="inspection_refused">inspection_refused</option>
             <option value="removal_waiting">removal_waiting</option>
@@ -368,11 +368,11 @@
         </div>
         <div class="field">
           <label for="notice-subject">Subject</label>
-          <input id="notice-subject" type="text" required>
+          <input id="notice-subject" name="subject" type="text" required>
         </div>
         <div class="field">
           <label for="notice-message">Message</label>
-          <input id="notice-message" type="text" required>
+          <input id="notice-message" name="message" type="text" required>
         </div>
         <div class="field actions">
           <button type="submit">Send notice</button>
@@ -387,19 +387,19 @@
       <form id="user-form" class="form-grid action-box">
         <div class="field">
           <label for="user-email">User email</label>
-          <input id="user-email" type="email" required>
+          <input id="user-email" name="email" type="email" required>
         </div>
         <div class="field">
           <label for="user-name">User name</label>
-          <input id="user-name" type="text" required>
+          <input id="user-name" name="name" type="text" required>
         </div>
         <div class="field">
           <label for="user-password">User password</label>
-          <input id="user-password" type="password" autocomplete="new-password" required>
+          <input id="user-password" name="password" type="password" autocomplete="new-password" required>
         </div>
         <div class="field">
           <label for="user-role">Role</label>
-          <select id="user-role" required>
+          <select id="user-role" name="role" required>
             <option value="site_engineer">site_engineer</option>
             <option value="inspector">inspector</option>
             <option value="quality_manager">quality_manager</option>
@@ -416,19 +416,19 @@
       <form id="customer-form" class="form-grid action-box">
         <div class="field">
           <label for="customer-name">Customer name</label>
-          <input id="customer-name" type="text" required>
+          <input id="customer-name" name="name" type="text" required>
         </div>
         <div class="field">
           <label for="customer-admin-email">Administrator email</label>
-          <input id="customer-admin-email" type="email" required>
+          <input id="customer-admin-email" name="admin_email" type="email" required>
         </div>
         <div class="field">
           <label for="customer-admin-name">Administrator name</label>
-          <input id="customer-admin-name" type="text" required>
+          <input id="customer-admin-name" name="admin_name" type="text" required>
         </div>
         <div class="field">
           <label for="customer-admin-password">Administrator password</label>
-          <input id="customer-admin-password" type="password" autocomplete="new-password" required>
+          <input id="customer-admin-password" name="admin_password" type="password" autocomplete="new-password" required>
         </div>
         <div class="field actions">
           <button type="submit">Open customer</button>
@@ -442,11 +442,11 @@
       <form id="change-password-form" class="form-grid action-box">
         <div class="field">
           <label for="change-current-password">Current password</label>
-          <input id="change-current-password" type="password" autocomplete="current-password" required>
+          <input id="change-current-password" name="current_password" type="password" autocomplete="current-password" required>
         </div>
         <div class="field">
           <label for="change-new-password">New password</label>
-          <input id="change-new-password" type="password" autocomplete="new-password" required>
+          <input id="change-new-password" name="new_password" type="password" autocomplete="new-password" required>
         </div>
         <div class="field actions">
           <button type="submit">Change password</button>
@@ -461,7 +461,7 @@
       <form id="ask-form" class="form-grid action-box">
         <div class="field full">
           <label for="ask-question">Question</label>
-          <input id="ask-question" type="text" required>
+          <input id="ask-question" name="question" type="text" required>
         </div>
         <div class="field actions">
           <button type="submit">Ask</button>
@@ -471,6 +471,10 @@
       <div id="ask-answer" class="answer-box"></div>
     </section>
   </div>
+
+  <footer class="app-footer" id="no-outside-systems">
+    <p>CON101 connects to no outside system and no third-party connector. Its notices use only the mail transport this deployment configures, and no money changes hands.</p>
+  </footer>
 
   <div id="toast" class="toast" hidden></div>
   <script src="/static/app.js"></script>

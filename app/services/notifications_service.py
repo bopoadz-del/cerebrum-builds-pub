@@ -216,6 +216,18 @@ def list_my_notices(customer_id: str, user_id: str) -> dict[str, Any]:
             if delivery.get("failed_at") and failed_at is None:
                 failed_at = delivery.get("failed_at")
                 failed_reason = delivery.get("why")
+        state = notice.get("state")
+        receipt = notification_adapter.latest_receipt(customer_id, notice.get("notice_id") or "")
+        if receipt and notice.get("state") == "recorded":
+            state = receipt.get("new_value") or state
+            if state == "sent":
+                sent_at = receipt.get("changed_at")
+                failed_at = None
+                failed_reason = None
+            elif state == "failed":
+                failed_at = receipt.get("changed_at")
+                failed_reason = receipt.get("reason") or "the email provider did not take the message"
+                sent_at = None
         notices.append(
             {
                 "notice_id": notice.get("notice_id"),
@@ -224,7 +236,7 @@ def list_my_notices(customer_id: str, user_id: str) -> dict[str, Any]:
                 "subject": notice.get("subject"),
                 "message": notice.get("message"),
                 "raised_at": notice.get("raised_at"),
-                "state": notice.get("state"),
+                "state": state,
                 "read": bool(notice.get("read")),
                 "read_at": notice.get("read_at"),
                 "sent_at": sent_at,

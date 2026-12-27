@@ -33,7 +33,10 @@ def as_text(value: Any) -> str:
     if isinstance(value, date):
         return iso_date(value) or ""
     if isinstance(value, Decimal):
-        return format(value, "f")
+        text = format(value.normalize(), "f")
+        if "." in text:
+            text = text.rstrip("0").rstrip(".")
+        return text or "0"
     if isinstance(value, (dict, list, tuple)):
         return json.dumps(value, ensure_ascii=False, default=str)
     return str(value)

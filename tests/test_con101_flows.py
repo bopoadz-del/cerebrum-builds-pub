@@ -768,7 +768,7 @@ def test_r12_reading_duplicate_point_refused_and_correction_keeps_old(client):
         ),
         "reading correction",
     )
-    assert corrected["old_value"] == "18.5000" and corrected["new_value"] == "19.0000"
+    assert corrected["old_value"] == "18.5" and corrected["new_value"] == "19"
     after = ok(client.get(f"/api/pours/{built['pour_id']}/temperature-readings", headers=headers(admin["token"])))
     assert after["total"] == 1 and after["readings"][0]["concrete_temp_c"] == 19.0
     assert after["readings"][0]["history"]
@@ -1048,7 +1048,7 @@ def test_r20_break_once_correction_new_result_and_old_stops_counting(client):
     )
     assert corrected["replaced_break_id"] == original["break_id"]
     assert corrected["break_id"] != original["break_id"]
-    assert corrected["old_value"] == "35.0000" and corrected["new_value"] == "36.0000"
+    assert corrected["old_value"] == "35" and corrected["new_value"] == "36"
     assert corrected["changed_by"] == admin["user_id"]
     detail = ok(client.get(f"/api/cylinder-sets/{cy['cylinder_set_id']}", headers=headers(admin["token"])))
     assert len(detail["breaks"]) == 2
@@ -1057,7 +1057,7 @@ def test_r20_break_once_correction_new_result_and_old_stops_counting(client):
     assert by_id[corrected["break_id"]]["active"] is True
     assert by_id[corrected["break_id"]]["replaced_break_id"] == original["break_id"]
     history = [h for h in detail["history"] if h["action_type"] == "correction"]
-    assert history and history[-1]["old_value"] == "35.0000" and history[-1]["new_value"] == "36.0000"
+    assert history and history[-1]["old_value"] == "35" and history[-1]["new_value"] == "36"
     # Old replaced 35 no longer counts: requiring 35.5 leaves the active 36 above it, so no NCR is raised.
     re_evaluated = ok(
         client.post(
@@ -2249,7 +2249,7 @@ def test_corrections_unlocked_locked_roles_same_value_and_audit(client):
         ),
         "locked reading correction by QM",
     )
-    assert fixed_reading["old_value"] == "18.5000" and fixed_reading["new_value"] == "19.0000"
+    assert fixed_reading["old_value"] == "18.5" and fixed_reading["new_value"] == "19"
     readings_after = ok(client.get(f"/api/pours/{pour['pour_id']}/temperature-readings", headers=headers(engineer["token"])))
     assert readings_after["readings"][0]["concrete_temp_c"] == 19.0
 
@@ -2539,6 +2539,15 @@ def test_m5_m6_m7_static_files_and_ci_are_complete():
     bad_env["TIME_ZONE"] = "Mars/Olympus"
     bad = subprocess.run([sys.executable, "scripts/check_env.py"], cwd=str(root), env=bad_env, capture_output=True, text=True)
     assert bad.returncode != 0 and "AUTH_SECRET" in bad.stderr and "TIME_ZONE" in bad.stderr
+    # The deployment checker refuses an unset first-administrator e-mail, and invalid notify/chat settings.
+    no_admin_env = dict(env)
+    no_admin_env["PLATFORM_ADMIN_EMAIL"] = ""
+    no_admin_env["NOTIFY_CHANNEL"] = "carrier-pigeon"
+    no_admin_env["CHAT_TIMEOUT_SECONDS"] = "not-a-number"
+    no_admin = subprocess.run([sys.executable, "scripts/check_env.py"], cwd=str(root), env=no_admin_env, capture_output=True, text=True)
+    assert no_admin.returncode != 0
+    assert "PLATFORM_ADMIN_EMAIL" in no_admin.stderr
+    assert "NOTIFY_CHANNEL" in no_admin.stderr and "CHAT_TIMEOUT_SECONDS" in no_admin.stderr
     # clean the temporary validation folder
     try:
         (root / "tests" / "_check_env_tmp").rmdir()
@@ -2860,3 +2869,158 @@ def test_data_and_notices_persist_for_a_new_client(client, env):
         notices = ok(second_client.get("/api/notifications", headers=headers(admin["token"])))
         assert any(n["notice_id"] == notice["notice_id"] for n in notices["notices"])
         assert second_client.get("/api/health").status_code == 200
+
+
+def test_round2_numeric_correction_values_are_normalized(client):
+    admin = admin_session(client)
+    built = placed_pour(client, admin["token"], reference="P-R2-NUM")
+    reading = ok(
+        client.post(
+            f"/api/pours/{built['pour_id']}/temperature-readings",
+            headers=headers(admin["token"]),
+            json={
+                "taken_at": "2024-01-02T09:00:00+00:00",
+                "point": "North face",
+                "concrete_temp_c": 18.5,
+                "ambient_temp_c": 12.0,
+            },
+        ),
+        "reading for numeric normalization",
+    )
+    fixed = ok(
+        client.post(
+            f"/api/temperature-readings/{reading['reading_id']}/corrections",
+            headers=headers(admin["token"]),
+            json={"field": "concrete_temp_c", "new_value": "21.5", "reason": "Thermometer re-read"},
+        ),
+        "reading value correction",
+    )
+    assert fixed["old_value"] == "18.5" and fixed["new_value"] == "21.5"
+    readings = ok(client.get(f"/api/pours/{built['pour_id']}/temperature-readings", headers=headers(admin["token"])))
+    assert readings["readings"][0]["concrete_temp_c"] == 21.5
+    history = [h for h in readings["readings"][0]["history"] if h["field"] == "concrete_temp_c"]
+    assert history and history[-1]["old_value"] == "18.5" and history[-1]["new_value"] == "21.5"
+
+
+def test_round2_page_forms_have_names_and_no_outside_system_statement(client):
+    from html.parser import HTMLParser
+
+    root = Path(__file__).resolve().parents[1]
+    markup = (root / "app" / "templates" / "index.html").read_text(encoding="utf-8")
+
+    class FormNames(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.form = None
+            self.fields: dict[str, list[str]] = {}
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if tag == "form":
+                self.form = attrs.get("id")
+                self.fields.setdefault(self.form, [])
+            elif tag in ("input", "select", "textarea") and self.form:
+                if attrs.get("type") not in ("submit", "button"):
+                    self.fields[self.form].append(attrs.get("name") or "")
+
+        def handle_endtag(self, tag):
+            if tag == "form":
+                self.form = None
+
+    parser = FormNames()
+    parser.feed(markup)
+    expected = {
+        "pour-form": ["reference", "element", "location", "mix", "planned_date"],
+        "inspection-form": ["pour_id", "element", "stage"],
+        "reading-form": ["pour_id", "taken_at", "point", "concrete_temp_c", "ambient_temp_c"],
+        "removal-form": ["pour_id", "element", "reason"],
+        "cylinder-set-form": ["pour_id", "cylinder_count", "cast_date", "required_strength_mpa"],
+        "ncr-form": ["pour_id", "requirement", "kind"],
+        "admin-notice-form": ["recipient_id", "kind", "subject", "message"],
+        "user-form": ["email", "name", "password", "role"],
+        "customer-form": ["name", "admin_email", "admin_name", "admin_password"],
+        "change-password-form": ["current_password", "new_password"],
+        "ask-form": ["question"],
+    }
+    for form_id, names in expected.items():
+        assert form_id in parser.fields, f"missing form {form_id}"
+        for name in names:
+            assert name in parser.fields[form_id], f"{form_id} is missing a field named {name} for formObject()"
+
+    page = client.get("/")
+    assert page.status_code == 200
+    assert "no outside system" in page.text.lower()
+    readme = (root / "README.md").read_text(encoding="utf-8").lower()
+    assert "no outside system" in readme and "no third-party connector" in readme
+
+
+def test_round2_invalid_notify_channel_and_chat_timeout_are_refused(client, monkeypatch):
+    admin = admin_session(client)
+    monkeypatch.setenv("NOTIFY_CHANNEL", "carrier-pigeon")
+    bad_channel = client.post(
+        "/api/notifications/notify",
+        headers=headers(admin["token"]),
+        json={
+            "recipient_id": admin["user_id"],
+            "kind": "admin_message",
+            "subject": "Invalid channel",
+            "message": "Should be refused loudly naming NOTIFY_CHANNEL.",
+        },
+    )
+    refused(bad_channel, 503, contains="NOTIFY_CHANNEL", label="invalid NOTIFY_CHANNEL at run time")
+    monkeypatch.setenv("NOTIFY_CHANNEL", "smtp")
+
+    pour = create_pour(client, admin["token"], reference="P-R2-CHAT")
+    monkeypatch.setenv("CHAT_TIMEOUT_SECONDS", "forever")
+    bad_timeout = client.post(
+        "/api/ask",
+        headers=headers(admin["token"]),
+        json={"question": "What pours are recorded for this customer?"},
+    )
+    refused(bad_timeout, 503, contains="CHAT_TIMEOUT_SECONDS", label="invalid CHAT_TIMEOUT_SECONDS at run time")
+
+
+def test_round2_email_provider_selects_email_block_for_stored_notice(client, monkeypatch):
+    admin = admin_session(client)
+    monkeypatch.setenv("EMAIL_PROVIDER", "smtp")
+    client.smtp.clear()
+    notice = ok(
+        client.post(
+            "/api/notifications/notify",
+            headers=headers(admin["token"]),
+            json={
+                "recipient_id": admin["user_id"],
+                "kind": "admin_message",
+                "subject": "Provider path notice",
+                "message": "Delivered through the pulled email block because EMAIL_PROVIDER is set.",
+            },
+        ),
+        "notice delivered through selected email provider",
+    )
+    assert notice["channel"] == "smtp"
+    message = client.smtp.wait_for(
+        lambda m: "Provider path notice" in m["subject"] and ADMIN_EMAIL in m["rcpt_tos"]
+    )
+    assert message is not None, "EMAIL_PROVIDER=smtp notice was not delivered through the email block"
+    found = None
+    deadline = time.time() + 3
+    while time.time() < deadline:
+        listing = ok(client.get("/api/notifications", headers=headers(admin["token"])))
+        found = next((n for n in listing["notices"] if n["notice_id"] == notice["notice_id"]), None)
+        if found and found["state"] == "sent":
+            break
+        time.sleep(0.05)
+    assert found is not None and found["state"] == "sent" and found["sent_at"]
+
+    monkeypatch.setenv("EMAIL_PROVIDER", "pigeon-post")
+    invalid = client.post(
+        "/api/notifications/notify",
+        headers=headers(admin["token"]),
+        json={
+            "recipient_id": admin["user_id"],
+            "kind": "admin_message",
+            "subject": "Invalid provider",
+            "message": "Should be refused loudly naming EMAIL_PROVIDER.",
+        },
+    )
+    refused(invalid, 503, contains="EMAIL_PROVIDER", label="invalid EMAIL_PROVIDER at run time")

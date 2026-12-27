@@ -4,6 +4,10 @@ CON101 is a web platform a concrete contractor's site teams run their pours on: 
 
 > The three attached files the user asked us to follow exactly were not received with the message. The rules implemented here come from the six scopes stated in words (inspection requests, pours, temperatures, formwork removal, cylinder tests, non-conformances) and should be checked once those files are supplied.
 
+## No outside systems
+
+CON101 connects to no outside system and no third-party connector: there is no accounting, ERP, document-management, messaging or other external-system integration, and no data is exchanged with another product. Its only outbound message path is its own built-in e-mail notice, sent through the mail server this deployment configures; the other channel names in the notification module's fixed preference set are not connected to any service by the product. Chat answers are built from the product's own matched records and its own wording, with no external AI, document system or uploaded document used. No money changes hands in CON101.
+
 ## Deployment settings
 
 All settings are read lazily from the process environment on every call, never frozen at import.
@@ -15,14 +19,14 @@ All settings are read lazily from the process environment on every call, never f
 | `AUTH_SECRET` | **none; required** | Signing secret for access tokens and stored authenticator secrets. At least 32 characters and 8 distinct characters. There is no default. |
 | `TIME_ZONE` | `UTC` | IANA time zone the users are in; every "today"/future/day-count rule reads it through one place. |
 | `PUBLIC_BASE_URL` | required for reset links | The product's own public address. Password reset links are built from it, with the token in the URL fragment (`/#reset=<token>`) so it never reaches the server on page load. |
-| `PLATFORM_ADMIN_EMAIL` | empty | Names the installation's first administrator. Empty means no installation first administrator and bootstrap is refused. Set it to the e-mail that calls `POST /api/auth/register-first-admin` once; only that e-mail can do so. |
-| `NOTIFY_CHANNEL` | `smtp` | Channel used for notices: `smtp`, `email`, `webhook` or `slack`. User creation switches this channel on with the user's stored e-mail. |
+| `PLATFORM_ADMIN_EMAIL` | **required; no default** | Names the installation's first administrator. Set it to the e-mail that calls `POST /api/auth/register-first-admin` once; only that e-mail can do so. Empty leaves no installation first administrator and bootstrap is refused; `scripts/check_env.py` reports an empty value as an error so a deployer is told to set it. |
+| `NOTIFY_CHANNEL` | `smtp` | Channel used for notices: `smtp`, `email`, `webhook` or `slack`. An invalid value is refused with an error naming `NOTIFY_CHANNEL` (never silently defaulted). User creation switches this channel on with the user's stored e-mail. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `DEFAULT_FROM_EMAIL` | host empty, port 587, sender `con101@localhost` | SMTP transport used by the notification block's `smtp` channel. |
 | `SMTP_URL` | built from the SMTP names when unset | Explicit `smtp://`, `smtps://` or `smtp+starttls://` URL, optionally with `?from=`. |
-| `CHAT_TIMEOUT_SECONDS` | `5` | Upper bound on the optional chat model call; timeout or provider failure falls back to the product's own wording. |
-| `EMAIL_PROVIDER`, `SENDGRID_API_KEY`, `AWS_REGION` | unset | Optional; selects the pulled email block's own SendGrid/SES/SMTP sender instead of the notification block's SMTP path. |
+| `CHAT_TIMEOUT_SECONDS` | `5` | Upper bound on the optional chat model call; timeout or provider failure falls back to the product's own wording. An invalid value is refused with an error naming `CHAT_TIMEOUT_SECONDS` (never silently defaulted). |
+| `EMAIL_PROVIDER`, `SENDGRID_API_KEY`, `AWS_REGION` | unset | Optional mail-transport selection for the pulled email block's own sender instead of the notification block's SMTP path. When set, notices are delivered through the pulled email block and the delivery outcome is kept beside the notice; when unset, the notification block's SMTP path is used. An unknown `EMAIL_PROVIDER` is refused naming the setting. |
 
-`python scripts/check_env.py` validates the deployment settings. `scripts/deploy.sh` validates them, builds the image and runs it with `DATA_DIR` mounted and the provider settings passed through.
+`python scripts/check_env.py` validates the deployment settings, including a non-empty `PLATFORM_ADMIN_EMAIL`, a valid `TIME_ZONE`, `AUTH_SECRET`, `PUBLIC_BASE_URL`, coherent SMTP names, `NOTIFY_CHANNEL` and `CHAT_TIMEOUT_SECONDS`. `scripts/deploy.sh` validates them, builds the image and runs it with `DATA_DIR` mounted and the provider settings passed through.
 
 ## Run
 
@@ -92,7 +96,7 @@ python -m pytest -q
 
 ## Notifications
 
-- Notices are stored first by the pulled `notification` block, then sent in the background over the channel the person switched on (default from `NOTIFY_CHANNEL`), to the stored e-mail address held on the user record — never an address from a request.
+- Notices are stored first by the pulled `notification` block, then sent in the background over the channel the person switched on (default from `NOTIFY_CHANNEL`), to the stored e-mail address held on the user record — never an address from a request. When `EMAIL_PROVIDER` is set, the stored notice is delivered through the pulled `email` block's own sender instead, and its sent/failed outcome is kept beside the notice.
 - Open notices are retried by `POST /api/notifications/send-open`. A notice that may already be out is shown as unsure and is not sent twice.
 - Event notices are raised for an inspection refused, a removal request waiting, a break below required strength, a non-conformance raised or closed, and password resets; administrators may send a notice to a stored user id.
 - Every notice says in words what happened and what to do; reset links use `PUBLIC_BASE_URL` with the token in the fragment.
