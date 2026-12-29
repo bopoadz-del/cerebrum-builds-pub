@@ -1,0 +1,31 @@
+services:
+  con101:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_DIR: /data
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/app.db}
+      SITE_TIMEZONE: ${SITE_TIMEZONE:-UTC}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8000}
+      AUTH_SECRET: ${AUTH_SECRET}
+      FIRST_ADMIN_EMAIL: ${FIRST_ADMIN_EMAIL:-}
+      FIRST_ADMIN_SETUP_CODE: ${FIRST_ADMIN_SETUP_CODE:-}
+      AUDIT_SECRET: ${AUDIT_SECRET:-}
+      LOCAL_DRIVE_ROOT: ${LOCAL_DRIVE_ROOT:-/data}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-}
+      SENDGRID_API_KEY: ${SENDGRID_API_KEY:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      AWS_REGION: ${AWS_REGION:-}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-}
+      KIMI_API_KEY: ${KIMI_API_KEY:-}
+      MOONSHOT_API_KEY: ${MOONSHOT_API_KEY:-}
+    volumes:
+      - con101_data:/data
+    restart: unless-stopped
+
+volumes:
+  con101_data:

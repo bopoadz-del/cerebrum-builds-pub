@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+pydantic
+SQLAlchemy
+psycopg[binary]
+bcrypt
+cryptography
+python-multipart
+openpyxl
+python-docx
+PyMuPDF
+httpx
+aiohttp
+aiofiles
+boto3
+tzdata
+pytest
