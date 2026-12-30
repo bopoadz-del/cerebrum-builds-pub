@@ -44,6 +44,120 @@
     if (value === null || value === undefined || value === "") return "—";
     return esc(value) + (suffix ? " " + suffix : "");
   }
+  function personName(id) {
+    if (id === null || id === undefined || id === "") return "—";
+    const u = (state.users || []).find((x) => String(x.user_id) === String(id));
+    if (u) return u.name || u.email || "Team member";
+    return "Team member";
+  }
+
+  const CORRECTION_FIELDS = {
+    pour: [
+      ["reference", "Reference", "text"],
+      ["area_element", "Area or element", "text"],
+      ["planned_date", "Planned date", "date"],
+      ["mix_grade", "Mix grade", "text"],
+      ["expected_volume_m3", "Expected volume m3", "number"],
+      ["temp_min_c", "Temp min C", "number"],
+      ["temp_max_c", "Temp max C", "number"],
+      ["temp_exceed_minutes", "Temp exceed minutes", "number"],
+      ["curing_period_days", "Curing period days", "number"],
+      ["volume_placed_m3", "Volume placed m3", "number"],
+      ["placement_method", "Placement method", "text"],
+      ["docket_numbers", "Docket numbers", "text"],
+      ["placement_started_at", "Placement started at", "datetime-local"],
+      ["placement_ended_at", "Placement ended at", "datetime-local"],
+    ],
+    reading: [
+      ["taken_at", "Taken at", "datetime-local"],
+      ["position", "Position", "select:in the pour|at the face|in the shaded air"],
+      ["concrete_temp_c", "Concrete temperature C", "number"],
+      ["ambient_temp_c", "Ambient temperature C", "number"],
+    ],
+    test: [
+      ["load_kn", "Load kN", "number"],
+      ["diameter_mm", "Diameter mm", "number"],
+      ["specified_strength_mpa", "Specified strength MPa", "number"],
+      ["cast_date", "Cast date", "date"],
+      ["broken_on", "Broken on", "date"],
+      ["crushed_by", "Crushed by", "text"],
+      ["specimen_id", "Specimen ID", "text"],
+    ],
+    removal: [
+      ["part_name", "Part name", "text"],
+      ["removed_at", "Removed at", "datetime-local"],
+    ],
+    request: [
+      ["area_element", "Request area or element", "text"],
+      ["needed_at", "Needed at", "datetime-local"],
+      ["checks_description", "Checks to be made", "text"],
+      ["refusal_reason", "Refusal reason", "text"],
+    ],
+    ncr: [
+      ["description", "Non-conformance description", "text"],
+      ["location", "Non-conformance location", "text"],
+      ["found_at", "Found at", "datetime-local"],
+      ["prior_ncr_reference", "Prior NCR reference", "text"],
+      ["corrective_action", "Corrective action", "text"],
+      ["action_taken", "Action taken", "text"],
+      ["close_note", "Close note", "text"],
+      ["acceptance_reason", "Acceptance reason", "text"],
+    ],
+  };
+
+  function initialValue(type, raw) {
+    if (raw === null || raw === undefined) return "";
+    const text = String(raw);
+    if (type === "date") return text.slice(0, 10);
+    if (type === "datetime-local") {
+      const m = text.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+      return m ? m[1] + "T" + m[2] : text;
+    }
+    return text;
+  }
+
+  function correctionFormHtml(kind, record, endpoint, buttonLabel) {
+    const fields = CORRECTION_FIELDS[kind] || [];
+    const rows = fields.map(([name, label, type]) => {
+      const init = initialValue(type, record[name]);
+      if (type.indexOf("select:") === 0) {
+        const options = type.slice(7).split("|");
+        return `<label>${esc(label)} <select name="f_${esc(name)}" data-field="${esc(name)}" data-initial="${esc(init)}">${options.map((o) => `<option value="${esc(o)}" ${o === init ? "selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`;
+      }
+      const step = type === "number" ? ' step="any"' : "";
+      return `<label>${esc(label)} <input name="f_${esc(name)}" data-field="${esc(name)}" type="${esc(type)}"${step} value="${esc(init)}" data-initial="${esc(init)}"></label>`;
+    }).join("");
+    return `<form class="inline-form record-correction-form" data-kind="${esc(kind)}" data-endpoint="${esc(endpoint)}">
+      <div class="correction-grid">${rows}
+        <label>Correction reason <input name="reason" required></label>
+      </div>
+      <button type="submit">${esc(buttonLabel)}</button>
+      <span class="form-msg"></span>
+    </form>`;
+  }
+
+  function attachCorrectionForms(root, onDone) {
+    root.querySelectorAll(".record-correction-form").forEach((form) => {
+      form.onsubmit = async (ev) => {
+        ev.preventDefault();
+        const reason = (form.reason.value || "").trim();
+        if (!reason) { formMsg(form, "a reason is required", false); return; }
+        const inputs = Array.from(form.querySelectorAll("input[data-field], select[data-field]"));
+        const changed = inputs.filter((inp) => String(inp.value) !== String(inp.dataset.initial || ""));
+        if (!changed.length) { formMsg(form, "change the value you want to correct", false); return; }
+        try {
+          let last = null;
+          for (const inp of changed) {
+            last = await api("POST", form.dataset.endpoint, {
+              field: inp.dataset.field, new_value: String(inp.value), reason,
+            });
+          }
+          if (onDone) onDone(last);
+          renderView();
+        } catch (err) { formMsg(form, err.message, false); }
+      };
+    });
+  }
   function el(id) { return document.getElementById(id); }
   function toast(text) {
     const t = el("toast");
@@ -518,12 +632,12 @@
           <dt>Placement ended</dt><dd>${show(p.placement_ended_at)}</dd>
           <dt>Placement method</dt><dd>${show(p.placement_method)}</dd>
           <dt>Docket numbers</dt><dd>${show(p.docket_numbers)}</dd>
-          <dt>Placement by</dt><dd>${show(p.placement_by)}</dd>
-          <dt>Sign-off by</dt><dd>${show(p.signoff_by)}${p.signoff_lapsed ? ' <span class="warn-tag">sign-off lapsed</span>' : ""}</dd>
+          <dt>Placement by</dt><dd>${esc(personName(p.placement_by))}</dd>
+          <dt>Sign-off by</dt><dd>${esc(personName(p.signoff_by))}${p.signoff_lapsed ? ' <span class="warn-tag">sign-off lapsed</span>' : ""}</dd>
           <dt>Temperature limits</dt><dd>${p.temp_min_c === null && p.temp_max_c === null ? "none set (readings unjudged)" : `${show(p.temp_min_c)} to ${show(p.temp_max_c)} C`}</dd>
           <dt>Allowed excursion minutes</dt><dd>${show(p.temp_exceed_minutes)}</dd>
           <dt>Curing period days</dt><dd>${show(p.curing_period_days)}</dd>
-          <dt>Called off</dt><dd>${p.called_off_reason ? esc(p.called_off_reason) + " by " + esc(p.called_off_by || "") : "—"}</dd>
+          <dt>Called off</dt><dd>${p.called_off_reason ? esc(p.called_off_reason) + " by " + esc(personName(p.called_off_by)) : "—"}</dd>
           <dt>Open NCRs</dt><dd>${show(p.open_ncr_count)}</dd>
           <dt>Awaited tests</dt><dd>${show(p.awaited_test_count)}</dd>
         </dl>
@@ -597,7 +711,7 @@
             <article class="row-card">
               <div><strong>Request ${esc(r.request_id)}</strong> · ${esc(r.state)}${r.overdue ? ' <span class="warn-tag">overdue</span>' : ""}${r.closed ? ' <span class="closed-tag">closed</span>' : ""}</div>
               <div class="muted">${esc(r.area_element)} · needed ${show(r.needed_at)} · ${esc(r.checks_description)}</div>
-              <div class="muted">Raised ${show(r.requested_at)}${r.answered_by ? " · answered " + show(r.answered_at) + " by " + esc(r.answered_by) : ""}${r.refusal_reason ? " · refusal: " + esc(r.refusal_reason) : ""}${r.solo_actor ? " · solo actor" : ""}</div>
+              <div class="muted">Raised ${show(r.requested_at)}${r.answered_by ? " · answered " + show(r.answered_at) + " by " + esc(personName(r.answered_by)) : ""}${r.refusal_reason ? " · refusal: " + esc(r.refusal_reason) : ""}${r.solo_actor ? " · solo actor" : ""}</div>
             </article>`).join("") || `<p class="empty">No inspection requests yet.</p>`}
         </div>
       </section>
@@ -609,16 +723,7 @@
             <article class="row-card">
               <div><strong>${show(r.concrete_temp_c)} C concrete</strong> · ambient ${show(r.ambient_temp_c)} C · ${esc(r.position)} · ${show(r.taken_at)}</div>
               <div class="muted">State ${esc(r.state)} · ${r.judged ? (r.flagged ? '<span class="warn-tag">outside limits</span>' : 'within limits') : 'unjudged — no limits set'}${r.beyond_allowance ? ' <span class="warn-tag">beyond allowance</span>' : ""}</div>
-              ${(canEngineer || canQuality) ? `
-              <form class="inline-form correction-form" data-kind="reading" data-id="${esc(r.reading_id)}">
-                <label>Reading correction field
-                  <select name="field"><option value="concrete_temp_c">concrete_temp_c</option><option value="ambient_temp_c">ambient_temp_c</option><option value="taken_at">taken_at</option><option value="position">position</option></select>
-                </label>
-                <label>Reading correction value <input name="new_value" required></label>
-                <label>Reading correction reason <input name="reason" required></label>
-                <button type="submit">Correct reading</button>
-                <span class="form-msg"></span>
-              </form>` : ""}
+              ${(canEngineer || canQuality) ? correctionFormHtml("reading", r, "/temperature-readings/" + r.reading_id + "/corrections", "Correct reading") : ""}
             </article>`).join("") || `<p class="empty">No temperature readings recorded.</p>`}
         </div>
       </section>
@@ -660,16 +765,7 @@
                   <button type="submit">Write off test</button>
                   <span class="form-msg"></span>
                 </form>` : ""}
-              ${(canEngineer || canQuality) ? `
-                <form class="inline-form test-correction-form" data-id="${esc(t.test_id)}">
-                  <label>Test correction field
-                    <select name="field"><option value="load_kn">load_kn</option><option value="diameter_mm">diameter_mm</option><option value="specified_strength_mpa">specified_strength_mpa</option><option value="cast_date">cast_date</option><option value="broken_on">broken_on</option><option value="crushed_by">crushed_by</option><option value="specimen_id">specimen_id</option></select>
-                  </label>
-                  <label>Test correction value <input name="new_value" required></label>
-                  <label>Test correction reason <input name="reason" required></label>
-                  <button type="submit">Correct test</button>
-                  <span class="form-msg"></span>
-                </form>` : ""}
+              ${(canEngineer || canQuality) ? correctionFormHtml("test", t, "/cylinder-tests/" + t.test_id + "/corrections", "Correct test") : ""}
             </article>`).join("") || `<p class="empty">No cylinder tests cast.</p>`}
         </div>
       </section>
@@ -706,8 +802,8 @@
           ${parts.map((part) => `
             <article class="row-card">
               <div><strong>${esc(part.part_name)}</strong> · ${esc(part.state)}${part.removal_lapsed ? ' <span class="warn-tag">removal rests on lapsed clearance</span>' : ""}</div>
-              ${part.clearance ? `<div class="muted">Clearance ${esc(part.clearance.evidence_type)} by ${esc(part.clearance.given_by)} on ${show(part.clearance.given_at)} (${esc(part.clearance.state)})</div>` : ""}
-              ${part.removal ? `<div class="muted">Removed ${show(part.removal.removed_at)} · ${esc(part.removal.state)}${part.removal.lapsed ? " · lapsed" : ""}${part.removal.signed_off_by ? " · signed off by " + esc(part.removal.signed_off_by) : ""}</div>` : ""}
+              ${part.clearance ? `<div class="muted">Clearance ${esc(part.clearance.evidence_type)} by ${esc(personName(part.clearance.given_by))} on ${show(part.clearance.given_at)} (${esc(part.clearance.state)})</div>` : ""}
+              ${part.removal ? `<div class="muted">Removed ${show(part.removal.removed_at)} · ${esc(part.removal.state)}${part.removal.lapsed ? " · lapsed" : ""}${part.removal.signed_off_by ? " · signed off by " + esc(personName(part.removal.signed_off_by)) : ""}</div>` : ""}
               ${canClear && part.state === "waiting_for_clearance" && p.state === "placed" ? `
                 <form class="inline-form clearance-form" data-id="${esc(part.part_id)}">
                   <label>Clearance evidence type
@@ -734,16 +830,7 @@
                   <span class="form-msg"></span>
                 </form>` : ""}
               ${part.removal && part.removal.state === "removed" && !part.removal.lapsed && (isAdmin || (part.clearance && part.clearance.given_by === me.user_id)) ? `<button type="button" class="signoff-removal" data-id="${esc(part.removal.removal_id)}">Sign off removal</button><span class="form-msg inline-msg" data-removal-msg="${esc(part.removal.removal_id)}"></span>` : ""}
-              ${part.removal && (part.removal.state !== "signed_off" || canQuality) ? `
-              <form class="inline-form removal-correction-form" data-id="${esc(part.removal.removal_id)}">
-                <label>Removal correction field
-                  <select name="field"><option value="part_name">part_name</option><option value="removed_at">removed_at</option></select>
-                </label>
-                <label>Removal correction value <input name="new_value" required></label>
-                <label>Removal correction reason <input name="reason" required></label>
-                <button type="submit">Correct removal</button>
-                <span class="form-msg"></span>
-              </form>` : ""}
+              ${part.removal && (part.removal.state !== "signed_off" || canQuality) ? correctionFormHtml("removal", part.removal, "/formwork-removals/" + part.removal.removal_id + "/corrections", "Correct removal") : ""}
             </article>`).join("") || `<p class="empty">No formwork parts registered.</p>`}
         </div>
       </section>
@@ -763,16 +850,7 @@
       <section class="card">
         <h3>Correct pour</h3>
         ${closed ? `<p class="muted">This pour is closed. ${canCorrectClosed ? "As a quality engineer or administrator you may correct a value with a reason." : "Only a quality engineer or administrator may correct a closed pour."}</p>` : ""}
-        ${(!closed || canCorrectClosed) ? `
-        <form id="pour-correction-form" class="form-grid">
-          <label>Pour correction field
-            <select name="field">${["reference", "area_element", "planned_date", "mix_grade", "expected_volume_m3", "temp_min_c", "temp_max_c", "temp_exceed_minutes", "curing_period_days", "volume_placed_m3", "placement_method", "docket_numbers", "placement_started_at", "placement_ended_at"].map((f) => `<option value="${f}">${f}</option>`).join("")}</select>
-          </label>
-          <label>Pour correction value <input name="new_value" required></label>
-          <label>Pour correction reason <input name="reason" required></label>
-          <div class="form-actions"><button type="submit">Correct pour</button></div>
-          <div class="form-msg"></div>
-        </form>` : ""}
+        ${(!closed || canCorrectClosed) ? correctionFormHtml("pour", p, "/pours/" + p.pour_id + "/corrections", "Correct pour") : ""}
       </section>` : ""}
 
       ${canQuality ? `<section class="card"><button type="button" id="pour-history-btn">Show pour history</button><div id="pour-history"></div></section>` : ""}
@@ -868,17 +946,11 @@
       try { await api("POST", "/pours/" + p.pour_id + "/formwork-parts", { part_name: partForm.part_name.value.trim() }); renderView(); }
       catch (err) { formMsg(partForm, err.message, false); }
     };
-    const corr = el("pour-correction-form");
-    if (corr) corr.onsubmit = async (ev) => {
-      ev.preventDefault();
-      try {
-        const res = await api("POST", "/pours/" + p.pour_id + "/corrections", {
-          field: corr.field.value, new_value: corr.new_value.value, reason: corr.reason.value.trim(),
-        });
-        toast(res.signoff_lapsed ? "Corrected; sign-off is now lapsed." : "Pour corrected.");
-        renderView();
-      } catch (err) { formMsg(corr, err.message, false); }
-    };
+    attachCorrectionForms(app, (res) => {
+      if (res && res.signoff_lapsed) toast("Corrected; sign-off is now lapsed.");
+      else if (res && res.lapsed_clearance_ids && res.lapsed_clearance_ids.length) toast("Corrected; a clearance lapsed.");
+      else toast("Corrected.");
+    });
     const evForm = el("evidence-form");
     if (evForm) evForm.onsubmit = async (ev) => {
       ev.preventDefault();
@@ -895,18 +967,6 @@
     };
     await loadPourEvidence(p.reference);
 
-    // reading corrections
-    app.querySelectorAll(".correction-form").forEach((form) => {
-      form.onsubmit = async (ev) => {
-        ev.preventDefault();
-        try {
-          await api("POST", "/temperature-readings/" + form.dataset.id + "/corrections", {
-            field: form.field.value, new_value: form.new_value.value, reason: form.reason.value.trim(),
-          });
-          renderView();
-        } catch (err) { formMsg(form, err.message, false); }
-      };
-    });
     app.querySelectorAll(".break-form").forEach((form) => {
       form.onsubmit = async (ev) => {
         ev.preventDefault();
@@ -925,18 +985,6 @@
         ev.preventDefault();
         try {
           await api("POST", "/cylinder-tests/" + form.dataset.id + "/write-off", { reason: form.reason.value.trim() });
-          renderView();
-        } catch (err) { formMsg(form, err.message, false); }
-      };
-    });
-    app.querySelectorAll(".test-correction-form").forEach((form) => {
-      form.onsubmit = async (ev) => {
-        ev.preventDefault();
-        try {
-          const res = await api("POST", "/cylinder-tests/" + form.dataset.id + "/corrections", {
-            field: form.field.value, new_value: form.new_value.value, reason: form.reason.value.trim(),
-          });
-          toast(res.lapsed_clearance_ids && res.lapsed_clearance_ids.length ? "Corrected; a clearance lapsed." : "Test corrected.");
           renderView();
         } catch (err) { formMsg(form, err.message, false); }
       };
@@ -969,17 +1017,6 @@
           if (msg) { msg.textContent = err.message; msg.className = "form-msg inline-msg err"; }
           else toast(err.message);
         }
-      };
-    });
-    app.querySelectorAll(".removal-correction-form").forEach((form) => {
-      form.onsubmit = async (ev) => {
-        ev.preventDefault();
-        try {
-          await api("POST", "/formwork-removals/" + form.dataset.id + "/corrections", {
-            field: form.field.value, new_value: form.new_value.value, reason: form.reason.value.trim(),
-          });
-          renderView();
-        } catch (err) { formMsg(form, err.message, false); }
       };
     });
     const histBtn = el("pour-history-btn");
@@ -1056,7 +1093,7 @@
 
   function renderHistory(entries) {
     if (!entries || !entries.length) return `<p class="empty">No audit entries yet.</p>`;
-    return `<div class="list">${entries.map((e) => `<article class="row-card"><div><strong>${esc(e.action)}</strong> · by ${esc(e.principal_id || "")} · ${show(e.happened_at)}</div><div class="muted">${esc(jSON(e.details))}</div></article>`).join("")}</div>`;
+    return `<div class="list">${entries.map((e) => `<article class="row-card"><div><strong>${esc(e.action)}</strong> · by ${esc(personName(e.principal_id))} · ${show(e.happened_at)}</div><div class="muted">${esc(jSON(e.details))}</div></article>`).join("")}</div>`;
   }
   function jSON(v) { try { return JSON.stringify(v); } catch (e) { return String(v); } }
 
@@ -1111,16 +1148,7 @@
                   <button type="submit">Withdraw request</button>
                   <span class="form-msg"></span>
                 </form>` : ""}
-              ${r.state === "requested" || canDecidedCorrect ? `
-                <form class="inline-form request-correction-form" data-id="${esc(r.request_id)}">
-                  <label>Request correction field
-                    <select name="field"><option value="area_element">area_element</option><option value="needed_at">needed_at</option><option value="checks_description">checks_description</option><option value="refusal_reason">refusal_reason</option></select>
-                  </label>
-                  <label>Request correction value <input name="new_value" required></label>
-                  <label>Request correction reason <input name="reason" required></label>
-                  <button type="submit">Correct request</button>
-                  <span class="form-msg"></span>
-                </form>` : ""}
+              ${r.state === "requested" || canDecidedCorrect ? correctionFormHtml("request", r, "/inspection-requests/" + r.request_id + "/corrections", "Correct request") : ""}
               <form class="inline-form request-evidence-form" data-id="${esc(r.request_id)}" data-ref="${esc(r.pour_reference || "")}">
                 <label>Request evidence file <input name="file" type="file" required></label>
                 <label>Request evidence caption <input name="caption"></label>
@@ -1158,17 +1186,7 @@
         catch (err) { formMsg(form, err.message, false); }
       };
     });
-    app.querySelectorAll(".request-correction-form").forEach((form) => {
-      form.onsubmit = async (ev) => {
-        ev.preventDefault();
-        try {
-          await api("POST", "/inspection-requests/" + form.dataset.id + "/corrections", {
-            field: form.field.value, new_value: form.new_value.value, reason: form.reason.value.trim(),
-          });
-          renderView();
-        } catch (err) { formMsg(form, err.message, false); }
-      };
-    });
+    attachCorrectionForms(app, () => toast("Corrected."));
     app.querySelectorAll(".request-evidence-form").forEach((form) => {
       form.onsubmit = async (ev) => {
         ev.preventDefault();
@@ -1248,16 +1266,7 @@
                   <button type="submit">Write off test</button>
                   <span class="form-msg"></span>
                 </form>` : ""}
-              ${canCorr ? `
-                <form class="inline-form test-correction-form" data-id="${esc(t.test_id)}">
-                  <label>Test correction field
-                    <select name="field"><option value="load_kn">load_kn</option><option value="diameter_mm">diameter_mm</option><option value="specified_strength_mpa">specified_strength_mpa</option><option value="cast_date">cast_date</option><option value="broken_on">broken_on</option><option value="crushed_by">crushed_by</option><option value="specimen_id">specimen_id</option></select>
-                  </label>
-                  <label>Test correction value <input name="new_value" required></label>
-                  <label>Test correction reason <input name="reason" required></label>
-                  <button type="submit">Correct test</button>
-                  <span class="form-msg"></span>
-                </form>` : ""}
+              ${canCorr ? correctionFormHtml("test", t, "/cylinder-tests/" + t.test_id + "/corrections", "Correct test") : ""}
               <form class="inline-form test-evidence-form" data-id="${esc(t.test_id)}">
                 <label>Test evidence file <input name="file" type="file" required></label>
                 <label>Test evidence caption <input name="caption"></label>
@@ -1297,17 +1306,9 @@
         catch (err) { formMsg(form, err.message, false); }
       };
     });
-    app.querySelectorAll(".test-correction-form").forEach((form) => {
-      form.onsubmit = async (ev) => {
-        ev.preventDefault();
-        try {
-          const res = await api("POST", "/cylinder-tests/" + form.dataset.id + "/corrections", {
-            field: form.field.value, new_value: form.new_value.value, reason: form.reason.value.trim(),
-          });
-          toast(res.lapsed_clearance_ids && res.lapsed_clearance_ids.length ? "Corrected; a clearance lapsed." : "Test corrected.");
-          renderView();
-        } catch (err) { formMsg(form, err.message, false); }
-      };
+    attachCorrectionForms(app, (res) => {
+      if (res && res.lapsed_clearance_ids && res.lapsed_clearance_ids.length) toast("Corrected; a clearance lapsed.");
+      else toast("Test corrected.");
     });
     app.querySelectorAll(".test-evidence-form").forEach((form) => {
       form.onsubmit = async (ev) => {
@@ -1385,7 +1386,7 @@
             <article class="row-card ncr-card" data-ncr-id="${esc(n.ncr_id)}" data-ncr-ref="${esc(n.reference)}">
               <div><strong>${esc(n.reference)}</strong> · pour ${esc(n.pour_reference || "")} · ${esc(n.state)}${n.open ? ' <span class="warn-tag">open</span>' : ' <span class="closed-tag">closed</span>'}</div>
               <div class="muted">${esc(n.description)} · ${esc(n.location)} · found ${show(n.found_at)}${n.prior_ncr_reference ? " · prior " + esc(n.prior_ncr_reference) : ""}</div>
-              <div class="muted">${n.corrective_action ? "Action: " + esc(n.corrective_action) + " · " : ""}${n.action_taken ? "Taken: " + esc(n.action_taken) + " · " : ""}${n.closed_by ? "Closed by " + esc(n.closed_by) : ""}${n.accepted_by ? "Accepted by " + esc(n.accepted_by) + ": " + esc(n.acceptance_reason) : ""}</div>
+              <div class="muted">${n.corrective_action ? "Action: " + esc(n.corrective_action) + " · " : ""}${n.action_taken ? "Taken: " + esc(n.action_taken) + " · " : ""}${n.closed_by ? "Closed by " + esc(personName(n.closed_by)) : ""}${n.accepted_by ? "Accepted by " + esc(personName(n.accepted_by)) + ": " + esc(n.acceptance_reason) : ""}</div>
               ${n.state === "raised" && canAction ? `
                 <form class="inline-form action-form" data-id="${esc(n.ncr_id)}">
                   <label>Corrective action <input name="corrective_action" required></label>
@@ -1423,16 +1424,7 @@
                   <button type="submit">Accept non-conformance</button>
                   <span class="form-msg"></span>
                 </form>` : ""}` : ""}
-              ${(n.open || canClosedCorrect) ? `
-                <form class="inline-form ncr-correction-form" data-id="${esc(n.ncr_id)}">
-                  <label>Non-conformance correction field
-                    <select name="field">${["description", "location", "found_at", "prior_ncr_reference", "corrective_action", "action_taken", "close_note", "acceptance_reason"].map((f) => `<option value="${f}">${f}</option>`).join("")}</select>
-                  </label>
-                  <label>Non-conformance correction value <input name="new_value" required></label>
-                  <label>Non-conformance correction reason <input name="reason" required></label>
-                  <button type="submit">Correct non-conformance</button>
-                  <span class="form-msg"></span>
-                </form>` : ""}
+              ${(n.open || canClosedCorrect) ? correctionFormHtml("ncr", n, "/non-conformances/" + n.ncr_id + "/corrections", "Correct non-conformance") : ""}
               ${canAction ? `<button type="button" class="ncr-history" data-id="${esc(n.ncr_id)}">Show NCR history</button><div class="history-box" data-history="n${esc(n.ncr_id)}"></div>` : ""}
             </article>`).join("") || `<p class="empty">No non-conformances match.</p>`}
         </div>
@@ -1489,17 +1481,7 @@
         catch (err) { formMsg(form, err.message, false); }
       };
     });
-    app.querySelectorAll(".ncr-correction-form").forEach((form) => {
-      form.onsubmit = async (ev) => {
-        ev.preventDefault();
-        try {
-          await api("POST", "/non-conformances/" + form.dataset.id + "/corrections", {
-            field: form.field.value, new_value: form.new_value.value, reason: form.reason.value.trim(),
-          });
-          renderView();
-        } catch (err) { formMsg(form, err.message, false); }
-      };
-    });
+    attachCorrectionForms(app, () => toast("Corrected."));
     app.querySelectorAll(".ncr-history").forEach((btn) => {
       btn.onclick = async () => {
         try {
@@ -1703,6 +1685,10 @@
     const role = (state.me || {}).role || "";
     const isAdmin = role === "administrator";
     const me = state.me || {};
+    // Deciding roles are offered only to somebody who holds them.
+    const grantable = ["site_engineer", "site_supervisor", "administrator"];
+    if (role === "inspector") grantable.push("inspector");
+    if (role === "quality_engineer") grantable.push("quality_engineer");
     await loadUsers();
     await loadTeams();
     const app = el("app");
@@ -1733,7 +1719,7 @@
           <label>Person password <input name="password" type="password" minlength="12" required></label>
           <label>Person role
             <select name="role">
-              ${["site_engineer", "site_supervisor", "inspector", "quality_engineer", "administrator"].map((r) => `<option value="${r}">${r}</option>`).join("")}
+              ${grantable.map((r) => `<option value="${r}">${r}</option>`).join("")}
             </select>
           </label>
           <div class="form-actions"><button type="submit" class="primary">Create person</button></div>
@@ -1746,7 +1732,7 @@
               ${isAdmin ? `
                 <form class="inline-form role-form" data-id="${esc(u.user_id)}">
                   <label>New role
-                    <select name="role">${["site_engineer", "site_supervisor", "inspector", "quality_engineer", "administrator"].map((r) => `<option value="${r}" ${r === u.role ? "selected" : ""}>${r}</option>`).join("")}</select>
+                    <select name="role">${grantable.concat(u.role && grantable.indexOf(u.role) < 0 ? [u.role] : []).map((r) => `<option value="${r}" ${r === u.role ? "selected" : ""}>${r}</option>`).join("")}</select>
                   </label>
                   <button type="submit">Change role</button>
                   <span class="form-msg"></span>

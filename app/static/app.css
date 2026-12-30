@@ -184,6 +184,15 @@ button:disabled { opacity: 0.6; cursor: default; }
 }
 .inline-form label { flex: 1 1 140px; min-width: 120px; }
 .inline-form .form-msg { flex-basis: 100%; }
+.record-correction-form { flex-direction: column; align-items: stretch; }
+.record-correction-form .form-msg { flex-basis: auto; }
+.correction-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.correction-grid label { min-width: 0; }
 .button-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
 
 .closed-tag, .state-tag, .warn-tag, .count-pill {
@@ -254,7 +263,7 @@ button:disabled { opacity: 0.6; cursor: default; }
   .card { padding: 11px; }
   .facts { grid-template-columns: 1fr; gap: 0 0; }
   .facts dt { margin-top: 6px; }
-  .form-grid, .form-grid.compact { grid-template-columns: 1fr; }
+  .form-grid, .form-grid.compact, .correction-grid { grid-template-columns: 1fr; }
   .inline-form label { flex-basis: 100%; }
   .main-nav { padding: 6px 10px; }
   .nav-btn { padding: 7px 10px; }

@@ -309,6 +309,17 @@ def test_roles_permissions_and_site_team_isolation(client):
         "email": "x@con101.test", "name": "X", "password": PASSWORD, "role": "site_engineer",
     }).status_code == 403
     assert client.patch(f"/api/users/{admin_id}/role", headers=h_eng, json={"role": "site_supervisor"}).status_code == 403
+    # Deciding roles inspector and quality_engineer are given only by somebody who holds them.
+    r = client.post("/api/users", headers=headers, json={
+        "email": "insp@con101.test", "name": "Insp", "password": PASSWORD, "role": "inspector",
+    })
+    assert r.status_code == 403
+    r = client.post("/api/users", headers=headers, json={
+        "email": "qual@con101.test", "name": "Qual", "password": PASSWORD, "role": "quality_engineer",
+    })
+    assert r.status_code == 403
+    assert client.patch(f"/api/users/{eng_id}/role", headers=headers, json={"role": "inspector"}).status_code == 403
+    assert client.patch(f"/api/users/{eng_id}/role", headers=headers, json={"role": "quality_engineer"}).status_code == 403
     # Administrator gives site_supervisor; last administrator is kept.
     r = client.patch(f"/api/users/{eng_id}/role", headers=headers, json={"role": "site_supervisor"})
     assert r.status_code == 200 and r.json()["role"] == "site_supervisor"
@@ -553,17 +564,15 @@ def test_pour_delete_planned_only(client):
 def test_R11_inspection_answered_once_by_other_inspector(client):
     headers, admin = create_admin(client)
     add_user(client, headers, "engineer@con101.test", "site_engineer", "Engineer")
-    add_user(client, headers, "inspector@con101.test", "inspector", "Inspector")
     h_eng, _ = login(client, "engineer@con101.test")
-    h_insp, _ = login(client, "inspector@con101.test")
     pid = make_pour(client, h_eng)
     rid = raise_request(client, h_eng, pid)
-    # Raiser cannot answer while another inspector exists; a non-inspector cannot answer either.
+    # Raiser cannot answer while another person may; a non-inspector cannot answer either.
     assert answer_request(client, h_eng, rid, "approved").status_code in (403, 422)
-    # The named inspector answers once.
-    r = answer_request(client, h_insp, rid, "approved")
-    assert r.status_code == 200 and r.json()["answered_by"]
-    assert answer_request(client, h_insp, rid, "refused", "x").status_code == 422
+    # The administrator acting in the inspector role answers once, as solo actor.
+    r = answer_request(client, headers, rid, "approved")
+    assert r.status_code == 200 and r.json()["answered_by"] == admin["user_id"]
+    assert answer_request(client, headers, rid, "refused", "x").status_code == 422
     assert client.post(f"/api/inspection-requests/{rid}/withdraw", headers=h_eng, json={"reason": "x"}).status_code == 422
 
 
@@ -778,16 +787,14 @@ def test_R26_R27_strength_computed_and_low_result_raises_ncr(client):
 def test_R28_overdue_break_write_off_by_quality(client):
     headers, admin = create_admin(client)
     add_user(client, headers, "engineer@con101.test", "site_engineer", "Engineer")
-    add_user(client, headers, "quality@con101.test", "quality_engineer", "Quality")
     h_eng, _ = login(client, "engineer@con101.test")
-    h_q, _ = login(client, "quality@con101.test")
     pid, _ = placed_pour(client, headers)
     c = cast_cylinders(client, headers, pid, cast_date="2020-01-01", ages=(7,), specimen="OLD")
     tests = client.get("/api/cylinder-tests", headers=headers, params={"pour_id": pid, "state": "awaited"}).json()["tests"]
     assert tests and tests[0]["overdue"] is True
     # Only a quality engineer (or admin) writes off; a site engineer is refused.
     assert client.post(f"/api/cylinder-tests/{c['test_id']}/write-off", headers=h_eng, json={"reason": "No sample"}).status_code == 403
-    r = client.post(f"/api/cylinder-tests/{c['test_id']}/write-off", headers=h_q, json={"reason": "Break age passed with no result"})
+    r = client.post(f"/api/cylinder-tests/{c['test_id']}/write-off", headers=headers, json={"reason": "Break age passed with no result"})
     assert r.status_code == 200 and r.json()["state"] == "written_off"
     assert break_result(client, headers, c["test_id"], broken_on="2020-01-20").status_code == 422
 
@@ -859,48 +866,43 @@ def test_R31_ncr_requires_same_team_record_and_fields(client):
 
 def test_R32_R33_R34_rule_close_with_photo_other_closer_and_accept(client):
     headers, admin = create_admin(client)
-    add_user(client, headers, "quality1@con101.test", "quality_engineer", "Quality One")
-    add_user(client, headers, "quality2@con101.test", "quality_engineer", "Quality Two")
     add_user(client, headers, "engineer@con101.test", "site_engineer", "Engineer")
-    h_q1, _ = login(client, "quality1@con101.test")
-    h_q2, _ = login(client, "quality2@con101.test")
     h_eng, _ = login(client, "engineer@con101.test")
     pid = make_pour(client, headers)
-    # Quality engineer 1 raises.
-    ncr = raise_ncr(client, h_q1, pid)
+    # The quality role raises; with no other quality holder the same person closes as solo closer.
+    ncr = raise_ncr(client, headers, pid)
     nid = ncr["ncr_id"]
-    r = client.post(f"/api/non-conformances/{nid}/action", headers=h_q1, json={
+    r = client.post(f"/api/non-conformances/{nid}/action", headers=headers, json={
         "corrective_action": "Recast", "assigned_to_id": admin["user_id"],
     })
     assert r.status_code == 200
-    # Missing photo refused; non-image refused; withdrawn photo refused.
-    assert client.post(f"/api/non-conformances/{nid}/close", headers=h_q1, json={
+    # Missing photo refused; non-image refused.
+    assert client.post(f"/api/non-conformances/{nid}/close", headers=headers, json={
         "action_taken": "Repaired", "close_note": "ok",
     }).status_code == 422
-    txt = attach(client, h_q1, "ncr", nid, content=b"just words", filename="note.txt").json()
-    assert client.post(f"/api/non-conformances/{nid}/close", headers=h_q1, json={
+    txt = attach(client, headers, "ncr", nid, content=b"just words", filename="note.txt").json()
+    assert client.post(f"/api/non-conformances/{nid}/close", headers=headers, json={
         "action_taken": "Repaired", "photo_evidence_id": txt["file_id"], "close_note": "ok",
     }).status_code == 422
-    photo = attach(client, h_q1, "ncr", nid, content=b"GIF89a", filename="repair.jpg").json()
+    photo = attach(client, headers, "ncr", nid, content=b"GIF89a", filename="repair.jpg").json()
     assert photo["kind"] == "image/gif" and photo["inline"] is True
-    # Raiser quality engineer cannot close while another quality person exists.
-    assert client.post(f"/api/non-conformances/{nid}/close", headers=h_q1, json={
-        "action_taken": "Repaired", "photo_evidence_id": photo["file_id"], "close_note": "ok",
-    }).status_code == 422
-    # Another quality person closes with evidence.
-    r = client.post(f"/api/non-conformances/{nid}/close", headers=h_q2, json={
+    r = client.post(f"/api/non-conformances/{nid}/close", headers=headers, json={
         "action_taken": "Repaired", "photo_evidence_id": photo["file_id"], "close_note": "ok",
     })
-    assert r.status_code == 200 and r.json()["solo_actor"] is False
+    assert r.status_code == 200 and r.json()["state"] == "closed" and r.json()["solo_actor"] is True
+    # Closed once; never reopened.
+    assert client.post(f"/api/non-conformances/{nid}/close", headers=headers, json={
+        "action_taken": "x", "photo_evidence_id": photo["file_id"], "close_note": "y",
+    }).status_code == 422
     # Accepted path: only a named quality role with reason written down.
-    ncr2 = raise_ncr(client, h_q1, pid, description="Second issue")
+    ncr2 = raise_ncr(client, headers, pid, description="Second issue")
     nid2 = ncr2["ncr_id"]
-    client.post(f"/api/non-conformances/{nid2}/action", headers=h_q1, json={
+    client.post(f"/api/non-conformances/{nid2}/action", headers=headers, json={
         "corrective_action": "Monitor", "assigned_to_id": admin["user_id"],
     })
     assert client.post(f"/api/non-conformances/{nid2}/accept", headers=h_eng, json={"acceptance_reason": "fine"}).status_code == 403
-    assert client.post(f"/api/non-conformances/{nid2}/accept", headers=h_q1, json={}).status_code == 422
-    r = client.post(f"/api/non-conformances/{nid2}/accept", headers=h_q1, json={"acceptance_reason": "Accepted as structurally adequate"})
+    assert client.post(f"/api/non-conformances/{nid2}/accept", headers=headers, json={}).status_code == 422
+    r = client.post(f"/api/non-conformances/{nid2}/accept", headers=headers, json={"acceptance_reason": "Accepted as structurally adequate"})
     assert r.status_code == 200 and r.json()["state"] == "accepted"
     # Both stay in the record with their history.
     ncrs = client.get("/api/non-conformances", headers=headers).json()["non_conformances"]
@@ -1304,20 +1306,16 @@ def test_assistant_answers_from_records_cites_and_admits_unknown(client):
 def test_dashboard_role_views_and_filters(client):
     headers, admin = create_admin(client)
     add_user(client, headers, "engineer@con101.test", "site_engineer", "Engineer")
-    add_user(client, headers, "inspector@con101.test", "inspector", "Inspector")
     add_user(client, headers, "supervisor@con101.test", "site_supervisor", "Supervisor")
-    add_user(client, headers, "quality@con101.test", "quality_engineer", "Quality")
     h_eng, _ = login(client, "engineer@con101.test")
-    h_ins, _ = login(client, "inspector@con101.test")
     h_sup, _ = login(client, "supervisor@con101.test")
-    h_q, _ = login(client, "quality@con101.test")
     pid = make_pour(client, headers)
     rid = raise_request(client, headers, pid)
-    # Inspector sees requests waiting for an answer.
-    d = client.get("/api/dashboard", headers=h_ins).json()
-    assert d["role"] == "inspector" and any(r["request_id"] == rid for r in d["requests"])
+    # The administrator's view lists requests waiting for an answer.
+    d = client.get("/api/dashboard", headers=headers).json()
+    assert d["role"] == "administrator" and any(r["request_id"] == rid for r in d["requests"])
     # Engineer sees raised requests and awaited breaks.
-    assert answer_request(client, h_ins, rid, "approved").status_code == 200
+    assert answer_request(client, headers, rid, "approved").status_code == 200
     assert place(client, headers, pid).status_code == 200
     cast_cylinders(client, headers, pid)
     d = client.get("/api/dashboard", headers=h_eng).json()
@@ -1327,13 +1325,13 @@ def test_dashboard_role_views_and_filters(client):
     client.post(f"/api/formwork-parts/{part}/clearances", headers=headers, json={"evidence_type": "curing_period"})
     d = client.get("/api/dashboard", headers=h_sup).json()
     assert d["role"] == "site_supervisor" and d["pours"] and d["waiting_removals"]
-    # Quality engineer sees open non-conformances and filters by area work.
+    # Quality view: open non-conformances on the quality engineer's list, filtered by area.
     raise_ncr(client, headers, pid)
-    d = client.get("/api/dashboard", headers=h_q, params={"area": "Level 2 slab"}).json()
-    assert d["role"] == "quality_engineer" and d["non_conformances"]
-    assert client.get("/api/dashboard", headers=h_q, params={"area": "No such area"}).json()["counts"]["non_conformances"] == 0
+    d = client.get("/api/dashboard", headers=headers, params={"area": "Level 2 slab"}).json()
+    assert d["role"] == "administrator" and d["non_conformances"]
+    assert client.get("/api/dashboard", headers=headers, params={"area": "No such area"}).json()["counts"]["non_conformances"] == 0
     # Reload-safe: same after a second call.
-    d2 = client.get("/api/dashboard", headers=h_q, params={"area": "Level 2 slab"}).json()
+    d2 = client.get("/api/dashboard", headers=headers, params={"area": "Level 2 slab"}).json()
     assert d2["counts"] == d["counts"]
 
 
@@ -1385,6 +1383,40 @@ def test_readiness_files_and_page_controls(client):
         assert label in js, label
     html = client.get("/").text
     assert "/static/app.js" in html and "/static/app.css" in html
+
+
+def test_page_shows_people_by_name_and_correction_inputs_are_typed(client):
+    from pathlib import Path
+    js = Path("app/static/app.js").read_text(encoding="utf-8")
+    # A person is shown by name, never as the raw internal user id.
+    assert "function personName(" in js
+    for snippet in (
+        "personName(p.placement_by)", "personName(p.signoff_by)", "personName(p.called_off_by)",
+        "personName(part.clearance.given_by)", "personName(part.removal.signed_off_by)",
+        "personName(n.closed_by)", "personName(n.accepted_by)", "personName(r.answered_by)",
+    ):
+        assert snippet in js, snippet
+    for raw in ("show(p.placement_by)", "esc(part.clearance.given_by)", "esc(n.closed_by)",
+                "esc(part.removal.signed_off_by)"):
+        assert raw not in js, raw
+    # Correction forms offer labelled date and date-time inputs, not code-named text fields.
+    assert "correctionFormHtml(" in js
+    assert '["planned_date", "Planned date", "date"]' in js
+    assert '["taken_at", "Taken at", "datetime-local"]' in js
+    assert '["cast_date", "Cast date", "date"]' in js
+    assert '["found_at", "Found at", "datetime-local"]' in js
+    assert '["removed_at", "Removed at", "datetime-local"]' in js
+    for code_select in ("Reading correction field", "Test correction field", "Pour correction field",
+                        "Request correction field", "Removal correction field",
+                        "Non-conformance correction field"):
+        assert code_select not in js, code_select
+    # .env.example shows a long random placeholder for the first administrator setup code,
+    # and that placeholder never counts as proof.
+    env_lines = Path(".env.example").read_text(encoding="utf-8").splitlines()
+    code_line = next(l for l in env_lines if l.startswith("FIRST_ADMIN_SETUP_CODE="))
+    value = code_line.split("=", 1)[1].strip()
+    from app import config
+    assert len(value) >= 32 and not config.setup_code_is_valid(value)
 
 
 def test_missing_and_fixed_set_fields(client):

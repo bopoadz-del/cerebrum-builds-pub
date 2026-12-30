@@ -28,6 +28,8 @@ def create_user(body: dict[str, Any] = Body(...), ctx: Context = Depends(get_con
     role = require_text(body.get("role"), "role")
     if role not in ROLES:
         raise bad_value("role", f"must be one of {', '.join(ROLES)}")
+    if role in ("inspector", "quality_engineer") and ctx.role != role:
+        raise forbidden(f"the role {role} may be given only by somebody who holds it")
     password = records.check_password(body.get("password"), "password")
     db = dbmod.ensure_initialized()
     person = auth_adapter.register(email, password, name, role)
