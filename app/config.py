@@ -97,6 +97,37 @@ def timezone_name() -> str:
     return _env("SHOP_TIMEZONE") or DEFAULT_TIMEZONE
 
 
+def platform_country() -> str:
+    """PLATFORM_COUNTRY as declared, default AE."""
+    return _env("PLATFORM_COUNTRY") or DEFAULT_COUNTRY
+
+
+def platform_currency() -> str:
+    """PLATFORM_CURRENCY as declared, default AED."""
+    return _env("PLATFORM_CURRENCY") or DEFAULT_CURRENCY
+
+
+def platform_tax_rate() -> str:
+    """PLATFORM_TAX_RATE as declared, default 0.05 (5%)."""
+    return _env("PLATFORM_TAX_RATE") or DEFAULT_TAX_RATE
+
+
+def apply_platform_defaults() -> None:
+    """Put the stated defaults in the environment where the operator set nothing.
+
+    money_settings reads PLATFORM_COUNTRY, PLATFORM_CURRENCY and PLATFORM_TAX_RATE
+    from the environment and has no default of its own; the stated defaults of
+    this product live here and are applied only when a variable is unset or empty.
+    """
+    for name, reader in (
+        ("PLATFORM_COUNTRY", platform_country),
+        ("PLATFORM_CURRENCY", platform_currency),
+        ("PLATFORM_TAX_RATE", platform_tax_rate),
+    ):
+        if not _env(name):
+            os.environ[name] = reader()
+
+
 def public_url() -> str:
     return (_env("PLATFORM_PUBLIC_URL") or DEFAULT_PUBLIC_URL).rstrip("/")
 

@@ -51,7 +51,20 @@ def public_document(token: str, background_tasks: BackgroundTasks):
     now = clock.now_utc()
     if expires_at is not None and expires_at <= now:
         raise HTTPException(status_code=410, detail="this document link has expired; ask the shop for a new link")
-    document = db.one(database, "documents", {"shop_id": row["shop_id"], "document_id": row["document_id"]})
+    # The link points at the hire's document of that kind; a correction re-issues it,
+    # so the customer always reads the latest current version.
+    latest = database.read(
+        "documents",
+        {
+            "shop_id": row["shop_id"],
+            "hire_id": row.get("hire_id"),
+            "doc_type": row.get("doc_type") or "agreement",
+            "status": "current",
+        },
+        order="-id",
+        limit=1,
+    )
+    document = latest[0] if latest else db.one(database, "documents", {"shop_id": row["shop_id"], "document_id": row["document_id"]})
     if document is None:
         raise HTTPException(status_code=404, detail="document not found")
     found = files_store.retrieve_bytes(row["shop_id"], document["file_id"])

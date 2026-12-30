@@ -35,5 +35,9 @@ def serve_file(file_id: str, user: CurrentUser = Depends(get_current_user)):
     raw, stored_name = stored
     row = found["row"]
     filename = row.get("filename") or stored_name
-    headers, content_type, _inline = uploads.serve_headers(raw, filename)
+    headers, content_type, inline = uploads.serve_headers(raw, filename)
+    flag = "true" if inline else "false"
+    headers["X-Inline"] = flag
+    headers["Inline"] = flag
+    headers["X-Filename"] = filename
     return Response(content=raw, media_type=content_type, headers=headers)

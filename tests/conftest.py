@@ -1,9 +1,11 @@
-"""Test configuration: a fresh temporary DATA_DIR, required secrets, the
-documented defaults, test setup codes matching the route samples and an
-in-process test client; no server is started."""
+"""Test configuration: a fresh temporary DATA_DIR, generated secrets, the
+documented defaults, generated setup codes and passwords and an in-process
+test client; no server is started and no real code or secret is written in
+these files."""
 
 from __future__ import annotations
 
+import secrets
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -14,11 +16,16 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-SETUP_CODE = "open-code-7f3a9c1d2e"
+SETUP_CODE = secrets.token_urlsafe(18)
 ADMIN_EMAIL = "platform.admin@example.com"
-ADMIN_CODE = "admin-setup-code-9b7c41"
-MANAGER_PASSWORD = "ManagerPass!2026"
-STAFF_PASSWORD = "StaffPass!2026"
+ADMIN_CODE = secrets.token_urlsafe(18)
+ADMIN_PASSWORD = secrets.token_urlsafe(18)
+MANAGER_PASSWORD = secrets.token_urlsafe(18)
+STAFF_PASSWORD = secrets.token_urlsafe(18)
+NEW_MANAGER_PASSWORD = secrets.token_urlsafe(18)
+RESET_PASSWORD = secrets.token_urlsafe(18)
+ANOTHER_PASSWORD = secrets.token_urlsafe(18)
+WRONG_PASSWORD = secrets.token_urlsafe(18)
 
 
 def auth(token: str) -> dict:
@@ -30,8 +37,8 @@ def env(tmp_path, monkeypatch):
     data_dir = tmp_path / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
     monkeypatch.setenv("DATA_DIR", str(data_dir))
-    monkeypatch.setenv("AUTH_SECRET", "unit-test-auth-secret-0123456789-abcdefgh")
-    monkeypatch.setenv("AUDIT_SECRET", "unit-test-audit-secret-0123456789-abcdefgh")
+    monkeypatch.setenv("AUTH_SECRET", secrets.token_urlsafe(32))
+    monkeypatch.setenv("AUDIT_SECRET", secrets.token_urlsafe(32))
     monkeypatch.setenv("PLATFORM_COUNTRY", "AE")
     monkeypatch.setenv("PLATFORM_CURRENCY", "AED")
     monkeypatch.setenv("PLATFORM_TAX_RATE", "0.05")

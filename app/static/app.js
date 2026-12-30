@@ -204,7 +204,7 @@ async function refreshAll() {
     if (has('customers.read')) jobs.customers = api('GET', '/api/customers');
     if (has('bookings.manage')) jobs.bookings = api('GET', '/api/bookings');
     if (has('hires.read')) jobs.hires = api('GET', '/api/hires');
-    if (has('staff.manage')) jobs.staff = api('GET', '/api/staff');
+    if (state.me.shop_id) jobs.staff = api('GET', '/api/staff');
     const keys = Object.keys(jobs);
     const values = await Promise.all(keys.map(k => jobs[k]));
     keys.forEach((k, i) => { state.data[k] = values[i]; });
@@ -359,7 +359,7 @@ function renderCustomers() {
   const detail = state.detail.customer;
   let detailHtml = '';
   if (detail) {
-    const photos = (detail.id_photos || []).map(p => `<li>${esc(p.filename)} — kind ${esc(p.kind)} — ${p.is_image ? 'image (shown inline when opened)' : 'not an image (downloaded with nosniff)'} — by ${esc(p.uploaded_by)} at ${esc(p.uploaded_at)} <button type="button" class="small secondary" data-action="open-file" data-file-id="${esc(p.file_id)}">Open file</button></li>`).join('') || '<li>No ID photo on file.</li>';
+    const photos = (detail.id_photos || []).map(p => `<li>${esc(p.filename)} — kind ${esc(p.kind)} — ${p.is_image ? 'image (shown inline when opened)' : 'not an image (downloaded with nosniff)'} — by ${esc(personName(p.uploaded_by))} at ${esc(p.uploaded_at)} <button type="button" class="small secondary" data-action="open-file" data-file-id="${esc(p.file_id)}">Open file</button></li>`).join('') || '<li>No ID photo on file.</li>';
     detailHtml = `
     <div class="panel">
       <h3>${esc(detail.name)} — ${tag(detail.status)}</h3>
@@ -424,7 +424,7 @@ function renderTools() {
   let detailHtml = '';
   if (chosen) {
     const repairs = (state.detail.repairs && state.detail.repairs.repairs) || [];
-    const repairRows = repairs.map(r => `<li>Repair ${esc(r.repair_id)} — in ${esc(r.in_date)} — out ${esc(r.out_date || '—')} — ${tag(r.status)} — ${esc(r.reason)} ${r.note ? '— ' + esc(r.note) : ''}</li>`).join('') || '<li>No repairs on record.</li>';
+    const repairRows = repairs.map((r, i) => `<li>Repair ${i + 1} — in ${esc(r.in_date)} — out ${esc(r.out_date || '—')} — ${tag(r.status)} — ${esc(r.reason)} ${r.note ? '— ' + esc(r.note) : ''}</li>`).join('') || '<li>No repairs on record.</li>';
     const openRepairs = repairs.filter(r => r.status === 'open');
     let actions = '';
     if (has('prices.manage')) {
@@ -510,11 +510,25 @@ function renderTools() {
 
 function customerName(id) {
   const c = ((state.data.customers && state.data.customers.customers) || []).find(x => x.customer_id === id);
-  return c ? c.name : id;
+  return c ? c.name : 'unknown customer';
 }
 function toolNumber(id) {
   const t = ((state.data.tools && state.data.tools.tools) || []).find(x => x.tool_id === id);
-  return t ? t.number : id;
+  return t ? t.number : 'unknown tool';
+}
+function personName(userId) {
+  if (!userId) return '—';
+  const list = (state.data.staff && state.data.staff.staff) || [];
+  const hit = list.find(s => s.user_id === userId);
+  if (hit) return hit.name || hit.email || 'a staff member';
+  if (state.me && state.me.user_id === userId) return state.me.name || state.me.email || 'a staff member';
+  return 'a former staff member';
+}
+function hireReference(hireId) {
+  if (!hireId) return '—';
+  const list = (state.data.hires && state.data.hires.hires) || [];
+  const hit = list.find(h => h.hire_id === hireId);
+  return hit ? hit.reference : '—';
 }
 
 function renderBookings() {
@@ -567,7 +581,7 @@ function renderBookings() {
     }
     detailHtml = `<div class="panel">
       <h3>Booking ${esc(chosen.reference)} — ${tag(chosen.status)}</h3>
-      ${figuresBlock([['Customer', customerName(chosen.customer_id)], ['Tool', toolNumber(chosen.tool_id)], ['From', chosen.from_date], ['To', chosen.to_date], ['Daily price', chosen.daily_price], ['Deposit due', chosen.deposit_due], ['Deposit taken', chosen.deposit_taken_amount || 'not yet'], ['Hire', chosen.hire_id || '—']])}
+      ${figuresBlock([['Customer', customerName(chosen.customer_id)], ['Tool', toolNumber(chosen.tool_id)], ['From', chosen.from_date], ['To', chosen.to_date], ['Daily price', chosen.daily_price], ['Deposit due', chosen.deposit_due], ['Deposit taken', chosen.deposit_taken_amount || 'not yet'], ['Hire', hireReference(chosen.hire_id)]])}
       ${chosen.block_reason ? `<div class="blocked">Cannot hand out now: ${esc(chosen.block_reason)}</div>` : ''}
       ${actions.join('')}${handOutHtml}
     </div>`;
@@ -699,7 +713,7 @@ function renderHires() {
           ${d.self_approved ? ' — approved by the same person (one-manager shop)' : ''}
           ${d.refuse_reason ? ' — refused: ' + esc(d.refuse_reason) : ''}
           <details><summary>Versions and photos</summary>
-            <ul>${(d.versions || []).map(v => `<li>v${esc(v.version)}: ${esc(v.cost_aed)} — ${tag(v.status)} — by ${esc(v.created_by)} at ${esc(v.created_at)} ${v.self_approved ? '(one and the same person)' : ''}</li>`).join('')}</ul>
+            <ul>${(d.versions || []).map(v => `<li>v${esc(v.version)}: ${esc(v.cost_aed)} — ${tag(v.status)} — by ${esc(personName(v.created_by))} at ${esc(v.created_at)} ${v.self_approved ? '(one and the same person)' : ''}</li>`).join('')}</ul>
             <ul>${(d.photos || []).map(p => `<li>${esc(p.filename)} (${esc(p.kind)}) ${p.note ? '— ' + esc(p.note) : ''} <button type="button" class="small secondary" data-action="open-file" data-file-id="${esc(p.file_id)}">Open damage photo</button></li>`).join('')}</ul>
           </details>
         </li>`).join('');
@@ -748,7 +762,7 @@ function renderHires() {
     }
 
     if (waivers.length) {
-      parts.push(`<h3>Waiver requests</h3><ul class="rows">${waivers.map(w => `<li>${esc(w.waived_amount)} ${esc(w.currency)} — ${tag(w.status)} — reason: ${esc(w.reason)} — requested by ${esc(w.requested_by)} ${w.applied_amount ? '— applied ' + esc(w.applied_amount) : ''} ${w.self_approved ? '— approved by the same person (one-manager shop)' : ''} ${w.refuse_reason ? '— refused: ' + esc(w.refuse_reason) : ''}</li>`).join('')}</ul>`);
+      parts.push(`<h3>Waiver requests</h3><ul class="rows">${waivers.map(w => `<li>${esc(w.waived_amount)} ${esc(w.currency)} — ${tag(w.status)} — reason: ${esc(w.reason)} — requested by ${esc(personName(w.requested_by))} ${w.applied_amount ? '— applied ' + esc(w.applied_amount) : ''} ${w.self_approved ? '— approved by the same person (one-manager shop)' : ''} ${w.refuse_reason ? '— refused: ' + esc(w.refuse_reason) : ''}</li>`).join('')}</ul>`);
       const pendingWaivers = waivers.filter(w => w.status === 'pending');
       if (canApprove && pendingWaivers.length) {
         parts.push(`<label for="pick-waiver">Select waiver</label><select id="pick-waiver" data-picker="waiver">${options(pendingWaivers, 'waiver_id', w => `${w.waived_amount} — ${w.reason}`, state.selected.waiver)}</select>`);
@@ -783,7 +797,8 @@ function renderHires() {
       parts.push(`<form data-action="owed-payment"><h3>Record owed payment</h3>
         ${fieldHtml('Owed payment amount', 'amount', 'type="text" inputmode="decimal" required')}
         ${fieldHtml('Owed payment note', 'note', 'type="text"')}
-        <button type="submit">Record owed payment</button><div class="notice"></div></form>`);
+        <button type="submit">Record owed payment</button><div class="notice"></div>
+        <p class="hint">HireDesk records this owed payment at the counter; it does not hold or move money.</p></form>`);
       if (canApprove) {
         parts.push(`<form data-action="owed-writeoff"><h3>Write off owed</h3>
           ${fieldHtml('Write-off reason', 'reason', 'type="text" required')}
@@ -802,7 +817,7 @@ function renderHires() {
       </form>`);
     }
     if (corrections.length) {
-      parts.push(`<h3>Corrections (old value kept beside the new)</h3><ul class="rows">${corrections.map(c => `<li>${esc(c.field)}: ${esc(c.old_value)} → ${esc(c.new_value)} — ${tag(c.status)} — ${esc(c.reason)} — by ${esc(c.corrected_by)} at ${esc(c.corrected_at)}</li>`).join('')}</ul>`);
+      parts.push(`<h3>Corrections (old value kept beside the new)</h3><ul class="rows">${corrections.map(c => `<li>${esc(c.field)}: ${esc(c.old_value)} → ${esc(c.new_value)} — ${tag(c.status)} — ${esc(c.reason)} — by ${esc(personName(c.corrected_by))} at ${esc(c.corrected_at)}</li>`).join('')}</ul>`);
     }
     detailHtml = `<div class="panel">
       <h3>Hire ${esc(hire.reference)} — ${tag(hire.status)}</h3>
@@ -849,7 +864,7 @@ function renderReports() {
 function renderChat() {
   const res = state.results.chat;
   const answer = res ? `<div class="panel"><h3>Answer</h3><p>${esc(res.answer)}</p>
-    ${res.citations && res.citations.length ? '<h3>Citations</h3><ul class="rows">' + res.citations.map(c => `<li>${esc(c.type)} ${esc(c.reference)} (${esc(c.id)})</li>`).join('') + '</ul>' : ''}</div>` : '';
+    ${res.citations && res.citations.length ? '<h3>Citations</h3><ul class="rows">' + res.citations.map(c => `<li>${esc(c.type)} ${esc(c.reference)}</li>`).join('') + '</ul>' : ''}</div>` : '';
   return `
   <div class="card">
     <h2>Ask HireDesk about this shop's records</h2>
@@ -918,7 +933,7 @@ function renderStaff() {
 function renderAudit() {
   const audit = state.data.audit;
   const verify = state.data.verify;
-  const entries = audit ? `<h3>Audit entries (newest first, total ${esc(audit.total)})</h3><ul class="rows">${(audit.entries || []).map(e => `<li>#${esc(e.number)} — ${esc(e.action)} — by ${esc(e.principal_id)} — ${esc(e.resource_type || '')} ${esc(e.resource_id || '')} — ${esc(e.happened_at)} — hash ${esc((e.hash || '').slice(0, 16))}…</li>`).join('') || '<li>No entries.</li>'}</ul>` : '';
+  const entries = audit ? `<h3>Audit entries (newest first, total ${esc(audit.total)})</h3><ul class="rows">${(audit.entries || []).map(e => `<li>#${esc(e.number)} — ${esc(e.action)} — by ${esc(personName(e.principal_id))} — ${esc(e.resource_type || '')} — ${esc(e.happened_at)} — hash ${esc((e.hash || '').slice(0, 16))}…</li>`).join('') || '<li>No entries.</li>'}</ul>` : '';
   const verified = verify ? `<div class="${verify.verified ? 'ok' : 'error'}">Chain verified: ${verify.verified ? 'yes' : 'NO'} — records walked: ${esc(verify.records_walked)} — violations: ${(verify.violations || []).length ? esc(JSON.stringify(verify.violations)) : 'none'}</div>` : '';
   return `
   <div class="card">

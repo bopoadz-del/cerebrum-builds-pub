@@ -14,6 +14,7 @@ import re
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
+from app import config
 from factory_stamped import money_settings
 from factory_stamped.money_settings import MoneySettingMissing
 
@@ -32,6 +33,7 @@ class MoneySettingError(ValueError):
 
 
 def country() -> str:
+    config.apply_platform_defaults()
     try:
         return money_settings.country()
     except MoneySettingMissing as exc:
@@ -39,6 +41,7 @@ def country() -> str:
 
 
 def currency() -> str:
+    config.apply_platform_defaults()
     try:
         return money_settings.currency()
     except MoneySettingMissing as exc:
@@ -46,6 +49,7 @@ def currency() -> str:
 
 
 def tax_rate() -> Decimal:
+    config.apply_platform_defaults()
     try:
         return Decimal(str(money_settings.tax_rate()))
     except MoneySettingMissing as exc:

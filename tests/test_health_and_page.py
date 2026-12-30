@@ -6,7 +6,11 @@ from __future__ import annotations
 
 import pytest
 
-from conftest import ADMIN_CODE, ADMIN_EMAIL, MANAGER_PASSWORD, SETUP_CODE, add_staff, auth, open_shop
+from conftest import (
+    ADMIN_CODE, ADMIN_EMAIL, ADMIN_PASSWORD, ANOTHER_PASSWORD, MANAGER_PASSWORD,
+    NEW_MANAGER_PASSWORD, RESET_PASSWORD, SETUP_CODE, WRONG_PASSWORD, add_staff, auth,
+    open_shop,
+)
 
 
 def test_health_healthy_and_unhealthy_when_store_unreachable(client, monkeypatch):
@@ -76,7 +80,7 @@ def test_shop_open_validates_setup_code_and_never_accepts_defaults(client, monke
 
 
 def test_platform_admin_claim_binds_email_and_makes_one_only(client):
-    body = {"admin_email": ADMIN_EMAIL, "admin_name": "Platform Admin", "admin_password": "AdminPass!2026", "setup_code": ADMIN_CODE}
+    body = {"admin_email": ADMIN_EMAIL, "admin_name": "Platform Admin", "admin_password": ADMIN_PASSWORD, "setup_code": ADMIN_CODE}
     wrong = dict(body, admin_email="someone.else@example.com")
     assert client.post("/api/platform/administrators/claim", json=wrong).status_code == 403
     wrong2 = dict(body, setup_code="made-up-code-12345")
@@ -86,14 +90,14 @@ def test_platform_admin_claim_binds_email_and_makes_one_only(client):
     assert r.json()["email"] == ADMIN_EMAIL and r.json()["role"] == "platform_admin"
     r2 = client.post("/api/platform/administrators/claim", json=body)
     assert r2.status_code == 409
-    s = client.post("/api/auth/sign-in", json={"email": ADMIN_EMAIL, "password": "AdminPass!2026"})
+    s = client.post("/api/auth/sign-in", json={"email": ADMIN_EMAIL, "password": ADMIN_PASSWORD})
     assert s.status_code == 200 and s.json()["role"] == "platform_admin"
 
 
 def test_platform_admin_claim_refused_when_not_configured(client, monkeypatch):
     monkeypatch.setenv("PLATFORM_ADMIN_EMAIL", "")
     monkeypatch.setenv("PLATFORM_ADMIN_SETUP_CODE", "default")
-    body = {"admin_email": ADMIN_EMAIL, "admin_name": "Platform Admin", "admin_password": "AdminPass!2026", "setup_code": ADMIN_CODE}
+    body = {"admin_email": ADMIN_EMAIL, "admin_name": "Platform Admin", "admin_password": ADMIN_PASSWORD, "setup_code": ADMIN_CODE}
     assert client.post("/api/platform/administrators/claim", json=body).status_code == 403
 
 
@@ -104,21 +108,21 @@ def test_sign_in_out_change_password_and_length_bounds(client):
     assert second.status_code == 200
     other_token = second.json()["access_token"]
     # Too short and too long are refused in the same words, naming the bounds.
-    short = client.post("/api/auth/change-password", json={"current_password": MANAGER_PASSWORD, "new_password": "short"}, headers=shop["headers"])
+    short = client.post("/api/auth/change-password", json={"current_password": MANAGER_PASSWORD, "new_password": "x" * 5}, headers=shop["headers"])
     long = client.post("/api/auth/change-password", json={"current_password": MANAGER_PASSWORD, "new_password": "x" * 129}, headers=shop["headers"])
     assert short.status_code == 422 and long.status_code == 422
     assert short.json()["detail"] == long.json()["detail"]
     assert "10" in short.json()["detail"] and "128" in short.json()["detail"]
     # Wrong current password refused.
-    wrong = client.post("/api/auth/change-password", json={"current_password": "NotThePassword!1", "new_password": "NewManagerPass!2027"}, headers=shop["headers"])
+    wrong = client.post("/api/auth/change-password", json={"current_password": WRONG_PASSWORD, "new_password": NEW_MANAGER_PASSWORD}, headers=shop["headers"])
     assert 400 <= wrong.status_code < 500
     # A good change ends the other session but keeps this one.
-    changed = client.post("/api/auth/change-password", json={"current_password": MANAGER_PASSWORD, "new_password": "NewManagerPass!2027"}, headers=shop["headers"])
+    changed = client.post("/api/auth/change-password", json={"current_password": MANAGER_PASSWORD, "new_password": NEW_MANAGER_PASSWORD}, headers=shop["headers"])
     assert changed.status_code == 200 and changed.json()["changed"] is True and changed.json()["sessions_ended"] >= 1
     assert client.get("/api/board", headers=auth(other_token)).status_code == 401
     assert client.get("/api/board", headers=shop["headers"]).status_code == 200
     assert client.post("/api/auth/sign-in", json={"email": shop["email"], "password": MANAGER_PASSWORD}).status_code == 401
-    assert client.post("/api/auth/sign-in", json={"email": shop["email"], "password": "NewManagerPass!2027"}).status_code == 200
+    assert client.post("/api/auth/sign-in", json={"email": shop["email"], "password": NEW_MANAGER_PASSWORD}).status_code == 200
     # Sign out ends the token.
     out = client.post("/api/auth/sign-out", headers=shop["headers"])
     assert out.status_code == 200 and out.json()["signed_out"] is True
@@ -127,7 +131,7 @@ def test_sign_in_out_change_password_and_length_bounds(client):
 
 def test_password_bounds_apply_on_staff_add_and_wrong_sign_in_waits(client):
     shop = open_shop(client)
-    short = client.post("/api/staff", json={"name": "Short", "email": "short@example.com", "role": "counter", "password": "123456789"}, headers=shop["headers"])
+    short = client.post("/api/staff", json={"name": "Short", "email": "short@example.com", "role": "counter", "password": "x" * 9}, headers=shop["headers"])
     long = client.post("/api/staff", json={"name": "Long", "email": "long@example.com", "role": "counter", "password": "x" * 129}, headers=shop["headers"])
     assert short.status_code == 422 and long.status_code == 422
     assert short.json()["detail"] == long.json()["detail"]
@@ -136,10 +140,10 @@ def test_password_bounds_apply_on_staff_add_and_wrong_sign_in_waits(client):
     known = "amina.manager@example.com"
     unknown = "nobody@example.com"
     for _ in range(5):
-        client.post("/api/auth/sign-in", json={"email": known, "password": "WrongPass!2026"})
-        client.post("/api/auth/sign-in", json={"email": unknown, "password": "WrongPass!2026"})
-    r_known = client.post("/api/auth/sign-in", json={"email": known, "password": "WrongPass!2026"})
-    r_unknown = client.post("/api/auth/sign-in", json={"email": unknown, "password": "WrongPass!2026"})
+        client.post("/api/auth/sign-in", json={"email": known, "password": WRONG_PASSWORD})
+        client.post("/api/auth/sign-in", json={"email": unknown, "password": WRONG_PASSWORD})
+    r_known = client.post("/api/auth/sign-in", json={"email": known, "password": WRONG_PASSWORD})
+    r_unknown = client.post("/api/auth/sign-in", json={"email": unknown, "password": WRONG_PASSWORD})
     assert r_known.status_code == r_unknown.status_code == 429
     assert "try again" in r_known.json()["detail"].lower()
     assert r_unknown.json()["detail"].split(" in ")[0].lower() == r_known.json()["detail"].split(" in ")[0].lower()
@@ -159,7 +163,7 @@ def test_forgot_and_reset_password_one_time_link_never_in_reply(client):
     assert rows and rows[-1]["recipient"] == shop["email"]
     assert rows[-1]["state"] in ("failed", "waiting", "sent")
     # Made-up token refused.
-    bad = client.post("/api/auth/reset-password", json={"token": "made-up-reset-token", "new_password": "ResetPass!2026"})
+    bad = client.post("/api/auth/reset-password", json={"token": "made-up-reset-token", "new_password": RESET_PASSWORD})
     assert bad.status_code == 400
 
 
@@ -201,13 +205,13 @@ def test_forgot_reset_link_works_once_with_the_token_from_the_message(client):
     issued = accounts.start_reset(shop["email"])
     token = issued["token"]
     assert token
-    reset = client.post("/api/auth/reset-password", json={"token": token, "new_password": "ResetPass!2026"})
+    reset = client.post("/api/auth/reset-password", json={"token": token, "new_password": RESET_PASSWORD})
     assert reset.status_code == 200 and reset.json()["changed"] is True
     # The same link is dead once used.
-    again = client.post("/api/auth/reset-password", json={"token": token, "new_password": "AnotherPass!2026"})
+    again = client.post("/api/auth/reset-password", json={"token": token, "new_password": ANOTHER_PASSWORD})
     assert again.status_code == 400
     assert client.post("/api/auth/sign-in", json={"email": shop["email"], "password": MANAGER_PASSWORD}).status_code == 401
-    assert client.post("/api/auth/sign-in", json={"email": shop["email"], "password": "ResetPass!2026"}).status_code == 200
+    assert client.post("/api/auth/sign-in", json={"email": shop["email"], "password": RESET_PASSWORD}).status_code == 200
 
 
 def test_password_bounds_and_controls_are_stated_in_page_readme_and_ci(client):
@@ -248,3 +252,42 @@ def test_ci_and_dockerfile_carry_the_declared_command(client):
     assert "factory_stamped/constraints.txt" in dockerfile and "vendor/" in dockerfile
     # The same app answers its health route.
     assert client.get("/health").json()["status"] in ("healthy", "unhealthy")
+
+def test_page_names_people_and_owed_payment_says_money_is_only_recorded(client):
+    js = client.get("/assets/app.js").text
+    assert "function personName" in js
+    # People shown on the page are named, never shown by their raw internal user id.
+    assert "requested_by" not in js.replace("personName(w.requested_by)", "")
+    assert "by ${esc(e.principal_id)}" not in js
+    assert "by ${esc(personName(e.principal_id))}" in js
+    assert "by ${esc(personName(c.corrected_by))}" in js
+    assert "by ${esc(personName(v.created_by))}" in js
+    assert "by ${esc(personName(p.uploaded_by))}" in js
+    # The owed-payment control itself says the product records it and does not move money.
+    start = js.index('data-action="owed-payment"')
+    block = js[start:js.index("</form>", start)]
+    assert "does not hold or move money" in block
+
+
+def test_tests_and_ci_carry_no_literal_secret_setup_code_or_password(client):
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    ci = (root / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    for literal_key in ("AUTH_SECRET:", "AUDIT_SECRET:", "SHOP_OPEN_SETUP_CODE:", "PLATFORM_ADMIN_SETUP_CODE:"):
+        assert literal_key not in ci, literal_key
+    assert "secrets.token_urlsafe" in ci
+    conftest_src = (root / "tests" / "conftest.py").read_text(encoding="utf-8")
+    assert "secrets.token_urlsafe" in conftest_src
+    # No setup code, password or signing secret is written as a string literal in the test configuration.
+    names = ("SETUP_CODE", "ADMIN_CODE", "MANAGER_PASSWORD", "STAFF_PASSWORD", "ADMIN_PASSWORD",
+             "NEW_MANAGER_PASSWORD", "RESET_PASSWORD", "ANOTHER_PASSWORD", "WRONG_PASSWORD")
+    for name in names:
+        assert not re.search(r"\b" + name + r"\s*=\s*[\"']", conftest_src), name
+    for secret_name in ("AUTH_SECRET", "AUDIT_SECRET"):
+        assert not re.search(r'setenv\(\s*"' + secret_name + r'"\s*,\s*"', conftest_src), secret_name
+    import conftest as cf
+    assert len(cf.SETUP_CODE) >= 16 and len(cf.ADMIN_CODE) >= 16 and cf.SETUP_CODE != cf.ADMIN_CODE
+    assert 10 <= len(cf.MANAGER_PASSWORD) <= 128 and 10 <= len(cf.STAFF_PASSWORD) <= 128
+    assert cf.MANAGER_PASSWORD != cf.STAFF_PASSWORD

@@ -16,7 +16,6 @@ SAFE_IMAGES: dict[str, tuple[str, str]] = {
     "jpeg": ("image/jpeg", "jpg"),
     "gif": ("image/gif", "gif"),
     "webp": ("image/webp", "webp"),
-    "bmp": ("image/bmp", "bmp"),
 }
 BINARY = "application/octet-stream"
 
@@ -32,8 +31,6 @@ def detect_kind(content: bytes) -> tuple[str, str, bool]:
         return "gif", "image/gif", True
     if len(head) >= 12 and head[:4] == b"RIFF" and head[8:12] == b"WEBP":
         return "webp", "image/webp", True
-    if head.startswith(b"BM"):
-        return "bmp", "image/bmp", True
     return "binary", BINARY, False
 
 

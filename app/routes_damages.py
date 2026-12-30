@@ -268,7 +268,7 @@ async def add_evidence(damage_id: str, request: Request, user: CurrentUser = Dep
         now = clock.now_utc()
         # The earlier approval no longer holds once new evidence is added.
         for old in t.read("damage_versions", {"shop_id": shop_id, "damage_id": damage_id}, order="id"):
-            if old.get("status") == "pending" and old.get("version") == damage.get("version"):
+            if old.get("status") in ("pending", "approved") and old.get("version") == damage.get("version"):
                 t.update("damage_versions", {"status": "superseded"}, {"shop_id": shop_id, "version_row_id": old["version_row_id"]})
         gate_id = _new_gate_request(shop_id, damage_id, version, user.user_id, {"note": note, "cost_aed": money.fmt(damage.get("cost_aed"))})
         t.insert(

@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
 from conftest import (
-    MANAGER_PASSWORD, SETUP_CODE, add_staff, auth, book_tool, days, hand_out,
+    MANAGER_PASSWORD, SETUP_CODE, STAFF_PASSWORD, WRONG_PASSWORD, add_staff, auth, book_tool, days, hand_out,
     make_customer, make_tool, open_shop, record_deposit, returned_hire, today,
 )
 
@@ -71,7 +71,7 @@ def test_roles_rights_and_staff_account_rules(client):
     assert client.post("/api/tools", data={"number": "T-501", "daily_price": "10.00", "deposit": "10.00"}, headers=counter["headers"]).status_code == 403
     assert client.post(f"/api/tools/{tool['tool_id']}/repairs", json={"reason": "x", "in_date": days(0)}, headers=counter["headers"]).status_code == 403
     assert client.get("/api/audit", headers=counter["headers"]).status_code == 403
-    assert client.post("/api/staff", json={"name": "N", "email": "n@example.com", "role": "counter", "password": "LongEnough!2026"}, headers=counter["headers"]).status_code == 403
+    assert client.post("/api/staff", json={"name": "N", "email": "n@example.com", "role": "counter", "password": WRONG_PASSWORD}, headers=counter["headers"]).status_code == 403
     # Workshop can start a repair but cannot create customers, book or set prices.
     rep = client.post(f"/api/tools/{tool['tool_id']}/repairs", json={"reason": "Hydraulic leak", "in_date": days(0)}, headers=workshop["headers"])
     assert rep.status_code == 201, rep.text
@@ -98,8 +98,8 @@ def test_roles_rights_and_staff_account_rules(client):
     assert client.post(f"/api/damages/{did}/refuse", json={"reason": "x"}, headers=counter["headers"]).status_code == 403
 
     # Staff rules: fixed role set, duplicate e-mail refused naming email, role change, last manager guards.
-    assert client.post("/api/staff", json={"name": "Bad Role", "email": "bad@example.com", "role": "owner", "password": "LongEnough!2026"}, headers=H).status_code == 422
-    dup = client.post("/api/staff", json={"name": "Dup", "email": counter["email"], "role": "counter", "password": "LongEnough!2026"}, headers=H)
+    assert client.post("/api/staff", json={"name": "Bad Role", "email": "bad@example.com", "role": "owner", "password": WRONG_PASSWORD}, headers=H).status_code == 422
+    dup = client.post("/api/staff", json={"name": "Dup", "email": counter["email"], "role": "counter", "password": WRONG_PASSWORD}, headers=H)
     assert dup.status_code == 409 and "email" in dup.text
     # The last manager cannot be closed or taken out of manager.
     assert client.post(f"/api/staff/{shop['user_id']}/close", json={"reason": "gone"}, headers=H).status_code == 409
@@ -109,11 +109,11 @@ def test_roles_rights_and_staff_account_rules(client):
     assert changed.status_code == 200 and changed.json()["role"] == "workshop"
     assert client.post("/api/customers", data={"name": "Now Workshop", "phone": "2"}, headers=counter["headers"]).status_code == 403
     # A role that decides over others is given only by someone who holds it.
-    assert client.post("/api/staff", json={"name": "X", "email": "x@example.com", "role": "manager", "password": "LongEnough!2026"}, headers=counter["headers"]).status_code == 403
+    assert client.post("/api/staff", json={"name": "X", "email": "x@example.com", "role": "manager", "password": WRONG_PASSWORD}, headers=counter["headers"]).status_code == 403
     # Close the counter's account: cannot sign in, records stay with the name.
     closed = client.post(f"/api/staff/{counter['user_id']}/close", json={"reason": "Left the shop"}, headers=H)
     assert closed.status_code == 200 and closed.json()["status"] == "closed"
-    assert client.post("/api/auth/sign-in", json={"email": counter["email"], "password": "StaffPass!2026"}).status_code in (401, 403)
+    assert client.post("/api/auth/sign-in", json={"email": counter["email"], "password": STAFF_PASSWORD}).status_code in (401, 403)
     assert client.get("/api/board", headers=counter["headers"]).status_code == 401
     staff_list = client.get("/api/staff", headers=H).json()
     row = next(s for s in staff_list["staff"] if s["user_id"] == counter["user_id"])
@@ -124,7 +124,7 @@ def test_roles_rights_and_staff_account_rules(client):
     assert client.get(f"/api/customers/{cust['customer_id']}", headers=H).status_code == 200
     # A second manager can add staff and roles; the last manager still cannot be demoted.
     second = add_staff(client, H, name="Second Manager", email="second.manager@example.com", role="manager")
-    new_counter = client.post("/api/staff", json={"name": "Third Person", "email": "third@example.com", "role": "counter", "password": "StaffPass!2026"}, headers=second["headers"])
+    new_counter = client.post("/api/staff", json={"name": "Third Person", "email": "third@example.com", "role": "counter", "password": STAFF_PASSWORD}, headers=second["headers"])
     assert new_counter.status_code == 201
     assert client.patch(f"/api/staff/{second['user_id']}/role", json={"role": "counter"}, headers=H).status_code == 200
     assert client.patch(f"/api/staff/{shop['user_id']}/role", json={"role": "counter"}, headers=H).status_code == 409
@@ -317,9 +317,9 @@ def test_damage_cost_change_refusal_evidence_and_condition_corrections(client):
     assert client.post(f"/api/damages/{did}/approve", json={}, headers=H).json()["charged_amount"] == "400.00"
     changed = client.patch(f"/api/damages/{did}/cost", json={"cost_aed": "450.00", "reason": "Parts price revised"}, headers=H)
     assert changed.status_code == 200 and changed.json()["status"] == "pending" and changed.json()["version"] == 2
-    # The figures still show the last approved cost until a new approval; settling is blocked.
+    # The earlier approval is superseded: nothing is charged until the manager approves again.
     h_mid = client.get(f"/api/hires/{hid}", headers=H).json()
-    assert h_mid["damage_total"] == "400.00"
+    assert h_mid["damage_total"] == "0.00"
     assert client.post(f"/api/hires/{hid}/settle", headers=H).status_code == 409
     versions = client.get(f"/api/hires/{hid}/damages", headers=H).json()["damages"][0]["versions"]
     assert [v["version"] for v in versions] == [1, 2] and versions[0]["approved_by"] == shop["user_id"] and versions[1]["status"] == "pending"
@@ -432,6 +432,7 @@ def test_file_serving_kind_from_bytes_and_nosniff(client):
     assert r.headers["x-content-type-options"] == "nosniff"
     assert r.headers["content-disposition"].startswith("attachment")
     assert r.headers["content-type"].startswith("application/octet-stream")
+    assert r.headers.get("x-inline") == "false" and r.headers.get("inline") == "false"
     assert r.content == b"sample-id-file"
     # A real PNG signature is served inline as image/png.
     png = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
@@ -440,11 +441,20 @@ def test_file_serving_kind_from_bytes_and_nosniff(client):
     r2 = client.get(f"/api/files/{up.json()['file_id']}", headers=H)
     assert r2.headers["content-type"] == "image/png" and r2.headers["content-disposition"].startswith("inline")
     assert r2.headers["x-content-type-options"] == "nosniff"
+    assert r2.headers.get("x-inline") == "true"
+    # A BMP is not one of the four safe raster kinds: it is served as a nosniff attachment.
+    bmp = b"BM" + b"\x00" * 40
+    up_bmp = client.post(f"/api/customers/{customer['customer_id']}/id-photos", files={"photo": ("pic.bmp", bmp, "image/bmp")}, headers=H)
+    assert up_bmp.status_code == 200 and up_bmp.json()["is_image"] is False
+    r_bmp = client.get(f"/api/files/{up_bmp.json()['file_id']}", headers=H)
+    assert r_bmp.headers["content-disposition"].startswith("attachment")
+    assert r_bmp.headers.get("x-inline") == "false"
+    assert r_bmp.headers["x-content-type-options"] == "nosniff"
     # Another shop cannot fetch the file.
     b = open_shop(client, shop_name="B", email="b.manager@example.com")
     assert client.get(f"/api/files/{fid}", headers=b["headers"]).status_code == 404
     # The older photo stays on the record.
-    assert len(client.get(f"/api/customers/{customer['customer_id']}", headers=H).json()["id_photos"]) == 2
+    assert len(client.get(f"/api/customers/{customer['customer_id']}", headers=H).json()["id_photos"]) == 3
 
 
 def test_missing_required_fields_and_fixed_sets_name_the_field(client):

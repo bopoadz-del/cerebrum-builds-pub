@@ -159,21 +159,23 @@ def hire_corrections(db, shop_id: str, hire_id: str) -> list[dict]:
     return [c for c in own if c.get("record_type") == "hire" or c.get("damage_id")]
 
 
-def damage_charge(db, damage: dict) -> Decimal:
+def damage_charge(db, damage: dict, hire_status: str | None = None) -> Decimal:
     """The cost a damage contributes now.
 
-    An approved damage counts its current cost.  A damage whose approval was
-    superseded by a pending cost change or new evidence keeps its last approved
-    cost until the manager decides again, so settlement and owed change only
-    after the new approval.  Never approved, refused or pending first-time is
-    zero.
+    Only the manager-approved current cost counts.  A changed cost or added
+    evidence creates a new pending version and marks the earlier approval
+    superseded, so nothing is charged for that damage until the manager
+    approves the current version again.  Never approved or refused is zero.
+    On a locked hire (closed or closed_lost) the approved figure already
+    settled stands while a correction is still pending, so the settled and
+    owed amounts change only after the new version is approved.
     """
     status = damage.get("status")
     if status == "approved":
         return money.dec(damage.get("cost_aed")).quantize(money.TWO)
     if status == "refused":
         return Decimal("0.00")
-    if status == "pending":
+    if status == "pending" and hire_status in ("closed", "closed_lost"):
         versions = db.read("damage_versions", {"shop_id": damage.get("shop_id"), "damage_id": damage["damage_id"]}, order="id")
         approved = [v for v in versions if v.get("approved_by")]
         if approved:
@@ -182,10 +184,11 @@ def damage_charge(db, damage: dict) -> Decimal:
 
 
 def damage_total_for(db, shop_id: str, hire_id: str) -> Decimal:
+    hire = one(db, "hires", {"shop_id": shop_id, "hire_id": hire_id}) or {}
     damages = db.read("damages", {"shop_id": shop_id, "hire_id": hire_id}, order="id")
     total = Decimal("0.00")
     for d in damages:
-        total += damage_charge(db, d)
+        total += damage_charge(db, d, hire.get("status"))
     return total.quantize(money.TWO)
 
 
@@ -204,7 +207,7 @@ def hire_snapshot(db, shop_id: str, hire_id: str, include_closed_lost_end: bool 
     damages = db.read("damages", {"shop_id": shop_id, "hire_id": hire_id}, order="id")
     damage_total = Decimal("0.00")
     for d in damages:
-        damage_total += damage_charge(db, d)
+        damage_total += damage_charge(db, d, hire.get("status"))
     damage_total = damage_total.quantize(money.TWO)
     waiver = approved_waiver_for(db, shop_id, hire_id)
     settlement = one(db, "settlements", {"shop_id": shop_id, "hire_id": hire_id})

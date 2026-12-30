@@ -12,7 +12,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app import db, money, notify
+from app import config, db, money, notify
 from app.routes_audit import router as audit_router
 from app.routes_auth import router as auth_router
 from app.routes_board import router as board_router
@@ -99,6 +99,8 @@ for router in (
     app.include_router(router)
 
 # Initialise the schema for the store setting currently in the environment.
+# Initialise the schema for the store setting currently in the environment.
+config.apply_platform_defaults()
 try:
     db.get_db()
 except Exception:  # noqa: BLE001 - an unreachable store is reported by /health

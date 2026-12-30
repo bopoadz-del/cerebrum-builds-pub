@@ -550,7 +550,99 @@ def test_tax_rate_setting_is_used_and_missing_names_the_setting(client, monkeypa
     h = client.get(f"/api/hires/{hire['hire_id']}", headers=H).json()
     # 2 days * 100 = 200 net; 10% VAT = 20.00.
     assert h["hire_net"] == "200.00" and h["hire_vat"] == "20.00" and h["hire_total"] == "220.00"
+    # Unset falls back to the stated 5% default.
     monkeypatch.delenv("PLATFORM_TAX_RATE", raising=False)
-    missing = client.get(f"/api/hires/{hire['hire_id']}", headers=H)
-    assert missing.status_code == 503 and "PLATFORM_TAX_RATE" in missing.text
-    assert "not set" in missing.text
+    default = client.get(f"/api/hires/{hire['hire_id']}", headers=H)
+    assert default.status_code == 200
+    h_default = default.json()
+    assert h_default["hire_net"] == "200.00" and h_default["hire_vat"] == "10.00" and h_default["hire_total"] == "210.00"
+    # An unusable value names the setting and refuses with 503 rather than guessing a figure.
+    monkeypatch.setenv("PLATFORM_TAX_RATE", "not-a-number")
+    bad = client.get(f"/api/hires/{hire['hire_id']}", headers=H)
+    assert bad.status_code == 503 and "PLATFORM_TAX_RATE" in bad.text
+
+
+def test_stated_defaults_apply_when_country_currency_and_tax_are_unset(client, monkeypatch):
+    monkeypatch.delenv("PLATFORM_COUNTRY", raising=False)
+    monkeypatch.delenv("PLATFORM_CURRENCY", raising=False)
+    monkeypatch.delenv("PLATFORM_TAX_RATE", raising=False)
+    shop = open_shop(client)
+    H = shop["headers"]
+    tool = client.post("/api/tools", data={"number": "T-931", "daily_price": "80.00", "deposit": "200.00"}, headers=H)
+    assert tool.status_code == 201, tool.text
+    assert tool.json()["currency"] == "AED"
+    customer = make_customer(client, H, name="Default Dana")
+    booking = book_tool(client, H, customer["customer_id"], tool.json()["tool_id"], from_date=days(0), to_date=days(0))
+    record_deposit(client, H, booking["booking_id"], "200.00")
+    hire = hand_out(client, H, booking["booking_id"])
+    h = client.get(f"/api/hires/{hire['hire_id']}", headers=H).json()
+    # One booked day at 80.00 net; the stated 5% VAT is 4.00.
+    assert h["hire_net"] == "80.00" and h["hire_vat"] == "4.00" and h["hire_total"] == "84.00"
+    assert h["currency"] == "AED"
+
+
+def test_evidence_on_approved_damage_supersedes_approval_and_charges_nothing_until_reapproved(client):
+    shop = open_shop(client)
+    H = shop["headers"]
+    info = returned_hire(client, H, tool_number="T-510", daily_price="50.00", deposit="300.00", to_date=days(2))
+    hid = info["hire"]["hire_id"]
+    dmg = client.post(
+        f"/api/hires/{hid}/damages",
+        data={"description": "Dented casing", "cost_aed": "100.00"},
+        files={"photo": ("d.png", b"sample-damage-photo", "image/png")},
+        headers=H,
+    )
+    assert dmg.status_code == 201, dmg.text
+    did = dmg.json()["damage_id"]
+    approved = client.post(f"/api/damages/{did}/approve", json={"note": "Approved at counter"}, headers=H)
+    assert approved.status_code == 200, approved.text
+    assert client.get(f"/api/hires/{hid}", headers=H).json()["damage_total"] == "100.00"
+    # Added evidence makes a new pending version and marks the old approval superseded.
+    ev = client.post(
+        f"/api/damages/{did}/evidence",
+        data={"note": "Second close-up of dent"},
+        files={"photo": ("e.png", b"sample-damage-extra", "image/png")},
+        headers=H,
+    )
+    assert ev.status_code == 200, ev.text
+    assert ev.json()["status"] == "pending" and ev.json()["version"] == 2
+    h = client.get(f"/api/hires/{hid}", headers=H).json()
+    assert h["damage_total"] == "0.00"
+    assert client.post(f"/api/hires/{hid}/settle", headers=H).status_code == 409
+    versions = client.get(f"/api/hires/{hid}/damages", headers=H).json()["damages"][0]["versions"]
+    assert [v["version"] for v in versions] == [1, 2]
+    assert versions[0]["status"] == "superseded" and versions[0]["approved_by"] == shop["user_id"]
+    assert versions[1]["status"] == "pending"
+    again = client.post(f"/api/damages/{did}/approve", json={"note": "Re-approved with new evidence"}, headers=H)
+    assert again.status_code == 200 and again.json()["charged_amount"] == "100.00"
+    assert client.get(f"/api/hires/{hid}", headers=H).json()["damage_total"] == "100.00"
+
+
+def test_public_document_link_serves_latest_agreement_after_correction(client):
+    shop = open_shop(client)
+    H = shop["headers"]
+    customer = make_customer(client, H, name="Token Latest", email="latest@example.com")
+    tool = make_tool(client, H, number="T-309")
+    booking = book_tool(client, H, customer["customer_id"], tool["tool_id"])
+    record_deposit(client, H, booking["booking_id"])
+    hire = hand_out(client, H, booking["booking_id"])
+    from app import db
+
+    row = db.get_db().read("notification_outbox", {"shop_id": shop["shop_id"], "hire_id": hire["hire_id"], "kind": "handout"}, order="id")[-1]
+    token = re.search(r"/public/documents/([A-Za-z0-9_\-]+)", row["message"]).group(1)
+    old_agreement = client.get(f"/api/hires/{hire['hire_id']}/agreement", headers=H)
+    assert old_agreement.status_code == 200
+    old_bytes = old_agreement.content
+    # A correction re-issues the agreement; the customer link follows the latest current version.
+    corr = client.post(
+        f"/api/hires/{hire['hire_id']}/corrections",
+        json={"field": "daily_price", "new_amount": "65.00", "reason": "Rate was 65, not 50"},
+        headers=H,
+    )
+    assert corr.status_code == 201, corr.text
+    new_agreement = client.get(f"/api/hires/{hire['hire_id']}/agreement", headers=H)
+    assert new_agreement.status_code == 200 and new_agreement.content != old_bytes
+    shared = client.get(f"/public/documents/{token}")
+    assert shared.status_code == 200
+    assert shared.content == new_agreement.content
+    assert shared.content != old_bytes
