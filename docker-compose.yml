@@ -1,0 +1,36 @@
+services:
+  hiredesk:
+    build: .
+    image: hiredesk:latest
+    environment:
+      DATA_DIR: /data
+      AUTH_SECRET: ${AUTH_SECRET:?set AUTH_SECRET to 32+ random characters}
+      AUDIT_SECRET: ${AUDIT_SECRET:?set AUDIT_SECRET to 32+ random characters}
+      PLATFORM_COUNTRY: ${PLATFORM_COUNTRY:-AE}
+      PLATFORM_CURRENCY: ${PLATFORM_CURRENCY:-AED}
+      PLATFORM_TAX_RATE: ${PLATFORM_TAX_RATE:-0.05}
+      SHOP_TIMEZONE: ${SHOP_TIMEZONE:-Asia/Dubai}
+      PLATFORM_PUBLIC_URL: ${PLATFORM_PUBLIC_URL:-http://localhost:8000}
+      SHOP_OPEN_SETUP_CODE: ${SHOP_OPEN_SETUP_CODE:-}
+      PLATFORM_ADMIN_EMAIL: ${PLATFORM_ADMIN_EMAIL:-}
+      PLATFORM_ADMIN_SETUP_CODE: ${PLATFORM_ADMIN_SETUP_CODE:-}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-}
+      SENDGRID_API_KEY: ${SENDGRID_API_KEY:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      AWS_REGION: ${AWS_REGION:-}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - hiredesk_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  hiredesk_data:

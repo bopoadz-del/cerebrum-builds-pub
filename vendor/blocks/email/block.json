@@ -1,0 +1,140 @@
+{
+  "acceptance": [
+    {
+      "check": "errors on an unknown or missing action",
+      "id": "unknown_action",
+      "status": "failed"
+    },
+    {
+      "check": "fails loud when a required credential or key is absent",
+      "id": "missing_credential",
+      "status": "failed"
+    }
+  ],
+  "author": "Cerebrum Team",
+  "description": "Sends one email through SendGrid, AWS SES or SMTP. The product sets the provider, its key and the sender in the environment (EMAIL_PROVIDER, SENDGRID_API_KEY, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, AWS_REGION, DEFAULT_FROM_EMAIL); a request cannot. A recipient said beside the input holds over the request. 'sent' means the provider took the message, not that it arrived",
+  "digests": {
+    "Dockerfile": "905bd5e509638c2df98d8f1039fba18adde147d0d7ffbf70778ca87888cd0da1",
+    "block.json": "39541df37baab1f385ff7fb68f779b803a79d70f891a85e2add8336da46aa3c2",
+    "block.py": "aa761b7316fbe5a5f96db989ed800460bd412965a5aef689861767c4589e4227",
+    "certificate.json": "02bf0c51dc6b755e2f705f39a3828be4244ffd98daee23ea33ab08d247539951"
+  },
+  "execution": {
+    "image": "ghcr.io/cerebrum-blocks/email:latest",
+    "type": "docker"
+  },
+  "id": "email",
+  "inputs": [
+    {
+      "description": "Recipient, subject, body, template data",
+      "name": "input",
+      "required": false,
+      "type": "json"
+    },
+    {
+      "description": "What the block does; one of: send, send_template, validate_address",
+      "name": "action",
+      "options": [
+        "send",
+        "send_template",
+        "validate_address"
+      ],
+      "required": false,
+      "type": "string"
+    },
+    {
+      "description": "The one recipient; said beside the input it is not the request's to change",
+      "name": "to",
+      "required": false,
+      "type": "string"
+    }
+  ],
+  "layer": 5,
+  "name": "Email",
+  "never": [],
+  "outputs": [
+    {
+      "description": "Result",
+      "name": "result",
+      "type": "json"
+    }
+  ],
+  "permissions": {
+    "blocks": [],
+    "filesystem": false,
+    "imports": [],
+    "network": true
+  },
+  "publisher_id": "cerebrum_platform",
+  "reads": [
+    {
+      "kind": "caller",
+      "scope": "input"
+    },
+    {
+      "kind": "config",
+      "scope": "runtime"
+    },
+    {
+      "kind": "network",
+      "scope": "http.outbound"
+    },
+    {
+      "kind": "network",
+      "scope": "smtp.outbound"
+    },
+    {
+      "kind": "credential",
+      "scope": "env"
+    }
+  ],
+  "requires": [],
+  "signature": "B3dY5mBtQtmvzT66IrUfBIRVfpHMI0CgJwTAGOcx6GPOgdJ3n7ONcoeOnwuZJuHmNOoopRmVmBHlia6Z3zu4Cg==",
+  "tags": [
+    "email",
+    "notification",
+    "integration"
+  ],
+  "trust_tier": "platform",
+  "ui_schema": [
+    {
+      "label": "Input",
+      "name": "input",
+      "widget": "json"
+    },
+    {
+      "label": "Action",
+      "name": "action",
+      "options": [
+        "send",
+        "send_template",
+        "validate_address"
+      ],
+      "widget": "select"
+    },
+    {
+      "label": "To",
+      "name": "to",
+      "widget": "text"
+    }
+  ],
+  "version": "1.0.0",
+  "writes": [
+    {
+      "kind": "caller",
+      "scope": "output"
+    },
+    {
+      "kind": "network",
+      "scope": "http.outbound"
+    },
+    {
+      "kind": "network",
+      "scope": "smtp.outbound"
+    },
+    {
+      "kind": "email",
+      "scope": "outbound"
+    }
+  ]
+}

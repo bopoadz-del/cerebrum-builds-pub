@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireDesk</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>HireDesk</h1>
+    <div class="who">
+      <span id="whoami"></span>
+      <button id="signout-btn" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth-screen">
+      <div class="card" id="signin-card">
+        <h2>Sign in</h2>
+        <form id="signin-form">
+          <label for="signin-email">Email</label>
+          <input id="signin-email" name="email" type="email" autocomplete="username" required>
+          <label for="signin-password">Password</label>
+          <input id="signin-password" name="password" type="password" autocomplete="current-password" required>
+          <p class="hint">Passwords are 10 to 128 characters (minimum 10, maximum 128).</p>
+          <button type="submit">Sign in</button>
+          <div class="notice" id="signin-notice" role="alert"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Open a new shop</h2>
+        <form id="open-shop-form">
+          <label for="shop-name">Shop name</label>
+          <input id="shop-name" name="shop_name" required>
+          <label for="manager-name">Manager name</label>
+          <input id="manager-name" name="manager_name" required>
+          <label for="manager-email">Manager email</label>
+          <input id="manager-email" name="manager_email" type="email" required>
+          <label for="manager-password">Manager password</label>
+          <input id="manager-password" name="manager_password" type="password" required>
+          <p class="hint">Manager passwords are 10 to 128 characters (minimum 10, maximum 128).</p>
+          <label for="setup-code">Setup code</label>
+          <input id="setup-code" name="setup_code" required>
+          <button type="submit">Open shop</button>
+          <div class="notice" id="open-shop-notice" role="alert"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Forgot password</h2>
+        <form id="forgot-form">
+          <label for="forgot-email">Forgot email</label>
+          <input id="forgot-email" name="email" type="email" required>
+          <button type="submit">Send reset link</button>
+          <div class="notice" id="forgot-notice"></div>
+        </form>
+        <h3>Use a reset link</h3>
+        <form id="reset-form">
+          <label for="reset-token">Reset token</label>
+          <input id="reset-token" name="token" required>
+          <label for="reset-password">New password for reset</label>
+          <input id="reset-password" name="new_password" type="password" required>
+          <p class="hint">New passwords are 10 to 128 characters (minimum 10, maximum 128).</p>
+          <button type="submit">Reset password</button>
+          <div class="notice" id="reset-notice" role="alert"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Platform administrator</h2>
+        <form id="claim-form">
+          <label for="admin-email">Admin email</label>
+          <input id="admin-email" name="admin_email" type="email" required>
+          <label for="admin-name">Admin name</label>
+          <input id="admin-name" name="admin_name" required>
+          <label for="admin-password">Admin password</label>
+          <input id="admin-password" name="admin_password" type="password" required>
+          <p class="hint">Admin passwords are 10 to 128 characters (minimum 10, maximum 128).</p>
+          <label for="admin-setup-code">Admin setup code</label>
+          <input id="admin-setup-code" name="setup_code" required>
+          <button type="submit">Claim administrator</button>
+          <div class="notice" id="claim-notice" role="alert"></div>
+        </form>
+      </div>
+    </section>
+
+    <nav id="tabs" hidden></nav>
+    <div id="app-notice" class="notice" role="status"></div>
+    <section id="workspace" hidden></section>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
