@@ -174,7 +174,10 @@ def test_health_unhealthy_when_store_unreachable():
         "AUTH_SECRET": "test-auth-secret-0123456789abcdef0123456789",
         "FIRST_ADMIN_EMAIL": "admin@con101.test",
         "FIRST_ADMIN_SETUP_CODE": FIRST_ADMIN_SETUP_CODE,
-        "PYTHONPATH": os.getcwd(),
+        "PYTHONPATH": os.pathsep.join(
+            [os.getcwd(), env.get("PYTHONPATH", "")]
+            + [p for p in sys.path if p and p != os.getcwd()]
+        ),
     })
     proc = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0, proc.stderr[-800:]
@@ -1489,3 +1492,24 @@ def test_double_press_once_and_simultaneous_answer(client):
     first = place(client, headers, pid)
     second = place(client, headers, pid)
     assert first.status_code == 200 and second.status_code == 422
+
+
+def test_close_out_photo_select_is_not_shadowed_by_a_file_field(client):
+    """The close-out photo pick-list must be the only field whose label starts with its words.
+
+    A browser walk filling the field labelled "Close-out photo" once landed on the file input beside
+    it, whose label also began with those words, and the close-out could not be done from the page.
+    """
+    from pathlib import Path
+    js = Path("app/static/app.js").read_text(encoding="utf-8")
+    assert "Close-out photo file" not in js
+    assert "Close-out photo caption" not in js
+    assert "<label>Repair photo file" in js and "<label>Repair photo caption" in js
+    labels = [m.strip() for m in re.findall(r"<label>([^<\n]+)", js)]
+    assert "Close-out photo" in labels
+    assert [lbl for lbl in labels if lbl.startswith("Close-out photo")] == ["Close-out photo"]
+    # Every file field (repair photo, evidence on pour/request/test) is named apart from the pick-list.
+    assert not [lbl for lbl in labels if lbl.startswith("Close-out photo") and "file" in lbl]
+    # The served page still carries the script and the close control.
+    assert "/static/app.js" in client.get("/").text
+    assert "Close non-conformance" in js

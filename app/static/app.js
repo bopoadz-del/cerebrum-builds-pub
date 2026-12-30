@@ -1399,8 +1399,8 @@
                 </form>` : ""}
               ${n.state === "action_agreed" ? `
                 <form class="inline-form ncr-evidence-form" data-id="${esc(n.ncr_id)}">
-                  <label>Close-out photo file <input name="file" type="file" required></label>
-                  <label>Close-out photo caption <input name="caption"></label>
+                  <label>Repair photo file <input name="file" type="file" required></label>
+                  <label>Repair photo caption <input name="caption"></label>
                   <button type="submit">Upload photo</button>
                   <span class="form-msg"></span>
                 </form>
