@@ -144,8 +144,10 @@ function clearSessionLocal() {
   state.tab = 'board';
   state.selected = { customer: '', tool: '', booking: '', hire: '', damage: '', waiver: '', staff: '' };
   state.detail = { customer: null, repairs: null, hire: null, damages: null, waivers: null, corrections: null };
+  state.data = { board: null, customers: null, tools: null, bookings: null, hires: null, staff: null, audit: null, verify: null };
   state.results = { availability: null, chat: null, monthly: null, export: null };
   state.availabilityInputs = { from_date: '', to_date: '', tool_number: '' };
+  state.hireCache = {};
   state.documents = [];
   sessionStorage.removeItem('hd_token');
   sessionStorage.removeItem('hd_me');

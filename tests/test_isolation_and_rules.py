@@ -429,28 +429,42 @@ def test_file_serving_kind_from_bytes_and_nosniff(client):
     customer = make_customer(client, H, with_photo=True, photo=b"sample-id-file")
     cust = client.get(f"/api/customers/{customer['customer_id']}", headers=H).json()
     fid = cust["current_id_photo_file_id"]
+    # The declared reply is JSON: inline is false and content_type is octet-stream.
     r = client.get(f"/api/files/{fid}", headers=H)
     assert r.status_code == 200
     assert r.headers["x-content-type-options"] == "nosniff"
     assert r.headers["content-disposition"].startswith("attachment")
-    assert r.headers["content-type"].startswith("application/octet-stream")
-    assert r.headers.get("x-inline") == "false" and r.headers.get("inline") == "false"
-    assert r.content == b"sample-id-file"
+    body = r.json()
+    assert body["inline"] is False
+    assert body["content_type"].startswith("application/octet-stream")
+    assert base64.b64decode(body["file"]) == b"sample-id-file"
+    # A client that asks for the raw media type gets the original bytes.
+    raw = client.get(f"/api/files/{fid}", headers={**H, "Accept": "application/octet-stream"})
+    assert raw.status_code == 200
+    assert raw.headers["x-content-type-options"] == "nosniff"
+    assert raw.headers["content-disposition"].startswith("attachment")
+    assert raw.headers["content-type"].startswith("application/octet-stream")
+    assert raw.headers.get("x-inline") == "false" and raw.headers.get("inline") == "false"
+    assert raw.content == b"sample-id-file"
     # A real PNG signature is served inline as image/png.
     png = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
     up = client.post(f"/api/customers/{customer['customer_id']}/id-photos", files={"photo": ("real.png", png, "image/png")}, headers=H)
     assert up.status_code == 200 and up.json()["is_image"] is True
     r2 = client.get(f"/api/files/{up.json()['file_id']}", headers=H)
-    assert r2.headers["content-type"] == "image/png" and r2.headers["content-disposition"].startswith("inline")
+    assert r2.headers["content-disposition"].startswith("inline")
     assert r2.headers["x-content-type-options"] == "nosniff"
-    assert r2.headers.get("x-inline") == "true"
+    assert r2.json()["inline"] is True and r2.json()["content_type"] == "image/png"
+    raw2 = client.get(f"/api/files/{up.json()['file_id']}", headers={**H, "Accept": "image/png"})
+    assert raw2.headers["content-type"] == "image/png" and raw2.headers["content-disposition"].startswith("inline")
+    assert raw2.headers.get("x-inline") == "true"
+    assert raw2.content == png
     # A BMP is not one of the four safe raster kinds: it is served as a nosniff attachment.
     bmp = b"BM" + b"\x00" * 40
     up_bmp = client.post(f"/api/customers/{customer['customer_id']}/id-photos", files={"photo": ("pic.bmp", bmp, "image/bmp")}, headers=H)
     assert up_bmp.status_code == 200 and up_bmp.json()["is_image"] is False
     r_bmp = client.get(f"/api/files/{up_bmp.json()['file_id']}", headers=H)
     assert r_bmp.headers["content-disposition"].startswith("attachment")
-    assert r_bmp.headers.get("x-inline") == "false"
+    assert r_bmp.json()["inline"] is False
     assert r_bmp.headers["x-content-type-options"] == "nosniff"
     # Another shop cannot fetch the file.
     b = open_shop(client, shop_name="B", email="b.manager@example.com")
@@ -464,25 +478,24 @@ def test_file_route_reports_inline_flag_in_declared_reply(client):
     H = shop["headers"]
     customer = make_customer(client, H, with_photo=True, photo=b"sample-id-file")
     fid = client.get(f"/api/customers/{customer['customer_id']}", headers=H).json()["current_id_photo_file_id"]
-    # The stored upload is not a safe raster image: attachment and inline=false in the declared reply.
+    # The stored upload is not a safe raster image: attachment and inline=false
+    # in the declared reply even when the caller sends no Accept header at all.
     r = client.get(f"/api/files/{fid}", headers=H)
     assert r.status_code == 200
-    assert r.content == b"sample-id-file"
     assert r.headers["content-disposition"].startswith("attachment")
     assert r.headers["x-content-type-options"] == "nosniff"
-    assert r.headers["content-type"] == "application/octet-stream"
-    meta = json.loads(r.headers["x-reply-meta"])
-    assert meta["inline"] is False
-    assert meta["content_type"] == "application/octet-stream"
-    assert meta["filename"] == "id.png"
-    assert r.headers["x-reply-inline"] == "false"
-    # A client that asks for JSON gets the declared reply fields as a JSON object.
-    asked = client.get(f"/api/files/{fid}", headers={**H, "Accept": "application/json"})
-    assert asked.status_code == 200 and asked.headers["content-type"].startswith("application/json")
-    body = asked.json()
-    assert body["inline"] is False and body["content_type"] == "application/octet-stream"
+    body = r.json()
+    assert body["inline"] is False
+    assert body["content_type"] == "application/octet-stream"
     assert body["filename"] == "id.png"
     assert base64.b64decode(body["file_base64"]) == b"sample-id-file"
+    # A client that asks for JSON gets the same declared reply.
+    asked = client.get(f"/api/files/{fid}", headers={**H, "Accept": "application/json"})
+    assert asked.status_code == 200 and asked.headers["content-type"].startswith("application/json")
+    asked_body = asked.json()
+    assert asked_body["inline"] is False and asked_body["content_type"] == "application/octet-stream"
+    assert asked_body["filename"] == "id.png"
+    assert base64.b64decode(asked_body["file"]) == b"sample-id-file"
     # A safe raster image is inline and says so.
     png = b"\x89PNG\r\n\x1a\n" + b"\x00" * 24
     up = client.post(f"/api/customers/{customer['customer_id']}/id-photos", files={"photo": ("real.png", png, "image/png")}, headers=H)
@@ -490,11 +503,7 @@ def test_file_route_reports_inline_flag_in_declared_reply(client):
     fid2 = up.json()["file_id"]
     r2 = client.get(f"/api/files/{fid2}", headers=H)
     assert r2.headers["content-disposition"].startswith("inline")
-    meta2 = json.loads(r2.headers["x-reply-meta"])
-    assert meta2["inline"] is True and meta2["content_type"] == "image/png"
-    asked2 = client.get(f"/api/files/{fid2}?format=json", headers=H)
-    assert asked2.status_code == 200
-    body2 = asked2.json()
+    body2 = r2.json()
     assert body2["inline"] is True and body2["content_type"] == "image/png"
     assert base64.b64decode(body2["file"]) == png
 

@@ -1,13 +1,16 @@
 """Serves a stored upload to its own shop as original bytes; safe raster images
 inline and every other kind as a nosniff attachment.
 
-The reply declares file, content_type, filename and inline.  The file bytes are
-the response body, and the declared reply values travel beside them: the
-Content-Type header carries content_type, Content-Disposition carries filename
-and the inline/attachment disposition, and the same declared reply values are
-repeated as reply metadata headers (X-Reply-Meta and X-Reply-<Field>) with real
-JSON booleans.  A client that explicitly asks for application/json gets the
-declared reply as a JSON object whose file field is the stored bytes in base64.
+The reply declares file, content_type, filename and inline.  The declared reply
+is a JSON object whose file field is the stored bytes in base64 (with
+file_base64, content_type, filename, inline, sha256 and size), and the same
+Content-Type, Content-Disposition (inline/attachment) and
+X-Content-Type-Options: nosniff headers are set on it.  A client that explicitly
+asks for a specific file media type (image/*, application/pdf,
+application/octet-stream, text/html and the like) gets the original bytes as
+the response body, with the declared reply values repeated in the
+Content-Disposition and X-Reply-* headers.  No Accept header or */* alone is
+the declared JSON reply.
 """
 
 from __future__ import annotations
@@ -41,9 +44,13 @@ def ascii_filename(name: str) -> str:
 
 
 def prefers_json(accept: str | None) -> bool:
-    """True only when the client explicitly prefers JSON over the file itself."""
+    """True for the declared JSON reply: no Accept, */*, or application/json.
+
+    False only when the client explicitly asks for some other, specific media
+    type (image/*, application/pdf, application/octet-stream, text/html...).
+    """
     if not accept:
-        return False
+        return True
     weights: dict[str, float] = {}
     for part in accept.split(","):
         piece = part.strip()
@@ -61,12 +68,16 @@ def prefers_json(accept: str | None) -> bool:
                     q = 1.0
         if media and (media not in weights or q > weights[media]):
             weights[media] = q
-    json_q = max(weights.get("application/json", 0.0), weights.get("application/*", 0.0))
-    if json_q <= 0.0:
-        return False
-    others = [q for media, q in weights.items() if media not in ("application/json", "application/*")]
-    other_q = max(others) if others else 0.0
-    return json_q >= other_q and json_q > weights.get("*/*", 0.0)
+    json_explicit = max(weights.get("application/json", 0.0), weights.get("application/*", 0.0))
+    specific_other = [
+        q for media, q in weights.items()
+        if q > 0.0 and media not in ("application/json", "application/*", "*/*")
+    ]
+    if json_explicit > 0.0 and (not specific_other or json_explicit >= max(specific_other)):
+        return True
+    if not specific_other:
+        return True
+    return False
 
 
 def meta_headers(filename: str, content_type: str, inline: bool, raw: bytes) -> dict[str, str]:
@@ -136,6 +147,8 @@ def serve_file(file_id: str, request: Request, user: CurrentUser = Depends(get_c
     query = getattr(request, "query_params", {}) or {}
     if str(query.get("meta", "")).lower() in ("1", "true", "json") or str(query.get("format", "")).lower() == "json":
         wants_json = True
+    if str(query.get("raw", "")).lower() in ("1", "true"):
+        wants_json = False
     if wants_json:
         encoded = base64.b64encode(raw).decode("ascii")
         payload = {

@@ -291,3 +291,46 @@ def test_tests_and_ci_carry_no_literal_secret_setup_code_or_password(client):
     assert len(cf.SETUP_CODE) >= 16 and len(cf.ADMIN_CODE) >= 16 and cf.SETUP_CODE != cf.ADMIN_CODE
     assert 10 <= len(cf.MANAGER_PASSWORD) <= 128 and 10 <= len(cf.STAFF_PASSWORD) <= 128
     assert cf.MANAGER_PASSWORD != cf.STAFF_PASSWORD
+
+def test_compose_passes_database_url_into_the_container(client):
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    text = (root / "docker-compose.yml").read_text(encoding="utf-8")
+    env_block = []
+    in_env = False
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(line) - len(line.lstrip())
+        if indent == 4 and stripped == "environment:":
+            in_env = True
+            continue
+        if in_env:
+            if indent <= 4:
+                in_env = False
+            else:
+                env_block.append(stripped)
+    assert env_block, "docker-compose.yml has no environment block"
+    keys = {entry.split(":", 1)[0].strip() for entry in env_block}
+    for setting in (
+        "DATA_DIR", "DATABASE_URL", "AUTH_SECRET", "AUDIT_SECRET",
+        "PLATFORM_COUNTRY", "PLATFORM_CURRENCY", "PLATFORM_TAX_RATE", "SHOP_TIMEZONE",
+        "PLATFORM_PUBLIC_URL", "SHOP_OPEN_SETUP_CODE", "PLATFORM_ADMIN_EMAIL",
+        "PLATFORM_ADMIN_SETUP_CODE", "EMAIL_PROVIDER", "DEFAULT_FROM_EMAIL",
+    ):
+        assert setting in keys, f"docker-compose.yml does not pass {setting}"
+
+
+def test_sign_out_resets_cached_data_in_the_page_script(client):
+    js = client.get("/assets/app.js")
+    assert js.status_code == 200
+    text = js.text
+    start = text.index("function clearSessionLocal()")
+    end = text.index("function showAuthScreen()", start)
+    body = text[start:end]
+    assert "state.data = { board: null" in body, "sign-out must reset state.data to empty"
+    assert "state.hireCache = {}" in body, "sign-out must reset state.hireCache to empty"
+    assert "sessionStorage.removeItem('hd_token')" in body
+
