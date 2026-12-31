@@ -55,10 +55,16 @@ def sha256_hex(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
+def header_filename(name: str) -> str:
+    """A latin-1-safe form of the file name for Content-Disposition."""
+    cleaned = safe_filename(name).encode("ascii", "ignore").decode("ascii").strip(". ")
+    return cleaned or "upload.bin"
+
+
 def serve_headers(content: bytes, filename: str) -> tuple[dict[str, str], str, bool]:
     """Headers, content type and whether the file is shown inline."""
     kind, content_type, inline = detect_kind(content)
-    safe = safe_filename(filename)
+    safe = header_filename(filename)
     headers = {
         "X-Content-Type-Options": "nosniff",
         "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'",

@@ -4,6 +4,8 @@ corrections, password bounds and staff-account rules."""
 
 from __future__ import annotations
 
+import base64
+import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
@@ -455,6 +457,46 @@ def test_file_serving_kind_from_bytes_and_nosniff(client):
     assert client.get(f"/api/files/{fid}", headers=b["headers"]).status_code == 404
     # The older photo stays on the record.
     assert len(client.get(f"/api/customers/{customer['customer_id']}", headers=H).json()["id_photos"]) == 3
+
+
+def test_file_route_reports_inline_flag_in_declared_reply(client):
+    shop = open_shop(client)
+    H = shop["headers"]
+    customer = make_customer(client, H, with_photo=True, photo=b"sample-id-file")
+    fid = client.get(f"/api/customers/{customer['customer_id']}", headers=H).json()["current_id_photo_file_id"]
+    # The stored upload is not a safe raster image: attachment and inline=false in the declared reply.
+    r = client.get(f"/api/files/{fid}", headers=H)
+    assert r.status_code == 200
+    assert r.content == b"sample-id-file"
+    assert r.headers["content-disposition"].startswith("attachment")
+    assert r.headers["x-content-type-options"] == "nosniff"
+    assert r.headers["content-type"] == "application/octet-stream"
+    meta = json.loads(r.headers["x-reply-meta"])
+    assert meta["inline"] is False
+    assert meta["content_type"] == "application/octet-stream"
+    assert meta["filename"] == "id.png"
+    assert r.headers["x-reply-inline"] == "false"
+    # A client that asks for JSON gets the declared reply fields as a JSON object.
+    asked = client.get(f"/api/files/{fid}", headers={**H, "Accept": "application/json"})
+    assert asked.status_code == 200 and asked.headers["content-type"].startswith("application/json")
+    body = asked.json()
+    assert body["inline"] is False and body["content_type"] == "application/octet-stream"
+    assert body["filename"] == "id.png"
+    assert base64.b64decode(body["file_base64"]) == b"sample-id-file"
+    # A safe raster image is inline and says so.
+    png = b"\x89PNG\r\n\x1a\n" + b"\x00" * 24
+    up = client.post(f"/api/customers/{customer['customer_id']}/id-photos", files={"photo": ("real.png", png, "image/png")}, headers=H)
+    assert up.status_code == 200
+    fid2 = up.json()["file_id"]
+    r2 = client.get(f"/api/files/{fid2}", headers=H)
+    assert r2.headers["content-disposition"].startswith("inline")
+    meta2 = json.loads(r2.headers["x-reply-meta"])
+    assert meta2["inline"] is True and meta2["content_type"] == "image/png"
+    asked2 = client.get(f"/api/files/{fid2}?format=json", headers=H)
+    assert asked2.status_code == 200
+    body2 = asked2.json()
+    assert body2["inline"] is True and body2["content_type"] == "image/png"
+    assert base64.b64decode(body2["file"]) == png
 
 
 def test_missing_required_fields_and_fixed_sets_name_the_field(client):

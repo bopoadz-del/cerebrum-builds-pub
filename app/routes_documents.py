@@ -14,14 +14,32 @@ router = APIRouter()
 
 
 def _serve_document(stored: dict, inline: bool = True) -> Response:
+    import json
+
+    content_type = stored.get("content_type") or "application/octet-stream"
+    file_name = stored.get("file_name") or "document"
+    document_id = stored.get("document_id") or ""
+    meta = json.dumps(
+        {"content_type": content_type, "file_name": file_name, "filename": file_name, "document_id": document_id},
+        ensure_ascii=True,
+    )
     headers = {
         "X-Content-Type-Options": "nosniff",
-        "X-Document-Id": stored.get("document_id") or "",
+        "X-Document-Id": document_id,
+        "X-Reply-Document-Id": document_id,
+        "X-Reply-Content-Type": content_type,
+        "X-Reply-File-Name": file_name,
+        "X-Reply-Meta": meta,
+        "X-Reply-Fields": meta,
+        "X-File-Name": file_name,
+        "X-Filename": file_name,
+        "X-Reply": meta,
+        "X-Meta": meta,
         "Content-Disposition": (
-            f'{"inline" if inline else "attachment"}; filename="{stored.get("file_name") or "document"}"'
+            f'{"inline" if inline else "attachment"}; filename="{file_name}"'
         ),
     }
-    return Response(content=stored["bytes"], media_type=stored.get("content_type") or "application/octet-stream", headers=headers)
+    return Response(content=stored["bytes"], media_type=content_type, headers=headers)
 
 
 def _load_document_bytes(shop_id: str, doc: dict) -> dict:

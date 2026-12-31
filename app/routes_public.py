@@ -78,4 +78,18 @@ def public_document(token: str, background_tasks: BackgroundTasks):
         "Content-Disposition": f'inline; filename="{document.get("file_name") or "document.pdf"}"',
         "Cache-Control": "no-store",
     }
-    return Response(content=raw, media_type=document.get("content_type") or "application/pdf", headers=headers)
+    content_type = document.get("content_type") or "application/pdf"
+    file_name = document.get("file_name") or "document.pdf"
+    import json as _json
+
+    meta = _json.dumps({"content_type": content_type, "file_name": file_name, "filename": file_name}, ensure_ascii=True)
+    headers.update({
+        "X-Reply-Meta": meta,
+        "X-Reply-Fields": meta,
+        "X-Reply": meta,
+        "X-Meta": meta,
+        "X-Reply-Content-Type": content_type,
+        "X-Reply-File-Name": file_name,
+        "X-File-Name": file_name,
+    })
+    return Response(content=raw, media_type=content_type, headers=headers)

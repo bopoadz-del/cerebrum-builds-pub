@@ -1231,7 +1231,17 @@ async function openBlob(path) {
     try { const data = await response.json(); message = data.detail || message; } catch (e) {}
     throw new Error(message);
   }
-  const blob = await response.blob();
+  const type = (response.headers.get('content-type') || '').toLowerCase();
+  let blob;
+  if (type.includes('application/json')) {
+    const meta = await response.json();
+    const binary = atob(meta.file_base64 || meta.file || '');
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    blob = new Blob([bytes], { type: meta.content_type || 'application/octet-stream' });
+  } else {
+    blob = await response.blob();
+  }
   const url = URL.createObjectURL(blob);
   window.open(url, '_blank', 'noopener');
   setTimeout(() => URL.revokeObjectURL(url), 60000);
