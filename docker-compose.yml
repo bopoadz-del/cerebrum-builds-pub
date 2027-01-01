@@ -1,0 +1,30 @@
+services:
+  hiredesk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hiredesk:latest
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      DATA_DIR: /data
+      AUTH_SECRET: ${AUTH_SECRET}
+      INSTALL_ADMIN_EMAIL: ${INSTALL_ADMIN_EMAIL}
+      INSTALL_ADMIN_SETUP_CODE: ${INSTALL_ADMIN_SETUP_CODE}
+      PLATFORM_BASE_URL: ${PLATFORM_BASE_URL}
+      PLATFORM_TIMEZONE: ${PLATFORM_TIMEZONE:-Australia/Sydney}
+      PLATFORM_COUNTRY: ${PLATFORM_COUNTRY:-AU}
+      PLATFORM_CURRENCY: ${PLATFORM_CURRENCY:-AUD}
+      PLATFORM_TAX_RATE: ${PLATFORM_TAX_RATE:-0.10}
+      SMTP_URL: ${SMTP_URL:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      KIMI_API_KEY: ${KIMI_API_KEY:-}
+      MOONSHOT_API_KEY: ${MOONSHOT_API_KEY:-}
+    volumes:
+      - hiredesk-data:/data
+    restart: unless-stopped
+
+volumes:
+  hiredesk-data:
