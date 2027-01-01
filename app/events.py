@@ -22,8 +22,12 @@ def _customer_address(shop_id: str, customer_id: str) -> str | None:
     return notifications.held_email(rows[0].get("email"))
 
 
-def _staff_address(shop_id: str, user_id: str) -> str | None:
-    rows = store.get().read("staff", {"shop_id": shop_id, "user_id": user_id, "state": "active"}, limit=1)
+def _staff_address(shop_id: str, user_id: str, *, include_closed: bool = False) -> str | None:
+    """The held e-mail of a staff member of this shop; a closed account only when the notice is about its closure."""
+    query = {"shop_id": shop_id, "user_id": user_id}
+    if not include_closed:
+        query["state"] = "active"
+    rows = store.get().read("staff", query, limit=1)
     if not rows:
         return None
     return notifications.held_email(rows[0].get("email"))
@@ -53,8 +57,9 @@ def customer_notice(shop_id: str, customer_id: str, kind: str, subject: str, mes
     return _raise(shop_id, _customer_address(shop_id, customer_id), kind, subject, message)
 
 
-def staff_notice(shop_id: str, user_id: str, kind: str, subject: str, message: str) -> bool:
-    return _raise(shop_id, _staff_address(shop_id, user_id), kind, subject, message)
+def staff_notice(shop_id: str, user_id: str, kind: str, subject: str, message: str,
+                 *, include_closed: bool = False) -> bool:
+    return _raise(shop_id, _staff_address(shop_id, user_id, include_closed=include_closed), kind, subject, message)
 
 
 def managers_notice(shop_id: str, kind: str, subject: str, message: str) -> int:
@@ -96,7 +101,8 @@ def tool_returned_settled(shop_id: str, booking: dict, customer_name: str, tool_
     customer_notice(
         shop_id, booking["customer_id"], "return_settled", f"Tool {tool_number} returned: deposit settled",
         f"Hello {customer_name}, tool {tool_number} has come back and your deposit has been settled. "
-        f"Charges taken from the deposit: {figures['charges']} including GST {figures['total_gst']} shown apart. "
+        f"Charges taken from the deposit (late days and approved damage): {figures['charges']}. "
+        f"GST of {figures['total_gst']} is added on top and shown as its own line, held apart. "
         f"Given back to you: {figures['deposit_returned']}. "
         + (f"Still owed by you: {figures['shortfall_owed']}; please pay it at the counter." if figures['shortfall_owed'] != "0.00"
            else "Nothing more is owed.")
@@ -150,7 +156,9 @@ def corrected_document(shop_id: str, booking: dict, customer_name: str, tool_num
 
 
 def account_closed(shop_id: str, staff: dict) -> None:
+    # the account is already closed when this is raised, so the notice reads the held address of the closed row
     staff_notice(
         shop_id, staff["user_id"], "account_closed", "Your HireDesk account was closed",
         f"Hello {staff['name']}, your HireDesk account was closed by the shop manager. The records you made keep your name.",
+        include_closed=True,
     )

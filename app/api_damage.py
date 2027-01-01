@@ -277,6 +277,11 @@ def revise_charge(caller, damage_id: str, data: dict, photo: UploadFile | None) 
     cost = validators.req_money(data, "cost")
     if cost <= 0:
         raise Invalid("cost must be more than zero", field="cost")
+    if photo is None or not getattr(photo, "filename", None):
+        raise Invalid("photo is required", field="photo")
+    raw = photo.file.read()
+    if not raw:
+        raise Invalid("photo is required", field="photo")
     database = store.get()
     charge = _get_charge(database, shop_id, damage_id)
     if charge["state"] == "withdrawn":
@@ -285,12 +290,8 @@ def revise_charge(caller, damage_id: str, data: dict, photo: UploadFile | None) 
     if booking["state"] == "cancelled":
         raise Conflict("the booking of this charge was called off")
     now = clock.now()
-    new_photo = charge["photo_file_id"]
-    if photo is not None and getattr(photo, "filename", None):
-        raw = photo.file.read()
-        if raw:
-            stored = files.store_bytes(shop_id, "damage_charge", damage_id, photo.filename, raw, caller.user_id)
-            new_photo = stored["file_id"]
+    stored = files.store_bytes(shop_id, "damage_charge", damage_id, photo.filename, raw, caller.user_id)
+    new_photo = stored["file_id"]
     if charge["state"] in ("pending_approval", "rejected"):
         state = "pending_approval"
     else:

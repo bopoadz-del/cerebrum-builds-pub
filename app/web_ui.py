@@ -55,6 +55,45 @@ function $(id){ return document.getElementById(id); }
 function esc(v){ return (v===null||v===undefined) ? '' : String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function msg(el, text, ok){ if(!el) return; el.textContent = text || ''; el.className = 'msg ' + (ok ? 'ok' : 'bad'); }
 
+function fileLink(path, label){ return '<a href="#" data-file="' + esc(path) + '">' + label + '</a>'; }
+
+function fileRefusal(link, text){
+  const holder = link.closest('.card') || link.closest('section');
+  const el = holder ? holder.querySelector('.msg') : null;
+  if (el) { msg(el, text, false); } else { link.textContent = text; }
+}
+
+// A file or document is fetched with the sign-in the page holds; a kind that cannot run is opened, anything else
+// is saved. No plain link to a signed-in route is used, so a person never meets a 401.
+async function openFile(link){
+  const path = link.dataset.file;
+  const headers = {};
+  if (S.token) headers['Authorization'] = 'Bearer ' + S.token;
+  let res;
+  try { res = await fetch(path, { headers, credentials: 'same-origin' }); }
+  catch (e) { fileRefusal(link, 'the product did not answer'); return; }
+  if (!res.ok) { fileRefusal(link, 'request refused (' + res.status + ')'); return; }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const disposition = res.headers.get('content-disposition') || '';
+  if (disposition.indexOf('attachment') === 0) {
+    let name = 'file';
+    const m = disposition.match(/filename\*=UTF-8''([^;]+)/i);
+    if (m) { try { name = decodeURIComponent(m[1]); } catch (e) {} }
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  } else {
+    const opened = window.open(url, '_blank', 'noopener');
+    if (!opened) {
+      const a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+  }
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
 async function call(method, path, body, isForm){
   const headers = {};
   if (S.token) headers['Authorization'] = 'Bearer ' + S.token;
@@ -136,7 +175,7 @@ async function loadCustomers(){
   if (!r.ok) return;
   S.customers = r.data.customers;
   $('customers').innerHTML = S.customers.map(c => {
-    const photo = c.id_photo_file_id ? ('<a href="/api/files/' + esc(c.id_photo_file_id) + '" target="_blank" rel="noopener">ID photo</a>') : '<span class="muted">no ID photo</span>';
+    const photo = c.id_photo_file_id ? fileLink('/api/files/' + c.id_photo_file_id, 'ID photo') : '<span class="muted">no ID photo</span>';
     return '<div class="card" data-customer="' + esc(c.customer_id) + '">' +
       '<h4>' + esc(c.name) + '<span class="pill' + (c.state === "active" ? "" : " closed") + '">' + esc(c.state) + '</span>' +
       (c.shortfall_state === 'owed' ? '<span class="pill owed">owes ' + esc(c.shortfall_owed) + '</span>' : '') + '</h4>' +
@@ -160,7 +199,7 @@ async function loadCustomers(){
 
 function toolPhotoHtml(t){
   if (!t.photo_file_id) return '<span class="muted">no photo</span>';
-  return '<a href="/api/files/' + esc(t.photo_file_id) + '" target="_blank" rel="noopener">Tool photo</a>';
+  return fileLink('/api/files/' + t.photo_file_id, 'Tool photo');
 }
 
 async function loadTools(){
@@ -247,7 +286,7 @@ function chargesHtml(b, charges){
     return '<div class="card" data-charge="' + esc(c.damage_charge_id) + '"><h4>Damage: ' + esc(c.description) +
       '<span class="pill' + (['approved','charged'].includes(c.state) ? '' : ' closed') + '">' + esc(c.state) + '</span></h4>' +
       '<div class="muted">Cost ' + esc(c.cost) + (c.approved_cost ? ' · approved ' + esc(c.approved_cost) : '') +
-      (c.photo_file_id ? ' · <a href="/api/files/' + esc(c.photo_file_id) + '" target="_blank" rel="noopener">Damage photo</a>' : '') + '</div>' +
+      (c.photo_file_id ? ' · ' + fileLink('/api/files/' + c.photo_file_id, 'Damage photo') : '') + '</div>' +
       btns + '<p class="msg"></p></div>';
   }).join('');
 }
@@ -259,8 +298,8 @@ function bookingCard(b){
   let controls = '';
   const open = ['booked','handed_out','returned'].includes(b.state);
   if (canCounter() && b.state === 'booked') {
-    controls += '<div class="row"><div><label>Deposit amount</label><input name="amount" value="' + esc(b.deposit) + '"></div></div>' +
-      '<button data-act="deposit">Take deposit</button>' +
+    controls += (b.deposit_state === 'pending' ? '<div class="row"><div><label>Deposit amount</label><input name="amount" value="' + esc(b.deposit) + '"></div></div>' +
+      '<button data-act="deposit">Take deposit</button>' : '') +
       (b.deposit_state === 'held' ? '<div class="row"><div><label>Condition at hand out</label><input name="condition" placeholder="condition of the tool"></div>' +
         '<div><label>Hand out photo</label><input type="file" name="photo" accept="image/*"></div></div>' +
         '<button data-act="handout">Hand out</button>' : '') +
@@ -329,13 +368,13 @@ function bookingCard(b){
     '<div class="muted">' + esc(b.from_date) + ' to ' + esc(b.to_date) + ' · daily price ' + esc(b.daily_price) + ' · deposit ' + esc(b.deposit) +
     ' · hire charge ' + esc(b.hire_charge) + ' (GST ' + esc(b.hire_gst) + ')</div>' +
     '<div class="muted">handed out: ' + esc(b.handed_out_at || 'not yet') + ' · condition: ' + esc(b.hand_out_condition || '') + '</div>' +
-    (b.hand_out_photo_ids.length ? '<div class="muted">hand out photos: ' + b.hand_out_photo_ids.map(id => '<a href="/api/files/' + esc(id) + '" target="_blank" rel="noopener">' + esc(id) + '</a>').join(' ') + '</div>' : '') +
+    (b.hand_out_photo_ids.length ? '<div class="muted">hand out photos: ' + b.hand_out_photo_ids.map(id => fileLink('/api/files/' + id, esc(id))).join(' ') + '</div>' : '') +
     '<div class="muted">returned on: ' + esc(b.returned_on || 'not yet') + ' · condition: ' + esc(b.return_condition || '') + ' · late days ' + esc(b.late_days) + ' · late fee ' + esc(b.late_fee_amount) + ' (' + esc(b.late_fee_state) + ')' + (b.waiver_reason ? ' waived: ' + esc(b.waiver_reason) : '') + '</div>' +
-    (b.return_photo_ids.length ? '<div class="muted">return photos: ' + b.return_photo_ids.map(id => '<a href="/api/files/' + esc(id) + '" target="_blank" rel="noopener">' + esc(id) + '</a>').join(' ') + '</div>' : '') +
+    (b.return_photo_ids.length ? '<div class="muted">return photos: ' + b.return_photo_ids.map(id => fileLink('/api/files/' + id, esc(id))).join(' ') + '</div>' : '') +
     '<div class="muted">damage ' + esc(b.damage_total) + ' · deposit applied ' + esc(b.deposit_applied) + ' · deposit returned ' + esc(b.deposit_returned) +
     ' · shortfall ' + esc(b.shortfall_owed) + ' (' + esc(b.shortfall_state) + ') · total GST ' + esc(b.total_gst) + '</div>' +
-    '<div class="muted">documents: ' + (b.agreement_document_id ? '<a href="/api/documents/' + esc(b.agreement_document_id) + '" target="_blank" rel="noopener">agreement</a>' : 'no agreement') +
-    ' · ' + (b.receipt_document_id ? '<a href="/api/documents/' + esc(b.receipt_document_id) + '" target="_blank" rel="noopener">return receipt</a>' : 'no receipt') + '</div>' +
+    '<div class="muted">documents: ' + (b.agreement_document_id ? fileLink('/api/documents/' + b.agreement_document_id, 'agreement') : 'no agreement') +
+    ' · ' + (b.receipt_document_id ? fileLink('/api/documents/' + b.receipt_document_id, 'return receipt') : 'no receipt') + '</div>' +
     '<div class="charges" data-charges="' + esc(b.booking_id) + '"></div>' +
     '<div class="corrections" data-corrections="' + esc(b.booking_id) + '"></div>' + controls + '<p class="msg" data-own="1"></p></div>';
 }
@@ -401,6 +440,8 @@ async function loadNotifications(){
 function actionError(el, r){ msg(el, r.data && r.data.detail ? r.data.detail : 'refused', false); }
 
 document.addEventListener('click', async (ev) => {
+  const fileAt = ev.target.closest('[data-file]');
+  if (fileAt) { ev.preventDefault(); await openFile(fileAt); return; }
   const btn = ev.target.closest('[data-act]');
   if (!btn) return;
   const act = btn.dataset.act;
@@ -629,8 +670,8 @@ async function doAction(act){
     if (!r.ok) { actionError(msgEl, r); return; }
     $('report').innerHTML = '<div class="card"><h4>Monthly report ' + esc(r.data.month) + '</h4>' +
       '<div class="muted">' + esc(r.data.row_count) + ' hire(s)</div>' +
-      '<div><a href="/api/files/' + esc(r.data.xlsx_file_id) + '" target="_blank" rel="noopener">Download XLSX</a> · ' +
-      '<a href="/api/files/' + esc(r.data.csv_file_id) + '" target="_blank" rel="noopener">Download CSV</a></div></div>';
+      '<div>' + fileLink('/api/files/' + r.data.xlsx_file_id, 'Download XLSX') + ' · ' +
+      fileLink('/api/files/' + r.data.csv_file_id, 'Download CSV') + '</div></div>';
     msg(msgEl, 'Report ready.', true);
     return;
   }
@@ -782,6 +823,7 @@ HTML = """<!DOCTYPE html>
 
     <section id="card-bookings" class="hide">
       <h2>Bookings</h2>
+      <p class="muted">Money is recorded, not moved: HireDesk keeps the figures of each deposit, late fee and damage charge. Cash is taken and given back at the counter.</p>
       <div id="book-panel">
         <h3>Book tool</h3>
         <div class="row">
@@ -798,6 +840,7 @@ HTML = """<!DOCTYPE html>
 
     <section id="card-report" class="hide">
       <h2>Monthly report</h2>
+      <p class="muted">Money is recorded, not moved: the report lists the figures kept on the shop's hires; it takes and pays nothing.</p>
       <div class="row"><div><label for="report_month">Month of</label><input id="report_month" name="report_month" type="date"></div></div>
       <button onclick="doAction('run-report')">Run monthly report</button>
       <p class="msg" id="msg-run-report"></p>

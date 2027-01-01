@@ -63,8 +63,9 @@ record of another shop answers 404.
 Amounts are exact to the cent. A hire's charge is its daily price times the days from `from_date` to `to_date`
 inclusive. GST is charged on top of the hire charge, the late fee and the approved damage, shown as its own line and
 held apart. Late days are the days after the booked `to_date` up to and including the day the tool came back, each at
-the booking's daily price. At settlement the late fee and approved damage, with their GST, are taken from the deposit;
-the rest is given back. When the charges come to more than the deposit, the deposit is used up and the shortfall is
+the booking's daily price. At settlement the late fee and the approved damage are taken from the deposit and the rest is
+given back; the GST on each is added on top, shown as its own line and held apart, and is never taken from the deposit.
+When the charges come to more than the deposit, the deposit is used up and the shortfall is
 recorded as owed by the customer and the hire still ends. Money is recorded, not moved: no payment is taken by the
 product, and the page and documents say so.
 

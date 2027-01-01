@@ -30,7 +30,7 @@ def test_closed_hire_correction_of_daily_price_recomputes_everything(client):
     customer, tool, booking, settled = _closed_hire(client, token)
     bid = booking["booking_id"]
     assert settled["hire_charge"] == "90.00" and settled["late_fee"] == "135.00"
-    assert settled["shortfall_owed"] == "136.50"
+    assert settled["shortfall_owed"] == "115.00"
     old_receipt = settled["receipt_document_id"]
     # a stale old value is refused
     stale = client.post(f"/api/bookings/{bid}/corrections",
@@ -45,11 +45,12 @@ def test_closed_hire_correction_of_daily_price_recomputes_everything(client):
     assert body["old_value"] == "45.00" and body["new_value"] == "40.00"
     assert body["corrected_by"] == owner_id and body["corrected_receipt_document_id"]
     view = client.get(f"/api/bookings/{bid}", headers=bearer(token)).json()
-    # hire charge 80.00, late fee 120.00, GST 8.00 + 12.00 + 8.00, deposit 100.00 used up, shortfall 120.00
+    # hire charge 80.00, late fee 120.00, damage 80.00: 200.00 of charges against the 100.00 deposit, so 100.00
+    # is taken from the deposit and 100.00 stands owed; the GST 8.00 + 12.00 + 8.00 is its own line, held apart
     assert view["hire_charge"] == "80.00" and view["late_fee_amount"] == "120.00"
     assert view["hire_gst"] == "8.00" and view["late_fee_gst"] == "12.00" and view["damage_gst"] == "8.00"
     assert view["total_gst"] == "28.00"
-    assert view["deposit_applied"] == "100.00" and view["shortfall_owed"] == "120.00"
+    assert view["deposit_applied"] == "100.00" and view["shortfall_owed"] == "100.00"
     assert view["state"] == "closed" and view["receipt_document_id"] == body["corrected_receipt_document_id"]
     # the old value is kept beside the new one, with who, when and why
     listed = client.get(f"/api/bookings/{bid}/corrections", headers=bearer(token)).json()["corrections"]

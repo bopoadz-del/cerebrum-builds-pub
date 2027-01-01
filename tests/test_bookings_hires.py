@@ -180,7 +180,9 @@ def test_settlement_takes_charges_from_the_deposit_and_records_a_shortfall(clien
     assert body["late_fee"] == "135.00" and body["late_fee_gst"] == "13.50"
     assert body["total_gst"] == "22.50"
     assert body["deposit_taken"] == "100.00" and body["deposit_applied"] == "100.00" and body["deposit_returned"] == "0.00"
-    assert body["shortfall_owed"] == "48.50" and body["shortfall_state"] == "owed"
+    # GST is added on top of each charge and shown as its own line, held apart: only the 135.00 late fee is
+    # measured against the 100.00 deposit, so 35.00 stands owed
+    assert body["shortfall_owed"] == "35.00" and body["shortfall_state"] == "owed"
     # the deposit was used up and the hire ended all the same
     view = client.get(f"/api/bookings/{bid}", headers=bearer(token)).json()
     assert view["state"] == "closed" and view["deposit_state"] == "settled"
@@ -206,7 +208,8 @@ def test_settlement_gives_back_the_rest_when_charges_are_less_than_the_deposit(c
     back = return_tool(client, token, bid, day(0))
     assert back["late_days"] == 1 and back["late_fee_amount"] == "45.00"
     body = client.post(f"/api/bookings/{bid}/settle", headers=bearer(token)).json()
-    assert body["deposit_applied"] == "49.50" and body["deposit_returned"] == "50.50"
+    # the 45.00 late fee comes from the deposit and the rest goes back; its GST is shown apart, not taken
+    assert body["deposit_applied"] == "45.00" and body["deposit_returned"] == "55.00"
     assert body["shortfall_owed"] == "0.00" and body["shortfall_state"] == "none"
 
 
@@ -220,3 +223,75 @@ def test_a_hire_is_handed_out_once_and_nothing_is_handed_out_after_return(client
                         files={"photo": ("h.png", b"\x89PNG\r\n\x1a\nh", "image/png")}, headers=bearer(token))
     assert again.status_code == 409
     assert client.get(f"/api/bookings/{bid}", headers=bearer(token)).json()["state"] == "returned"
+
+
+PNG = b"\x89PNG\r\n\x1a\ndamage-photo"
+
+
+def test_settlement_takes_only_the_charges_from_the_deposit_and_holds_the_gst_apart(client):
+    token, shop_id, owner_id = signed_in(client)
+    workshop_token, _ = staff_token(client, token, "Wendy Workshop", "wendy@example.com",
+                                    "Wendy-Workshop-2027!", "workshop")
+    customer, tool, booking = booked_hire(client, token, number="HD-001", price="45.00", deposit="100.00",
+                                          from_offset=-1, to_offset=0)
+    bid = booking["booking_id"]
+    hand_out(client, token, bid)
+    back = return_tool(client, token, bid, day(0))
+    assert back["late_days"] == 0 and back["late_fee_amount"] == "0.00"
+    charge = client.post(f"/api/bookings/{bid}/damage-charges",
+                         data={"description": "Cracked housing", "cost": "80.00"},
+                         files={"photo": ("damage.png", PNG, "image/png")}, headers=bearer(workshop_token)).json()
+    approved = client.post(f"/api/damage-charges/{charge['damage_charge_id']}/approve",
+                           json={"approved_cost": "80.00"}, headers=bearer(token))
+    assert approved.status_code == 200, approved.text
+    settled = client.post(f"/api/bookings/{bid}/settle", headers=bearer(token))
+    assert settled.status_code == 200, settled.text
+    body = settled.json()
+    # the only charge is the approved damage of 80.00: 80.00 is taken from the 100.00 deposit and 20.00 goes back
+    assert body["state"] == "closed" and body["late_fee"] == "0.00" and body["damage_total"] == "80.00"
+    assert body["deposit_taken"] == "100.00"
+    assert body["deposit_applied"] == "80.00" and body["deposit_returned"] == "20.00"
+    assert body["shortfall_owed"] == "0.00" and body["shortfall_state"] == "none"
+    # the GST of 8.00 on the damage and 9.00 on the two-day hire charge is shown as its own line, held apart
+    assert body["damage_gst"] == "8.00" and body["hire_gst"] == "9.00" and body["total_gst"] == "17.00"
+
+
+def test_settlement_counts_a_waived_late_fee_as_zero(client):
+    token, shop_id, owner_id = signed_in(client)
+    customer, tool, booking = booked_hire(client, token, number="HD-001", price="45.00", deposit="100.00",
+                                          from_offset=-4, to_offset=-3)
+    bid = booking["booking_id"]
+    hand_out(client, token, bid)
+    back = return_tool(client, token, bid, day(0))
+    assert back["late_days"] == 3 and back["late_fee_amount"] == "135.00"
+    waived = client.post(f"/api/bookings/{bid}/late-fee/waive", json={"reason": "Manager goodwill"},
+                         headers=bearer(token))
+    assert waived.status_code == 200 and waived.json()["state"] == "waived"
+    settled = client.post(f"/api/bookings/{bid}/settle", headers=bearer(token))
+    assert settled.status_code == 200, settled.text
+    body = settled.json()
+    # the fee the manager waived is not charged on settlement
+    assert body["state"] == "closed" and body["late_fee"] == "0.00" and body["late_fee_gst"] == "0.00"
+    assert body["deposit_applied"] == "0.00" and body["deposit_returned"] == "100.00"
+    assert body["shortfall_owed"] == "0.00" and body["shortfall_state"] == "none"
+
+
+def test_after_an_amendment_the_settlement_takes_the_late_fee_without_its_gst(client):
+    token, shop_id, owner_id = signed_in(client)
+    customer, tool, booking = booked_hire(client, token, number="HD-001", price="45.00", deposit="100.00",
+                                          from_offset=-4, to_offset=-3)
+    bid = booking["booking_id"]
+    hand_out(client, token, bid)
+    return_tool(client, token, bid, day(0))
+    amended = client.post(f"/api/bookings/{bid}/amend",
+                          json={"from_date": day(-4), "to_date": day(-2), "reason": "Booked to date was a day early"},
+                          headers=bearer(token))
+    assert amended.status_code == 200, amended.text
+    assert amended.json()["late_days"] == 2 and amended.json()["late_fee_amount"] == "90.00"
+    settled = client.post(f"/api/bookings/{bid}/settle", headers=bearer(token))
+    assert settled.status_code == 200, settled.text
+    body = settled.json()
+    # two late days at 45.00 is the only charge: 90.00 from the 100.00 deposit and 10.00 back
+    assert body["late_fee"] == "90.00" and body["late_fee_gst"] == "9.00"
+    assert body["deposit_applied"] == "90.00" and body["deposit_returned"] == "10.00"
+    assert body["shortfall_owed"] == "0.00"

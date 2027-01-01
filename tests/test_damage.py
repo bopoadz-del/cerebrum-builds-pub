@@ -179,3 +179,33 @@ def test_cost_changed_on_a_charged_hire_keeps_it_closed_until_a_new_approval(cli
     docs = store.get().read("documents", {"shop_id": shop_id, "booking_id": bid}, order="id")
     superseded = {d["document_id"]: d["superseded"] for d in docs}
     assert superseded[receipt_one] is True and superseded[corrected_id] is False
+
+
+def test_revise_needs_the_description_the_cost_and_the_photo(client):
+    token, shop_id, owner_id = signed_in(client)
+    workshop_token, _ = staff_token(client, token, "Wendy Workshop", "wendy@example.com",
+                                    "Wendy-Workshop-2027!", "workshop")
+    customer, tool, booking = _returned_hire(client, token, number="HD-001")
+    bid = booking["booking_id"]
+    did = _write(client, workshop_token, bid).json()["damage_charge_id"]
+    # a request missing the required 'photo' is refused naming it, and nothing is stored
+    no_photo = client.post(f"/api/damage-charges/{did}/revise",
+                           data={"description": "Cracked housing revised", "cost": "85.00"},
+                           headers=bearer(workshop_token))
+    assert no_photo.status_code == 422 and no_photo.json().get("field") == "photo"
+    no_cost = client.post(f"/api/damage-charges/{did}/revise", data={"description": "Cracked housing revised"},
+                          files={"photo": ("damage2.png", PNG, "image/png")}, headers=bearer(workshop_token))
+    assert no_cost.status_code == 422 and no_cost.json().get("field") == "cost"
+    no_description = client.post(f"/api/damage-charges/{did}/revise", data={"cost": "85.00"},
+                                 files={"photo": ("damage2.png", PNG, "image/png")}, headers=bearer(workshop_token))
+    assert no_description.status_code == 422 and no_description.json().get("field") == "description"
+    listed = client.get(f"/api/bookings/{bid}/damage-charges", headers=bearer(token)).json()["damage_charges"]
+    assert listed[0]["cost"] == "80.00" and listed[0]["description"] == "Cracked housing"
+    assert listed[0]["state"] == "pending_approval"
+    # with the photo, the cost and the description the rewrite is taken
+    revised = client.post(f"/api/damage-charges/{did}/revise",
+                          data={"description": "Cracked housing revised", "cost": "85.00"},
+                          files={"photo": ("damage2.png", PNG + b"2", "image/png")},
+                          headers=bearer(workshop_token))
+    assert revised.status_code == 200, revised.text
+    assert revised.json()["cost"] == "85.00" and revised.json()["state"] == "pending_approval"

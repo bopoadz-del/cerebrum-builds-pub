@@ -49,7 +49,10 @@ def compute_figures(booking: dict, charges: list[dict], deposit_taken) -> dict:
     damage_gst = money.gst_of(damage_total)
     total_gst = money.quantize(hire_gst + late_gst + damage_gst)
     taken = money.quantize(money.as_decimal(deposit_taken or money.ZERO))
-    charges_total = money.quantize(late_charged + late_gst + damage_total + damage_gst)
+    # GST is added on top of each charge and shown as its own line, held apart: it is never taken from the
+    # deposit and never counted in the shortfall. Only the late days and the approved damage are measured
+    # against the deposit.
+    charges_total = money.quantize(late_charged + damage_total)
     applied = min(taken, charges_total)
     returned = money.quantize(taken - applied)
     shortfall = money.quantize(max(money.ZERO, charges_total - taken))
@@ -267,7 +270,7 @@ def settle(caller, booking_id: str) -> dict:
         "settlement_id": settlement_id,
         "hire_charge": money.text(figures["hire_charge"]),
         "hire_gst": money.text(figures["hire_gst"]),
-        "late_fee": money.text(booking.get("late_fee_amount") or money.ZERO),
+        "late_fee": money.text(figures["late_fee_charged"]),
         "late_fee_gst": money.text(figures["late_fee_gst"]),
         "damage_total": money.text(figures["damage_total"]),
         "damage_gst": money.text(figures["damage_gst"]),

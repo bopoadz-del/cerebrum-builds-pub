@@ -150,7 +150,7 @@ def test_correction_carries_into_every_total_the_hire_counted_in(client):
     customer, tool, booking, settled, charge = _closed_hire(client, token)
     bid = booking["booking_id"]
     assert settled["hire_charge"] == "90.00" and settled["late_fee"] == "135.00"
-    assert settled["damage_total"] == "80.00" and settled["shortfall_owed"] == "136.50"
+    assert settled["damage_total"] == "80.00" and settled["shortfall_owed"] == "115.00"
     first_receipt = settled["receipt_document_id"]
     # the monthly report before the correction
     month = day(0)[:7] + "-01"
@@ -168,9 +168,10 @@ def test_correction_carries_into_every_total_the_hire_counted_in(client):
     assert view["late_days"] == 3 and view["late_fee_amount"] == "120.00" and view["late_fee_gst"] == "12.00"
     # damage and its GST stay, the total GST follows both
     assert view["damage_total"] == "80.00" and view["damage_gst"] == "8.00" and view["total_gst"] == "28.00"
-    # the deposit settlement: 120.00 + 12.00 GST + 80.00 + 8.00 GST = 220.00 against a 100.00 deposit
+    # the deposit settlement: 120.00 late fee + 80.00 damage = 200.00 of charges against a 100.00 deposit;
+    # the 12.00 + 8.00 GST is shown apart and is not charged against the deposit
     assert view["deposit_applied"] == "100.00" and view["deposit_returned"] == "0.00"
-    assert view["shortfall_owed"] == "120.00"
+    assert view["shortfall_owed"] == "100.00"
     # the corrected document is issued from the new figures, and the old one is superseded but kept
     corrected_id = body["corrected_receipt_document_id"]
     assert corrected_id and corrected_id != first_receipt
@@ -205,7 +206,7 @@ def test_correction_carries_into_every_total_the_hire_counted_in(client):
                                "reason": "Deposit was written down wrong"}, headers=bearer(token))
     assert second.status_code == 200, second.text
     view = client.get(f"/api/bookings/{bid}", headers=bearer(token)).json()
-    assert view["deposit_applied"] == "150.00" and view["shortfall_owed"] == "70.00"
+    assert view["deposit_applied"] == "150.00" and view["shortfall_owed"] == "50.00"
     assert view["state"] == "closed" and view["receipt_document_id"] == second.json()["corrected_receipt_document_id"]
 
 
@@ -265,7 +266,7 @@ def test_revise_and_correct_cost_work_from_pending_approval(client):
     after = client.get(f"/api/bookings/{bid}", headers=bearer(token)).json()
     assert after["state"] == "closed" and after["damage_total"] == "70.00"
     assert after["receipt_document_id"] == new_approval.json()["corrected_receipt_document_id"]
-    assert after["shortfall_owed"] == "125.50"
+    assert after["shortfall_owed"] == "105.00"
 
 
 # --- P2: the manager holds the workshop rights to write and revise damage, approving their own stays refused ------

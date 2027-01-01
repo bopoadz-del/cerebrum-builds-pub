@@ -93,14 +93,14 @@ def test_the_walk_holds_end_to_end_in_the_order_the_page_does_it(client):
     settled = client.post(f"/api/bookings/{bid}/settle", headers=bearer(casey_token))
     assert settled.status_code == 200
     text = _page_text_of_booking(client.get(f"/api/bookings/{bid}", headers=bearer(alex)).json())
-    assert "closed" in text and "shortfall 136.50" in text
+    assert "closed" in text and "shortfall 115.00" in text
     # the daily price is put right on the closed hire: the late fee follows it
     fixed = client.post(f"/api/bookings/{bid}/corrections",
                         json={"field_name": "daily_price", "old_value": "45.00", "new_value": "40.00",
                               "reason": "Daily price entered wrong"}, headers=bearer(alex))
     assert fixed.status_code == 200, fixed.text
     text = _page_text_of_booking(client.get(f"/api/bookings/{bid}", headers=bearer(alex)).json())
-    assert "closed" in text and "late fee 120.00" in text and "shortfall 120.00" in text
+    assert "closed" in text and "late fee 120.00" in text and "shortfall 100.00" in text
     # a corrected receipt is issued and the hire still shows its receipt
     receipt = client.post(f"/api/bookings/{bid}/documents", json={"document_type": "corrected_return_receipt"},
                           headers=bearer(alex))

@@ -201,3 +201,20 @@ def test_one_notification_is_really_delivered_and_a_failure_stays_open(client):
         server.shutdown()
         server.server_close()
         os.environ.pop("SMTP_URL", None)
+
+
+def test_closing_an_account_stores_the_closure_notice_for_the_closed_person(client):
+    token, shop_id, owner_id = signed_in(client)
+    counter = client.post("/api/staff", json={"name": "Casey Counter", "email": "casey@example.com",
+                                              "password": "Casey-Counter-2027!", "role": "counter"},
+                          headers=bearer(token)).json()
+    closed = client.post(f"/api/staff/{counter['user_id']}/close", json={"reason": "Left the business"},
+                         headers=bearer(token))
+    assert closed.status_code == 200 and closed.json()["state"] == "closed"
+    from app import store
+    notices = store.get().read("notification_log", {"shop_id": shop_id}, order="-id")
+    mine = [n for n in notices if n["kind"] == "account_closed" and n["recipient"] == "casey@example.com"]
+    assert mine, "the person whose account was closed is told"
+    assert "closed" in mine[0]["subject"].lower() and "closed" in mine[0]["message"].lower()
+    listed = client.get("/api/notifications", headers=bearer(token)).json()["notifications"]
+    assert any(n["kind"] == "account_closed" and n["recipient"] == "casey@example.com" for n in listed)

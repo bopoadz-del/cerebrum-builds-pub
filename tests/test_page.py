@@ -60,3 +60,22 @@ def test_logout_all_ends_every_session(client):
     ended = client.post("/api/auth/logout-all", headers=bearer(one["access_token"]))
     assert ended.status_code == 200 and ended.json()["ended"] >= 1
     assert client.get("/api/me", headers=bearer(two["access_token"])).status_code == 401
+
+
+def test_the_page_fetches_every_file_with_the_sign_in_and_says_money_is_recorded_not_moved(client):
+    html = client.get("/").text
+    # a plain link to a signed-in route opens a 401: the page sends the sign-in with every file and document
+    assert 'href="/api/files/' not in html and 'href="/api/documents/' not in html
+    assert 'data-file=' in html and "'/api/files/'" in html and "'/api/documents/'" in html
+    # plain words at the place the person acts: money is recorded, not moved
+    assert "Money is recorded, not moved" in html
+    assert "deposit" in html.lower()
+
+
+def test_take_deposit_is_not_offered_on_a_hire_whose_deposit_is_already_held(client):
+    html = client.get("/").text
+    guard = html.index("b.deposit_state === 'pending'")
+    button = html.index('data-act="deposit"')
+    # the Take deposit control stands inside the guard for a deposit still pending, so it is gone once held
+    assert guard < button
+    assert html.index('data-act="handout"') > html.index("b.deposit_state === 'held'")
